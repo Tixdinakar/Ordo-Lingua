@@ -156,6 +156,9 @@ Soruda bayrak → "Nesine bakılsın?" (cevabım neden yanlış, açıklamayı a
 - [ ] Çevik'in VI. videodan sonraki bağlantıları (`kaynak.cevik.url`; oynatma listesi `kurs.yaml` › `liste`)
 - [ ] II. bölüm (X–XX, Brundisium'a kadar)
 - [ ] Buğra kullandıkça: bildirimlere göre çeviri seçenekleri, ders uzunluğu, günlük hedef
+- [ ] Plan (25 Ara, Buğra; yalnız plan, sürmekte olan iş bitince ve ona sorup başla):
+  - Aradan sonra kısa dönüş: birkaç gün girilmediyse yol ekranında tek düğmeyle ~3 dakikalık kolay tekrar; biriken sayı ve bozulan seri öne çıkmaz. Sınav modundaki "Kısa tekrar"ın genişletilmişi, yeni ekran açma.
+  - Okuyucuyu ünite metinlerinin dışına taşımak: `okuma.js`teki kelimeye dokunma, ileride uzun ve öğrenilmemiş kelimeli metinlerde de (önce antik metinler) çalışsın; okunan yer saklansın. Kelime karşılıkları doğruluk denetiminden geçmeden yayımlanmaz.
 - [ ] 2027 yazı: Rusça (önce Kiril alfabesi, `arac/rusca.py`)
 
 ## Sayfa kimliği
