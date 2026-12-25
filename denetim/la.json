@@ -3598,19 +3598,6 @@ null,
 ],
 "y": "Puellae saltant, cantant, rīdent."
 },
-"7bc6b2cb": {
-"kal": [],
-"oy": [
-1,
-1,
-2,
-3,
-3,
-3,
-3
-],
-"y": "Captīvī virī bonī sunt; ego fessus sum."
-},
 "7cc93c5f": {
 "kal": [
 [
@@ -6879,6 +6866,25 @@ null,
 ],
 "y": "Mox in viā arma vident."
 },
+"e46c8704": {
+"kal": [
+[
+"vincō",
+"cum+abl",
+1243
+]
+],
+"oy": [
+null,
+3,
+1,
+0,
+3,
+3,
+3
+],
+"y": "Cum captīvīs Poenī vincent; ego fessus sum."
+},
 "e4dd7775": {
 "kal": [
 [
@@ -9116,7 +9122,7 @@ null,
 "sorun": 0
 },
 "yazi": {
-"kurs": "4b77f0d9",
+"kurs": "45b30320",
 "la01": "7bfd9baf",
 "la02": "a8f47172",
 "la03": "7ea3870b",
@@ -9127,6 +9133,6 @@ null,
 "la08": "e5ced6d8",
 "la09": "ab3143a7",
 "la10": "a7537017",
-"la11": "84087801"
+"la11": "b0e83a2e"
 }
 }

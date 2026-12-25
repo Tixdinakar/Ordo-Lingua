@@ -199,7 +199,7 @@ hikaye:
     - "Mox in patriā est; Rōmānīs dīcit: Poenī captīvōs petunt. = Az sonra vatanda; Romalılara diyor: “Kartacalılar esirleri istiyor.” {rōmānīs=dat.p; poenī=nom.p}"
     - "Rōmānī respondent: Captīvōs mittēmus et tē līberābimus. = Romalılar cevap veriyor: “Esirleri göndereceğiz ve seni kurtaracağız.” {rōmānī=nom.p; tē=acc.s}"
     - "Sed Rēgulus dīcit: Captīvōs nōn mittētis. = Ama Regulus diyor: “Esirleri göndermeyeceksiniz.” {Rēgulus=nom.s}"
-    - "Captīvī virī bonī sunt; ego fessus sum. = “Esirler iyi adamlar; ben yorgunum.” {captīvī=nom.p; virī=nom.p}"
+    - "Cum captīvīs Poenī vincent; ego fessus sum. = “Esirlerle Kartacalılar kazanacak; ben yorgunum.” {captīvīs=abl.p; poenī=nom.p}"
     - "Amīcī Rēgulum tenent et rogant: Cūr nōs relinquis? = Arkadaşları Regulus'u tutuyor ve soruyor: “Neden bizi terk ediyorsun?” {amīcī=nom.p; nōs=acc.p}"
     - "Rēgulus respondet: Poenī mē exspectant. = Regulus cevap veriyor: “Kartacalılar beni bekliyor.” {Rēgulus=nom.s; poenī=nom.p; mē=acc.s}"
     - "Patriam relinquit et cum Poenīs nāvigat. = Vatanı terk ediyor ve Kartacalılarla gemiyle gidiyor. {poenīs=abl.p}"
@@ -208,7 +208,7 @@ hikaye:
   sorular:
     - {s: "Kartacalılar Regulus'u Romalılara neden gönderiyor?", d: "Esirlerini istemesi için", y: ["Barış istemesi için", "Silah getirmesi için", "Orada kalması için", "Bir mektup okuması için"]}
     - {s: "Romalılar önce ne yapmaya karar veriyor?", d: "Esirleri verip Regulus'u kurtarmaya", y: ["Esirleri tutup Afrika'ya gitmeye", "Regulus'u Kartacalılara vermeye", "Kartacalıların habercisini tutmaya", "Esirleri dinleyip beklemeye"]}
-    - {s: "Regulus esirler için ne diyor?", d: "İyi adamlar olduklarını", y: ["Yorgun olduklarını", "Vatanlarını sevdiklerini", "Kartacalı olmadıklarını", "Kaçacaklarını"]}
+    - {s: "Regulus'a göre esirler geri verilirse ne olacak?", d: "Kartacalılar kazanacak", y: ["Savaş hemen bitecek", "Romalılar kazanacak", "Esirler geri kaçacak", "Regulus serbest kalacak"]}
     - {s: "Regulus neden Romalılarla kalmıyor?", d: "Kartacalılar onu beklediği için", y: ["Arkadaşları onu istemediği için", "Vatanını sevmediği için", "Afrika'da ailesi olduğu için", "Romalılar onu gönderdiği için"]}
   son: >-
     Cicero'ya göre (Dē officiīs 3.99–100) Regulus dönmeye yemin etmişti; esirlerin genç ve iyi komutanlar, kendisinin ise yaşlı olduğunu söyledi. Tarihçiler işkenceyle öldürüldüğü kısmın sonradan eklendiğini düşünür.
