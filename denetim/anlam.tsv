@@ -51,7 +51,7 @@ taceo	susmak=be silent
 sedeo	oturmak=sit
 ripa	kıyı (nehirde)=bank
 moneo	uyarmak=warn
-teneo	tutmak=hold
+teneo	tutmak=hold; alıkoymak=keep|retain|detain
 doceo	ders vermek=teach|instruct; öğretmek=teach
 maneo	kalmak=stay|remain
 respondeo	cevap vermek=answer|reply
@@ -105,3 +105,20 @@ se	kendi=himself
 secum	yanında=with me; kendisiyle=with me
 sine	-siz, olmadan=without
 ludus	okul=school; oyun=game|play
+bonus	iyi=good
+magnus	büyük=great|large
+parvus	küçük=small|little
+longus	uzun=long
+novus	yeni=new
+multus	birçok=many; çok=much|many
+pulcher	güzel=beautiful
+miser	zavallı=wretched|pitiable; mutsuz=unfortunate|miserable
+laetus	mutlu=glad|joyful; neşeli=cheerful|gay
+fessus	yorgun=tired|wearied
+angustus	dar=narrow
+antiquus	eski=old|ancient
+meus	benim=my
+tuus	senin=thy|your
+noster	bizim=our
+vester	sizin=your
+romanus	Romalı=Roman

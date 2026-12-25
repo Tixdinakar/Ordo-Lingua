@@ -369,3 +369,12 @@ textarea.giris{min-height:96px;resize:none}
 .konu label.sec{min-height:50px}
 .bosluk{padding:30px 0;color:var(--soluk)}
 .acilis{display:grid;place-items:center;height:100%;color:var(--soluk)}
+/* sıfat tablosu: üç cins yan yana, 360 piksellik ekrana sığar */
+.nots table.uc,.pen table.uc{table-layout:fixed}
+.nots table.uc th,.pen table.uc th{width:auto}
+.nots table.uc th:first-child,.pen table.uc th:first-child{width:42px;padding-left:2px}
+.nots table.uc th,.nots table.uc td,.pen table.uc th,.pen table.uc td{padding-left:6px;padding-right:2px}
+.nots table.uc td,.pen table.uc td{font-size:16px}
+.pen table.uc td{padding-left:3px;padding-right:0}
+.pen table.uc th{padding-left:3px}
+table.uc abbr{text-decoration:none}

@@ -11,7 +11,7 @@ const sikSayi = 5;
 export function bicim(K, w, e) {
   const [a, b] = e.split(".");
   if (w.t === "f") return w.f[a] && w.f[a][KISILER.indexOf(b)];
-  if (w.t === "i") return w.f[b] && w.f[b][DILLER[K.kod].haller.indexOf(a)];
+  if (w.t === "i" || w.t === "s") return w.f[b] && w.f[b][DILLER[K.kod].haller.indexOf(a)];
   return w.l;
 }
 export function anlam(K, w, e) {
@@ -27,7 +27,7 @@ const cinsUyar = (n, w) => !n.cins || n.cins.includes(w.c);
 /** Biçimin gramer noktası: hangi ünitede öğretildi? */
 export function noktaBul(K, w, e) {
   const [a] = (e || "").split(".");
-  const n = K.nokta.find(n => n.sinif === w.s && (w.t === "f" ? n.tur === "fiil" && n.zaman === a : w.t === "i" && n.tur === "isim" && n.hal.includes(a) && cinsUyar(n, w)));
+  const n = K.nokta.find(n => n.sinif === w.s && (w.t === "f" ? n.tur === "fiil" && n.zaman === a : w.t === "s" ? n.tur === "sifat" && n.hal.includes(a) : w.t === "i" && n.tur === "isim" && n.hal.includes(a) && cinsUyar(n, w)));
   return n ? n.id : null;
 }
 /** Türkçesi ayırt etmeyen iki biçim: “idik” erāmus da olur fuimus da (habeō'da da öyle). Biri sorulurken öbürü yanlış şık olamaz, yazılırsa da doğrudur. */
@@ -83,7 +83,7 @@ export function cumleDiz(K, c, yon, r, cumleler) {
   // hedef dile: çeldiriciler önce aynı kelimelerin başka biçimleri (ek farkını sorar), sonra başka kelimeler
   const bek = c.p.map(p => kucukBas(K, p[0])), var_ = new Set(bek.map(m => sade(m, K.kod))), cel = [];
   const ekle = m => { const s = sade(m, K.kod); if (m && !var_.has(s)) { var_.add(s); cel.push(m); return true; } return false; };
-  for (const [, w, e] of r.karistir(c.p)) if (cel.length < 2 && "fi".includes(K.k[w].t)) r.karistir(yakinBicim(K, K.k[w], e)).some(ekle);
+  for (const [, w, e] of r.karistir(c.p)) if (cel.length < 2 && "fis".includes(K.k[w].t)) r.karistir(yakinBicim(K, K.k[w], e)).some(ekle);
   for (const o of r.karistir(cumleler)) { if (cel.length >= (bek.length < 3 ? 4 : 3)) break; ekle(kucukBas(K, r.sec(o.p)[0])); }
   return { t: "diz", yon, c: c.id, tas: r.karistir([...bek, ...cel]), og };
 }
@@ -109,7 +109,7 @@ export function yakinBicim(K, w, e) {
 /** Cümlede bir kelimenin yeri boş; şıklar aynı kelimenin biçimleri. Bir şey sorulamıyorsa null. */
 export function bosluk(K, c, r, noktalar) {
   if (c.p.length < 2) return null;
-  const uy = c.p.map((p, i) => [p, i]).filter(([p]) => "fi".includes(K.k[p[1]].t) && !K.k[p[1]].oz && p[2] && yakinBicim(K, K.k[p[1]], p[2]).length >= 4);
+  const uy = c.p.map((p, i) => [p, i]).filter(([p]) => "fis".includes(K.k[p[1]].t) && !K.k[p[1]].oz && p[2] && yakinBicim(K, K.k[p[1]], p[2]).length >= 4);
   if (!uy.length) return null;
   const on = noktalar ? uy.filter(([p]) => noktalar.includes(noktaBul(K, K.k[p[1]], p[2]))) : [];
   const [p, i] = r.sec(on.length ? on : uy), w = K.k[p[1]], n = noktaBul(K, w, p[2]);
@@ -119,7 +119,7 @@ export function bosluk(K, c, r, noktalar) {
 
 // ---------- çekim ----------
 // yalnız çoğulu olan isimler (arma) çekim sorusuna girmez
-export const noktaKelime = (K, n, ws) => ws.filter(w => !w.oz && w.s === n.sinif && w.t === (n.tur === "fiil" ? "f" : "i") && (w.t === "f" || cinsUyar(n, w) && (w.s === "zamir" ? noktaEtiket(K, n, w).length : w.f.s && w.f.p)));
+export const noktaKelime = (K, n, ws) => n.tur === "sifat" ? ws.filter(w => w.t === "s" && w.s === n.sinif) : ws.filter(w => !w.oz && w.s === n.sinif && w.t === (n.tur === "fiil" ? "f" : "i") && (w.t === "f" || cinsUyar(n, w) && (w.s === "zamir" ? noktaEtiket(K, n, w).length : w.f.s && w.f.p)));
 export function noktaEtiket(K, n, w, sahis) {
   if (n.tur === "fiil") return (sahis || KISILER).map(s => `${n.zaman}.${s}`);
   return ["s", "p"].flatMap(s => n.hal.map(h => `${h}.${s}`)).filter(e => bicim(K, w, e));
@@ -151,6 +151,35 @@ export function bicimSec(K, n, w, e, yon, r) {
   return { t: "sec", tur: "bicim", yon, k: w.id, e, soru: yon === "yt" ? b : a, ...x, og: ["g:" + n.id] };
 }
 export const bicimYaz = (K, n, w, e) => ({ t: "yaz", tur: "bicim", k: w.id, e, soru: anlam(K, w, e), cevap: duz(bicim(K, w, e)), kabul: [e, esdeger(w, e)].filter(Boolean).map(x => duz(bicim(K, w, x))), og: ["g:" + n.id] });
+
+// ---------- sıfat ----------
+export const CINS = { m: "eril", f: "dişil", n: "nötr" };
+/** Sıfat tablosu: tek hâlde üç cins, tekil ve çoğul. */
+export function sifatTablo(K, n, w, r) {
+  const h = r.sec(n.hal), goz = ["m", "f", "n"].flatMap(c => ["s", "p"].map(s => `${h}.${s}${c}`)).filter(e => !w.sy || e.includes(".p")), bos = r.al(goz, 3).sort((a, b) => goz.indexOf(a) - goz.indexOf(b)), dogru = bos.map(e => duz(bicim(K, w, e)));
+  const yak = goz.map(e => duz(bicim(K, w, e))), cel = [...new Set([...r.karistir(yak), ...r.karistir(yakinBicim(K, w, bos[0]))])].filter(x => !dogru.includes(x)).slice(0, 2);
+  return { t: "cekim", k: w.id, n: n.id, goz, bos, tas: r.karistir([...dogru, ...cel]), og: ["g:" + n.id] };
+}
+/** İsimle sıfatın Türkçesi: “uzun mızrağı”, “birçok kölenin” (sy: Türkçede isim tekil kalır) */
+const ikili = (K, w, o, h, s) => `${w.a[0]} ${o.tr[w.sy ? "s" : s][DILLER[K.kod].haller.indexOf(h)]}`;
+/** Sıfatı isme uydurma. yt: “poētae bonī” ne demek · ty: “iyi şairin”, poētae ___ · yaz: aynısı yazarak. İsimler sıfatın kendi listesinden (il), saçma çift çıkmasın. */
+export function uyumSor(K, n, w, r, tur) {
+  const uy = (w.il || []).map(x => K.k[x]).filter(o => o && (!K.ogretilen || K.ogretilen.has(o.id)) && o.f.s && o.f.p);
+  if (!uy.length) return null;
+  const o = r.sec(uy), h = r.sec(n.hal), s = w.sy ? "p" : r.sec(["s", "p"]), e = `${h}.${s}${o.c}`;
+  const H = DILLER[K.kod].haller.filter(x => x !== "voc"), tum = ["s", "p"].filter(x => !w.sy || x === "p").flatMap(x => H.map(y => [y, x])), is = (y, x) => duz(bicim(K, o, `${y}.${x}`)), sf = (y, x) => duz(bicim(K, w, `${y}.${x}${o.c}`));
+  const ad = is(h, s), b = sf(h, s), tr = ikili(K, w, o, h, s), ortak = { k: w.id, o: o.id, e, og: ["g:" + n.id] }, once = !!w.sy, cift = (x, y) => once ? `${y} ${x}` : `${x} ${y}`;
+  const okur = tum.filter(([y, x]) => is(y, x) === ad);                                  // poētae: şairin, şaire, şairler
+  if (tur === "yaz") return { t: "yaz", tur: "uyum", ...ortak, soru: tr, ad, once, cevap: b, kabul: [b] };
+  if (tur === "yt") {
+    const ayni = new Set(okur.filter(([y, x]) => sf(y, x) === b).map(([y, x]) => ikili(K, w, o, y, x)));
+    const L = [...r.karistir(okur), ...r.karistir(tum)].map(([y, x]) => ikili(K, w, o, y, x)).filter(m => !ayni.has(m));
+    return { t: "sec", tur: "uyum", yon: "yt", ...ortak, soru: cift(ad, b), ...siklar(r, tr, L) };
+  }
+  const olur = new Set(okur.map(([y, x]) => sf(y, x)));
+  const yakin = Object.keys(w.f).map(x => duz(bicim(K, w, `${h}.${x}`))), L = [...r.karistir(yakin), ...r.karistir(yakinBicim(K, w, e))].filter(x => !olur.has(x));
+  return { t: "sec", tur: "uyum", yon: "ty", ...ortak, soru: tr, ad, once, ...siklar(r, b, L) };
+}
 
 // ---------- hazır sorular, vurgu ----------
 export function hazirSoru(s, r) {

@@ -4,6 +4,7 @@ import { G } from "../durum.js";
 import { D, bugun } from "../depo.js";
 import { uniteYukle } from "../kurs.js";
 import { sade } from "../cekirdek/metin.js";
+import { CINS } from "../cekirdek/alistirma.js";
 import { guc, gunTarih } from "../cekirdek/tekrar.js";
 import { DILLER, KISI, KISILER, zamanAd, halAd } from "../cekirdek/diller.js";
 import { okunusSatir, cumleY } from "../aciklama.js";
@@ -52,6 +53,7 @@ export async function kelimeAc(id) {
     const Y = ["s", "p"].filter(s => w.f[s]), H = Dl.halSira.filter(h => Y.some(s => w.f[s][Dl.haller.indexOf(h)]));
     tablo = `<table>${w.s === "zamir" ? "" : `<tr><td></td>${Y.map(s => `<th>${{ s: "tekil", p: "çoğul" }[s]}</th>`).join("")}</tr>`}${H.map(h => { const i = Dl.haller.indexOf(h); return `<tr><th>${halAd(K.kod, h)[0]}</th>${Y.map(s => `<td><span lang="${K.kod}">${ekli(w.f[s][i])}</span><small>${esc(w.tr[s][i])}</small></td>`).join("")}</tr>`; }).join("")}</table>`;
   }
+  else if (w.t === "s") tablo = ["s", "p"].map(s => `<table class="uc"><tr><th>${s === "s" ? "tekil" : "çoğul"}</th>${["m", "f", "n"].map(c => `<th>${CINS[c]}</th>`).join("")}</tr>${Dl.halSira.filter(h => w.f.sm[Dl.haller.indexOf(h)]).map(h => `<tr><th><abbr title="${halAd(K.kod, h)[0]}">${h}.</abbr></th>${["m", "f", "n"].map(c => `<td lang="${K.kod}">${ekli(w.f[s + c][Dl.haller.indexOf(h)])}</td>`).join("")}</tr>`).join("")}</table>`).join("");
   const p = pencere(`<div class="sesli"><div class="met"><span class="kel" lang="${K.kod}">${esc(w.l)}</span>${w.k ? `<p class="soluk"><span lang="${K.kod}" style="font-size:18px">${esc(w.k)}</span></p>` : ""}<p class="soluk">${okunusSatir(K, w.l)}</p></div>${sesVar(K.kod) ? `<button type="button" class="hop" data-oku aria-label="Dinle">${ikon("ses")}</button>` : ""}</div>
     <p style="font-size:21px;font-weight:650;margin-top:10px">${esc(w.a.join(", "))}</p>${w.not ? `<p class="soluk">${esc(w.not)}</p>` : ""}${w.iz ? `<p class="soluk" style="margin-top:4px">Tanıdık: ${esc(w.iz)}</p>` : ""}
     <p class="soluk" style="display:flex;align-items:center;gap:9px;margin-top:12px">${gucHTML(k)}${k ? (k.v <= bugun() ? "Tekrar sırası geldi" : `Sıradaki tekrar ${tarihYaz(gunTarih(k.v))}`) : `${roma(w.u)}. ünitede`}</p>

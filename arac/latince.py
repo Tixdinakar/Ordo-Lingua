@@ -131,7 +131,7 @@ def isim(nom, gen, cins, i_govde=False, cogul=True):
         g, f["sinif"] = gen[:-2], "1"
         f["s"] = [g + "|a", g + "|ae", g + "|ae", g + "|am", g + "|ā", g + "|a"]
         f["p"] = [g + "|ae", g + "|ārum", g + "|īs", g + "|ās", g + "|īs", g + "|ae"]
-    elif gen.endswith(("ēī", "eī")):
+    elif gen.endswith(("ēī", "eī")) and nom.endswith("ēs"):
         g, f["sinif"] = gen[:-2], "5"
         ge = gen[-2:]
         f["s"] = [g + "|ēs", g + "|" + ge, g + "|" + ge, g + "|em", g + "|ē", g + "|ēs"]
@@ -179,7 +179,12 @@ def sifat(m, f_, n=None):
         er = isim(m, g + "ī", "m")
         if m.endswith("ius"):
             er["s"][5] = g + "|e"           # sıfatta seslenme -ie
+        if m == "meus":
+            er["s"][5] = "mī"                # mī amīce (Allen & Greenough § 110.a, not)
         di, no = isim(g + "a", g + "ae", "f"), isim(n, g + "ī", "n")
+        if m in ("tuus", "vester"):          # “senin”e seslenilmez; sözlükler de vermez
+            for x in (er, di, no):
+                x["s"][5] = x["p"][5] = ""
         return {"sinif": "12", "m": er, "f": di, "n": no}
     if f_.endswith("e"):                    # fortis, forte
         g = f_[:-1]
@@ -194,8 +199,13 @@ def sifat(m, f_, n=None):
     return {"sinif": "3", "m": e, "f": e, "n": n_}
 
 
+def sifat_duz(f):
+    """sifat() çıktısı isim gibi tek kat: {sm: [6 hâl], pm, sf, pf, sn, pn}"""
+    return {sy + c: f[c][sy] for c in "mfn" for sy in "sp"}
+
+
 def dizin(tur, f):
-    """biçim (uzunluklu, çizgisiz) -> [etiket]: 'praes.3s', 'acc.p', 'acc.s.f'"""
+    """biçim (uzunluklu, çizgisiz) -> [etiket]: 'praes.3s', 'acc.p', sıfatta 'acc.sf' (sayı ve cins)"""
     d = {}
 
     def ekle(b, e):
@@ -219,10 +229,10 @@ def dizin(tur, f):
                 if b:
                     ekle(b, f"{h}.{sy}")
     elif tur == "s":
-        for c in "mfn":
-            for sy in "sp":
-                for h, b in zip(HAL, f[c][sy]):
-                    ekle(b, f"{h}.{sy}.{c}")
+        for sc, L in f.items():
+            for h, b in zip(HAL, L):
+                if b:
+                    ekle(b, f"{h}.{sc}")
     return d
 
 
@@ -265,6 +275,8 @@ def _sina():
     assert D(isim("diēs", "diēī", "m")["s"]) == "diēs diēī diēī diem diē diēs"
     assert D(sifat("fortis", "forte")["m"]["s"]) == "fortis fortis fortī fortem fortī fortis"
     assert D(sifat("pulcher", "pulchra", "pulchrum")["f"]["s"]) == "pulchra pulchrae pulchrae pulchram pulchrā pulchra"
+    assert duz(sifat("meus", "mea", "meum")["m"]["s"][5]) == "mī" and D(sifat("miser", "misera", "miserum")["m"]["p"]) == "miserī miserōrum miserīs miserōs miserīs miserī"
+    assert dizin("s", sifat_duz(sifat("bonus", "bona", "bonum")))["bonam"] == ["acc.sf"]
     assert dizin("i", p)["puellae"] == ["gen.s", "dat.s", "nom.p", "voc.p"]
     ar = isim("arma", "armōrum", "n")
     assert "s" not in ar and D(ar["p"]) == "arma armōrum armīs arma armīs arma" and D(isim("Fundī", "Fundōrum", "m")["p"]) == "Fundī Fundōrum Fundīs Fundōs Fundīs Fundī"

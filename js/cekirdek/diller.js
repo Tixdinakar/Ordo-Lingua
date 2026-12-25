@@ -32,7 +32,7 @@ const SAYI = { s: "tekil", p: "çoğul" };
 export function etiketAd(dil, e) {
   const D = DILLER[dil], [a, b] = e.split(".");
   if (D.zaman && D.zaman[a]) return `${KISI[b]}, ${D.zaman[a][0]}`;
-  if (D.hal && D.hal[a]) return `${D.hal[a][0]}, ${SAYI[b]}`;
+  if (D.hal && D.hal[a]) return `${D.hal[a][0]}, ${SAYI[b[0]]}`;
   return "";
 }
 export const zamanAd = (dil, z) => DILLER[dil].zaman[z];

@@ -8,12 +8,12 @@ import { D, P, YARIM, yarimKoy, ayar, ayarla, bugun, ogeIsle, dersBitti, gunEkle
 import { uniteyeKadar, uniteYukle } from "../kurs.js";
 import { TAHMIN } from "../cekirdek/tekrar.js";
 import { dersKur, tekrarKur, serbestKur, konuKur, kendiKur, sinavKur } from "../cekirdek/oturum.js";
-import { bicim, duz, gorunen, noktaBul } from "../cekirdek/alistirma.js";
+import { bicim, duz, gorunen, noktaBul, CINS } from "../cekirdek/alistirma.js";
 import { DILLER, KISI, halAd } from "../cekirdek/diller.js";
 import { denetleHedef, denetleTurkce, denetleBicim, sade, kelimeler } from "../cekirdek/metin.js";
 import { oturumPuan, gunToplam } from "../cekirdek/puan.js";
 import { rasgele } from "../cekirdek/rasgele.js";
-import { bicimAcik, yerindeAcik, kelimeAcik, cumleY, nedenler, vurguAcik, okunusSatir, ipucu } from "../aciklama.js";
+import { bicimAcik, uyumAcik, yerindeAcik, kelimeAcik, cumleY, nedenler, vurguAcik, okunusSatir, ipucu } from "../aciklama.js";
 import { sesVar, kendiliginden, soyle, sus } from "../ses.js";
 import { basa, degistir, geri } from "../yon.js";
 import { taslariOturt, adimHedef } from "./yol.js";
@@ -159,6 +159,7 @@ function siklar(C, x, d, yazi, son) {
   B.forEach((b, i) => b.onclick = () => { B.forEach((z, j) => { z.disabled = true; if (j === d) { z.classList.add("d1"); z.insertAdjacentHTML("beforeend", ikon("onay")); } else if (j === i) { z.classList.add("y1"); z.insertAdjacentHTML("beforeend", ikon("kapat")); } else z.classList.add("kapali"); }); C.cevapla(son(i)); });
   return {};
 }
+const uyumBos = s => { const b = '<span aria-label="boşluk">_____</span>'; return s.once ? `${b} ${esc(s.ad)}` : `${esc(s.ad)} ${b}`; };
 const TUR = {
   tanit(C) {
     const { K, s, govde } = C, w = K.k[s.k], c = s.c && K.c[s.c], ilk = w.k ? w.k.split(", ") : [w.l];
@@ -179,6 +180,12 @@ const TUR = {
       govde.innerHTML = `<p class="yon">Boşluğa hangisi gelir?</p><div class="metin yb" lang="${K.kod}">${ipucluCumle(C, c, s.i)}</div><p class="altn">${esc(c.tr[0])}</p><p class="altn" data-altn hidden></p>`;
       ipucuBagla(C, c);
       return siklar(C, s.x, s.d, true, i => ({ dogru: i === s.d, acik: `<p>${yerindeAcik(K, c, s.i)}</p>`, notlar: bakinca(C, hepsi(s, i === s.d ? 3 : 1)), oku: c.y, yazilan: s.x[i], bek: s.x[s.d] }));
+    }
+    if (s.tur === "uyum") {
+      const o = K.k[s.o], yt = s.yon === "yt", tam = yt ? s.soru : s.once ? `${s.x[s.d]} ${s.ad}` : `${s.ad} ${s.x[s.d]}`;
+      govde.innerHTML = `<p class="yon">${yt ? "Ne demek?" : "Sıfatın hangi biçimi uyar?"}</p><div class="sesli"><div class="met"><div class="metin yb" lang="${K.kod}">${yt ? esc(s.soru) : uyumBos(s)}</div><p class="altn">${yt ? "" : `${esc(s.soru)} (${yb(w.l, K.kod)})`}</p></div>${yt ? hop(K, s.soru) : ""}</div>`;
+      hopBagla(C); if (yt) kendiOku(C, s.soru);
+      return siklar(C, s.x, s.d, !yt, i => ({ dogru: i === s.d, acik: `<p>${uyumAcik(K, w, o, s.e)}</p>`, notlar: hepsi(s, i === s.d ? 3 : 1), oku: yt ? "" : tam, yazilan: s.x[i], bek: s.x[s.d] }));
     }
     const yt = s.yon === "yt", oku = yt ? s.soru : s.x[s.d];
     govde.innerHTML = `<p class="yon">${yt ? "Ne demek?" : `${dilDe(K.ad)} nasıl denir?`}</p><div class="sesli"><div class="met">${yt ? `<div class="metin yb" lang="${K.kod}">${esc(s.soru)}</div>` : `<div class="metin">${esc(s.soru)}</div>`}${s.tur === "bicim" ? `<p class="altn">${yt ? "" : yb(gorunen(w), K.kod)}</p>` : ""}</div>${yt ? hop(K, s.soru) : ""}</div>`;
@@ -211,7 +218,7 @@ const TUR = {
   },
   yaz(C) {
     const { K, s, govde } = C, c = s.c && K.c[s.c], w = s.k && K.k[s.k], L = DILLER[K.kod].tuslar, cumle = s.tur === "cumle";
-    govde.innerHTML = `<p class="yon">${K.ad} yaz</p><div class="metin">${esc(cumle ? c.tr[0] : s.soru)}</div>${s.tur === "bicim" ? `<p class="altn">${yb(gorunen(w), K.kod)}</p>` : ""}
+    govde.innerHTML = `<p class="yon">${K.ad} yaz</p><div class="metin">${esc(cumle ? c.tr[0] : s.soru)}</div>${s.tur === "bicim" ? `<p class="altn">${yb(gorunen(w), K.kod)}</p>` : s.tur === "uyum" ? `<p class="altn"><span class="yb" lang="${K.kod}">${uyumBos(s)}</span> (${yb(w.l, K.kod)})</p>` : ""}
       <form><input class="giris yb" id="cevap" lang="${K.kod}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Cevabın"></form>${L.length ? `<div class="tus">${L.map(t => `<button type="button" tabindex="-1">${t}</button>`).join("")}</div>` : ""}<div class="itici"></div>`;
     const g = $("#cevap", govde); g.oninput = () => C.hazir(g.value.trim().length > 0);
     $("form", govde).onsubmit = e => { e.preventDefault(); C.bas(); };                 // telefon klavyesinin "bitti" tuşu
@@ -223,16 +230,17 @@ const TUR = {
         const m = g.value.trim();
         if (cumle) return hedefSonuc(C, c, m, true);
         const r = s.kabul.map(b => denetleBicim(m, b, K.kod, C.bilinen)).find(r => r.dogru);
-        return { dogru: !!r, baslik: r && r.kaymalar.length ? "Doğru, yazımına bak" : "", acik: `<p>${s.tur === "bicim" ? bicimAcik(K, w, s.e) : kelimeAcik(K, w)}</p>`, notlar: hepsi(s, r ? (r.kaymalar.length ? 2 : 3) : 1), oku: s.cevap, yazilan: m, bek: s.cevap };
+        return { dogru: !!r, baslik: r && r.kaymalar.length ? "Doğru, yazımına bak" : "", acik: `<p>${s.tur === "uyum" ? uyumAcik(K, w, K.k[s.o], s.e) : s.tur === "bicim" ? bicimAcik(K, w, s.e) : kelimeAcik(K, w)}</p>`, notlar: hepsi(s, r ? (r.kaymalar.length ? 2 : 3) : 1), oku: s.cevap, yazilan: m, bek: s.cevap };
       },
     };
   },
   cekim(C) {
-    const { K, s, govde } = C, w = K.k[s.k], fiil = w.t === "f", koy = {}; let bit = false;
+    const { K, s, govde } = C, w = K.k[s.k], fiil = w.t === "f", sifat = w.t === "s", koy = {}; let bit = false;
     const goz = e => { const i = s.bos.indexOf(e); return i < 0 ? `<span lang="${K.kod}">${duz(bicim(K, w, e))}</span>` : `<button type="button" class="tk yb" lang="${K.kod}" data-e="${e}" style="min-width:112px">&nbsp;</button>`; };
     const D2 = DILLER[K.kod];
-    govde.innerHTML = `<p class="yon">Tabloyu tamamla</p><div class="metin yb" lang="${K.kod}">${esc(fiil ? w.k.split(", ").slice(0, 2).join(", ") : w.l)}</div><p class="altn" style="margin-top:0">${esc(w.a[0])}${fiil ? `, ${D2.zaman[s.goz[0].split(".")[0]][1]}` : ""}</p>
-      <div class="nots" style="padding:0"><div class="kay cekt"><table>${fiil ? s.goz.map(e => `<tr><th>${KISI[e.split(".")[1]]}</th><td>${goz(e)}</td></tr>`).join("") : `<tr><td></td><th>tekil</th><th>çoğul</th></tr>` + [...new Set(s.goz.map(e => e.split(".")[0]))].map(h => `<tr><th>${halAd(K.kod, h)[0]}<small>${halAd(K.kod, h)[1]}</small></th><td>${goz(h + ".s")}</td><td>${goz(h + ".p")}</td></tr>`).join("")}</table></div></div>
+    govde.innerHTML = `<p class="yon">Tabloyu tamamla</p><div class="metin yb" lang="${K.kod}">${esc(fiil ? w.k.split(", ").slice(0, 2).join(", ") : w.l)}</div><p class="altn" style="margin-top:0">${esc(w.a[0])}${fiil ? `, ${D2.zaman[s.goz[0].split(".")[0]][1]}` : sifat ? `, ${halAd(K.kod, s.goz[0].split(".")[0]).join(" ")}` : ""}</p>
+      <div class="nots" style="padding:0"><div class="kay cekt"><table>${fiil ? s.goz.map(e => `<tr><th>${KISI[e.split(".")[1]]}</th><td>${goz(e)}</td></tr>`).join("") : sifat ? `<tr><td></td>${["s", "p"].filter(z => s.goz.some(e => e.includes("." + z))).map(z => `<th>${z === "s" ? "tekil" : "çoğul"}</th>`).join("")}</tr>` + ["m", "f", "n"].map(z => `<tr><th>${CINS[z]}</th>${s.goz.filter(e => e.endsWith(z)).map(e => `<td>${goz(e)}</td>`).join("")}</tr>`).join("")
+        : `<tr><td></td><th>tekil</th><th>çoğul</th></tr>` + [...new Set(s.goz.map(e => e.split(".")[0]))].map(h => `<tr><th>${halAd(K.kod, h)[0]}<small>${halAd(K.kod, h)[1]}</small></th><td>${goz(h + ".s")}</td><td>${goz(h + ".p")}</td></tr>`).join("")}</table></div></div>
       <div class="itici"></div><div class="taslar">${s.tas.map((m, i) => `<button type="button" class="tk yb" lang="${K.kod}" data-i="${i}">${esc(m)}</button>`).join("")}</div>`;
     if (!fiil) $$("[data-e]", govde).forEach(b => b.style.minWidth = "78px");
     const G2 = $$("[data-e]", govde), A = $$(".taslar .tk", govde);

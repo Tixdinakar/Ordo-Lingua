@@ -88,7 +88,7 @@ dene("hece ve vurgu", () => {
 });
 dene("okunuş ve ses yazımı", () => {
   const ok = k => L.okunus(k).map(x => x[0]).join("·");
-  assert.equal(ok("vocō"), "wo·kō"); assert.equal(ok("Cicerō"), "ki·ke·rō"); assert.equal(ok("aqua"), "a·kwa"); assert.equal(ok("Caesar"), "kay·sar"); assert.equal(ok("Iūlius"), "yū·li·us");
+  assert.equal(ok("vocō"), "wo·kō"); assert.equal(ok("Cicerō"), "ki·ke·rō"); assert.equal(ok("aqua"), "a·kwa"); assert.equal(ok("Caesar"), "kay·sar"); assert.equal(ok("Iūlius"), "yū·li·us"); assert.equal(ok("magnus"), "mañ·nus"); assert.equal(ok("agricola"), "a·gri·ko·la"); assert.equal(L.italyancaYaz("Magna."), "mànghna.");
   assert.equal(L.italyancaYaz("Rēgīna puellam vocat."), "reghìna puèllam uòcat.");
   assert.equal(L.italyancaYaz("Camilla in silvā habitat."), "camìlla in sìlua hàbitat.");
 });
@@ -126,6 +126,14 @@ dene("Latince cümle: seslenme yer değiştirir, eram ile fuī birbirinin yerine
   assert.ok(!H("in insula numquam eram", "In īnsulā numquam fuī.").dogru);        // "bulunmadım" yalnız fuī
   assert.ok(H("poeta quoque magister erat", "Magister quoque poēta erat.").dogru === false); assert.ok(H("poeta magister quoque erat", "Magister quoque poēta erat.").dogru);
   assert.ok(H("regina sagittas habebat, sed non pugnavit", "Rēgīna sagittās habuit, sed nōn pugnāvit.").dogru);
+});
+dene("Latince cümle: sıfat isminin önünde de arkasında da olur, başka ismin yanına geçemez", () => {
+  assert.ok(H("longam hastam porto", "Hastam longam portō.").dogru); assert.ok(H("porto hastam longam", "Hastam longam portō.").dogru);
+  assert.ok(!H("hastam porto longam", "Hastam longam portō.").dogru); assert.ok(!H("hastam longum porto", "Hastam longam portō.").dogru);
+  assert.ok(H("in angusta via ambulamus", "In viā angustā ambulāmus.").dogru); assert.ok(!H("angusta in via ambulamus", "In viā angustā ambulāmus.").dogru);
+  assert.ok(H("poetae antiqui verba laudamus", "Verba poētae antīquī laudāmus.").dogru); assert.ok(H("laudamus antiqui poetae verba", "Verba poētae antīquī laudāmus.").dogru);
+  assert.ok(H("pulchrae et magnae insulae sunt", "Īnsulae magnae et pulchrae sunt.").dogru); assert.ok(H("pulchra est filia reginae", "Fīlia rēgīnae pulchra est.").dogru);
+  const x = H("laeta sum", "Laetus sum."); assert.ok(x.dogru); assert.equal(x.baska, "Laeta"); assert.ok(!H("laeti sum", "Laetus sum.").dogru);
 });
 dene("Türkçe karşılık: çeviri listesi, büyük İ/I, kesme", () => {
   const t = c("Semper labōrās.").tr;
@@ -186,6 +194,11 @@ dene("şıklı sorularda ikinci bir doğru cevap yok", () => {
   for (const [s, yer] of sorular) {
     if (s.t !== "sec" || s.tur === "hazir") continue;
     if (s.tur === "bosluk") { const ya = (K.c[s.c].ya || []).filter(x => x[0] === s.i).map(x => x[1].toLowerCase()); assert.ok(!s.x.some(x => ya.includes(x.toLowerCase())), `${yer}: ${K.c[s.c].y} ${s.x}`); }
+    if (s.tur === "uyum") {                                  // cümle dışında da tek doğru: poētae + bonī, bonae olamaz
+      const w = K.k[s.k], o = K.k[s.o], T = Object.keys(o.f).flatMap(z => o.f[z].map((b, i) => [z, i, A.duz(b)])).filter(([z, i]) => i < 5 && (!w.sy || z === "p"));
+      if (s.yon === "ty") { const uyan = new Set(T.filter(([, , b]) => b === s.ad).map(([z, i]) => A.duz(w.f[z + o.c][i]))); assert.equal(s.x.filter(x => uyan.has(x)).length, 1, `${yer}: ${s.ad} ${s.x}`); }
+      else { const uyan = new Set(T.filter(([z, i, b]) => { const f = A.duz(w.f[z + o.c][i]); return `${b} ${f}` === s.soru || `${f} ${b}` === s.soru; }).map(([z, i]) => `${w.a[0]} ${o.tr[w.sy ? "s" : z][i]}`)); assert.equal(s.x.filter(x => uyan.has(x)).length, 1, `${yer}: ${s.soru} ${s.x}`); }
+    }
     if (s.tur === "bicim" && A.esdeger(K.k[s.k], s.e)) {       // “idik” sorulurken fuimus, fuimus sorulurken “idik” şık olamaz
       const w = K.k[s.k], x = A.esdeger(w, s.e), yanlis = s.yon === "ty" ? A.duz(A.bicim(K, w, x)) : A.anlam(K, w, x); assert.ok(!s.x.includes(yanlis), `${yer}: ${s.soru} → ${s.x}`);
     }

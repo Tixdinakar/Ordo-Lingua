@@ -310,13 +310,30 @@ const SENARYO = {
     for (const [no, id] of [[6, "la06-m"], [7, "la07-m"], [8, "la08-m"], [9, "la09-m"]]) { await gitEkran(p, "metin", { id, no }); await p.waitForTimeout(150); await p.click("[data-tr]"); await foto(p, "93-" + id); await olc(p, id); await p.goBack(); await p.waitForTimeout(100); }
     await c.close();
   },
+  async "sıfatlar"() {
+    for (const [en, boy, tema] of [[360, 740, "light"], [412, 915, "dark"]]) {
+      const { c, p, ac } = await cihaz({ en, boy, tema }); await ac(); await doldur(p, 80); const e = `s-${en}-`;
+      await p.click("#sekme [data-s=sozluk]");
+      for (const [w, bek] of [["pulcher", /pulchrārum/], ["meus", /mī/], ["multus", /birçok/i]]) { await p.click(`[data-w="${w}"]`); await p.waitForSelector(".ortu.ac"); await p.waitForTimeout(260); const m = await p.innerText(".ortu"); bekle(bek.test(m), `${w} kartı: ${m.slice(0, 120)}`); bekle(!/undefined|null|NaN/.test(m), w + " kartında boş değer"); await foto(p, e + w); await olc(p, "kelime " + w); await p.goBack(); await p.waitForTimeout(280); }
+      const S = await p.evaluate(async () => { const A = await import("./js/cekirdek/alistirma.js"), { rasgele } = await import("./js/cekirdek/rasgele.js"), K = DIL.G.K, r = rasgele("s"), n = K.n["s-obl"], w = K.k.antiquus;
+        return [A.uyumSor(K, n, w, r, "yt"), A.uyumSor(K, n, w, r, "ty"), A.uyumSor(K, n, w, r, "yaz"), A.sifatTablo(K, K.n["s-er"], K.k.pulcher, r), A.sifatTablo(K, K.n["s-acc"], K.k.multus, r)]; });
+      const C = await p.evaluate(() => ["Laetus sum.", "In viā angustā ambulāmus."].map(y => ({ t: "yaz", tur: "cumle", yon: "ty", c: Object.values(DIL.G.K.c).find(c => c.y === y).id, og: [] })));
+      await p.evaluate(async () => (await import("./js/depo.js")).ayarla("klavye", true));
+      let i = 0; for (const s of S) { i++; await gitEkran(p, "ders", { tur: "serbest", id: null, no: 10, sorular: [s] }); await p.waitForTimeout(150); await foto(p, `${e}soru${i}`); await olc(p, "sıfat sorusu " + i);
+        if (i < 4) { if (s.t === "sec") await p.click(`.sik[data-i="${s.d}"]`); else { await p.fill("#cevap", s.cevap); await p.click("[data-is]"); } await p.waitForSelector(".dalt.iyi"); await p.waitForTimeout(230); await foto(p, `${e}serit${i}`); await olc(p, "sıfat şeridi " + i); }
+        await p.goBack(); await p.waitForTimeout(150); }
+      for (const [s, yaz, bek] of [[C[0], "laeta sum", /Bu da olur/], [C[1], "in angusta via ambulamus", /Sıra serbest/]]) { await gitEkran(p, "ders", { tur: "serbest", id: null, no: 10, sorular: [s] }); await p.waitForSelector("#cevap"); await p.fill("#cevap", yaz); await p.click("[data-is]"); await p.waitForSelector(".dalt.iyi"); bekle(bek.test(await p.innerText(".dalt")), yaz + ": " + await p.innerText(".dalt")); await p.waitForTimeout(220); await foto(p, e + yaz.replace(/ /g, "-")); await p.goBack(); await p.waitForTimeout(150); }
+      await gitEkran(p, "not", { no: 10 }); await p.waitForTimeout(150); await olc(p, "not 10"); if (FOTO) await p.screenshot({ path: join(FOTO, e + "not.png"), fullPage: true });
+      await p.goBack(); await gitEkran(p, "metin", { id: "la10-m", no: 10 }); await p.waitForTimeout(150); await p.click("[data-tr]"); await foto(p, e + "metin"); await olc(p, "la10-m"); await c.close();
+    }
+  },
   async "görünüm"() {
     for (const [en, boy, tema] of [[360, 640, "light"], [412, 915, "dark"], [800, 1280, "light"], [1280, 800, "dark"], [740, 360, "light"]]) {
       ad = `görünüm ${en}×${boy} ${tema}`; const { c, p, ac } = await cihaz({ en, boy, tema }); await ac(); const e = `g-${en}-`;
       await olc(p, "ilk açılış"); await doldur(p, 13); await p.waitForTimeout(150); await foto(p, e + "yol"); await olc(p, "yol");
       for (const s of ["tekrar", "okuma", "sozluk", "ben"]) { await p.click(`#sekme [data-s=${s}]`); await p.waitForTimeout(120); await foto(p, e + s); await olc(p, s); }
       await gitEkran(p, "ayarlar"); await p.waitForTimeout(120); await foto(p, e + "ayarlar"); await olc(p, "ayarlar"); await p.goBack(); await p.waitForTimeout(100);
-      for (const no of [1, 2, 3, 4, 5, 6, 7, 8, 9]) { await gitEkran(p, "not", { no }); await p.waitForTimeout(120); await foto(p, e + "not" + no); await olc(p, "not " + no); await p.goBack(); await p.waitForTimeout(100); }
+      for (const no of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) { await gitEkran(p, "not", { no }); await p.waitForTimeout(120); await foto(p, e + "not" + no); await olc(p, "not " + no); await p.goBack(); await p.waitForTimeout(100); }
       await gitEkran(p, "metin", { id: "la05-m", no: 5 }); await p.waitForTimeout(120); await foto(p, e + "metin"); await olc(p, "metin"); await p.goBack(); await p.waitForTimeout(100);
       const gor = new Set(); await gitEkran(p, "ders", { tur: "ders", id: "la05-4", no: 5, tohum: "g" });
       await oturum(p, { her: async s => { const t = tur(s); if (gor.has(t)) return; gor.add(t); await p.waitForTimeout(80); await foto(p, e + "soru-" + t); await olc(p, "soru " + t); }, sonra: async s => { const t = "s-" + tur(s); if (gor.has(t)) return; gor.add(t); await p.waitForTimeout(230); await olc(p, "şerit " + tur(s)); } });

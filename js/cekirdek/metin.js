@@ -23,14 +23,23 @@ export function birHarf(a, b) {
 export const kayma = (yazilan, beklenen, bilinen) =>
   beklenen.length >= 5 && birHarf(yazilan, beklenen) && yazilan.slice(-3) === beklenen.slice(-3) && !(bilinen && bilinen.has(yazilan));
 
+/** Sıfat ismin önünde de arkasında da durabilir; ikisi bir öbektir, edat ve “et” öbeğin hangi ucuna gelirse gelsin olur. */
+function obekler(n, k) {
+  const o = Array.from({ length: n }, (_, i) => new Set([i])), kat = (a, b) => { const s = new Set([...o[a], ...o[b]]); s.forEach(i => o[i] = s); };
+  for (const [t, a, b] of k) if (t === "s") kat(a, b);
+  for (const [t, a, b, d] of k) if (t === "e" && o[a] === o[d]) kat(a, b);            // via longa et angusta
+  return o;
+}
 /** Serbest sırada kural denetimi. yer[i]: beklenen i. kelimenin cevaptaki yeri. */
 export function siraUygun(yer, c, k) {
   const n = yer.length;
   if (c) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (c[i] >= 0 && c[i] < c[j] && yer[i] > yer[j]) return false;      // -1: seslenme, yeri serbest
+  const ob = obekler(n, k || []), yan = (x, y) => [...x].some(i => [...y].some(j => Math.abs(yer[i] - yer[j]) === 1)), tek = i => new Set([i]);
+  for (const s of new Set(ob)) if (s.size > 1) { const L = [...s].map(i => yer[i]); if (Math.max(...L) - Math.min(...L) !== s.size - 1) return false; }
   for (const [t, a, b, d] of k || []) {
-    if (t === "b" && yer[a + 1] !== yer[a] + 1) return false;
-    if (t === "y" && Math.abs(yer[a] - yer[b]) !== 1) return false;
-    if (t === "e" && (Math.abs(yer[a] - yer[b]) !== 1 || Math.abs(yer[d] - yer[b]) !== 1)) return false;
+    if (t === "b" && ![...ob[a + 1]].some(j => yer[j] === yer[a] + 1)) return false;
+    if (t === "y" && !yan(ob[a], ob[b])) return false;
+    if (t === "e") { const ic = ob[a] === ob[d]; if (!yan(ic ? tek(a) : ob[a], tek(b)) || !yan(ic ? tek(d) : ob[d], tek(b))) return false; }
     if (t === "i" && c) for (let j = 0; j < n; j++) if (j !== a && c[j] === c[a] && yer[j] < yer[a]) return false;
   }
   return true;

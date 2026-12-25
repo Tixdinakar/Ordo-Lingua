@@ -60,10 +60,12 @@ noktalar:                         # tekrar listesinde kelimelerden ayrı izlenen
   - {id: f2-praes, ad: "İkinci çekim, praesens", tur: fiil, sinif: "2", zaman: praes}
   - {id: i2-nom, ad: "...", tur: isim, sinif: "2", cins: mf, hal: [nom]}      # cins isteğe bağlı: m, f, n harfleri
 not: |                            # ünite notu, küçük markdown: ## başlık · - liste · | tablo | · > LA = TR · ! uyarı
-  *latince [vurgulu ek]* · **kalın** · {{fiil moneō praes}} · {{isim dominus}} · {{zamir ego tū}}
+  *latince [vurgulu ek]* · **kalın** · {{fiil moneō praes}} · {{isim dominus}} · {{zamir ego tū}} · {{sifat bonus s}}
 kelimeler:
   - {k: "moneō, monēre, monuī, monitum", a: [uyarmak], iz: "tanıdık kelime"}
   - {k: "dominus, dominī", c: m, a: [efendi]}     # c: m|f|n; ty: çekilecek Türkçe taban; ozel: true (öğretilmeyen özel ad)
+  - {k: "bonus, bona, bonum", t: s, a: [iyi], ile: [puella, poeta, donum]}   # sıfat (sınıf 12, -er'liler 12r); ile: yanına yakışan isimler, uydurma soruları yalnız bunlarla
+  - {k: "meus, mea, meum", t: s, a: [benim], iye: 1s}   # sahiplik: Türkçede ek isme biner (atım) · multus'ta say: true (Türkçede isim tekil kalır)
   - {k: in, t: e, a: [...], y: abl}               # t: z zarf, b bağlaç, e edat (y: istediği hâl), s sıfat
   - {k: "timeō, ...", a: [korkmak], yh: abl}      # yh: Latincedeki -i hâli Türkçede hangisi (abl: ormandan korkuyor, dat: kızlara ders veriyor)
   - {k: hīc, t: z, y: yer, a: [burada]}           # y: yer "burada·yım" gibi ek alabilen zarf (mēcum da) · y: sonra önceki kelimeden ayrılmaz (quoque)
@@ -81,6 +83,8 @@ dersler:
 metin: {ad, alt, giris, cumleler, sorular: [{s, d, y: [4 yanlış]}], son}
 ```
 Hazır soru (okunuş gibi, cümleden üretilemeyen): `sorular: [{n: nokta, s: soru, d: doğru, y: [4 yanlış], a: neden}]`; vurgu dersi: `vurgular: [{k: puella, a: kız}]`.
+
+**Sıfatlar.** Etiketi `acc.sf` (hâl, sayı, cins); biçimleri isim gibi tek kat: `f: {sm, pm, sf, pf, sn, pn}`. Nokta `tur: sifat, sinif: "12" | "12r"`. Hangi isme bağlı olduğunu derleyici bulur (`baglar`), cümlede `s: [[sıfat, isim | -1, yüklem mi]]` diye durur; yanındaki sıfat ismin belirsizliğini de giderir, etiketi yine isme yaz. Sıfatla ismi bir öbektir: önde de arkada da olur, edat ve et öbeğin iki ucuna da gelebilir (`metin.js` › `obekler`). *Laetus sum* için *laeta* da kabul edilir (`ya`). Soruları: `uyumSor` (poētae ___ : bonī), `sifatTablo`. Yalnız kursta öğretilen: çoğul multus, atfedilen ve yüklem sıfat; isimleşmiş sıfat (*bonī* iyiler) yok.
 
 Seslenme virgülle ayrılır (*Amīce, semper rogās*); cevapta yeri serbesttir. sum ve habeō'nun imperfectum'u ile perfectum'u Türkçede aynı yazılıyorsa (“şehirdeydim”) öbür biçim de kendiliğinden doğru sayılır (`ya`); “bulundum” diye çevrilmişse sayılmaz. Bir kelimenin cümledeki karşılığı tablodakinden ayrılıyorsa (silvam timet: ormandan) derleyici beşinci göze yazar.
 
@@ -106,17 +110,20 @@ Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` 
 | Fiil + hâl kalıbı | altı elle çözümlenmiş metin (UD: Caesar, Cicero, Vergilius, Seneca, Tacitus…; en az 3 örnek) |
 | Özne–yüklem, edat, seslenme, iki özne/nesne | `uyum()` kuralları |
 | Türkçe çeviri | `turkce_denet()`: her Latince kelimenin karşılığı var mı, fazladan kelime var mı, ek doğru mu |
+| Sıfat | uyduğu isim var mı (cins, sayı, hâl), yüklemse fiille uyumu; Türkçede kendi isminin hemen önünde mi |
 | Notlar, sorular, durak adları | içlerindeki her Latince kelime (Latince şıklar dahil) |
 | Notlardaki `> Latince = Türkçe` örnekleri | ders cümleleriyle aynı denetim |
 | Kural anlatımı | **elle**: Allen & Greenough (1903; kaynak klasöründe `ag.txt`, § numarasıyla ara). Yeni not yazınca her kural cümlesi tek tek |
 | Özgünlük | Familia Romana'da aynı cümle geçmiyor (fr.txt varsa) |
 
 - Tutmayan nokta önce **içerik hatası** sayılır. Denetim yanılıyorsa denetim düzeltilir; kaynaklar birbirini tutmuyorsa `la-elle.yaml`a gerekçe kaynağıyla yazılır. Gerekçesiz istisna yok.
-- `sina`: 24 Ara'da bilerek konan 2395 hatadan 2384'ü yakalandı; kaçanların çoğu işlev kelimelerinin anlamı (et, in, ad), gerisi iki türlü de okunabilen cümleler. Yeni bir kural ya da kelime türü eklenince yeniden çalıştır.
+- `sina`: 25 Ara'da bilerek konan 3100 hatadan 3084'ü yakalandı (sıfatlar dahil); kaçanların çoğu işlev kelimelerinin anlamı (et, in, ad), gerisi iki türlü de okunabilen cümleler. Yeni bir kural ya da kelime türü eklenince yeniden çalıştır.
 - `-v` üç çözümleyicinin tanımadığı biçimleri ve antik metinlerde yan yana hiç geçmeyen fiil–tümleçleri de yazar; ikisi hata değil, gözle bakılacak yerdir.
 - Ölçemediği: cümlenin doğallığı, kural anlatımı, hikâyelerin olguları. Kuralı gramerden, olguyu antik metinden (kaynak klasöründe `metin.json`), kelimenin kullanımını sözlükten elle doğrula (ör. necāre silahsız öldürmektir, “gladiō necāre” yazma).
 - 24 Ara'da bulunanlar: herī (heri yazılmıştı), seyrediyor (seyretiyor üretiliyordu), Familia Romana'yla aynı çıkan bir cümle. Gramerle karşılaştırınca fazla kestirme çıkan kurallar: ünsüz I yalnız kelime başında (*fīlia*'da ünlü), her ünlü çifti çift sesli değil, *in* accusativus da alır, vocativus yalnız tekilde ayrılır, evet–hayır sorusunda asıl yol -ne. Kural yazarken "her zaman, bütün, hep" dediğin yere bir daha bak.
-- Buğra'nın Familia Romana PDF'i (Ørberg) telifli: yalnız karşılaştırma için; metni, cümlesi ve sayfası depoya, uygulamaya girmez.
+- Okunuş kuralları Allen'ın Vox Latina'sıyla karşılaştırılır (24 Ara'da gn yanlıştı: g genizden n'dir, *mañ·nus*; İtalyancadaki ny değil, ses motoruna `ngh` yazılır). Tek biçimlik gerekçeli istisna `la-elle.yaml` › `bicim` (meus'un seslenmesi mī).
+- Yeni kelimeler Dickinson'ın sık kullanılanlar listesinden seçilir (dcc.dickinson.edu/latin-core-list1).
+- Buğra'nın attığı PDF'ler (Familia Romana, Perek, Traupman, Vox Latina) telifli: yalnız karşılaştırma için; metni, cümlesi ve sayfası depoya, uygulamaya girmez.
 
 ## Yeni dil
 1. `icerik/diller.yaml`: `durum: acik`. 2. `js/cekirdek/diller.js`: hâller, zamanlar, tuş satırı, ses, söz dizimi serbest mi (`serbest`). 3. `icerik/<kod>/kurs.yaml` ve üniteler; yolun kendi hikâyesi olsun (Latince Via Appia; ör. Rusça Trans-Sibirya). 4. `arac/<dil>.py` çekim üreteci; `kur.py` şu an yalnız `latince.py` çağırır (`L.`), dile göre seçtir; `KEL` ve `kisalt` Kiril'e uymalı. 5. `kurallar()` Latinceye göredir (edat+isim, nōn, et, tamlayan), dile göre ayır. 6. Doğruluk denetimi o dil için de kurulmadan içerik yayımlanmaz (`dogrula.py` Latinceye göre). 7. Okunuş satırı `aciklama.js` › `okunusSatir`. Yazı yüzleri Kiril'i içeriyor. Kayıtta her dil ayrıdır (`P.dil[kod]`), başka bir şey gerekmez.
@@ -153,8 +160,9 @@ Soruda bayrak → "Nesine bakılsın?" (cevabım neden yanlış, açıklamayı a
 - [x] 24 Ara 2026: altyapı; Latince I–V
 - [x] 24 Ara 2026: doğruluk denetimi; I–V düzeltildi; VI–IX (ikinci çekim fiil ve isim, sum, zamirler) her biri bir okumayla: Laestrygon'lar, Marius, Horatius ile Vergilius, Spartacus. I. bölüm bitti: 106 kelime, 260 cümle, 5 metin
 - [x] 25 Ara 2026: MedLock'tan alınanlar (Buğra seçti): kurma düğmesi, konu seçerek alıştırma, kendi kelimeleri, "Tahmin ettim". Önerilip seçilmeyenler: widget, notlara not ekleme, yazı boyutu, düello; Plan ve Saat gereksiz bulundu
+- [x] 25 Ara 2026: gn okunuşu; X. ünite (sıfatlar, benim/senin, okuma: Caudium)
 - [ ] Çevik'in VI. videodan sonraki bağlantıları (`kaynak.cevik.url`; oynatma listesi `kurs.yaml` › `liste`)
-- [ ] II. bölüm (X–XX, Brundisium'a kadar)
+- [ ] II. bölümün kalanı (XI–XX, Brundisium'a kadar)
 - [ ] Buğra kullandıkça: bildirimlere göre çeviri seçenekleri, ders uzunluğu, günlük hedef
 - [ ] Plan (25 Ara, Buğra; yalnız plan, sürmekte olan iş bitince ve ona sorup başla):
   - Aradan sonra kısa dönüş: birkaç gün girilmediyse yol ekranında tek düğmeyle ~3 dakikalık kolay tekrar; biriken sayı ve bozulan seri öne çıkmaz. Sınav modundaki "Kısa tekrar"ın genişletilmişi, yeni ekran açma.

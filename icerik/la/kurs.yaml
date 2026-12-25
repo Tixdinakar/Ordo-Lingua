@@ -1,6 +1,6 @@
 # Latince kursunun iskeleti. Sıra: Perek, Tercümeli Lâtince Grameri I ve C. Cengiz Çevik'in videoları.
 # Ünite dosyası (NN-*.yaml) olan üniteler açıktır; olmayanlar yolda "hazırlanacak" diye görünür.
-# Bir ünite bitince yolcu Via Appia'da bir sonraki durağa varır. Miller: Itinerarium Antonini 107–108.
+# Bir ünite bitince yolcu Via Appia'da bir sonraki durağa varır. Miller: Itinerarium Antonini 107–108; Capua'dan sonrası 112 (Caudium 21) ve 120.
 kod: la
 yol: Via Appia
 birim: mil
@@ -34,7 +34,8 @@ bolumler:
     aciklama: >-
       Yol sonradan Adriyatik kıyısındaki Brundisium limanına kadar uzatıldı.
     uniteler:
-      - {no: 10, ad: "Sıfatlar", cevik: [11, 12]}
+      - {no: 10, ad: "Sıfatlar", durak: Caudium, mil: 152,
+         cevik: [11, 12], bilgi: "Horatius, Cocceius'un Caudium hanlarının üstündeki villasında uzun ve neşeli bir akşam yemeği yer (Sermōnēs 1.5)."}
       - {no: 11, ad: "Üçüncü çekim fiiller", cevik: [13]}
       - {no: 12, ad: "Dördüncü çekim fiiller", cevik: [14]}
       - {no: 13, ad: "Üçüncü çekim isimler", cevik: [15, 16]}

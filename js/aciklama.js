@@ -1,15 +1,17 @@
 // Cevaptan sonraki kısa açıklamalar: ne doğruydu, neden. HTML döndürür.
 import { esc, ekli } from "./yardim.js";
-import { bicim, anlam, duz, gorunen } from "./cekirdek/alistirma.js";
+import { bicim, anlam, duz, gorunen, CINS } from "./cekirdek/alistirma.js";
 import { DILLER, KISI, zamanAd, halAd } from "./cekirdek/diller.js";
 import { hecele, vurgu, okunus } from "./cekirdek/latince.js";
 import { bulunma } from "./cekirdek/turkce.js";
 
 const y = (K, h) => `<i lang="${K.kod}">${h}</i>`;
-const SAYI = { s: "tekil", p: "çoğul" }, sayi = (w, b) => w.s === "zamir" ? "" : SAYI[b], KISIYI = { "1s": "“ben”i", "2s": "“sen”i", "3s": "“o”yu", "1p": "“biz”i", "2p": "“siz”i", "3p": "“onlar”ı" };
+const SAYI = { s: "tekil", p: "çoğul" }, sayi = (w, b) => w.s === "zamir" ? "" : w.t === "s" ? `${SAYI[b[0]]} ${CINS[b[1]]}` : SAYI[b], KISIYI = { "1s": "“ben”i", "2s": "“sen”i", "3s": "“o”yu", "1p": "“biz”i", "2p": "“siz”i", "3p": "“onlar”ı" };
+/** i. kelimenin önündeki edat; aradaki sıfatlar atlanır: in magnā silvā */
+const edat = (K, c, i) => { let j = i - 1; while (j >= 0 && K.k[c.p[j][1]].t === "s") j--; return j >= 0 && K.k[c.p[j][1]].t === "e" ? c.p[j][1] : ""; };
 /** Cümledeki i. kelimenin orada ne dediği. Edat hâli tek anlama indirir: in silvā "ormanda", cum fīliā "kızıyla"; tek başına "ormanla / ormandan". */
 export function anlamC(K, c, i) {
-  const [, id, e, , yerinde] = c.p[i], w = K.k[id], once = i && c.p[i - 1][1], a = yerinde || (e ? anlam(K, w, e) : w.a[0]);
+  const [, id, e, , yerinde] = c.p[i], w = K.k[id], once = edat(K, c, i), a = yerinde || (e ? anlam(K, w, e) : w.a[0]);
   if (yerinde || K.kod !== "la" || !e || !e.startsWith("abl") || w.t !== "i") return a;
   return once === "in" ? bulunma(w.tr[e.split(".")[1]][0]) : once === "cum" ? a.split(" / ")[0] : a;
 }
@@ -22,11 +24,22 @@ export function bicimAcik(K, w, e, an) {
     return `${y(K, ekli(s))}: ${z[0]} (${z[1]}).${ek}`;
   }
   if (w.t === "i") { const h = halAd(K.kod, a), n = sayi(w, b); return `${y(K, ekli(s))}: ${h[0]}${n && ", " + n} (${h[1]}).${an === "" ? "" : ` “${esc(an || anlam(K, w, e))}”`}`; }
+  if (w.t === "s") return `${y(K, ekli(s))}: ${halAd(K.kod, a)[0]}, ${sayi(w, b)}.`;
   return `${y(K, esc(w.l))}: ${esc(w.a[0])}`;
+}
+/** "poētae bonī": sıfat neden böyle? İsim cinsini kendi söyler, son harfi değil. */
+export function uyumAcik(K, w, o, e) {
+  const [a, b] = e.split("."), ad = duz(bicim(K, o, `${a}.${b[0]}`)), sf = bicim(K, w, e), kaf = o.s === "1" && o.c === "m" || o.s === "2" && o.c === "f";
+  return `${y(K, esc(ad))} ${y(K, ekli(sf))}: ${halAd(K.kod, a)[0]}, ${SAYI[b[0]]}. ${y(K, esc(o.l))} ${CINS[o.c]}${kaf ? " (son harfine bakma)" : ""}, sıfatı da ${CINS[o.c]}.`;
 }
 /** Cümledeki i. kelimenin biçimi. Fiil nesnesini Türkçedekinden başka hâlle istiyorsa bunu da söyler: silvam timet, “ormandan”. */
 export function yerindeAcik(K, c, i) {
-  const [, id, e, , yerinde] = c.p[i], w = K.k[id], f = yerinde && e.startsWith("acc") && c.p.map(p => K.k[p[1]]).find(x => x.yh);
+  const [, id, e, , yerinde] = c.p[i], w = K.k[id], bag = (c.s || []).find(x => x[0] === i);
+  if (w.t === "s" && bag && bag[1] >= 0) {
+    const [m, oid, oe] = c.p[bag[1]], o = K.k[oid], sc = e.split(".")[1];
+    return `${bicimAcik(K, w, e)} ${oe.split(".")[1] === sc[0] ? `${y(K, esc(m))} ${CINS[o.c]}; sıfat onun cinsini, sayısını ve hâlini alır.` : "Özne iki kişi, biri erkek: sıfat eril çoğul olur."}`;
+  }
+  const f = yerinde && e.startsWith("acc") && c.p.map(p => K.k[p[1]]).find(x => x.yh);
   return f ? `${bicimAcik(K, w, e, "")} ${y(K, esc(f.l))} nesnesini bu hâlle ister, Türkçede “${esc(yerinde)}” deriz.` : bicimAcik(K, w, e, anlamC(K, c, i));
 }
 export const kelimeAcik = (K, w) => `${y(K, esc(gorunen(w)))}: ${esc(w.a.join(", "))}`;

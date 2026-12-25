@@ -48,11 +48,13 @@ export function vurgu(k) {
   const h = hecele(k), n = h.length;
   return n <= 2 ? 0 : h[n - 2].agir ? n - 2 : n - 3;
 }
+/** gn: g genizden n olur (Allen, Vox Latina 23): mag·nus -> mañ·nus. İtalyancadaki ny değil. */
+const genizden = (s, son) => s.s === "g" && !!son && son.s === "n";
 const OKU = { c: "k", ch: "k", ph: "p", th: "t", qu: "kw", gu: "gw", v: "w", x: "ks", k: "k", y: "ü", "ȳ": "ü" };
 /** Türkçe harflerle klasik okunuş: [["rē", false], ["gī", true], ["na", false]] */
 export function okunus(k) {
   const v = vurgu(k);
-  return hecele(k).map((h, i) => [h.p.map(x => x.y ? "y" : x.s === "ae" ? "ay" : x.s === "oe" ? "oy" : x.s === "au" ? "aw" : OKU[x.s] || x.s).join(""), i === v]);
+  return hecele(k).map((h, i, L) => [h.p.map((x, j) => genizden(x, h.p[j + 1] || (L[i + 1] && L[i + 1].p[0])) ? "ñ" : x.y ? "y" : x.s === "ae" ? "ay" : x.s === "oe" ? "oy" : x.s === "au" ? "aw" : OKU[x.s] || x.s).join(""), i === v]);
 }
 /** Latince sentezleyici yok. İtalyanca ses aynı ünlü ve vurgu düzenini taşıdığı için metin ona göre yazılır. */
 export function italyancaYaz(metin) {
@@ -66,6 +68,7 @@ export function italyancaYaz(metin) {
         return (isaret ? (t === "e" ? (s.z ? "é" : "è") : t === "o" ? (s.z ? "ó" : "ò") : { a: "à", i: "ì", u: "ù" }[t]) : t) + y.slice(1);
       }
       if (c === "c" || c === "ch" || c === "k") return ince ? "ch" : "c";
+      if (genizden(s, son)) return "ngh";                       // İtalyanca “gn”yi ny okur
       if (c === "g") return ince ? "gh" : "g";
       return { v: "u", ph: "p", th: "t", qu: "qu", gu: "gu" }[c] || c;
     }).join("")).join("");

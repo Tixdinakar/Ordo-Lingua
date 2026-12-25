@@ -1,0 +1,198 @@
+no: 10
+kaynak:
+  perek: "Sıfatlar: birinci ve ikinci çekim (bonus, niger, tener)"
+  cevik: [{no: 11, ad: Sıfatlar}, {no: 12, ad: Sıfatlar}]
+  familia: "1. bölüm (magnus, parvus), 2 (meus, tuus), 4 (bonus), 5 (pulcher), 11 (noster), 12 (vester)"
+
+noktalar:
+  - {id: s-nom, ad: "Sıfatlar, nominativus", tur: sifat, sinif: "12", hal: [nom]}
+  - {id: s-acc, ad: "Sıfatlar, accusativus", tur: sifat, sinif: "12", hal: [acc]}
+  - {id: s-obl, ad: "Sıfatlar, genetivus, dativus, ablativus", tur: sifat, sinif: "12", hal: [gen, dat, abl]}
+  - {id: s-er, ad: "-er ile biten sıfatlar", tur: sifat, sinif: "12r", hal: [nom, acc, gen, dat, abl]}
+
+not: |
+  Türkçede sıfat hiç değişmez: iyi kız, iyi kızı, iyi kızlara. Latincede sıfat isme uyar; ismin **cinsini, sayısını ve hâlini** alır.
+
+  > Puella bona cantat. = İyi kız şarkı söylüyor.
+  > Puellam bonam laudō. = İyi kızı övüyorum.
+
+  Yeni ek öğrenmen gerekmiyor. Eril biçimler *dominus*, dişiller *puella*, nötrler *dōnum* gibi çekilir.
+
+  {{sifat bonus s}}
+
+  {{sifat bonus p}}
+
+  ## Son harfe değil cinse bak
+
+  Ekler çoğu zaman kafiyeli olur (*hasta longa*) ama kural kafiye değildir. *poēta, nauta, agricola* birinci çekimdendir ve erildir, sıfatları da eril olur: *poēta bonus*, *nautae fessī*.
+
+  ## Yeri
+
+  Sıfat isimden önce de sonra da gelebilir; *puella bona* da *bona puella* da “iyi kız”dır. *magnus* ve *multus* gibi büyüklük ve miktar bildirenler daha çok öne, *meus* ve *noster* gibi sahiplik bildirenler daha çok arkaya konur.
+
+  Araya *est* girince cümle olur: *puella bona est* “kız iyi”. Özne yazılmadıysa sıfat söz edilen kişiye uyar: erkek *laetus sum*, kadın *laeta sum* der; ikisi de “mutluyum”.
+
+  ## -er ile bitenler
+
+  Bunların yalnız eril yalın hâli değişiktir. *puer* ve *ager*'deki ayrım burada da var: kiminde **e** kalır, kiminde düşer. Dişiline bakınca anlarsın.
+
+  | Eril | Dişil | Nötr |
+  | *miser* | *misera* | *miserum* |
+  | *pulcher* | *pulchra* | *pulchrum* |
+  | *noster* | *nostra* | *nostrum* |
+
+  ## Benim, senin, bizim, sizin
+
+  *meus, tuus, noster, vester* de sıfattır; sahibine değil, **sahip olunan şeye** uyar. Kız da oğlan da atı için *equus meus* der:
+
+  > Equus meus fessus est. = Benim atım yorgun.
+  > Fīliam tuam videō. = Senin kızını görüyorum.
+
+  Seslenirken *meus*'un erili *mī* olur: *mī amīce* “dostum”.
+
+  ! *multus* çoğulken “birçok” demektir. Latincede isim de çoğul olur, Türkçede tekil kalır: *multī servī* birçok köle.
+
+kelimeler:
+  - {k: "bonus, bona, bonum", t: s, a: [iyi], iz: bonus, ile: [puella, regina, femina, agricola, nauta, poeta, amicus, puer, vir, magister, servus, donum, equus]}
+  - {k: "magnus, magna, magnum", t: s, a: [büyük], iz: "magnum, büyük delik (forāmen magnum)", ile: [silva, insula, hasta, aqua, equus, hortus, ager, poeta, oppidum, templum, donum, periculum, lupus]}
+  - {k: "parvus, parva, parvum", t: s, a: [küçük], iz: "parvovirüs (küçük virüs)", ile: [puella, silva, insula, sagitta, puer, equus, hortus, ager, culter, nauta, agricola, oppidum, templum, donum]}
+  - {k: "longus, longa, longum", t: s, a: [uzun], iz: "İng. long; adductor longus kası", ile: [hasta, via, epistula, fabula, sagitta, gladius, culter]}
+  - {k: "novus, nova, novum", t: s, a: [yeni], iz: "novella, İng. novel", ile: [epistula, fabula, hasta, via, gladius, hortus, magister, poeta, dominus, oppidum, templum, verbum, donum]}
+  - {k: "multus, multa, multum", t: s, a: [birçok, çok], say: true, iz: "multivitamin, multimedya", not: "çoğulda “birçok”", ile: [puella, femina, fabula, epistula, sagitta, insula, servus, equus, puer, nauta, poeta, agricola, templum, verbum, donum, periculum]}
+  - {k: "pulcher, pulchra, pulchrum", t: s, a: [güzel], iz: "İng. pulchritude", ile: [puella, regina, femina, insula, silva, fabula, equus, puer, hortus, oppidum, templum, donum]}
+  - {k: "miser, misera, miserum", t: s, a: [zavallı, mutsuz], iz: "Les Misérables (Sefiller)", ile: [puella, femina, filia, servus, puer, vir, equus, nauta, agricola, poeta]}
+  - {k: "laetus, laeta, laetum", t: s, a: [mutlu, neşeli], iz: "Laetitia adı (neşe)", ile: [puella, regina, femina, puer, vir, servus, nauta, agricola, poeta, filius]}
+  - {k: "fessus, fessa, fessum", t: s, a: [yorgun], ile: [puella, femina, servus, equus, vir, puer, nauta, agricola, magister]}
+  - {k: "Rōmānus, Rōmānī", c: m, a: [Romalı], id: romanus, iz: "Romen rakamı, roman"}
+  - {k: "angustus, angusta, angustum", t: s, a: [dar], iz: "angina (aynı kökten: sıkışma)", ile: [via, hortus, ager, templum, oppidum]}
+  - {k: "antīquus, antīqua, antīquum", t: s, a: [eski], iz: "antik, antika", ile: [via, fabula, epistula, hasta, insula, gladius, ludus, poeta, oppidum, templum, verbum]}
+  - {k: "meus, mea, meum", t: s, a: [benim], iye: 1s, iz: "İt. mio"}
+  - {k: "tuus, tua, tuum", t: s, a: [senin], iye: 2s, iz: "İt. tuo"}
+  - {k: "noster, nostra, nostrum", t: s, a: [bizim], iye: 1p, iz: "Cosa Nostra (bizim iş)"}
+  - {k: "vester, vestra, vestrum", t: s, a: [sizin], iye: 2p, iz: "İt. vostro"}
+  - {k: "Pontius, Pontiī", c: m, a: [Pontius], ozel: true}
+  - {k: "Hērennius, Hērenniī", c: m, a: [Herennius], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "İyi, büyük, küçük"
+    alt: "sıfat ismin cinsine ve sayısına uyar"
+    yeni: [bonus, magnus, parvus]
+    noktalar: [s-nom]
+    cumleler:
+      - "Puella parva rīdet. = Küçük kız gülüyor."
+      - "Magister bonus servum docet. = İyi öğretmen köleye ders veriyor."
+      - "Templum magnum est. = Tapınak büyük. | Tapınak büyüktür. {templum=nom.s}"
+      - "Nauta bonus nāvigat. = İyi denizci gemiyle gidiyor."
+      - "Puellae parvae saltant. = Küçük kızlar dans ediyor. | Küçük kızlar dans ediyorlar. {puellae=nom.p}"
+      - "Dōna parva sunt. = Hediyeler küçük. {dōna=nom.p}"
+      - "Vergilius poēta magnus erat. = Vergilius büyük bir şairdi. {vergilius=nom.s}"
+      - "Equī bonī nōn timent. = İyi atlar korkmaz. | İyi atlar korkmuyor. {equī=nom.p}"
+  - id: 2
+    ad: "Uzun, yeni, birçok"
+    alt: "nesnenin sıfatı da -i hâlinde"
+    yeni: [longus, novus, multus]
+    noktalar: [s-acc, s-nom]
+    cumleler:
+      - "Hastam longam portō. = Uzun bir mızrak taşıyorum."
+      - "Equum novum habeō. = Yeni bir atım var."
+      - "Templum novum spectāmus. = Yeni tapınağı seyrediyoruz. {templum=acc.s}"
+      - "Magister bonōs puerōs laudat. = Öğretmen iyi çocukları övüyor."
+      - "Dominus multōs servōs habet. = Efendinin birçok kölesi var."
+      - "Multās fābulās nārrāvit. = Birçok hikâye anlattı."
+      - "Rēgīna epistulam longam exspectat. = Kraliçe uzun bir mektup bekliyor."
+      - "Multa perīcula vīdistī. = Birçok tehlike gördün. {perīcula=acc.p}"
+  - id: 3
+    ad: "Güzel, zavallı"
+    alt: "pulcher, pulchra · miser, misera"
+    yeni: [pulcher, miser]
+    noktalar: [s-er, s-acc]
+    cumleler:
+      - "Fīlia rēgīnae pulchra est. = Kraliçenin kızı güzel. {rēgīnae=gen.s}"
+      - "Equus pulcher est. = At güzel."
+      - "Dōnum pulchrum parāvī. = Güzel bir hediye hazırladım. {dōnum=acc.s}"
+      - "Servus miser tacet. = Zavallı köle susuyor."
+      - "Puellās miserās līberāvistis. = Zavallı kızları kurtardınız."
+      - "Puer pulchrōs equōs amat. = Çocuk güzel atları seviyor."
+      - "Fēmina misera in viā sedet. = Zavallı kadın yolda oturuyor."
+      - "Īnsulae magnae et pulchrae sunt. = Adalar büyük ve güzel. {īnsulae=nom.p}"
+  - id: 4
+    ad: "Mutlu ve yorgun"
+    alt: "laetus sum, laeta sum"
+    yeni: [laetus, fessus, romanus]
+    noktalar: [s-nom, s-er]
+    cumleler:
+      - "Laetus sum. = Mutluyum."
+      - "Puella fessa nōn saltābit. = Yorgun kız dans etmeyecek."
+      - "Rōmānī laetī erant. = Romalılar mutluydu. | Romalılar mutluydular. {rōmānī=nom.p}"
+      - "Fessī sumus, sed labōrābimus. = Yorgunuz ama çalışacağız."
+      - "Nautae fessī in rīpā sedent. = Yorgun denizciler kıyıda oturuyor. | Yorgun denizciler kıyıda oturuyorlar. {nautae=nom.p}"
+      - "Puer et puella laetī sunt. = Çocuk ve kız mutlu. | Çocukla kız mutlu. | Çocuk ve kız mutlular. {puer=nom.s}"
+      - "Agricola numquam fessus est. = Çiftçi hiç yorgun değil. | Çiftçi asla yorgun değildir."
+      - "Rōmānus equum pulchrum habet. = Romalının güzel bir atı var."
+  - id: 5
+    ad: "Dar yolda, eski şehirde"
+    alt: "sıfat öbür hâllerde"
+    yeni: [angustus, antiquus]
+    noktalar: [s-obl, s-er]
+    cumleler:
+      - "In viā angustā ambulāmus. = Dar bir yolda yürüyoruz."
+      - "Vir hastā longā pugnat. = Adam uzun bir mızrakla savaşıyor."
+      - "Verba poētae antīquī laudāmus. = Eski bir şairin sözlerini övüyoruz. {verba=acc.p; poētae=gen.s}"
+      - "Nautae bonō respondeō. = İyi denizciye cevap veriyorum."
+      - "Cum amīcīs bonīs saltābō. = İyi arkadaşlarla dans edeceğim. | İyi dostlarla dans edeceğim."
+      - "In oppidō antīquō templum pulchrum est. = Eski şehirde güzel bir tapınak var. {templum=nom.s}"
+      - "Fīlius agricolae miserī labōrat. = Zavallı çiftçinin oğlu çalışıyor. {agricolae=gen.s}"
+      - "Via antīqua angusta est. = Eski yol dar."
+  - id: 6
+    ad: "Benim, senin"
+    alt: "meus, tuus sahip olunan şeye uyar"
+    yeni: [meus, tuus]
+    noktalar: [s-nom, s-acc, s-obl]
+    cumleler:
+      - "Equus meus fessus est. = Benim atım yorgun. | Atım yorgun."
+      - "Servus tuus labōrat. = Senin kölen çalışıyor. | Kölen çalışıyor."
+      - "Fīliam tuam videō. = Senin kızını görüyorum. | Kızını görüyorum."
+      - "Dominus meus bonus est. = Benim efendim iyi. | Efendim iyi."
+      - "Mī amīce, ubi es? = Dostum, neredesin? | Arkadaşım, neredesin?"
+      - "Verba tua nōn timeō. = Senin sözlerinden korkmuyorum. | Sözlerinden korkmuyorum. {verba=acc.p}"
+      - "Cum fīliō meō ambulō. = Oğlumla yürüyorum. | Benim oğlumla yürüyorum."
+      - "Epistulās tuās exspectābam. = Senin mektuplarını bekliyordum. | Mektuplarını bekliyordum."
+  - id: 7
+    ad: "Bizim, sizin"
+    alt: "noster, vester; okumadan önce son tekrar"
+    yeni: [noster, vester]
+    noktalar: [s-er, s-acc, s-obl]
+    cumleler:
+      - "Rēgīna nostra pulchra est. = Bizim kraliçemiz güzel. | Kraliçemiz güzel."
+      - "Magister noster multās fābulās nārrat. = Bizim öğretmenimiz birçok hikâye anlatıyor. | Öğretmenimiz birçok hikâye anlatıyor."
+      - "Dōna vestra laudāmus. = Sizin hediyelerinizi övüyoruz. | Hediyelerinizi övüyoruz. {dōna=acc.p}"
+      - "Servōs vestrōs līberābitis? = Kölelerinizi özgür bırakacak mısınız? | Kölelerinizi kurtaracak mısınız? | Sizin kölelerinizi özgür bırakacak mısınız?"
+      - "Patriam nostram amāmus. = Vatanımızı seviyoruz. | Bizim vatanımızı seviyoruz."
+      - "In agrō nostrō lupum vīdimus. = Bizim tarlamızda bir kurt gördük. | Tarlamızda bir kurt gördük."
+      - "Cum servīs vestrīs labōrō. = Sizin kölelerinizle çalışıyorum. | Kölelerinizle çalışıyorum."
+      - "Arma nostra nova sunt. = Bizim silahlarımız yeni. | Silahlarımız yeni. {arma=nom.p}"
+
+metin:
+  ad: Caudium
+  alt: "dar geçitte tuzak"
+  giris: >-
+    MÖ 321. Roma ordusu Samnit ülkesinde, Caudium yakınındaki dar bir geçide giriyor. Samnitlerin komutanı Gāius Pontius'tur, babası da bilgeliğiyle tanınan yaşlı Hērennius.
+  cumleler:
+    - "Rōmānī in viā angustā ambulant. = Romalılar dar bir yolda yürüyor. | Romalılar dar bir yolda yürüyorlar. {rōmānī=nom.p}"
+    - "Via longa est, virī fessī sunt. = Yol uzun, adamlar yorgun. {virī=nom.p}"
+    - "Pontius cum multīs virīs in silvā sedet et tacet. = Pontius birçok adamla ormanda oturuyor ve susuyor. {pontius=nom.s}"
+    - "Nunc Rōmānī in perīculō magnō sunt. = Şimdi Romalılar büyük tehlikede. | Romalılar şimdi büyük tehlikede. {rōmānī=nom.p}"
+    - "Pontius Hērennium vocat et rogat. = Pontius Herennius'u çağırıyor ve soruyor. {pontius=nom.s}"
+    - "Hērennius respondet: Rōmānōs līberābis et multōs amīcōs habēbis. = Herennius cevap veriyor: “Romalıları özgür bırakacaksın ve birçok dostun olacak.” {hērennius=nom.s}"
+    - "Pontius tacet et Hērennium spectat. = Pontius susuyor ve Herennius'u seyrediyor. {pontius=nom.s}"
+    - "Tum Hērennius respondet: Rōmānōs necābis et patria tua in perīculō nōn erit. = O zaman Herennius cevap veriyor: “Romalıları öldüreceksin ve senin vatanın tehlikede olmayacak.” {hērennius=nom.s; patria=nom.s}"
+    - "Pontius Rōmānōs nōn necat, sed arma tenet. = Pontius Romalıları öldürmüyor ama silahları alıkoyuyor. {pontius=nom.s; arma=acc.p}"
+    - "Rōmānī miserī sine armīs ambulant et tacent. = Zavallı Romalılar silahsız yürüyor ve susuyor. {rōmānī=nom.p}"
+  sorular:
+    - {s: "Romalıların yürüdüğü yol nasıl?", d: "Dar ve uzun", y: ["Kısa ve güzel", "Yeni ve büyük", "Eski ve güzel", "Yeni ve dar"]}
+    - {s: "Herennius'un ilk öğüdü ne?", d: "Romalıları serbest bırakmak", y: ["Romalıları öldürmek", "Ormanda beklemek", "Silahları almak", "Yeni bir yol aramak"]}
+    - {s: "Pontius sonunda ne yapıyor?", d: "Silahları alıyor", y: ["Romalıları öldürüyor", "Babasının sözünü tutuyor", "Romalılarla savaşıyor", "Ormanda kalıyor"]}
+  son: >-
+    Livius'a göre (9.1–6) Pontius iki öğüdü de beğenmez, ortasını seçer: Romalılar silahlarını bırakıp yarı çıplak boyunduruğun altından geçirilir. Boyunduruk, yere dikilmiş iki mızrakla üstlerine bağlanan üçüncüden oluşur.
+    Yaşlı Hērennius uyarmıştır: böyle bir karar ne dost kazandırır ne düşman eksiltir. Savaş gerçekten de sürer. Fransızca ve İtalyancada küçük düşürülmeye hâlâ “Caudium çatallarının altından geçmek” denir.

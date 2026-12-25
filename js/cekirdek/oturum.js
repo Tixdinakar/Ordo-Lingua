@@ -29,6 +29,10 @@ function cumleSoru(K, c, tur, r, L, o, noktalar) {
 function noktaSoru(K, nid, ws, r, tur, sahis) {
   const n = K.n[nid], uy = A.noktaKelime(K, n, ws);
   if (!uy.length) return null;
+  if (n.tur === "sifat") {
+    const ik = uy.filter(w => w.il);                             // meus, tuus: Türkçesi ismin ekini de değiştirir, cümlede ve tabloda sorulur
+    return tur === "tablo" || !ik.length ? A.sifatTablo(K, n, r.sec(uy), r) : A.uyumSor(K, n, r.sec(ik), r, tur);
+  }
   const w = r.sec(uy), e = r.sec(A.noktaEtiket(K, n, w, sahis));
   if (tur === "tablo" && n.sinif === "zamir") tur = "yt";
   if (tur === "tablo") return A.cekim(K, n, w, r, sahis);
@@ -139,7 +143,7 @@ export function konuKur(K, og, biten, secim, o) {
   for (let i = 0; tur.length && q.length < secim.n && i < secim.n * 8; i++) {
     const f = tur[i % tur.length][1], j = say.get(f) || 0, s = f(j); say.set(f, j + 1);
     if (!s || !s.og.some(uy)) continue;                              // boşluk sorusu cümledeki başka kelimeyi sorabilir
-    const k = [s.t, s.tur, s.yon, s.k, s.e, s.n, s.c, s.s, s.m].join("|"); if (gor.has(k)) continue;       // aynı soru iki kez gelmesin
+    const k = [s.t, s.tur, s.yon, s.k, s.o, s.e, s.n, s.c, s.s, s.m].join("|"); if (gor.has(k)) continue;       // aynı soru iki kez gelmesin
     gor.add(k); q.push(s);
   }
   return q;

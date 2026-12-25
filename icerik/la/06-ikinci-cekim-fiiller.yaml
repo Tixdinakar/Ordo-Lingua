@@ -65,7 +65,7 @@ kelimeler:
   - {k: "sedeō, sedēre, sēdī, sessum", a: [oturmak], iz: "sediment (dibe çöken)"}
   - {k: "rīpa, rīpae", c: f, a: ["kıyı (nehirde)"], iz: "İt. riva"}
   - {k: "moneō, monēre, monuī, monitum", a: [uyarmak], iz: "monitör"}
-  - {k: "teneō, tenēre, tenuī, tentum", a: [tutmak], iz: "tıpta tenaculum (tutucu alet)"}
+  - {k: "teneō, tenēre, tenuī, tentum", a: [tutmak, alıkoymak], iz: "tıpta tenaculum (tutucu alet)"}
   - {k: "doceō, docēre, docuī, doctum", a: [ders vermek, öğretmek], yh: dat, iz: "doktor (öğreten), doçent", not: "ders verilen kişi accusativus alır: puellam docet, kıza ders veriyor"}
   - {k: "maneō, manēre, mānsī, mānsum", a: [kalmak], iz: "İng. remain, permanent"}
   - {k: "respondeō, respondēre, respondī, respōnsum", a: [cevap vermek], iz: "İng. respond", not: "cevap verilen kişi dativus alır"}
