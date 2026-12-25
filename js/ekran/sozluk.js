@@ -9,14 +9,15 @@ import { DILLER, KISI, KISILER, zamanAd, halAd } from "../cekirdek/diller.js";
 import { okunusSatir, cumleY } from "../aciklama.js";
 import { sesVar, soyle } from "../ses.js";
 import { git } from "../yon.js";
+import { kendiListe } from "./kendi.js";
 
 const S = { ara: "", sekme: "kelime", suz: "hepsi" };
 export const gucHTML = k => { const g = guc(k); return `<span class="guc" role="img" aria-label="${["yeni", "taze", "oturuyor", "sağlam", "kalıcı"][g]}">${[1, 2, 3, 4].map(i => `<i${i <= g ? ' class="v"' : ""}></i>`).join("")}</span>`; };
 
 export function sozlukEkrani(kap) {
   const K = G.K;
-  kap.innerHTML = `<div class="sayfa"><h1>Sözlük</h1><div class="sekm" role="group" aria-label="Bölüm"><button type="button" data-b="kelime">Kelimeler</button><button type="button" data-b="gramer">Gramer</button></div><div data-ic></div></div>`;
-  const ic = $("[data-ic]", kap), ciz = () => { $$("[data-b]", kap).forEach(b => b.setAttribute("aria-pressed", b.dataset.b === S.sekme)); S.sekme === "kelime" ? kelimeler() : gramer(); };
+  kap.innerHTML = `<div class="sayfa"><h1>Sözlük</h1><div class="sekm" role="group" aria-label="Bölüm"><button type="button" data-b="kelime">Kelimeler</button><button type="button" data-b="gramer">Gramer</button><button type="button" data-b="kendi">Kendi eklediğin</button></div><div data-ic></div></div>`;
+  const ic = $("[data-ic]", kap), ciz = () => { $$("[data-b]", kap).forEach(b => b.setAttribute("aria-pressed", b.dataset.b === S.sekme)); S.sekme === "kelime" ? kelimeler() : S.sekme === "kendi" ? kendiListe(ic) : gramer(); };
   $$("[data-b]", kap).forEach(b => b.onclick = () => { S.sekme = b.dataset.b; ciz(); });
   function gramer() {
     ic.innerHTML = `<ul class="liste">${K.acik.map(u => `<li><button type="button" data-n="${u.no}"><span class="g"><b>${esc(u.ad)}</b><small>${roma(u.no)}. ünite</small></span>${ikon("ileri")}</button></li>`).join("")}</ul>`;

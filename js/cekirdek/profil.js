@@ -4,7 +4,7 @@ import { karma } from "./rasgele.js";
 import { sadelestir } from "./tekrar.js";
 
 export const bosProfil = () => ({ v: 1, ayar: {}, gun: {}, rap: {}, dil: {} });
-export const dilBolumu = (P, kod) => (P.dil[kod] ||= { og: {}, ders: {}, sifir: 0 });
+export const dilBolumu = (P, kod) => { const D = (P.dil[kod] ||= { og: {}, ders: {}, sifir: 0 }); D.kel ||= {}; return D; };
 
 const yeni = (a, b, uste = (x, y) => JSON.stringify(x) > JSON.stringify(y)) =>
   !a ? b : !b ? a : (a.at || 0) !== (b.at || 0) ? ((a.at || 0) > (b.at || 0) ? a : b) : uste(a, b) ? a : b;
@@ -22,11 +22,14 @@ export function birlestir(a, b) {
   o.rap = herBiri(a.rap, b.rap, (x, y) => yeni(x, y));
   o.dil = herBiri(a.dil, b.dil, (x, y) => {
     const s = Math.max((x && x.sifir) || 0, (y && y.sifir) || 0), kal = r => r && (r.at || 0) > s ? r : undefined;
-    return {
+    const D = {
       sifir: s,
       og: herBiri(x && x.og, y && y.og, (p, q) => yeni(kal(p), kal(q))),
       ders: herBiri(x && x.ders, y && y.ders, (p, q) => yeni(kal(p), kal(q))),
+      kel: herBiri(x && x.kel, y && y.kel, (p, q) => p && q && !p.sil !== !q.sil ? (p.sil ? p : q) : yeni(p, q)),      // kendi kelimeleri {l, a, n, ilk, at} | {sil, at}: silinen geri gelmez, sıfırlama dokunmaz
     };
+    for (const id in D.kel) if (D.kel[id].sil) delete D.og["w:" + id];
+    return D;
   });
   return o;
 }
@@ -39,7 +42,7 @@ const ac = a => { const [s, d, t, n, l, v, at, g, o] = a, k = { s, d, t, n, l, v
 export function parcala(P, bugun) {
   const p = { genel: { v: P.v, ayar: P.ayar, gun: P.gun, rap: P.rap } };
   for (const [kod, D] of Object.entries(P.dil)) {
-    p[kod] = { sifir: D.sifir || 0, ders: D.ders };
+    p[kod] = { sifir: D.sifir || 0, ders: D.ders, kel: D.kel || {} };
     for (let i = 0; i < KOVA; i++) p[`${kod}-${i}`] = { og: {} };
     for (const a of Object.keys(D.og).sort()) p[`${kod}-${karma(a) % KOVA}`].og[a] = kisalt(sadelestir(D.og[a], bugun));
   }
@@ -51,7 +54,7 @@ export function topla(p) {
   for (const [ad, x] of Object.entries(p)) {
     const m = ad.match(/^([a-z]{2})(?:-(\d+))?$/); if (!m) continue;
     const D = dilBolumu(P, m[1]);
-    if (m[2] === undefined) { D.sifir = x.sifir || 0; D.ders = x.ders || {}; }
+    if (m[2] === undefined) { D.sifir = x.sifir || 0; D.ders = x.ders || {}; D.kel = x.kel || {}; }
     else for (const [a, k] of Object.entries(x.og || {})) D.og[a] = ac(k);
   }
   return P;

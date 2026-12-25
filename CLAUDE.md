@@ -126,10 +126,13 @@ Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` 
 - Zamanlama FSRS-6, varsayılan ağırlıklar, hedef hatırlama 0,90. Gün içinde kaç kez sorulursa sorulsun kayıt güne girerkenki hâlden hesaplanır ve günün en düşük notu geçer.
 - Ders: tanıtım → seçme → eşleştirme → tablo → cümleler (diz, boşluk, yaz) iç içe; ikinci çözüşte daha çok yazma. Yanlış soru dersin sonunda yeniden gelir. Tekrar: unutmaya en yakın olandan başlar, bir cümlede birkaç öğeyi birden sorar. Sınav: ipucu ve anında sonuç yok, yüzde 80; geçince ünite tamamlanır (dersler çözülmemişse de).
 - Cevap denetimi: uzunluk işareti, büyük harf, noktalama, u/v, i/j sayılmaz. Latincede sıra serbest (yan yana kalması gerekenler `c` ve `k` alanlarında). Ek hatası her zaman hatadır; bir harflik yazım kayması yalnız uzun kelimenin gövdesinde bağışlanır. Kelimeler doğru, sıra yanlışsa ceza yok.
+- **Tahmin ettim** (25 Ara; doğru cevaptan sonra şeritte): not `TAHMIN` (1,5), kalıcılık artmaz, öğeler ertesi gün gelir. Sınavda ve eşleştirmede yok.
+- **Konu seç** (Tekrar › Serbest alıştırma; `ekran/konu.js`, `konuKur`): bitmiş derslerin üniteleri, karışık ya da yalnız yanlışlar (`yanlisMi`), 10/20/40 soru; aynı soru iki kez gelmez.
+- **Kendi kelimeleri** (Sözlük › Kendi eklediğin; `ekran/kendi.js`): `dil.<kod>.kel` {id: {l, a, n nereden, ilk, at} | {sil, at}}, id `kendi-…`, tekrar kaydı `w:kendi-…`. `kendiKoy` oturum açılırken kelime dizinine koyar (`t: "x"`, `u: 1e9`: derslere şık olmaz), yalnız kelime sorusu çıkar. Silinen birleştirmede geri gelmez; sıfırlama kelimeleri silmez. **Denetlenmez** (uygulama söylüyor); Buğra isterse listesini denetle.
 - Seri: günde en az 10 puan; haftada bir gün ara serbest; **sınav modu**nda (Ayarlar) günler ne sayılır ne bozar. Gün gece 04.00'te döner. Bildirim, can, elmas, lig yok; eklemeden önce Buğra'ya sor.
 
 ## Kayıt ve senkron
-Profil: `{v, ayar: {ad: {v, at}}, gun: {günNo: {cihaz: {x puan, s sn, d, y, o}}}, rap: {id: bildirim}, dil: {la: {og, ders: {id: {n, b en iyi %, at}}, sifir}}}`. IndexedDB `dil` › `kv` › `p`; yoksa localStorage, o da yoksa bellek. `birlestir(a, b)` sırası önemsiz ve tekrarı zararsızdır; yeni alan eklerken bunu koru (`birim.mjs` dener). İki sekme birbirini ezmez (`pz` damgası); kapanışta yetişmeyen yazı `dil.son`'dan alınır. Yalnız cihazda duranlar: `yarim` (yarım ders), `cihaz` (kimlik), `senkron` (gist anahtarı).
+Profil: `{v, ayar: {ad: {v, at}}, gun: {günNo: {cihaz: {x puan, s sn, d, y, o}}}, rap: {id: bildirim}, dil: {la: {og, ders: {id: {n, b en iyi %, at}}, kel, sifir}}}`. IndexedDB `dil` › `kv` › `p`; yoksa localStorage, o da yoksa bellek. `birlestir(a, b)` sırası önemsiz ve tekrarı zararsızdır; yeni alan eklerken bunu koru (`birim.mjs` dener). İki sekme birbirini ezmez (`pz` damgası); kapanışta yetişmeyen yazı `dil.son`'dan alınır. Yalnız cihazda duranlar: `yarim` (yarım ders), `cihaz` (kimlik), `senkron` (gist anahtarı).
 Senkron (`senkron.js`): claude.ai'de sayfanın kendi veritabanı (`data/users/<kişi>/…`, yalnız sahibi görür), GitHub Pages'te kullanıcının gizli gist'i ("Dil senkron", `<ad>~<parça>.json`). Parçalar: `genel`, `la`, `la-0…3`. İki yer birbirini görmez; geçiş Ayarlar › Yedek ile (geri yükleme birleştirir).
 
 ## Arayüz
@@ -143,12 +146,13 @@ Soruda bayrak → "Nesine bakılsın?" (cevabım neden yanlış, açıklamayı a
 
 ## Yayın
 - **claude.ai kopyası** (özel): `kur.py sayfa` çıktısı Artifact'in çoklu dosya yayımıyla gider; yetenekler `db`, `user`, `downloads`, `tts`, `ui`. Sayfanın kimliği (slug) en altta. İlerleme orada durur: **yeni sayfa açma, aynısını güncelle.**
-- **GitHub Pages**: `main` dalının kökü, adres tixdinakar.github.io/Ordo-Lingua/; telefona "Ana ekrana ekle" ile kurulur, internetsiz çalışır (`sw.js`: kabuk sürüm sürüm topluca, içerik özetli). Yeni sürüm arka planda iner, sekme ekranında haber verilir.
+- **GitHub Pages**: `main` dalının kökü, adres tixdinakar.github.io/Ordo-Lingua/; telefona "Ana ekrana ekle" ya da Ayarlar › Cihaza kur (`js/kur.js`, `beforeinstallprompt`) ile kurulur, internetsiz çalışır (`sw.js`: kabuk sürüm sürüm topluca, içerik özetli). Yeni sürüm arka planda iner, sekme ekranında haber verilir.
 
 ## Yol haritası
 - [ ] Pages çalışınca `Astronomican/dil/` silinir; oradaki `sw.js` istisnası, `UYUM.md` ve `README.md` satırları güncellenir
 - [x] 24 Ara 2026: altyapı; Latince I–V
 - [x] 24 Ara 2026: doğruluk denetimi; I–V düzeltildi; VI–IX (ikinci çekim fiil ve isim, sum, zamirler) her biri bir okumayla: Laestrygon'lar, Marius, Horatius ile Vergilius, Spartacus. I. bölüm bitti: 106 kelime, 260 cümle, 5 metin
+- [x] 25 Ara 2026: MedLock'tan alınanlar (Buğra seçti): kurma düğmesi, konu seçerek alıştırma, kendi kelimeleri, "Tahmin ettim". Önerilip seçilmeyenler: widget, notlara not ekleme, yazı boyutu, düello; Plan ve Saat gereksiz bulundu
 - [ ] Çevik'in VI. videodan sonraki bağlantıları (`kaynak.cevik.url`; oynatma listesi `kurs.yaml` › `liste`)
 - [ ] II. bölüm (X–XX, Brundisium'a kadar)
 - [ ] Buğra kullandıkça: bildirimlere göre çeviri seçenekleri, ders uzunluğu, günlük hedef

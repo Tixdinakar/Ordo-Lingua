@@ -26,14 +26,17 @@ export function sonraki(h, gun, g) {
 }
 
 const yuv = x => Math.round(x * 1000) / 1000;
-/** Bir öğenin bugünkü sonucunu işler. gun: gün numarası, not: 1 bilemedi, 2 zorlandı, 3 bildi. */
+/** "Tahmin ettim": doğru ama şansa. Kalıcılık artmaz, yarın yeniden sorulur. */
+export const TAHMIN = 1.5;
+/** Bir öğenin bugünkü sonucunu işler. gun: gün numarası, not: 1 bilemedi, TAHMIN, 2 zorlandı, 3 bildi. */
 export function isle(k, gun, not, at = Date.now()) {
   const ayni = k && k.t === gun;
   const once = ayni ? k.o || null : k ? { s: k.s, d: k.d, t: k.t, n: k.n, l: k.l || 0 } : null;
   const g = ayni ? Math.min(k.g, not) : not;
-  const y = sonraki(once, once ? Math.max(1, gun - once.t) : 0, g);
+  const th = g === TAHMIN, y = sonraki(once, once ? Math.max(1, gun - once.t) : 0, th ? 2 : g);
+  if (th && once) y.s = Math.min(y.s, once.s);
   const o = { s: yuv(y.s), d: yuv(y.d), t: gun, n: (once ? once.n : 0) + 1, l: (once ? once.l : 0) + (g === 1 && once ? 1 : 0), g, at };
-  o.v = gun + aralik(o.s);
+  o.v = gun + (th ? 1 : aralik(o.s));
   if (once) o.o = once;
   return o;
 }

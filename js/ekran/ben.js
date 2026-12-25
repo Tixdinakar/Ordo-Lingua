@@ -9,6 +9,7 @@ import { SY, esitle, gistKur, gistBirak, gistBilgi } from "../senkron.js";
 import { git, geri } from "../yon.js";
 import { kelimeAc } from "./sozluk.js";
 import { denetimAnlat } from "./denetim.js";
+import { kurCiz } from "../kur.js";
 
 const GUC = ["Yeni", "Taze", "Oturuyor", "Sağlam", "Kalıcı"];
 export function benEkrani(kap) {
@@ -34,8 +35,8 @@ const zaman = t => new Date(t).toLocaleTimeString("tr", { hour: "2-digit", minut
 export function ayarlarEkrani(kap) {
   const b = bugun(), sm = ayar("sinavlar").find(([a, z]) => z >= b), rap = Object.entries(P.rap).filter(([, r]) => !r.sil), claude = !!globalThis.claude;
   const anah = (k, ad, alt) => `<li><label class="sec"><span class="g"><b>${ad}</b><small>${alt}</small></span><input type="checkbox" class="anah" id="ayar-${k}" data-a="${k}"${ayar(k) ? " checked" : ""}></label></li>`;
-  kap.innerHTML = `<div class="bar"><button type="button" class="kd" data-geri aria-label="Geri">${ikon("geri")}</button><h1>Ayarlar</h1></div><div class="sayfa" style="padding-top:4px">
-    <h2 style="margin-top:8px">Çalışma</h2><ul class="liste">
+  kap.innerHTML = `<div class="bar"><button type="button" class="kd" data-geri aria-label="Geri">${ikon("geri")}</button><h1>Ayarlar</h1></div><div class="sayfa" style="padding-top:4px"><div data-kurulum></div>
+    <h2>Çalışma</h2><ul class="liste">
       <li><div class="oge" style="flex-wrap:wrap"><span class="g"><b>Günlük hedef</b><small>Bir ders 10–15 puan</small></span><div class="sekm" style="margin:0" role="group" aria-label="Günlük hedef">${[15, 30, 50].map(x => `<button type="button" data-h="${x}" aria-pressed="${ayar("hedef") === x}" style="padding:0 16px">${x}</button>`).join("")}</div></div></li>
       ${anah("klavye", "Dizmek yerine yaz", "Hedef dile çevirileri klavyeyle yaparsın; daha zor, daha kalıcı")}
       ${anah("sesli", "Ses", kendiliginden(G.K.kod) ? "Kelimeleri kendiliğinden okur, dinleme sorusu sorar" : sesVar(G.K.kod) ? "Hoparlöre dokununca okur, dinleme sorusu sorar" : "Bu tarayıcıda okuyacak ses bulunamadı. Telefonda Google Konuşma Hizmetleri'nden İtalyanca sesi indirince açılır")}
@@ -57,7 +58,7 @@ export function ayarlarEkrani(kap) {
     ayarla("sinavlar", [...ayar("sinavlar").filter(([, z]) => z < b), [sm ? sm[0] : b, son]]); bildir(`Sınav modu ${tarihYaz(gunTarih(son))} akşamına kadar açık`); yine();
   };
   const sk = $("[data-sinavkapat]", kap); if (sk) sk.onclick = () => { ayarla("sinavlar", ayar("sinavlar").map(([a, z]) => z >= b ? [a, b - 1] : [a, z]).filter(([a, z]) => z >= a)); yine(); };
-  senkronCiz($("[data-sy]", kap));
+  senkronCiz($("[data-sy]", kap)); kurCiz($("[data-kurulum]", kap));
   $("[data-den]", kap).onclick = () => denetimAnlat(G.K);
   const kp = $("[data-kopya]", kap); if (kp) kp.onclick = async () => { try { await navigator.clipboard.writeText(raporMetni(rap)); bildir("Kopyalandı"); } catch (e) { pencere(`<h2>Bildirimler</h2><textarea class="giris" rows="10" readonly style="font-size:14px">${esc(raporMetni(rap))}</textarea>`, { ad: "Bildirimler" }); } };
   const rt = $("[data-raptemiz]", kap); if (rt) rt.onclick = () => { for (const [k, r] of rap) P.rap[k] = { sil: 1, at: Date.now(), k: r.k }; kaydet(); yine(); };
@@ -69,7 +70,7 @@ export function ayarlarEkrani(kap) {
     } catch (e) { if (e && e.code === "declined") return; try { await navigator.clipboard.writeText(m); bildir("Dosya indirilemedi, yedek panoya kopyalandı"); } catch (x) { bildir("Yedek alınamadı"); } }
   };
   $("#yedek-dosya", kap).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { yedekAl(await f.text()); bildir("Yedek birleştirildi"); } catch (x) { bildir(x.message && /yedeği/.test(x.message) ? x.message : "Dosya okunamadı"); } yine(); };
-  $("[data-sifir]", kap).onclick = () => { const w = pencere(`<h2>${esc(G.K.ad)} sıfırlansın mı?</h2><p>Biten dersler ve kelime kayıtları bütün cihazlarından silinir. Puanların ve serin durur.</p><div class="sira"><button type="button" class="d" data-vaz>Vazgeç</button><button type="button" class="d ana" data-evet>Sıfırla</button></div>`, { ad: "Sıfırla" }); $("[data-vaz]", w.el).onclick = w.kapat; $("[data-evet]", w.el).onclick = async () => { sifirla(G.K.kod); esitle(); await w.kapat(); bildir("Sıfırlandı"); yine(); }; };
+  $("[data-sifir]", kap).onclick = () => { const w = pencere(`<h2>${esc(G.K.ad)} sıfırlansın mı?</h2><p>Biten dersler ve kelime kayıtları bütün cihazlarından silinir. Puanların, serin ve kendi eklediğin kelimeler durur.</p><div class="sira"><button type="button" class="d" data-vaz>Vazgeç</button><button type="button" class="d ana" data-evet>Sıfırla</button></div>`, { ad: "Sıfırla" }); $("[data-vaz]", w.el).onclick = w.kapat; $("[data-evet]", w.el).onclick = async () => { sifirla(G.K.kod); esitle(); await w.kapat(); bildir("Sıfırlandı"); yine(); }; };
 }
 async function senkronCiz(kap) {
   const durum = () => SY.hata ? SY.hata : SY.son ? `Son eşitleme ${zaman(SY.son)}` : "Bağlanıyor";

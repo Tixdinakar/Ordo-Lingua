@@ -270,6 +270,27 @@ const SENARYO = {
     bekle(L.includes("diz-dinle"), "dinleme sorusu gelmedi: " + [...new Set(L)]); await p.click("[data-yol]"); await p.waitForTimeout(100);
     await gitEkran(p, "metin", { id: "la05-m", no: 5 }); await p.waitForTimeout(150); await p.click("[data-oku='0']"); await p.waitForTimeout(50); bekle(/cam.lla/i.test((await p.evaluate(() => window.__soy)).at(-1)[0]), "metin okunmadı"); await foto(p, "82-sesli-metin"); await c.close();
   },
+  async "eklenenler"() {
+    // konu seçme, tahmin ettim, kendi kelimeleri, kurma düğmesi
+    const { c, p, ac } = await cihaz({ en: 360, boy: 740 }); await ac(); const ortu = async () => { await p.waitForSelector(".ortu.ac"); await p.waitForTimeout(260); };
+    await p.click("#sekme [data-s=sozluk]"); await p.click("[data-b=kendi]"); await foto(p, "95-kendi-bos"); await olc(p, "kendi boş");
+    await p.click("[data-ekle]"); await ortu(); await foto(p, "95-ekle"); await olc(p, "kelime ekle");
+    for (const [l, a] of [["liber, librī", "kitap"], ["mūrus", "duvar"], ["<b>x</b>", "deneme"]]) { await p.fill("#kel-l", l); await p.fill("#kel-a", a); await p.click(".ortu form .d.ana"); await p.waitForTimeout(60); }
+    await p.fill("#kel-l", "servus"); bekle(/VII\. ünitede/.test(await p.innerText("[data-var]")), "kursta var uyarısı çıkmadı"); await p.fill("#kel-l", "murus"); bekle(/eklemiştin/.test(await p.innerText("[data-var]")), "eklemiştin uyarısı çıkmadı");
+    await p.goBack(); await p.waitForTimeout(300); bekle(await p.locator("[data-k]").count() === 3, "üç kelime listede yok"); await foto(p, "95-kendi"); await olc(p, "kendi liste");
+    await p.locator("[data-k]", { hasText: "deneme" }).click(); await ortu(); await p.click("[data-sil]"); await p.waitForTimeout(350); bekle(await p.locator("[data-k]").count() === 2, "silinmedi");
+    await p.reload(); await p.waitForSelector("#sekme button"); await p.waitForTimeout(300); await p.click("#sekme [data-s=tekrar]"); bekle(/2 öğe bekliyor/.test(await metin(p)), "kendi kelimeleri tekrara girmedi"); await foto(p, "95-tekrar");
+    await p.click("[data-bas]"); const g = await oturum(p); bekle(g.length === 2, `tekrar ${g.length} soru`); await p.click("[data-yol]"); await p.waitForTimeout(150);
+    await p.click("[data-s=kendi]"); await oturum(p); await p.click("[data-yol]"); await p.waitForTimeout(150);
+    bekle(Object.keys((await profil(p)).dil.la.og).length === 2, "silinen kelimenin kaydı kaldı");
+    await doldur(p, 60); await p.click("#sekme [data-s=yol]"); await p.click("#sekme [data-s=tekrar]"); await p.click("[data-s=konu]"); await ortu(); await foto(p, "96-konu"); await olc(p, "konu seç"); bekle(await p.isDisabled(".ortu [data-bas]"), "seçimsiz başlıyor");
+    await p.click("[data-u='7']"); await p.click("[data-n='10']"); await foto(p, "96-konu-secili"); await p.click(".ortu [data-bas]"); await p.waitForSelector(".soru"); let ilk = null;
+    const T = await oturum(p, { sonra: async s => { if (ilk || s.t === "esle" || !s.og.length) return; ilk = s; await p.waitForTimeout(250); await foto(p, "97-tahmin"); await olc(p, "tahmin"); await p.evaluate(() => { const b = document.querySelector("[data-tahmin]"), i = document.querySelector("[data-is]"); if (b) i.onclick = () => b.click(); }); } });
+    bekle(T.length === 10, `konu ${T.length} soru`); const P = await profil(p), b = await p.evaluate(async () => (await import("./js/depo.js")).bugun()); for (const a of ilk.og) bekle(P.dil.la.og[a].v === b + 1, `${a} yarına konmadı: ${JSON.stringify(P.dil.la.og[a])}`);
+    await p.click("[data-yol]"); await p.waitForTimeout(150); await p.click("[data-s=konu]"); await ortu(); bekle(await p.isChecked("[data-u='7']"), "son seçim hatırlanmadı"); await p.click("[data-y='1']"); await p.click(".ortu [data-bas]"); await p.waitForSelector(".sonuc"); bekle(/yanlışın yok/.test(await metin(p)), "yanlış yokken mesaj"); await p.goBack(); await p.waitForTimeout(150);
+    await gitEkran(p, "ayarlar"); await p.waitForTimeout(100); bekle(/Ana ekrana ekle/.test(await metin(p)), "kurma tarifi yok");
+    await p.evaluate(() => { const e = new Event("beforeinstallprompt", { cancelable: true }); e.prompt = async () => { window.__kur = 1; }; e.userChoice = Promise.resolve({}); dispatchEvent(e); }); await foto(p, "98-kur"); await olc(p, "kur"); await p.click("[data-kur]"); await p.waitForTimeout(50); bekle(await p.evaluate(() => window.__kur), "Kur düğmesi çalışmadı"); await c.close();
+  },
   async "yeni konular"() {
     // zamir, sum, sahip olmak, nötr, yalnız çoğul, seslenme: ekranda doğru görünüyor mu, eşdeğer biçimler sayılıyor mu?
     const { c, p, ac } = await cihaz(); await ac(); await doldur(p, 60);

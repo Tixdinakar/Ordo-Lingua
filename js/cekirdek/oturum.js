@@ -114,6 +114,37 @@ export function serbestKur(K, og, biten, tur, o) {
   return ogelerden(K, H, L, r, 12, o);
 }
 
+/** Yanlış yapılmış ve henüz oturmamış öğe. */
+export const yanlisMi = k => !!k && ((k.l > 0 && k.s < 14) || k.s < 1.29);
+/** Kendi eklediği kelimeler. */
+export function kendiKur(K, o) {
+  const r = o.r, W = Object.values(K.k).filter(w => w.kendi), havuz = Object.values(K.k).filter(w => !w.oz);
+  return r.al(W, 15).map((w, i) => i % 3 === 2 ? A.kelimeYaz(K, w) : A.kelimeSec(K, w, i % 3 ? "ty" : "yt", r, havuz));
+}
+/** Seçilen ünitelerden karışık sorular. secim: {u: [ünite no], yanlis, n} */
+export function konuKur(K, og, biten, secim, o) {
+  const r = o.r, H = ogrenilen(K, biten), havuz = H.kelime.length >= 5 ? H.kelime : Object.values(K.k).filter(w => !w.oz), uy = a => !secim.yanlis || yanlisMi(og[a]);
+  const D = K.sira.filter(x => biten[x]).map(x => K.d[x]).filter(d => secim.u.includes(d.u)), S = D.flatMap(d => d.soru || []), V = D.flatMap(d => d.vurgu || []);
+  const N = r.karistir([...new Set([...D.flatMap(d => d.n), ...S.map(s => s.n), ...(V.length ? ["vurgu"] : [])])].filter(n => K.n[n] && secim.u.includes(K.n[n].u) && uy("g:" + n)));      // dersler önceki ünitelerin konusunu da tekrar eder, onlar sayılmaz
+  const W = r.karistir(D.flatMap(d => d.yeni).filter(x => uy("w:" + x)).map(x => K.k[x])), C = r.karistir(D.flatMap(d => d.c).map(x => K.c[x]).filter(c => A.cumleOg(K, c).some(uy)));
+  const nokta = i => {
+    const id = N[i % N.length], n = K.n[id];
+    if (n.tur === "vurgu") return V.length ? A.vurguSor(r.sec(V)) : null;
+    if (!n.tur) { const x = S.filter(s => s.n === id); return x.length ? A.hazirSoru(r.sec(x), r) : null; }
+    return noktaSoru(K, id, H.kelime, r, ["yt", "tablo", "ty", "yaz"][(i + Math.floor(i / N.length)) % 4]);
+  };
+  const T = ["yt", "bosluk", "ty", "dinle", "yaz"], cumle = i => cumleSoru(K, C[i % C.length], T[(i + Math.floor(i / C.length)) % T.length], r, H.cumle, o);
+  const kel = i => { const w = W[i % W.length], t = (i + Math.floor(i / W.length)) % 3; return t === 2 ? A.kelimeYaz(K, w) : A.kelimeSec(K, w, t ? "ty" : "yt", r, havuz); };
+  const tur = [[N, nokta], [C, cumle], [N, nokta], [C, cumle], [W, kel]].filter(([L]) => L.length), say = new Map(), gor = new Set(), q = [];
+  for (let i = 0; tur.length && q.length < secim.n && i < secim.n * 8; i++) {
+    const f = tur[i % tur.length][1], j = say.get(f) || 0, s = f(j); say.set(f, j + 1);
+    if (!s || !s.og.some(uy)) continue;                              // boşluk sorusu cümledeki başka kelimeyi sorabilir
+    const k = [s.t, s.tur, s.yon, s.k, s.e, s.n, s.c, s.s, s.m].join("|"); if (gor.has(k)) continue;       // aynı soru iki kez gelmesin
+    gor.add(k); q.push(s);
+  }
+  return q;
+}
+
 /** Ünite sınavı: ipucu ve anında sonuç yok, sonunda değerlendirilir. */
 export function sinavKur(K, no, o) {
   const u = K.u[no], r = o.r, D = u.ders.map(d => K.d[d.id]), S = D.flatMap(d => d.soru || []), V = D.flatMap(d => d.vurgu || []);

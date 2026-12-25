@@ -86,6 +86,21 @@ export function ogeIsle(notlar) { const o = D().og, b = bugun(); for (const [a, 
 export function dersBitti(id, basari) { const d = D().ders, e = d[id]; d[id] = { n: (e ? e.n : 0) + 1, b: Math.max(e ? e.b : 0, basari), at: Date.now() }; kaydet(true); }
 export function gunEkle(s) { const g = ((P.gun[bugun()] ||= {})[CIHAZ] ||= { x: 0, s: 0, d: 0, y: 0, o: 0 }); for (const k in s) g[k] = Math.round(((g[k] || 0) + s[k]) * 10) / 10; kaydet(); }
 export function raporla(r) { const id = Date.now().toString(36) + CIHAZ; P.rap[id] = { ...r, at: Date.now() }; kaydet(); return id; }
-export function sifirla(kod) { const d = D(kod); d.sifir = Date.now(); d.og = {}; d.ders = {}; kaydet(true); }
+export function sifirla(kod) { const d = D(kod); d.sifir = Date.now(); d.og = {}; d.ders = {}; for (const [id] of kendiler(kod)) d.og["w:" + id] = yeniKel(d.sifir + 1); kaydet(true); }
+
+// kendi kelimeleri: kurs kelimeleriyle aynı tekrar listesinde, kimlikleri "kendi-…"
+const yeniKel = at => ({ ...isle(null, bugun(), 2, at), v: bugun() });                    // eklendiği gün bir kez sorulur
+export const kendiler = kod => Object.entries(D(kod).kel).filter(([, k]) => !k.sil);
+export function kelKoy(id, { l, a, n = "" }) {
+  const d = D(), e = id && d.kel[id], at = Date.now(); id ||= "kendi-" + at.toString(36) + Math.random().toString(36).slice(2, 5);
+  d.kel[id] = { l, a, n, ilk: (e && e.ilk) || at, at }; d.og["w:" + id] ||= yeniKel(at); kaydet(true); return id;
+}
+export function kelSil(id) { const d = D(); d.kel[id] = { sil: 1, at: Date.now(), ilk: d.kel[id].ilk }; delete d.og["w:" + id]; kaydet(true); }
+/** Kursun kelime dizinine koyar: soru üreteci onları da kelime sayar (yalnız kelime sorusu; cümlede ve çekimde geçmezler). */
+export function kendiKoy(K) {
+  for (const id in K.k) if (K.k[id].kendi) delete K.k[id];
+  const bol = s => s.split(",").map(x => x.trim()).filter(Boolean);
+  for (const [id, k] of kendiler(K.kod)) K.k[id] = { id, kendi: 1, t: "x", u: 1e9, l: bol(k.l)[0] || k.l, a: bol(k.a) };
+}
 export const yedek = () => JSON.stringify({ tur: "dil-yedek", v: 1, at: Date.now(), p: P });
 export function yedekAl(metin) { const o = JSON.parse(metin); if (o.tur !== "dil-yedek" || !o.p) throw new Error("Bu dosya bu uygulamanın yedeği değil."); icineAl({ ...bosProfil(), ...o.p }); kaydet(true); }

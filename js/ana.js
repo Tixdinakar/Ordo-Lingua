@@ -5,6 +5,7 @@ import { basla, ayar, vadesiGelen, tazele as depodanTazele } from "./depo.js";
 import { dizin, kursYukle, uniteYukle, onbellege } from "./kurs.js";
 import { G } from "./durum.js";
 import { sesBaslat } from "./ses.js";
+import "./kur.js";                                        // kurma izni açılışta bir kez gelir, erken dinlenir
 import { senkronBaslat } from "./senkron.js";
 import { yolEkrani } from "./ekran/yol.js";
 import { dersEkrani } from "./ekran/ders.js";

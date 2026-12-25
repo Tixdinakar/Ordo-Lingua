@@ -4,9 +4,10 @@
 // Ders ve sınav her cevaptan sonra cihazda saklanır: geri tuşu onay istemez, uygulama kapansa da kaldığı yerden sürer.
 import { $, $$, esc, yb, ikon, pencere, bildir, titre, dilE, dilDe } from "../yardim.js";
 import { G, bitenDersler, adimBul, sonraki } from "../durum.js";
-import { D, P, YARIM, yarimKoy, ayar, ayarla, bugun, ogeIsle, dersBitti, gunEkle, raporla } from "../depo.js";
+import { D, P, YARIM, yarimKoy, ayar, ayarla, bugun, ogeIsle, dersBitti, gunEkle, raporla, kendiKoy } from "../depo.js";
 import { uniteyeKadar, uniteYukle } from "../kurs.js";
-import { dersKur, tekrarKur, serbestKur, sinavKur } from "../cekirdek/oturum.js";
+import { TAHMIN } from "../cekirdek/tekrar.js";
+import { dersKur, tekrarKur, serbestKur, konuKur, kendiKur, sinavKur } from "../cekirdek/oturum.js";
 import { bicim, duz, gorunen, noktaBul } from "../cekirdek/alistirma.js";
 import { DILLER, KISI, halAd } from "../cekirdek/diller.js";
 import { denetleHedef, denetleTurkce, denetleBicim, sade, kelimeler } from "../cekirdek/metin.js";
@@ -25,10 +26,11 @@ export async function dersEkrani(kap, v) {
   try { v.tur === "ders" || sinav ? await uniteyeKadar(K, v.no) : await Promise.all(K.acik.map(u => uniteYukle(K, u.no))); }
   catch (e) { kap.innerHTML = `<div class="sonuc"><h1>Ders inmedi</h1><p>İnternet yokken yalnız daha önce açtığın üniteler çalışır.</p><button type="button" class="d ana genis" style="margin-top:20px">Geri dön</button></div>`; $("button", kap).onclick = geri; return; }
   if (!kap.isConnected) return;
+  kendiKoy(K);
   const sesli = () => ayar("sesli") && sesVar(K.kod), o = { r: rasgele(v.tohum || `${v.id || v.tur}-${Date.now()}`), no: v.id && D().ders[v.id] ? D().ders[v.id].n : 0, ses: sesli(), klavye: ayar("klavye") };
   // aynı ders yarım kaldıysa ve içeriği değişmediyse kaldığı yerden
   const uh = (K.unite.find(u => u.no === v.no) || {}).h, sakli = v.id && !v.sorular && YARIM && YARIM.id === v.id && YARIM.h === uh ? JSON.parse(JSON.stringify(YARIM.O)) : null;
-  const sorular = sakli ? [1] : v.sorular || (v.tur === "ders" ? dersKur(K, v.id, o) : sinav ? sinavKur(K, v.no, o) : v.tur === "tekrar" ? tekrarKur(K, D().og, bitenDersler(), bugun(), { ...o, en: v.en || 15 }) : serbestKur(K, D().og, bitenDersler(), v.alt, o));
+  const sorular = sakli ? [1] : v.sorular || (v.tur === "ders" ? dersKur(K, v.id, o) : sinav ? sinavKur(K, v.no, o) : v.tur === "tekrar" ? tekrarKur(K, D().og, bitenDersler(), bugun(), { ...o, en: v.en || 15 }) : v.alt === "konu" ? konuKur(K, D().og, bitenDersler(), v.secim, o) : v.alt === "kendi" ? kendiKur(K, o) : serbestKur(K, D().og, bitenDersler(), v.alt, o));
   if (!sorular.length) return bosEkran(kap, v);
   const bilinen = new Set(Object.values(K.k).flatMap(w => w.f ? Object.values(w.f).flat().filter(Boolean).map(b => sade(duz(b), K.kod)) : [sade(w.l, K.kod)]));
   // hangi biçim hangi kelimenin? (ek hatasını kelime hatasından ayırmak için)
@@ -75,11 +77,13 @@ export async function dersEkrani(kap, v) {
     if (etkin.isaretle) etkin.isaretle(r);
     if (C.sesli() && r.oku && kendiliginden(K.kod)) soyle(r.oku, K.kod);
     const ciz = () => {
-      const iyi = r.dogru || r.gecti;
+      const iyi = r.dogru || r.gecti, tahminOlur = q.ilk && r.dogru && !r.kendim && q.s.t !== "esle" && q.s.og.length > 0;
       altCiz(iyi ? "iyi" : "kotu", `<div class="ust"><div><h3>${iyi ? (r.kendim ? "Doğru sayıldı" : r.baslik || ovgu[O.cevap % ovgu.length]) : r.baslik || "Doğrusu"}</h3>${r.acik ? `<div class="acik">${r.acik}</div>` : ""}</div><button type="button" class="kd" data-bildir aria-label="Bu soruda hata bildir">${ikon("bayrak")}</button></div>
-        <div class="sira">${!r.dogru && r.serbest ? `<button type="button" class="d ikinci" data-say>Benimki de doğru</button>` : ""}<button type="button" class="d" data-is>Devam</button></div>`);
+        <div class="sira">${!r.dogru && r.serbest ? `<button type="button" class="d ikinci" data-say>Benimki de doğru</button>` : ""}${tahminOlur ? `<button type="button" class="d ikinci" data-tahmin>Tahmin ettim</button>` : ""}<button type="button" class="d" data-is>Devam</button></div>`);
       $("[data-is]", ic).onclick = ileri;
       $("[data-bildir]", ic).onclick = () => hataBildir(K, q.s, r);
+      // şansa doğru: soru doğru sayılır ama öğeleri yarın yeniden gelir
+      const th = $("[data-tahmin]", ic); if (th) th.onclick = () => { r.notlar = Object.fromEntries(Object.entries(r.notlar).map(([a, n]) => [a, Math.min(n, TAHMIN)])); ileri(); };
       const b = $("[data-say]", ic); if (b) b.onclick = () => { raporla({ k: "ceviri", dil: K.kod, c: q.s.c, yon: q.s.yon, m: r.yazilan }); r.dogru = true; r.kendim = true; ciz(); };
     };
     ciz();
@@ -119,7 +123,7 @@ function atlananlar(K, no) {
   if (Object.keys(n).length) ogeIsle(n);
 }
 function bosEkran(kap, v) {
-  kap.innerHTML = `<div class="sonuc"><h1>${v.tur === "tekrar" ? "Bekleyen tekrar yok" : "Henüz malzeme yok"}</h1><p>${v.tur === "tekrar" ? "Öğrendiklerin vakti gelince burada birikir." : "Birkaç ders bitirince bu alıştırma dolar."}</p><button type="button" class="d ana genis" style="margin-top:22px">Tamam</button></div>`;
+  kap.innerHTML = `<div class="sonuc"><h1>${v.tur === "tekrar" ? "Bekleyen tekrar yok" : v.secim && v.secim.yanlis ? "Burada yanlışın yok" : "Henüz malzeme yok"}</h1><p>${v.secim && v.secim.yanlis ? "Seçtiğin konularda takıldığın bir şey kalmamış. Karışık seçip çalışabilirsin." : v.tur === "tekrar" ? "Öğrendiklerin vakti gelince burada birikir." : "Birkaç ders bitirince bu alıştırma dolar."}</p><button type="button" class="d ana genis" style="margin-top:22px">Tamam</button></div>`;
   $("button", kap).onclick = geri;
 }
 function hataBildir(K, s, r) {

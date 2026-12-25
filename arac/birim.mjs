@@ -51,6 +51,7 @@ const rp = t => {
   for (let i = 0; i < 6; i++) if (r() < .7) p.gun[100 + i] = { ["c" + r.tam(2)]: { x: r.tam(60), s: r.tam(900) } };
   if (r() < .5) p.ayar.hedef = { v: r.tam(5) * 10, at: 1000 + r.tam(50) };
   if (r() < .3) D.sifir = 1000 + r.tam(30);
+  for (let i = 0; i < 4; i++) if (r() < .6) { const at = 1000 + r.tam(50), sil = r() < .3; D.kel["kendi-" + i] = sil ? { sil: 1, at, ilk: 5 } : { l: "l" + r.tam(9), a: "a", n: "", ilk: 5, at }; if (!sil) D.og["w:kendi-" + i] = T.isle(null, 100, 2, 1040 + r.tam(20)); }
   return p;
 };
 const sirali = x => JSON.stringify(x, (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort()) : v);
@@ -61,6 +62,12 @@ dene("profil birleştirme: sıra önemsiz, tekrar zararsız", () => {
   }
 });
 dene("profil parçala/topla kayıpsız", () => { for (let t = 0; t < 100; t++) { const a = rp(t); assert.equal(sirali(P.topla(JSON.parse(JSON.stringify(P.parcala(a, 0))))), sirali(a)); } });
+dene("tahmin ettim: yarın gelir, kalıcılık artmaz", () => {
+  const y = T.isle(null, 100, T.TAHMIN, 1); assert.equal(y.v, 101);
+  const k = T.isle(T.isle(null, 100, 3, 1), 103, 3, 2), t = T.isle(k, k.v, T.TAHMIN, 3);
+  assert.equal(t.v, k.v + 1); assert.ok(t.s <= k.s); assert.equal(t.l, k.l);
+  assert.equal(T.isle(t, k.v, 3, 4).v, k.v + 1); assert.ok(T.isle(t, k.v, 1, 5).l === k.l + 1);       // günün en düşük notu geçer
+});
 dene("seri: haftada bir gün ara, sınav modu, bugün", () => {
   const p = P.bosProfil(), g = (...L) => { p.gun = Object.fromEntries(L.map(n => [n, { c: { x: 15 } }])); return p; };
   const pzt = 20815;                                                         // 28 Aralık 2026, Pazartesi
@@ -194,4 +201,17 @@ dene("şıklı sorularda ikinci bir doğru cevap yok", () => {
 });
 const say = {}; for (const [s] of sorular) { const a = s.t + (s.tur ? ":" + s.tur : "") + (s.yon ? ":" + s.yon : ""); say[a] = (say[a] || 0) + 1; }
 console.log("    türler:", Object.entries(say).map(([a, b]) => `${a} ${b}`).join(", "));
+dene("konu seçerek alıştırma: yalnız seçilen üniteler, tekrarsız, istenen sayıda", () => {
+  const b = Object.fromEntries(K.sira.map(x => [x, 1]));
+  for (const u of K.acik) for (const n of [10, 20, 40]) for (const ses of [true, false]) {
+    const q = O.konuKur(K, {}, b, { u: [u.no], yanlis: false, n }, { r: rasgele(`k${u.no}${n}${ses}`), ses });
+    assert.ok(q.length <= n && q.length >= Math.min(n, 14), `${u.no}. ünite ${n}: ${q.length}`);
+    for (const s of q) { if (s.c) assert.equal(K.c[s.c].u, u.no); if (s.x) { assert.equal(s.x.length, 5); assert.equal(new Set(s.x).size, 5); } for (const a of s.og) if (a[0] === "g" && !s.c) assert.equal(K.n[a.slice(2)].u, u.no); }
+  }
+  const og = { "w:servus": T.isle(null, 100, 1), "w:dominus": T.isle(null, 100, 3), "g:i2-nom": T.isle(null, 100, 3) }, w = Object.keys(K.k);
+  assert.ok(w.includes("servus") && w.includes("dominus"));
+  const q = O.konuKur(K, og, b, { u: [7, 8, 9], yanlis: true, n: 20 }, { r: rasgele("y") });
+  assert.ok(q.length); for (const s of q) assert.ok(s.og.includes("w:servus") , JSON.stringify(s));
+  assert.equal(O.konuKur(K, {}, b, { u: [2], yanlis: true, n: 20 }, { r: rasgele("z") }).length, 0);
+});
 console.log(`${n} deneme geçti, ${sorular.length} soru denetlendi`);
