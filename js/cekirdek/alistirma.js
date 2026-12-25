@@ -167,7 +167,7 @@ export function uyumSor(K, n, w, r, tur) {
   if (tur === "yaz") return { t: "yaz", tur: "uyum", ...ortak, soru: tr, ad, once, cevap: b, kabul: [b] };
   if (tur === "yt") {
     const ayni = new Set(okur.filter(([y, x]) => sf(y, x) === b).map(([y, x]) => ikili(K, w, o, y, x)));
-    const L = [...r.karistir(okur), ...r.karistir(tum)].map(([y, x]) => ikili(K, w, o, y, x)).filter(m => !ayni.has(m));
+    const L = [...r.karistir(okur), ...r.karistir(tum)].map(([y, x]) => ikili(K, w, o, y, x)).concat(r.karistir(uy).map(z => ikili(K, w, z, h, s))).filter(m => !ayni.has(m));      // sondakiler yedek: multīs fābulīs'in kendi biçimleri beş şıkka yetmez
     return { t: "sec", tur: "uyum", yon: "yt", ...ortak, soru: cift(ad, b), ...siklar(r, tr, L) };
   }
   const olur = new Set(okur.map(([y, x]) => sf(y, x)));

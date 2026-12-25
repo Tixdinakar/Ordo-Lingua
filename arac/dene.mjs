@@ -306,7 +306,7 @@ const SENARYO = {
     // zamir, sum, sahip olmak, nötr, yalnız çoğul, seslenme: ekranda doğru görünüyor mu, eşdeğer biçimler sayılıyor mu?
     const { c, p, ac } = await cihaz(); await ac(); await doldur(p, 60);
     await p.click("#sekme [data-s=sozluk]");
-    for (const [w, bek] of [["ego", /mihi/], ["se", /kendine/], ["arma", /armōrum/], ["sum", /erāmus|sumus/], ["habeo", /sahibim/], ["oppidum", /oppida/], ["dominus", /domine/]]) {
+    for (const [w, bek] of [["ego", /mihi/], ["se", /kendine/], ["arma", /armōrum/], ["sum", /erāmus|sumus/], ["habeo", /sahibim/], ["oppidum", /oppida/], ["dominus", /domine/], ["castra", /kampta?|kamp/], ["dico", /söylüyorum/]]) {
       await p.click(`[data-w="${w}"]`); await p.waitForSelector(".ortu.ac"); await p.waitForTimeout(260); const m = await p.innerText(".ortu"); bekle(bek.test(m), `${w} kartı: ${m.slice(0, 120)}`); bekle(!/undefined|null/.test(m), w + " kartında boş değer");
       await foto(p, "90-kelime-" + w); await olc(p, "kelime " + w); await p.goBack(); await p.waitForTimeout(280);
     }
@@ -318,7 +318,7 @@ const SENARYO = {
       await gitEkran(p, "ders", { tur: "serbest", id: null, no: 9, sorular: [{ t: "yaz", tur: "cumle", yon: "ty", c: id, og: [] }] }); await p.waitForSelector("#cevap"); await p.fill("#cevap", yaz); await p.click("[data-is]"); await p.waitForSelector(".dalt.iyi,.dalt.kotu");
       bekle((await p.$(".dalt.iyi") !== null) === iyi, `${yaz}: ${iyi ? "doğru sayılmalıydı" : "yanlış sayılmalıydı"}`); bekle(sonuc.test(await p.innerText(".dalt")), `${yaz} açıklaması: ${await p.innerText(".dalt")}`); await p.waitForTimeout(220); await foto(p, "92-" + yaz.replace(/ /g, "-")); await p.goBack(); await p.waitForTimeout(150);
     }
-    for (const [no, id] of [[6, "la06-m"], [7, "la07-m"], [8, "la08-m"], [9, "la09-m"]]) { await gitEkran(p, "metin", { id, no }); await p.waitForTimeout(150); await p.click("[data-tr]"); await foto(p, "93-" + id); await olc(p, id); await p.goBack(); await p.waitForTimeout(100); }
+    for (const [no, id] of [[6, "la06-m"], [7, "la07-m"], [8, "la08-m"], [9, "la09-m"], [11, "la11-m"]]) { await gitEkran(p, "metin", { id, no }); await p.waitForTimeout(150); await p.click("[data-tr]"); await foto(p, "93-" + id); await olc(p, id); await p.goBack(); await p.waitForTimeout(100); }
     await c.close();
   },
   async "aradan sonra"() {

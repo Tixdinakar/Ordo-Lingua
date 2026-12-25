@@ -119,7 +119,9 @@ def kelime(d, no, zamanlar):
             raise ValueError(f"yalın hâl tutmuyor: {d['k']}")
         w["s"] = tam["sinif"]
         w["f"] = {k: tam[k] for k in "sp" if k in tam}
-        w["tr"] = {k: [T.isim(taban, h, k, d.get("tyg")) for h in L.HAL] for k in w["f"]}
+        w["tr"] = {k: [T.isim(taban, h, "s" if d.get("tek") else k, d.get("tyg")) for h in L.HAL] for k in w["f"]}
+        if d.get("tek"):                          # castra: Latincede çoğul, Türkçede tekil (kamp)
+            w["tk"] = 1
     elif tur == "s":
         tam = L.sifat(*p[:3])
         if tam["sinif"] != "12" or L.duz(tam["m"]["s"][0]) != p[0]:

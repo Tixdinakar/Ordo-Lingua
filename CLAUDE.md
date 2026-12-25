@@ -65,7 +65,7 @@ not: |                            # ünite notu, küçük markdown: ## başlık 
   *latince [vurgulu ek]* · **kalın** · {{fiil moneō praes}} · {{isim dominus}} · {{zamir ego tū}} · {{sifat bonus s}}
 kelimeler:
   - {k: "moneō, monēre, monuī, monitum", a: [uyarmak], iz: "tanıdık kelime"}
-  - {k: "dominus, dominī", c: m, a: [efendi]}     # c: m|f|n; ty: çekilecek Türkçe taban; ozel: true (öğretilmeyen özel ad)
+  - {k: "dominus, dominī", c: m, a: [efendi]}     # c: m|f|n; ty: çekilecek Türkçe taban; ozel: true (öğretilmeyen özel ad); tek: true yalnız çoğulu olan ama Türkçesi tekil (castra, kamp)
   - {k: "bonus, bona, bonum", t: s, a: [iyi], ile: [puella, poeta, donum]}   # sıfat (sınıf 12, -er'liler 12r); ile: yanına yakışan isimler, uydurma soruları yalnız bunlarla
   - {k: "meus, mea, meum", t: s, a: [benim], iye: 1s}   # sahiplik: Türkçede ek isme biner (atım) · multus'ta say: true (Türkçede isim tekil kalır)
   - {k: in, t: e, a: [...], y: abl}               # t: z zarf, b bağlaç, e edat (y: istediği hâl), s sıfat
@@ -182,7 +182,8 @@ Soruda bayrak → "Nesine bakılsın?" (cevabım neden yanlış, açıklamayı a
 - [x] 25 Ara 2026: gn okunuşu; X. ünite (sıfatlar, benim/senin, okuma: Caudium)
 - [ ] Çevik'in VI. videodan sonraki bağlantıları (`kaynak.cevik.url`; oynatma listesi `kurs.yaml` › `liste`)
 - [x] 25 Ara 2026, 1. aşama (GPT ile tartışılıp Buğra'nın onayladığı yol haritası): V–X'a yardımsız hikâye, X'da ilk okuma sınavı (Cloelia), İlerleme'de okuma başarısı, eşleştirme kalktı, dinleme derslerden çıktı, antik metinlerin baskısı yazıldı, kör denetim (76 cümlede 1 hata, 15 garip dedi; çoğu düzeltildi)
-- [ ] 2. aşama, XI–XX: üçüncü çekim fiiller · is, ea, id · dördüncü çekim fiiller · üçüncü çekim isimler · edilgen (praesens, imperfectum, futurum; dört çekim) · edilgen perfectum · üçüncü çekim sıfatlar · hic, ille · quī, quae, quod · dördüncü ve beşinci çekim isimler. Her ünitede yaklaşık 20 yeni kelime ve bir hikâye. Neden bu sıra: De bello Gallico'nun çözümlenmiş 1446 cümlesinin yaklaşık %58'inde is/hic/ille türü zamir, %57'sinde edilgen biçim, %44'ünde quī var; eski planda zamirlerin ünitesi yoktu
+- [x] 26 Ara 2026: XI. ünite (üçüncü çekim fiiller; okuma Pyrrhus et Fābricius, hikâye Rēgulus; durak Beneventum); kör denetimden geçti
+- [ ] 2. aşama, XI–XX: üçüncü çekim fiiller (bitti) · is, ea, id · dördüncü çekim fiiller · üçüncü çekim isimler · edilgen (praesens, imperfectum, futurum; dört çekim) · edilgen perfectum · üçüncü çekim sıfatlar · hic, ille · quī, quae, quod · dördüncü ve beşinci çekim isimler. Her ünitede yaklaşık 20 yeni kelime ve bir hikâye. Neden bu sıra: De bello Gallico'nun çözümlenmiş 1446 cümlesinin yaklaşık %58'inde is/hic/ille türü zamir, %57'sinde edilgen biçim, %44'ünde quī var; eski planda zamirlerin ünitesi yoktu
 - [ ] 3. aşama, Caesar: XX'den sonra 1.1; infinitivus ve AcI, karşılaştırma, deponens, ablativus absolutus, subjunctivus (üç ünite: ut/ne, cum ve dolaylı soru, koşul). Bölümler parçalanmadan baştan sona okunur
 - [ ] 4. aşama, Horatius: birkaç Phaedrus masalı, Sermōnēs 1.5'in kelimeleri, sonra şiir, kelime desteğiyle (klasik metinlerde %80 kapsama ~1300, %95 ~4300 madde: Keeline ve Kirby 2023). Buğra günde 30 dakika ayırıyor, tarih hedefi yok
 - [ ] Buğra kullandıkça: bildirimlere göre çeviri seçenekleri, ders uzunluğu, günlük hedef
@@ -191,5 +192,6 @@ Soruda bayrak → "Nesine bakılsın?" (cevabım neden yanlış, açıklamayı a
 - [ ] 2027 yazı: Rusça (önce Kiril alfabesi, `arac/rusca.py`)
 
 ## Sayfa kimliği
+**Buğra her değişiklikte bu sayfanın sohbete atılmasını istemiyor (25 Ara): iş bitince yalnız depoya gönder, telefonundaki uygulama GitHub Pages'ten yenilenir. claude.ai kopyası ancak o isteyince güncellenir. Sıradaki üniteye geçmek için de her seferinde sorma.**
 claude.ai kopyası (özel, 24 Ara 2026): slug `dc744bdd-022a-49b0-924d-f5998cee8965`, claude.ai/artifact/UDuwhF6MV56xYbyEqYRUWQ.
 Güncelleme: `kur.py sayfa /home/claude/dil-sayfa` (yayım aracı /tmp altını kabul etmez) → `list_files` → değişen dosyaları `publish_files` ile aynı slug'a, `base_version` canlı sürüm; silinen dosya `remove` ile. Yetenek bildirimi değişmezse dokunma. Kullanıcı kaydı `data/users/<kişi>` altında durur, yayım onu silmez.

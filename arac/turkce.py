@@ -13,7 +13,7 @@ YUMUSAR_FIIL = {"et", "git", "tat", "güt", "dit", "seyret", "affet", "hisset", 
                 "keşfet", "bahset", "kastet", "zikret", "küfret", "devret", "terk et", "fethet", "mahvet", "farzet", "hükmet", "kahret", "vadet", "naklet"}
 # İki heceli ama son ünsüzü yumuşamayan ya da hece düşen isimler: {kök: ünlüyle başlayan ekten önceki gövde}
 GOVDE = {"su": "suy", "oğul": "oğl", "şehir": "şehr", "burun": "burn", "ağız": "ağz", "boyun": "boyn", "beyin": "beyn",
-         "nehir": "nehr", "şiir": "şiir", "zafer": "zafer", "millet": "millet", "devlet": "devlet", "hayat": "hayat",
+         "nehir": "nehr", "zehir": "zehr", "şiir": "şiir", "zafer": "zafer", "millet": "millet", "devlet": "devlet", "hayat": "hayat",
          "cumhuriyet": "cumhuriyet", "adalet": "adalet", "hak": "hakk", "at": "at", "ok": "ok", "et": "et", "ot": "ot",
          "yurt": "yurd", "dert": "derd", "kurt": "kurd", "gök": "göğ", "çok": "çoğ", "renk": "reng"}
 

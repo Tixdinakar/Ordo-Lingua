@@ -480,7 +480,7 @@ def turkce_bek(K, c, i):
         for ad in dict.fromkeys([parantezsiz(w["tb"]), *(parantezsiz(a) for a in w["a"])]):        # arkadaş, dost
             if iy:                                                        # equus meus: atım, atımı, atımla; ek ismin üstünde
                 ad = iyelik_kisi(ad, iy, "s" if sy else s)[0]
-            x = [T.isim(ad, k, "s" if iy or sy else s) for k in J]            # multī servī: birçok köle
+            x = [T.isim(ad, k, "s" if iy or sy or w.get("tk") else s) for k in J]            # multī servī: birçok köle
             cog, tek = x[0], ad
             ile, den = x[J.index("abl")].split(" / ")
             if h == "nom":

@@ -1,0 +1,214 @@
+no: 11
+kaynak:
+  perek: "Üçüncü Çekim Fiiller"
+  cevik: [{no: 13, ad: Üçüncü Çekim Fiiller}]
+  familia: "10–12. bölüm (praesens), 19 (imperfectum), 20 (futurum), 21 (perfectum)"
+
+noktalar:
+  - {id: f3-praes, ad: "Üçüncü çekim, praesens", tur: fiil, sinif: "3", zaman: praes}
+  - {id: f3-impf, ad: "Üçüncü çekim, imperfectum", tur: fiil, sinif: "3", zaman: impf}
+  - {id: f3-fut, ad: "Üçüncü çekim, futurum", tur: fiil, sinif: "3", zaman: fut}
+  - {id: f3-perf, ad: "Üçüncü çekim, perfectum", tur: fiil, sinif: "3", zaman: perf}
+  - {id: f3-plup, ad: "Üçüncü çekim, plusquamperfectum", tur: fiil, sinif: "3", zaman: plup}
+  - {id: f3-futp, ad: "Üçüncü çekim, futurum perfectum", tur: fiil, sinif: "3", zaman: futp}
+
+not: |
+  Mastarı kısa e'li **-ere** ile biten fiiller üçüncü çekimdir: *dīcere*, söylemek. *monēre*'nin ē'si uzundu, bunun e'si kısa. En kalabalık çekim budur; okurken en çok bu fiillere rastlarsın.
+
+  ## Praesens: araya giren ünlü zayıf
+
+  Gövde ünsüzle biter: *dīc-*. Ekten önceki kısa ünlü **i** olur, “onlar”da **u**:
+
+  {{fiil dīcō praes}}
+
+  ## Imperfectum: -ēba-
+
+  Burada sürpriz yok, yalnız ē uzun: *dīc[ēba]m* söylüyordum, *dīc[ēbā]mus* söylüyorduk.
+
+  ## Futurum: -bō yok
+
+  İlk iki çekimin *-bō, -bis, -bit* ekleri burada kullanılmaz. “Ben” **-am**, ötekiler **e** alır:
+
+  {{fiil dīcō fut}}
+
+  ! *-et* tek başına zamanı söylemez. *videt* “görüyor” (ikinci çekim, praesens), *dīcet* “söyleyecek” (üçüncü çekim, futurum). Fiilin hangi çekimden olduğunu bilmen gerekir; bu yüzden fiili mastarıyla öğren.
+
+  ## Perfectum: gövdeyi sözlük söyler
+
+  Şahıs ekleri bildiğin gibi, gövde ise fiilden fiile değişir. Sık görülen yollar:
+
+  | Yol | Örnek |
+  | gövdeye **s** eklenir | *dīcō, [dīxī]* · *scrībō, [scrīpsī]* · *mittō, [mīsī]* · *claudō, [clausī]* |
+  | ünlü uzar | *legō, [lēgī]* · *vincō, [vīcī]* · *relinquō, [relīquī]* |
+  | başı yinelenir | *currō, [cucurrī]* |
+  | gövde değişmez | *dēfendō, [dēfendī]* · *occīdō, [occīdī]* · *bibō, [bibī]* |
+
+  x harfi c ile s'nin birleşmesidir: dīc- + s, *dīx-*.
+
+  ! *legit* “okuyor”, *lēgit* “okudu”: yalnız e'nin uzunluğu ayırır. Gövdesi değişmeyenlerde o fark da yoktur: *occīdit* hem “vurup öldürüyor” hem “vurup öldürdü”dür, cümleden anlarsın.
+
+  ## ex
+
+  *ex* “-den, içinden” demektir ve ablativus ister: *ex oppidō* şehirden. Tersi *ad*'dır: *ad oppidum* şehre. Ünsüzden önce kısası **ē** de kullanılır.
+
+kelimeler:
+  - {k: "dīcō, dīcere, dīxī, dictum", a: [söylemek, demek], iz: "dikte, diksiyon", not: "söylenen kişi dativus alır"}
+  - {k: "scrībō, scrībere, scrīpsī, scrīptum", a: [yazmak], iz: "İng. scribe, prescribe (reçete yazmak)"}
+  - {k: "legō, legere, lēgī, lēctum", a: [okumak], iz: "lejant (okunacak şey), İt. leggere"}
+  - {k: "nūntius, nūntiī", c: m, a: [haberci], iz: "İng. announce, pronounce"}
+  - {k: "mittō, mittere, mīsī, missum", a: [göndermek], iz: "misyon, İng. transmit"}
+  - {k: "dūcō, dūcere, dūxī, ductum", a: [götürmek], iz: "tıpta ductus (kanal), abduktör (uzağa götüren kas)"}
+  - {k: "currō, currere, cucurrī, cursum", a: [koşmak], iz: "kurye, İt. correre"}
+  - {k: ex, t: e, a: ["-den, içinden"], y: abl, iz: "tıpta ex vivo (canlıdan dışarıda)", not: "ablativus ile"}
+  - {k: "pōnō, pōnere, posuī, positum", a: [koymak, bırakmak, kurmak], iz: "pozisyon, İng. postpone", not: "castra pōnere: kamp kurmak"}
+  - {k: "castra, castrōrum", c: n, a: [kamp], tek: true, iz: "İngiltere'de Manchester, Lancaster: Roma kamplarından", not: "yalnız çoğulu vardır, Türkçesi tekil"}
+  - {k: "bellum, bellī", c: n, a: [savaş], iz: "İng. rebel (yeniden savaşan)"}
+  - {k: cūr, t: z, a: [neden, niçin]}
+  - {k: "vincō, vincere, vīcī, victum", a: [kazanmak, yenmek], iz: "Victor adı; Caesar'ın sözü vēnī, vīdī, vīcī"}
+  - {k: "claudō, claudere, clausī, clausum", a: [kapatmak], iz: "klostrofobi, İng. close"}
+  - {k: "porta, portae", c: f, a: [kapı], iz: "tıpta vena portae (karaciğerin kapı toplardamarı)", not: "şehir ya da kamp kapısı"}
+  - {k: "dēfendō, dēfendere, dēfendī, dēfēnsum", a: [savunmak], iz: "defans"}
+  - {k: "relinquō, relinquere, relīquī, relictum", a: [terk etmek, bırakmak], iz: "İng. relinquish, relic"}
+  - {k: "petō, petere, petīvī, petītum", a: [istemek], iz: "İng. petition; tıpta appetitus (iştah)"}
+  - {k: "captīvus, captīvī", c: m, a: [esir], iz: "İng. captive"}
+  - {k: "Poenus, Poenī", c: m, a: [Kartacalı], id: poenus, iz: "Pön Savaşları"}
+  - {k: "occīdō, occīdere, occīdī, occīsum", a: [vurup öldürmek], not: "necō her türlü öldürmek, occīdō vurarak, silahla"}
+  - {k: "bibō, bibere, bibī", a: [içmek], iz: "İt. bere"}
+  - {k: "medicus, medicī", c: m, a: [doktor], iz: "medikal, İt. medico"}
+  - {k: "venēnum, venēnī", c: n, a: [zehir], iz: "İng. venom, İt. veleno"}
+  - {k: "Pyrrhus, Pyrrhī", c: m, a: [Pyrrhus], ozel: true}
+  - {k: "Fābricius, Fābriciī", c: m, a: [Fabricius], ozel: true}
+  - {k: "Rēgulus, Rēgulī", c: m, a: [Regulus], ozel: true}
+  - {k: "Āfrica, Āfricae", c: f, a: [Afrika], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "Okuyorum, yazıyorum"
+    alt: "praesens, -ō, -is, -it"
+    yeni: [dico, scribo, lego, nuntius]
+    noktalar: [f3-praes]
+    cumleler:
+      - "Epistulam scrībō. = Bir mektup yazıyorum. | Mektup yazıyorum. | Mektubu yazıyorum."
+      - "Magistrō fābulam legimus. = Öğretmene bir hikâye okuyoruz. | Öğretmene hikâye okuyoruz. | Öğretmene hikâyeyi okuyoruz. {magistrō=dat.s}"
+      - "Poēta verba pulchra scrībit. = Şair güzel sözler yazıyor. {verba=acc.p}"
+      - "Nūntius epistulam longam legit. = Haberci uzun bir mektup okuyor. | Haberci uzun mektubu okuyor. {nūntius=nom.s}"
+      - "Puerī magistrō verba antīqua dīcunt. = Çocuklar öğretmene eski sözler söylüyor. | Çocuklar öğretmene eski sözler söylüyorlar. | Çocuklar öğretmene eski sözleri söylüyor. {puerī=nom.p; magistrō=dat.s; verba=acc.p}"
+      - "Verba tua nōn legō. = Sözlerini okumuyorum. | Senin sözlerini okumuyorum. {verba=acc.p}"
+      - "Amīcīs saepe scrībitis, sed numquam respondent. = Arkadaşlara sık sık yazıyorsunuz ama hiç cevap vermiyorlar. | Arkadaşlara sık sık yazıyorsunuz ama asla cevap vermiyorlar. {amīcīs=dat.p}"
+      - "Puerīs verba nova dīcis. = Çocuklara yeni sözler söylüyorsun. | Çocuklara yeni sözleri söylüyorsun. {puerīs=dat.p; verba=acc.p}"
+  - id: 2
+    ad: "Nereden nereye"
+    alt: "ex ve ad ile hareket"
+    yeni: [mitto, duco, curro, ex]
+    noktalar: [f3-praes]
+    cumleler:
+      - "Puer ex hortō currit. = Çocuk bahçeden koşuyor. {puer=nom.s}"
+      - "Dominus servōs ad oppidum mittit. = Efendi köleleri şehre gönderiyor. | Efendi köleleri kasabaya gönderiyor. {dominus=nom.s}"
+      - "Equōs ad aquam dūcimus. = Atları suya götürüyoruz."
+      - "Ex īnsulā nūntiōs mittunt. = Adadan haberciler gönderiyorlar. | Adadan habercileri gönderiyorlar."
+      - "Fīliam meam ad magistrum dūcō. = Kızımı öğretmene götürüyorum. | Benim kızımı öğretmene götürüyorum."
+      - "Lupī ex silvā ad agrum currunt. = Kurtlar ormandan tarlaya koşuyor. | Kurtlar ormandan tarlaya koşuyorlar. {lupī=nom.p}"
+      - "Puella amīcō epistulam mittit. = Kız arkadaşına bir mektup gönderiyor. | Kız arkadaşına mektup gönderiyor. | Kız arkadaşa bir mektup gönderiyor. {amīcō=dat.s}"
+      - "Fessī sumus, sed ad templum currimus. = Yorgunuz ama tapınağa koşuyoruz. {fessī=nom.pm}"
+  - id: 3
+    ad: "Kampta"
+    alt: "imperfectum, -ēbam"
+    yeni: [pono, castra, bellum, cur]
+    noktalar: [f3-impf]
+    cumleler:
+      - "Cūr currēbās? = Neden koşuyordun? | Niçin koşuyordun?"
+      - "Rōmānī in silvā castra pōnēbant. = Romalılar ormanda kamp kuruyordu. | Romalılar ormanda kamp kuruyorlardı. | Romalılar ormanda bir kamp kuruyordu. {rōmānī=nom.p; castra=acc.p}"
+      - "Bellum longum erat, virī fessī erant. = Savaş uzundu, adamlar yorgundu. {bellum=nom.s; virī=nom.p}"
+      - "Puer epistulam legēbat et rīdēbat. = Çocuk mektubu okuyor ve gülüyordu. | Çocuk mektubu okuyordu ve gülüyordu. | Çocuk bir mektup okuyor ve gülüyordu. {puer=nom.s}"
+      - "Nūntiōs ad castra mittēbāmus. = Kampa haberciler gönderiyorduk. | Habercileri kampa gönderiyorduk. {castra=acc.p}"
+      - "Cūr amīcīs tuīs nōn scrībēbās? = Neden arkadaşlarına yazmıyordun? | Arkadaşlarına neden yazmıyordun? | Niçin arkadaşlarına yazmıyordun? {amīcīs=dat.p}"
+      - "Magister verba longa dīcēbat, puerī tacēbant. = Öğretmen uzun sözler söylüyordu, çocuklar susuyordu. | Öğretmen uzun sözler söylüyordu, çocuklar susuyorlardı. {magister=nom.s; verba=acc.p; puerī=nom.p}"
+      - "Arma in templō pōnēbātis. = Silahları tapınakta bırakıyordunuz. | Silahları tapınakta koyuyordunuz. {arma=acc.p}"
+  - id: 4
+    ad: "Kapıyı kapatacağım"
+    alt: "futurum, -am, -ēs, -et"
+    yeni: [vinco, claudo, porta, defendo]
+    noktalar: [f3-fut]
+    cumleler:
+      - "Crās portam claudam. = Yarın kapıyı kapatacağım."
+      - "Rōmānī vincent. = Romalılar kazanacak. | Romalılar kazanacaklar. | Romalılar yenecek. {rōmānī=nom.p}"
+      - "Patriam nostram dēfendēmus. = Vatanımızı savunacağız. | Bizim vatanımızı savunacağız."
+      - "Mox ad castra currēs. = Yakında kampa koşacaksın. {castra=acc.p}"
+      - "Dominus epistulam leget, sed nōn respondēbit. = Efendi mektubu okuyacak ama cevap vermeyecek. {dominus=nom.s}"
+      - "Cūr portam nōn claudētis? = Neden kapıyı kapatmayacaksınız? | Kapıyı neden kapatmayacaksınız? | Niçin kapıyı kapatmayacaksınız?"
+      - "Fīliōs vestrōs ad bellum nōn dūcam. = Oğullarınızı savaşa götürmeyeceğim. | Sizin oğullarınızı savaşa götürmeyeceğim."
+      - "Virī bonī oppidum dēfendent. = İyi adamlar şehri savunacak. | İyi adamlar şehri savunacaklar. | İyi adamlar kasabayı savunacak. {virī=nom.p; oppidum=acc.s}"
+  - id: 5
+    ad: "Yazdım ve gönderdim"
+    alt: "perfectum: dīxī, mīsī, lēgī"
+    yeni: [relinquo, peto, captivus, poenus]
+    noktalar: [f3-perf]
+    cumleler:
+      - "Epistulam scrīpsī et mīsī. = Bir mektup yazdım ve gönderdim. | Mektubu yazdım ve gönderdim. | Mektup yazdım ve gönderdim."
+      - "Captīvī aquam petīvērunt. = Esirler su istedi. | Esirler su istediler. | Esirler suyu istedi. {captīvī=nom.p}"
+      - "Cūr amīcum relīquistī? = Neden arkadaşını terk ettin? | Arkadaşını neden terk ettin? | Neden arkadaşını bıraktın? | Niçin arkadaşını terk ettin?"
+      - "Nūntius ad castra cucurrit. = Haberci kampa koştu. {nūntius=nom.s; castra=acc.p}"
+      - "Poenī castra relīquērunt. = Kartacalılar kampı terk etti. | Kartacalılar kampı terk ettiler. | Kartacalılar kampı bıraktı. {poenī=nom.p; castra=acc.p}"
+      - "Fābulam tuam lēgimus. = Hikâyeni okuduk. | Senin hikâyeni okuduk."
+      - "Rōmānī captīvum ad Poenōs mīsērunt. = Romalılar esiri Kartacalılara gönderdi. | Romalılar esiri Kartacalılara gönderdiler. | Romalılar bir esiri Kartacalılara gönderdi. {rōmānī=nom.p}"
+      - "Herī vīcistis, hodiē nōn vincitis. = Dün kazandınız, bugün kazanmıyorsunuz. | Dün yendiniz, bugün yenmiyorsunuz."
+  - id: 6
+    ad: "Doktor ve zehir"
+    alt: "altı zaman birden"
+    yeni: [occido, bibo, medicus, venenum]
+    noktalar: [f3-praes, f3-impf, f3-fut, f3-perf, f3-plup, f3-futp]
+    cumleler:
+      - "Medicus aquam bibit et rīdet. = Doktor su içiyor ve gülüyor. | Doktor suyu içiyor ve gülüyor. {medicus=nom.s; bibit=praes.3s}"
+      - "Captīvus venēnum nōn bibet. = Esir zehri içmeyecek. | Esir zehir içmeyecek. {captīvus=nom.s; venēnum=acc.s}"
+      - "Virī lupum gladiīs occīdērunt. = Adamlar kurdu kılıçlarla vurup öldürdü. | Adamlar kurdu kılıçlarla vurup öldürdüler. {virī=nom.p; gladiīs=abl.p}"
+      - "Medicum petīverāmus, sed servum mīserās. = Bir doktor istemiştik ama bir köle göndermiştin. | Doktor istemiştik ama köle göndermiştin."
+      - "Portās clauserant et oppidum dēfendēbant. = Kapıları kapatmışlardı ve şehri savunuyorlardı. | Kapıları kapatmışlardı ve kasabayı savunuyorlardı. {portās=acc.p; oppidum=acc.s}"
+      - "Medicus multa venēna habēbat. = Doktorun birçok zehri vardı. {medicus=nom.s; venēna=acc.p}"
+      - "Mox fābulam lēgerō. = Yakında hikâyeyi okumuş olacağım."
+      - "Cūr equum miserum occīdistis? = Zavallı atı neden vurup öldürdünüz? | Neden zavallı atı vurup öldürdünüz? | Niçin zavallı atı vurup öldürdünüz?"
+
+metin:
+  ad: Pyrrhus et Fābricius
+  alt: "Zehirle kazanılmayan savaş"
+  giris: >-
+    MÖ 278. Epirus kralı Pyrrhus İtalya'da Romalıları iki kez yenmiştir. Karşısındaki komutan Fabricius'un kampına bir gece, kralın doktoru gelir.
+  cumleler:
+    - "Medicus Pyrrhī ad castra Rōmānōrum currit. = Pyrrhus'un doktoru Romalıların kampına koşuyor. {medicus=nom.s; Pyrrhī=gen.s; castra=acc.p}"
+    - "Fābriciō dīcit: Pyrrhus venēnum bibet, vōs vincētis. = Fabricius'a diyor: “Pyrrhus zehir içecek, siz kazanacaksınız.” {Fābriciō=dat.s; Pyrrhus=nom.s; venēnum=acc.s; vōs=nom.p}"
+    - "Fābricius respondet: Cūr dominum tuum necābis? = Fabricius cevap veriyor: “Neden efendini öldüreceksin?” {Fābricius=nom.s}"
+    - "Rōmānī armīs vincunt, venēnō nōn vincunt. = “Romalılar silahlarla kazanır, zehirle kazanmaz.” {rōmānī=nom.p; armīs=abl.p; venēnō=abl.s}"
+    - "Tum Fābricius epistulam scrībit et medicum ad Pyrrhum mittit. = Sonra Fabricius bir mektup yazıyor ve doktoru Pyrrhus'a gönderiyor. {Fābricius=nom.s}"
+    - "Pyrrhus legit: Medicus tuus venēnum parāvit. = Pyrrhus okuyor: “Senin doktorun zehir hazırladı.” {Pyrrhus=nom.s; medicus=nom.s; venēnum=acc.s; legit=praes.3s}"
+    - "Pyrrhus dīcit: Fābricius vir bonus est. = Pyrrhus diyor: “Fabricius iyi bir adam.” {Pyrrhus=nom.s; Fābricius=nom.s; vir=nom.s}"
+    - "Mox multōs captīvōs ad Rōmānōs mittit. = Az sonra Romalılara birçok esir gönderiyor."
+  sorular:
+    - {s: "Doktor Fabricius'a ne öneriyor?", d: "Pyrrhus'u zehirlemeyi", y: ["Bir esiri kurtarmayı", "Kampı terk etmeyi", "Bir mektup yazmayı", "Gece saldırmayı"]}
+    - {s: "Fabricius doktoru ne yapıyor?", d: "Pyrrhus'a geri gönderiyor", y: ["Esirlerle birlikte tutuyor", "Vurup öldürüyor", "Kampında çalıştırıyor", "Şehre götürüyor"]}
+    - {s: "Pyrrhus sonunda Romalılara ne gönderiyor?", d: "Esirler", y: ["Zehir", "Silahlar", "Doktorlar", "Bir at"]}
+  son: >-
+    Hikâyeyi Cicero da anlatır (Dē officiīs 3.86); Eutropius'ta (2.14) kral “Fabricius'u doğruluktan çevirmek güneşi yolundan çevirmekten zordur” der. Esirler bir teşekkürdür: Plutarkhos'a göre (Pyrrhos 21) kral onları fidyesiz bırakır. Pyrrhus MÖ 275'te Beneventum yakınında son kez Romalılarla savaşıp İtalya'dan ayrıldı.
+hikaye:
+  ad: Rēgulus
+  alt: "Sözünü tutan esir"
+  giris: >-
+    Romalı komutan Rēgulus, Birinci Pön Savaşı'nda Kartacalılara esir düşer. Kartaca, Romalıların elindeki esirlerini geri istemektedir.
+  cumleler:
+    - "Rēgulus in Āfricā captīvus est. = Regulus Afrika'da esir. {Rēgulus=nom.s; Āfricā=abl.s; captīvus=nom.s}"
+    - "Poenī captīvum ad Rōmānōs mittunt. = Kartacalılar esiri Romalılara gönderiyor. {poenī=nom.p}"
+    - "Rēgulus Poenīs dīcit: Captīvōs vestrōs petam, tum ad vōs nāvigābō. = Regulus Kartacalılara diyor: “Esirlerinizi isteyeceğim, sonra gemiyle size geleceğim.” {Rēgulus=nom.s; poenīs=dat.p; vōs=acc.p}"
+    - "Mox in patriā est; Rōmānīs dīcit: Poenī captīvōs petunt. = Az sonra vatanda; Romalılara diyor: “Kartacalılar esirleri istiyor.” {rōmānīs=dat.p; poenī=nom.p}"
+    - "Rōmānī respondent: Captīvōs mittēmus et tē līberābimus. = Romalılar cevap veriyor: “Esirleri göndereceğiz ve seni kurtaracağız.” {rōmānī=nom.p; tē=acc.s}"
+    - "Sed Rēgulus dīcit: Captīvōs nōn mittētis. = Ama Regulus diyor: “Esirleri göndermeyeceksiniz.” {Rēgulus=nom.s}"
+    - "Captīvī virī bonī sunt; ego fessus sum. = “Esirler iyi adamlar; ben yorgunum.” {captīvī=nom.p; virī=nom.p}"
+    - "Amīcī Rēgulum tenent et rogant: Cūr nōs relinquis? = Arkadaşları Regulus'u tutuyor ve soruyor: “Neden bizi terk ediyorsun?” {amīcī=nom.p; nōs=acc.p}"
+    - "Rēgulus respondet: Poenī mē exspectant. = Regulus cevap veriyor: “Kartacalılar beni bekliyor.” {Rēgulus=nom.s; poenī=nom.p; mē=acc.s}"
+    - "Patriam relinquit et cum Poenīs nāvigat. = Vatanı terk ediyor ve Kartacalılarla gemiyle gidiyor. {poenīs=abl.p}"
+    - "Ibi Poenī Rēgulum necant. = Orada Kartacalılar Regulus'u öldürüyor. {poenī=nom.p}"
+    - "Rōmānī Rēgulum semper laudābunt. = Romalılar Regulus'u her zaman övecek. {rōmānī=nom.p}"
+  sorular:
+    - {s: "Kartacalılar Regulus'u Romalılara neden gönderiyor?", d: "Esirlerini istemesi için", y: ["Barış istemesi için", "Silah getirmesi için", "Orada kalması için", "Bir mektup okuması için"]}
+    - {s: "Romalılar önce ne yapmaya karar veriyor?", d: "Esirleri verip Regulus'u kurtarmaya", y: ["Esirleri tutup Afrika'ya gitmeye", "Regulus'u Kartacalılara vermeye", "Kartacalıların habercisini tutmaya", "Esirleri dinleyip beklemeye"]}
+    - {s: "Regulus esirler için ne diyor?", d: "İyi adamlar olduklarını", y: ["Yorgun olduklarını", "Vatanlarını sevdiklerini", "Kartacalı olmadıklarını", "Kaçacaklarını"]}
+    - {s: "Regulus neden Romalılarla kalmıyor?", d: "Kartacalılar onu beklediği için", y: ["Arkadaşları onu istemediği için", "Vatanını sevmediği için", "Afrika'da ailesi olduğu için", "Romalılar onu gönderdiği için"]}
+  son: >-
+    Cicero'ya göre (Dē officiīs 3.99–100) Regulus dönmeye yemin etmişti; esirlerin genç ve iyi komutanlar, kendisinin ise yaşlı olduğunu söyledi. Tarihçiler işkenceyle öldürüldüğü kısmın sonradan eklendiğini düşünür.

@@ -73,7 +73,7 @@ kelimeler:
   - {k: "aqua, aquae", c: f, a: [su], iz: "akvaryum, İt. acqua"}
   - {k: "clāmō, clāmāre, clāmāvī, clāmātum", a: [bağırmak], iz: "İng. exclaim"}
   - {k: "mōnstrō, mōnstrāre, mōnstrāvī, mōnstrātum", a: [göstermek], iz: "İng. demonstrate"}
-  - {k: "nāvigō, nāvigāre, nāvigāvī, nāvigātum", a: [gemiyle gitmek], iz: "navigasyon"}
+  - {k: "nāvigō, nāvigāre, nāvigāvī, nāvigātum", a: [gemiyle gitmek, gemiyle gelmek], iz: "navigasyon"}
   - {k: "Nausicaa, Nausicaae", c: f, a: [Nausicaa], ozel: true}
 
 dersler:

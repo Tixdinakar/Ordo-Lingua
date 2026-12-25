@@ -37,7 +37,8 @@ bolumler:
       - {no: 10, ad: "Sıfatlar", durak: Caudium, mil: 152,
          cevik: [11, 12], bilgi: "Horatius, Cocceius'un Caudium hanlarının üstündeki villasında uzun ve neşeli bir akşam yemeği yer (Sermōnēs 1.5)."}
       # 25 Ara 2026: sıra Caesar'daki sıklığa göre değişti (CLAUDE.md › Yol haritası); XII'den sonra Perek'ten ayrılır
-      - {no: 11, ad: "Üçüncü çekim fiiller", cevik: [13]}
+      - {no: 11, ad: "Üçüncü çekim fiiller", durak: Beneventum, mil: 163,
+         cevik: [13], bilgi: "Horatius'a göre hancı burada zayıf ardıç kuşlarını kızartırken az kalsın hanı yakıyordu (Sermōnēs 1.5)."}
       - {no: 12, ad: "İşaret zamiri: is, ea, id"}
       - {no: 13, ad: "Dördüncü çekim fiiller", cevik: [14]}
       - {no: 14, ad: "Üçüncü çekim isimler", cevik: [15, 16]}
