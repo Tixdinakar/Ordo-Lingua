@@ -68,6 +68,7 @@ kelimeler:
   - {k: "lupus, lupī", c: m, a: [kurt], iz: "tıpta lupus (deride ısırık gibi yara)"}
   - {k: "oculus, oculī", c: m, a: [göz], iz: "tıpta nervus oculomotorius, İng. ocular"}
   - {k: "necō, necāre, necāvī, necātum", a: [öldürmek], iz: "İt. annegare (boğmak)", not: "silahla öldürmeye daha çok occīdere denir; o fiil üçüncü çekimde gelecek"}
+  - {k: "Camillus, Camillī", c: m, a: [Camillus], ozel: true}
   - {k: "Marius, Mariī", c: m, a: [Marius], ozel: true}
 
 dersler:
@@ -177,3 +178,26 @@ metin:
   son: >-
     Livius'un özetine göre köle, karşısındaki adamın büyüklüğünden ürküp geri çekilir; şehir Marius'u bir gemiye bindirir, o da Afrika'ya gider
     (Periochae 77).
+hikaye:
+  ad: Camillus et magister
+  alt: "Şehir dışında bir ders"
+  giris: >-
+    MÖ 394. Romalı komutan Camillus, Falerii şehrini kuşatmıştır. Şehrin ileri gelenleri oğullarını tek bir öğretmene emanet eder.
+  cumleler:
+    - "Camillus cum virīs oppidum spectat. = Camillus adamlarla şehri seyrediyor. {Camillus=nom.s; oppidum=acc.s}"
+    - "Virī in oppidō gladiōs parant. = Adamlar şehirde kılıçlar hazırlıyor. {virī=nom.p}"
+    - "Magister puerōs vocat et cum puerīs in agrīs ambulat. = Öğretmen çocukları çağırıyor ve çocuklarla tarlalarda yürüyor. {magister=nom.s}"
+    - "Mox ad Camillum ambulant. = Az sonra Camillus'a yürüyorlar."
+    - "Puerī perīculum vident et tacent. = Çocuklar tehlikeyi görüyor ve susuyor. {puerī=nom.p; perīculum=acc.s}"
+    - "Magister clāmat: Camille, dōnum portō! = Öğretmen bağırıyor: “Camillus, bir hediye taşıyorum!” {magister=nom.s; dōnum=acc.s}"
+    - "Camillus puerōs videt et respondet: Dōnum nōn amō. = Camillus çocukları görüyor ve cevap veriyor: “Hediyeyi sevmiyorum.” {Camillus=nom.s; dōnum=acc.s}"
+    - "Nunc puerī cum magistrō ad oppidum ambulant et rīdent. = Şimdi çocuklar öğretmenle şehre yürüyor ve gülüyor. {puerī=nom.p}"
+    - "Virī fīliōs vident et Camillum laudant. = Adamlar oğulları görüyor ve Camillus'u övüyor. {virī=nom.p}"
+    - "Camillus gladiō nōn pugnāvit: virōs verbīs superāvit. = Camillus kılıçla savaşmadı: adamları sözlerle yendi. {Camillus=nom.s; gladiō=abl.s; verbīs=abl.p}"
+  sorular:
+    - {s: "Öğretmen çocukları önce nereye götürüyor?", d: "Tarlalara", y: ["Tapınağa", "Ormana", "Bahçeye", "Nehir kıyısına"]}
+    - {s: "Öğretmenin “hediye” dediği ne?", d: "Çocuklar", y: ["Kılıçlar", "Atlar", "Bir mektup", "Şehrin tarlaları"]}
+    - {s: "Camillus öğretmene ne diyor?", d: "Hediyesini sevmediğini", y: ["Kılıçları istediğini", "Çocukları alacağını", "Şehri seyrettiğini", "Tarlada kalacağını"]}
+    - {s: "Sonunda çocuklar nerede?", d: "Şehre dönüyorlar", y: ["Camillus'un yanında kalıyorlar", "Tarlalarda saklanıyorlar", "Ormanda bekliyorlar", "Yolda savaşıyorlar"]}
+  son: >-
+    Öğretmen şehrin çocuklarını düşmana rehine olarak satmaya kalkmıştır. Livius'a göre (5.27) Camillus onu soydurup ellerini bağlatır, çocukların eline değnek verir; çocuklar onu döve döve şehre götürür. Bunu gören Falerii barış ister.

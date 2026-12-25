@@ -494,6 +494,7 @@ def soru(yer, d, noktalar):
 
 # ---------- kurs ----------
 W = {}
+METIN = (("metin", "m"), ("hikaye", "h"), ("okuma", "o"))       # açıklamalı metin, yardımsız hikâye, okuma sınavı
 
 
 def kurs(kod):
@@ -573,12 +574,24 @@ def kurs(kod):
                 hata(yer, f"kelime hiçbir derste öğretilmiyor: {W[i]['l']}")
             elif kul.get(i, 0) < 2 and not W[i].get("oz"):
                 uyar(yer, f"“{W[i]['l']}” yalnız {kul.get(i, 0)} cümlede geçiyor")
-        if u.get("metin"):
-            m = u["metin"]
-            y2 = f"{yer} · metin"
-            o["metin"] = {"id": f"{o['id']}-m", "ad": m["ad"], "alt": m.get("alt", ""), "giris": satir(m.get("giris", "")), "son": satir(m.get("son", "")),
-                          "cumle": [x for x in (cumle(y2, s, dizin, bilinen) for s in m["cumleler"]) if x],
-                          "soru": [soru(y2, s, noktalar) for s in m.get("sorular", [])]}
+        for tur, harf in METIN:
+            if not (m := u.get(tur)):
+                continue
+            y2 = f"{yer} · {tur}"
+            o[tur] = {"id": f"{o['id']}-{harf}", "ad": m["ad"], "alt": m.get("alt", ""), "giris": satir(m.get("giris", "")), "son": satir(m.get("son", "")),
+                      "cumle": [x for x in (cumle(y2, s, dizin, bilinen) for s in m["cumleler"]) if x],
+                      "soru": [soru(y2, s, noktalar) for s in m.get("sorular", [])]}
+            if tur != "metin":                               # kelimeler ve çeviri sorular çözülene kadar kapalı
+                o[tur]["kapali"] = 1
+                nk, (az, cok) = sum(len(c["p"]) for c in o[tur]["cumle"]), (60, 150) if tur == "hikaye" else (85, 160)
+                if not az <= nk <= cok:
+                    uyar(y2, f"{nk} kelime; {az}–{cok} arası olmalı")
+            if tur == "okuma":                               # görülmemiş metin: önceki hiçbir cümle geçmez
+                o[tur]["sinav"] = 1
+            for c in o[tur]["cumle"]:
+                if tur != "metin" and c["id"] in gorulen:
+                    hata(y2, f"cümle başka yerde de var: {c['y']} ({gorulen[c['id']]})")
+                gorulen[c["id"]] = y2
         unite_d[no] = o
         sozluk += [{"id": w["id"], "l": w["l"], "a": w["a"], "u": no, **({"oz": 1} if w.get("oz") else {})} for w in o["kelime"]]
     out = {"kod": kod, "yol": k["yol"], "birim": k["birim"], "liste": k.get("liste", ""), "nokta": [], "kelime": sozluk, "bolum": []}
@@ -594,8 +607,9 @@ def kurs(kod):
             if d:
                 x["id"] = d["id"]
                 x["ders"] = [{"id": e["id"], "ad": e["ad"], "alt": e["alt"]} for e in d["ders"]]
-                if "metin" in d:
-                    x["metin"] = {"id": d["metin"]["id"], "ad": d["metin"]["ad"], "alt": d["metin"]["alt"]}
+                for tur, _ in METIN:
+                    if tur in d:
+                        x[tur] = {a: d[tur][a] for a in ("id", "ad", "alt", "kapali", "sinav") if a in d[tur]} | {"ns": len(d[tur]["soru"])}
                 x["nk"], x["nc"] = sum(1 for w in d["kelime"] if not w.get("oz")), len(d["cumle"])
                 j = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
                 dosyalar[f"{kod}/{d['id']}.json"] = j
@@ -621,7 +635,7 @@ def kurs(kod):
         hata("kurs.yaml", f"ünite iskelette yok: {sorted(eksik)}")
     dosyalar[f"{kod}/kurs.json"] = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     say = {"unite": len(unite_d), "kelime": sum(1 for w in W.values() if not w.get("oz")), "cumle": len(gorulen),
-           "soru": sum(len(d.get("soru", [])) for u in unite_d.values() for d in u["ders"]), "metin": sum("metin" in u for u in unite_d.values())}
+           "soru": sum(len(d.get("soru", [])) for u in unite_d.values() for d in u["ders"]), "metin": sum(t in u for u in unite_d.values() for t, _ in METIN)}
     return dosyalar, say
 
 
@@ -634,7 +648,7 @@ def denetlenmemis():
         u = json.loads(p.read_text())
         o += [f"{u['no']}. ünite · not ve sorular"] * (d["yazi"].get(p.stem) != ozet_yazi(u))
         o += [f"{u['no']}. ünite · {w['l']}" for w in u["kelime"] if d["kelime"].get(w["id"], {}).get("z") != ozet_kelime(w)]
-        o += [f"{u['no']}. ünite · {c['y']}" for c in [*u["cumle"], *u.get("metin", {}).get("cumle", [])] if ozet_cumle(c) not in d["cumle"]]
+        o += [f"{u['no']}. ünite · {c['y']}" for c in [*u["cumle"], *(c for t, _ in METIN for c in u.get(t, {}).get("cumle", []))] if ozet_cumle(c) not in d["cumle"]]
         if u["no"] == 1 and d["yazi"].get("kurs") != ozet_yazi(json.loads((p.parent / "kurs.json").read_text())):
             o.append("kurs.yaml · duraklar")
     return o

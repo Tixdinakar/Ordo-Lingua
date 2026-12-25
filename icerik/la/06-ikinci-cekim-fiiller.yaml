@@ -74,6 +74,7 @@ kelimeler:
   - {k: "clāmō, clāmāre, clāmāvī, clāmātum", a: [bağırmak], iz: "İng. exclaim"}
   - {k: "mōnstrō, mōnstrāre, mōnstrāvī, mōnstrātum", a: [göstermek], iz: "İng. demonstrate"}
   - {k: "nāvigō, nāvigāre, nāvigāvī, nāvigātum", a: [gemiyle gitmek], iz: "navigasyon"}
+  - {k: "Nausicaa, Nausicaae", c: f, a: [Nausicaa], ozel: true}
 
 dersler:
   - id: 1
@@ -167,3 +168,26 @@ metin:
   son: >-
     Homeros'ta kraliçe dağ tepesi kadar iridir; kocası denizcilerden birini yer, devler gemileri kayalarla batırır, yalnız Odysseus'un gemisi kurtulur
     (Odysseia 10). Cicero da bir mektubunda Formiae'den şakayla devlerin şehri diye söz eder.
+hikaye:
+  ad: Nausicaa
+  alt: "Kıyıdaki yabancı"
+  giris: >-
+    Nausicaa bir adada yaşayan kraliçenin kızıdır. Arkadaşlarıyla nehre inmişken karşısına bir yabancı çıkar.
+  cumleler:
+    - "Nausicaa cum puellīs in rīpā sedet. = Nausicaa kızlarla kıyıda oturuyor. {Nausicaa=nom.s}"
+    - "Puellae saltant, cantant, rīdent. = Kızlar dans ediyor, şarkı söylüyor, gülüyor. {puellae=nom.p}"
+    - "Mox nautam in silvā vident. = Az sonra ormanda bir denizci görüyorlar."
+    - "Puellae clāmant et timent, sed Nausicaa manet. = Kızlar bağırıyor ve korkuyor ama Nausicaa kalıyor. {puellae=nom.p; Nausicaa=nom.s}"
+    - "Nausicaa nautam rogat: Timēs? = Nausicaa denizciye soruyor: “Korkuyor musun?” {Nausicaa=nom.s}"
+    - "Nauta respondet: Nunc nōn timeō, sed in aquā timēbam. = Denizci cevap veriyor: “Şimdi korkmuyorum ama suda korkuyordum.”"
+    - "Nausicaa rīdet et viam mōnstrat: Rēgīnam vidēbis et fābulam nārrābis. = Nausicaa gülüyor ve yolu gösteriyor: “Kraliçeyi göreceksin ve bir hikâye anlatacaksın.” {Nausicaa=nom.s}"
+    - "Mox nauta rēgīnae fābulam nārrat. = Az sonra denizci kraliçeye bir hikâye anlatıyor. {rēgīnae=dat.s}"
+    - "Rēgīna tacet et nautam spectat. = Kraliçe susuyor ve denizciyi seyrediyor. {rēgīna=nom.s}"
+    - "Crās nauta nāvigābit, sed Nausicaam semper laudābit. = Yarın denizci gemiyle gidecek ama Nausicaa'yı her zaman övecek."
+  sorular:
+    - {s: "Denizciyi görünce Nausicaa ne yapıyor?", d: "Olduğu yerde kalıyor", y: ["Kızlarla bağırıyor", "Ormana kaçıyor", "Kraliçeyi çağırıyor", "Şarkı söylüyor"]}
+    - {s: "Denizci nerede korkmuş?", d: "Suda", y: ["Ormanda", "Kıyıda", "Yolda", "Kraliçenin yanında"]}
+    - {s: "Nausicaa denizciye ne yapmasını söylüyor?", d: "Kraliçeye hikâye anlatmasını", y: ["Kıyıda kalıp beklemesini", "Kızlarla dans etmesini", "Hemen gemisine dönmesini", "Kraliçeye su götürmesini"]}
+    - {s: "Kraliçe hikâyeyi nasıl karşılıyor?", d: "Susup denizciye bakıyor", y: ["Gülüp onu övüyor", "Kızıp bağırıyor", "Ona yolu gösteriyor", "Nausicaa'yı çağırıyor"]}
+  son: >-
+    Denizci Odysseus'tur (Odysseia 6–8). Ayrılırken Nausicaa'ya, evine varırsa hayatını ona borçlu olduğunu ve onu her gün bir tanrıça gibi anacağını söyler.

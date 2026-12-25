@@ -63,6 +63,8 @@ kelimeler:
   - {k: sēcum, t: z, y: yer, a: [yanında, kendisiyle]}
   - {k: sine, t: e, a: ["-siz, olmadan"], y: abl, iz: "sine quā nōn (olmazsa olmaz)", not: "ablativus ile"}
   - {k: "lūdus, lūdī", c: m, a: [okul, oyun], iz: "prelüd (ön oyun)", not: "lūdus gladiātōrius: gladyatör okulu"}
+  - {k: "Moerus, Moerī", c: m, a: [Moerus], ozel: true}
+  - {k: "Dionȳsius, Dionȳsiī", c: m, a: [Dionysius], ozel: true}
   - {k: "Spartacus, Spartacī", c: m, a: [Spartacus], ozel: true}
 
 dersler:
@@ -167,3 +169,27 @@ metin:
     Livius'un özetine göre yetmiş dört gladyatör kaçar (Periochae 95); Plutarkhos, mutfak bıçaklarıyla çıkıp yolda gladyatör silahı taşıyan arabalara rastladıklarını anlatır
     (Crassus 8). Ayaklanma iki yıl sürer. Capua, Via Appia'nın ilk hâlinin son durağıydı; oraya kadar yürüdün.
     Horatius'un aynı yol için dediği gibi: *Minus est gravis Appia tardīs*, “Appia, ağırdan alanı daha az yorar” (Sermōnēs 1.5.6).
+hikaye:
+  ad: Moerus et amīcus
+  alt: "Arkadaşının yerine kalan adam"
+  giris: >-
+    Dionȳsius, Sicilya'daki Syracusae şehrinin zalim hükümdarıdır. Moerus onu öldürmeye karar verir.
+  cumleler:
+    - "Moerus cultrum sēcum portat: Dionȳsium nōn amat. = Moerus yanında bir bıçak taşıyor: Dionysius'u sevmiyor. {Moerus=nom.s}"
+    - "Virī Dionȳsiī Moerum vident et tenent. = Dionysius'un adamları Moerus'u görüyor ve tutuyor. {virī=nom.p; Dionȳsiī=gen.s}"
+    - "Moerus clāmat: Dionȳsī, hodiē mē līberābis; crās hīc erō. = Moerus bağırıyor: “Dionysius, bugün beni özgür bırakacaksın; yarın burada olacağım.” {Moerus=nom.s; mē=acc.s}"
+    - "Amīcus Moerī respondet: Dionȳsī, ego tēcum manēbō. = Moerus'un arkadaşı cevap veriyor: “Dionysius, ben seninle kalacağım.” {amīcus=nom.s; Moerī=gen.s}"
+    - "Dionȳsius amīcum tenet et Moerum līberat. = Dionysius arkadaşı tutuyor ve Moerus'u özgür bırakıyor. {Dionȳsius=nom.s}"
+    - "Moerus in viā est; aqua Moerum tenet. = Moerus yolda; su Moerus'u alıkoyuyor. {Moerus=nom.s; aqua=nom.s}"
+    - "Dionȳsius amīcum rogat: Ubi est Moerus? Tē nōn amat. = Dionysius arkadaşa soruyor: “Moerus nerede? Seni sevmiyor.” {Dionȳsius=nom.s; Moerus=nom.s; tē=acc.s}"
+    - "Amīcus respondet: Mē amat; mox hīc erit. = Arkadaş cevap veriyor: “Beni seviyor; yakında burada olacak.” {amīcus=nom.s; mē=acc.s}"
+    - "Tum Moerus clāmat: Hīc sum! Mē necābis, amīcum līberābis. = O zaman Moerus bağırıyor: “Buradayım! Beni öldüreceksin, arkadaşı özgür bırakacaksın.” {Moerus=nom.s; mē=acc.s}"
+    - "Dionȳsius tacet et amīcōs spectat. = Dionysius susuyor ve arkadaşları seyrediyor. {Dionȳsius=nom.s}"
+    - "Tum respondet: Vōs līberābō, nam amīcī estis. Amīcōs nōn habeō. = Sonra cevap veriyor: “Sizi özgür bırakacağım, çünkü arkadaşsınız. Arkadaşlarım yok.” {vōs=acc.p; amīcī=nom.p}"
+  sorular:
+    - {s: "Moerus Dionysius'tan ne istiyor?", d: "Bir günlüğüne serbest kalmak", y: ["Arkadaşının serbest kalması", "Bıçağının geri verilmesi", "Gemiyle adadan ayrılmak", "Onun adamı olmak"]}
+    - {s: "Arkadaşı neden Dionysius'un yanında kalıyor?", d: "Moerus'un yerine", y: ["Moerus'tan kaçtığı için", "Hediye beklediği için", "Dionysius'u öldürmek için", "Yolu bilmediği için"]}
+    - {s: "Moerus'u yolda ne alıkoyuyor?", d: "Su", y: ["Bir kurt", "Askerler", "Yorgunluk", "Karanlık"]}
+    - {s: "Dionysius sonunda ikisini neden bırakıyor?", d: "Gerçekten arkadaş oldukları için", y: ["Adamları öyle istediği için", "Moerus'tan korktuğu için", "Hediyeler aldığı için", "Moerus'un silahı olmadığı için"]}
+  son: >-
+    Hyginus'un anlattığı hikâyede (Fabulae 257) Moerus kız kardeşini evlendirmek için üç gün izin alır, dönüşte yağmurla kabaran nehir yolunu keser. Hükümdar ikisinin arasına üçüncü dost olarak girmek ister.

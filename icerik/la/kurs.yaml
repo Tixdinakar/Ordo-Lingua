@@ -36,13 +36,14 @@ bolumler:
     uniteler:
       - {no: 10, ad: "Sıfatlar", durak: Caudium, mil: 152,
          cevik: [11, 12], bilgi: "Horatius, Cocceius'un Caudium hanlarının üstündeki villasında uzun ve neşeli bir akşam yemeği yer (Sermōnēs 1.5)."}
+      # 25 Ara 2026: sıra Caesar'daki sıklığa göre değişti (CLAUDE.md › Yol haritası); XII'den sonra Perek'ten ayrılır
       - {no: 11, ad: "Üçüncü çekim fiiller", cevik: [13]}
-      - {no: 12, ad: "Dördüncü çekim fiiller", cevik: [14]}
-      - {no: 13, ad: "Üçüncü çekim isimler", cevik: [15, 16]}
-      - {no: 14, ad: "Edilgen çatı: birinci çekim", cevik: [17]}
-      - {no: 15, ad: "Üçüncü çekim sıfatlar"}
-      - {no: 16, ad: "Edilgen çatı: ikinci çekim"}
-      - {no: 17, ad: "Dördüncü çekim isimler"}
-      - {no: 18, ad: "Edilgen çatı: üçüncü çekim"}
-      - {no: 19, ad: "Beşinci çekim isimler"}
-      - {no: 20, ad: "Edilgen çatı: dördüncü çekim"}
+      - {no: 12, ad: "İşaret zamiri: is, ea, id"}
+      - {no: 13, ad: "Dördüncü çekim fiiller", cevik: [14]}
+      - {no: 14, ad: "Üçüncü çekim isimler", cevik: [15, 16]}
+      - {no: 15, ad: "Edilgen çatı: şimdiki zaman, geçmişte süren, gelecek", cevik: [17]}
+      - {no: 16, ad: "Edilgen çatı: bitmiş zamanlar"}
+      - {no: 17, ad: "Üçüncü çekim sıfatlar"}
+      - {no: 18, ad: "İşaret zamirleri: hic, ille"}
+      - {no: 19, ad: "İlgi zamiri: quī, quae, quod"}
+      - {no: 20, ad: "Dördüncü ve beşinci çekim isimler"}

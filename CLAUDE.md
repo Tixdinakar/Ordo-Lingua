@@ -53,7 +53,7 @@ PW=<playwright/index.js> CHROME=/usr/bin/google-chrome node arac/dene.mjs [foto 
 `dene.mjs` uygulamayı gerçek tarayıcıda baştan sona kullanır (~5 dk): bütün dersler ve sınavlar, yanlış cevaplar, okuma, tekrar, geri tuşu, internetsiz, iki cihaz senkronu (taklit gist ve taklit claude.ai), ses, beş ekran boyutu, koyu tema. Sonda "sorun yok" yazmalı. Yeni soru türü eklersen `cevapla()`ya da ekle.
 
 ## Ünite yazmak
-Bir ünite = bir gramer konusu; Perek'in sırası, `kurs.yaml`'da. Önce o konuda ne öğretileceğini, sonra kelimeleri, sonra cümleleri yaz. Örnek kalıp: `icerik/la/05-birinci-cekim-isimler.yaml`.
+Bir ünite = bir gramer konusu; sıra `kurs.yaml`'da (XII'den sonra Perek'ten ayrılır, neden: Yol haritası). Önce o konuda ne öğretileceğini, sonra kelimeleri, sonra cümleleri yaz. Örnek kalıp: `icerik/la/05-birinci-cekim-isimler.yaml`.
 
 ```yaml
 no: 6
@@ -82,7 +82,9 @@ dersler:
     cumleler:                     # 6–8 cümle, kolaydan zora
       - "Rēgīna puellam monet. = Kraliçe kızı uyarıyor. | Kraliçe kızı uyarır."
       - "Puellae cantant. = Kızlar şarkı söylüyor. {puellae=nom.p}"     # aynı yazılan biçim belirsizse etiketi yaz
-metin: {ad, alt, giris, cumleler, sorular: [{s, d, y: [4 yanlış]}], son}
+metin: {ad, alt, giris, cumleler, sorular: [{s, d, y: [4 yanlış]}], son}     # açıklamalı okuma, la05-m
+hikaye: {aynısı}                  # yardımsız hikâye, la05-h: 60–150 kelime, 4 soru
+okuma: {aynısı}                   # okuma sınavı, la10-o: üç ünitede bir (X, XIII, XVI, XIX), 85–160 kelime, 6 soru
 ```
 Hazır soru (okunuş gibi, cümleden üretilemeyen): `sorular: [{n: nokta, s: soru, d: doğru, y: [4 yanlış], a: neden}]`; vurgu dersi: `vurgular: [{k: puella, a: kız}]`.
 
@@ -99,6 +101,7 @@ Yazarken:
 - Cümle bir şey söylesin; saçma örnek yok. Konular Roma'dan, mitolojiden, günlük hayattan. Yeni kelime sonraki derslerde de geçsin.
 - Not ne yüzeysel ne boğucu: kural, tek tablo, Türkçeyle karşılaştırma, bir uyarı. Birkaç ekranı geçmesin. Tıpta geçen kelimelerde `iz` ile tıp bağlantısı ver (Buğra tıp öğrencisi).
 - Şıklarda doğru cevap uzunluğuyla ya da ayrıntısıyla belli olmasın.
+- Hikâye: önce olay örgüsü, sonra Latincesi. Yeni kelime en çok 2 ve hikâyeden önce gösterilir. Çeviri açılmadan okunacağı için kimin konuştuğu belli olsun; sorular genel kültürle bilinmesin, metinde yazan sorulsun. Okuma sınavı metni önceki hiçbir cümleyi almaz (derleyici tutar), üç aşağı beş yukarı aynı uzunlukta olur.
 - Durak bilgisi (`bilgi`) sınav geçilince okunur: tek cümle, kaynağı belli olsun (Horatius, Sermōnēs 1.5; Cicero, mektuplar). Miller Itinerarium Antonini 107–108.
 
 ## Doğruluk denetimi
@@ -116,6 +119,8 @@ Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` 
 | Notlar, sorular, durak adları | içlerindeki her Latince kelime (Latince şıklar dahil) |
 | Notlardaki `> Latince = Türkçe` örnekleri | ders cümleleriyle aynı denetim |
 | Kural anlatımı | **elle**: Allen & Greenough (1903; kaynak klasöründe `ag.txt`, § numarasıyla ara). Yeni not yazınca her kural cümlesi tek tek |
+| Hikâye ve okuma sınavı | **kör denetim**: yeni metinler toplanınca, çevirisini görmeyen ayrı bir modele yalnız Latincesi verilir (kendi çevirisi, çözümlemesi, HATA/GARİP); ayrıldığı her nokta sözlük, gramer ve antik metinle karara bağlanır. Önerileri olduğu gibi alma: öğretilmemiş kelime önerir |
+| Uzun metnin kendisi | `oku.py`: Perseus'taki baskıyla harfi harfine; ayrılan cümle `baski.ayri` listesinde, okura `baski.fark` |
 | Özgünlük | Familia Romana'da aynı cümle geçmiyor (fr.txt varsa) |
 
 - Tutmayan nokta önce **içerik hatası** sayılır. Denetim yanılıyorsa denetim düzeltilir; kaynaklar birbirini tutmuyorsa `la-elle.yaml`a gerekçe kaynağıyla yazılır. Gerekçesiz istisna yok.
@@ -142,9 +147,10 @@ Yeni metin ya da bölüm:
 ## Öğrenme mantığı
 - **Öğe** = kelime (`w:amo`) ya da gramer noktası (`g:i1-acc`). Her soru hangi öğeleri ölçtüğünü taşır (`og`). Not: 3 doğru, 2 zorlandı (küçük yazım, ipucuna bakma), 1 yanlış. Cümlede yalnız yanlış kelimenin notu düşer; kelimenin başka biçimi yazıldıysa kelime değil **ek** (nokta) yanlış sayılır.
 - Zamanlama FSRS-6, varsayılan ağırlıklar, hedef hatırlama 0,90. Gün içinde kaç kez sorulursa sorulsun kayıt güne girerkenki hâlden hesaplanır ve günün en düşük notu geçer.
-- Ders: tanıtım → seçme → eşleştirme → tablo → cümleler (diz, boşluk, yaz) iç içe; ikinci çözüşte daha çok yazma. Yanlış soru dersin sonunda yeniden gelir. Tekrar: unutmaya en yakın olandan başlar, bir cümlede birkaç öğeyi birden sorar. Sınav: ipucu ve anında sonuç yok, yüzde 80; geçince ünite tamamlanır (dersler çözülmemişse de).
+- Ders: tanıtım → seçme → tablo → cümleler (diz, boşluk, yaz) iç içe; hedef okumak olduğu için Latinceden Türkçeye olanlar çoğunlukta. Eşleştirme 25 Ara'da kalktı, dinleyip dizme yalnız serbest alıştırmada. Yanlış soru dersin sonunda yeniden gelir. Tekrar: unutmaya en yakın olandan başlar, bir cümlede birkaç öğeyi birden sorar. Sınav: ipucu ve anında sonuç yok, yüzde 80; geçince ünite tamamlanır (dersler çözülmemişse de).
 - Cevap denetimi: uzunluk işareti, büyük harf, noktalama, u/v, i/j sayılmaz. Latincede sıra serbest (yan yana kalması gerekenler `c` ve `k` alanlarında). Ek hatası her zaman hatadır; bir harflik yazım kayması yalnız uzun kelimenin gövdesinde bağışlanır. Kelimeler doğru, sıra yanlışsa ceza yok.
-- **Tahmin ettim** (25 Ara; doğru cevaptan sonra şeritte): not `TAHMIN` (1,5), kalıcılık artmaz, öğeler ertesi gün gelir. Sınavda ve eşleştirmede yok.
+- **Tahmin ettim** (25 Ara; doğru cevaptan sonra şeritte): not `TAHMIN` (1,5), kalıcılık artmaz, öğeler ertesi gün gelir. Sınavda yok.
+- **Yardımsız okuma** (25 Ara; `hikaye`, `okuma`): metin kapalı açılır (kelimeye dokunma ve Türkçe yok; soru ekranında "Metne bak" yalnız Latincesini gösterir), sorular bitince açılır. İlk okuyuşun yüzdesi `ders[id].i` (`ia` zamanı) bir kez yazılır; "açıklamaları şimdi aç" denirse yazılmaz. İlerleme › "Okuduğunu anlama" bunların ortalaması (`okumaBasari`): tek okuma ölçüsü budur, ikincisini ekleme.
 - **Konu seç** (Tekrar › Serbest alıştırma; `ekran/konu.js`, `konuKur`): bitmiş derslerin üniteleri, karışık ya da yalnız yanlışlar (`yanlisMi`), 10/20/40 soru; aynı soru iki kez gelmez.
 - **Kendi kelimeleri** (Sözlük › Kendi eklediğin; `ekran/kendi.js`): `dil.<kod>.kel` {id: {l, a, n nereden, ilk, at} | {sil, at}}, id `kendi-…`, tekrar kaydı `w:kendi-…`. `kendiKoy` oturum açılırken kelime dizinine koyar (`t: "x"`, `u: 1e9`: derslere şık olmaz), yalnız kelime sorusu çıkar. Silinen birleştirmede geri gelmez; sıfırlama kelimeleri silmez. **Denetlenmez** (uygulama söylüyor); Buğra isterse listesini denetle.
 - Seri: günde en az 10 puan; haftada bir gün ara serbest; **sınav modu**nda (Ayarlar) günler ne sayılır ne bozar. Gün gece 04.00'te döner. Bildirim, can, elmas, lig yok; eklemeden önce Buğra'ya sor.
@@ -175,7 +181,10 @@ Soruda bayrak → "Nesine bakılsın?" (cevabım neden yanlış, açıklamayı a
 - [x] 25 Ara 2026: MedLock'tan alınanlar (Buğra seçti): kurma düğmesi, konu seçerek alıştırma, kendi kelimeleri, "Tahmin ettim". Önerilip seçilmeyenler: widget, notlara not ekleme, yazı boyutu, düello; Plan ve Saat gereksiz bulundu
 - [x] 25 Ara 2026: gn okunuşu; X. ünite (sıfatlar, benim/senin, okuma: Caudium)
 - [ ] Çevik'in VI. videodan sonraki bağlantıları (`kaynak.cevik.url`; oynatma listesi `kurs.yaml` › `liste`)
-- [ ] II. bölümün kalanı (XI–XX, Brundisium'a kadar)
+- [x] 25 Ara 2026, 1. aşama (GPT ile tartışılıp Buğra'nın onayladığı yol haritası): V–X'a yardımsız hikâye, X'da ilk okuma sınavı (Cloelia), İlerleme'de okuma başarısı, eşleştirme kalktı, dinleme derslerden çıktı, antik metinlerin baskısı yazıldı, kör denetim (76 cümlede 1 hata, 15 garip dedi; çoğu düzeltildi)
+- [ ] 2. aşama, XI–XX: üçüncü çekim fiiller · is, ea, id · dördüncü çekim fiiller · üçüncü çekim isimler · edilgen (praesens, imperfectum, futurum; dört çekim) · edilgen perfectum · üçüncü çekim sıfatlar · hic, ille · quī, quae, quod · dördüncü ve beşinci çekim isimler. Her ünitede yaklaşık 20 yeni kelime ve bir hikâye. Neden bu sıra: De bello Gallico'nun çözümlenmiş 1446 cümlesinin yaklaşık %58'inde is/hic/ille türü zamir, %57'sinde edilgen biçim, %44'ünde quī var; eski planda zamirlerin ünitesi yoktu
+- [ ] 3. aşama, Caesar: XX'den sonra 1.1; infinitivus ve AcI, karşılaştırma, deponens, ablativus absolutus, subjunctivus (üç ünite: ut/ne, cum ve dolaylı soru, koşul). Bölümler parçalanmadan baştan sona okunur
+- [ ] 4. aşama, Horatius: birkaç Phaedrus masalı, Sermōnēs 1.5'in kelimeleri, sonra şiir, kelime desteğiyle (klasik metinlerde %80 kapsama ~1300, %95 ~4300 madde: Keeline ve Kirby 2023). Buğra günde 30 dakika ayırıyor, tarih hedefi yok
 - [ ] Buğra kullandıkça: bildirimlere göre çeviri seçenekleri, ders uzunluğu, günlük hedef
 - [x] 25 Ara 2026: aradan sonra kısa dönüş; uzun metin okuyucusu (Karga ile tilki, Gallia Savaşı 1.1–5)
 - [ ] Yeni antik metin: hedef Horatius, Sermōnēs 1.5 (çözümlenmiş metni yok; önce dayanağı bulunmalı)

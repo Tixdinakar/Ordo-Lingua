@@ -59,12 +59,6 @@ export function kelimeSec(K, w, yon, r, havuz) {
 }
 export const kelimeYaz = (K, w) => ({ t: "yaz", tur: "kelime", k: w.id, soru: w.a.join(", "), cevap: gorunen(w), kabul: [w.l, gorunen(w)], og: kelOg(w) });
 
-export function esle(K, ws, r) {
-  const gor = new Set(), c = [];
-  for (const w of ws) { const a = yalin(w.a[0]); if (!gor.has(a) && c.length < 5) { gor.add(a); c.push([gorunen(w), w.a[0], w.id]); } }
-  return { t: "esle", c: r.karistir(c), sag: r.karistir(c.map(x => x[1])), og: c.map(x => "w:" + x[2]) };
-}
-
 // ---------- cümle ----------
 const ozelMi = (K, m) => Object.values(K.k).some(w => w.oz && (m === w.l || m.startsWith(w.a[0])));
 const kucukBas = (K, m, dil) => ozelMi(K, m) ? m : dil === "tr" ? m[0].toLocaleLowerCase("tr") + m.slice(1) : m[0].toLowerCase() + m.slice(1);

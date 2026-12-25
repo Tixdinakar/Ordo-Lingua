@@ -8,6 +8,7 @@ yer: "Fābulae 1.13"
 alt: "La Fontaine'in anlattığı masalın Latincesi"
 giris: >-
   Phaedrus, Augustus'un azatlısıydı; Aisopos'un hayvan masallarını MS 1. yüzyılda Latince dizelere çevirdi. Dize olduğu için sözcüklerin sırası düzyazıdan daha serbest.
+baski: {ad: "Lucian Mueller, Teubner, Leipzig 1876 (Perseus)", dosya: phi0975.phi001-lat2}
 kaynak: {ud: UD_Latin-Perseus, on: "phi0975.phi001.perseus-lat1.tb.xml@", lisans: "CC BY-NC-SA 2.5"}
 duzelt:
   "102:Quantum:1": {z: {}, neden: "Quantum decōris: ne kadar zarafet; decōris parçası olduğu bütünü söyleyen genetivus, uyum aranmaz"}

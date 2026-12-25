@@ -21,7 +21,7 @@ import { taslariOturt, adimHedef } from "./yol.js";
 const ovgu = ["Doğru", "Evet", "Tam isabet", "Oldu"];
 
 export async function dersEkrani(kap, v) {
-  const K = G.K, sinav = v.tur === "sinav";
+  const K = G.K, sinav = v.tur === "sinav", okunan = v.tur === "metin" && K.m[v.id];
   kap.innerHTML = `<div class="acilis">Yükleniyor</div>`;
   try { v.tur === "ders" || sinav ? await uniteyeKadar(K, v.no) : await Promise.all(K.acik.map(u => uniteYukle(K, u.no))); }
   catch (e) { kap.innerHTML = `<div class="sonuc"><h1>Ders inmedi</h1><p>İnternet yokken yalnız daha önce açtığın üniteler çalışır.</p><button type="button" class="d ana genis" style="margin-top:20px">Geri dön</button></div>`; $("button", kap).onclick = geri; return; }
@@ -29,7 +29,7 @@ export async function dersEkrani(kap, v) {
   kendiKoy(K);
   const sesli = () => ayar("sesli") && sesVar(K.kod), o = { r: rasgele(v.tohum || `${v.id || v.tur}-${Date.now()}`), no: v.id && D().ders[v.id] ? D().ders[v.id].n : 0, ses: sesli(), klavye: ayar("klavye") };
   // aynı ders yarım kaldıysa ve içeriği değişmediyse kaldığı yerden
-  const uh = (K.unite.find(u => u.no === v.no) || {}).h, sakli = v.id && !v.sorular && YARIM && YARIM.id === v.id && YARIM.h === uh ? JSON.parse(JSON.stringify(YARIM.O)) : null;
+  const uh = (K.unite.find(u => u.no === v.no) || {}).h, sakli = v.id && !v.sorular && YARIM && YARIM.id === v.id && YARIM.h === uh && YARIM.O.kuyruk.every(q => TUR[q.s.t]) ? JSON.parse(JSON.stringify(YARIM.O)) : null;
   const sorular = sakli ? [1] : v.sorular || (v.tur === "ders" ? dersKur(K, v.id, o) : sinav ? sinavKur(K, v.no, o) : v.tur === "tekrar" ? tekrarKur(K, D().og, bitenDersler(), bugun(), { ...o, en: v.kisa ? 10 : v.en || 15, kolay: v.kisa }) : v.alt === "konu" ? konuKur(K, D().og, bitenDersler(), v.secim, o) : v.alt === "kendi" ? kendiKur(K, o) : serbestKur(K, D().og, bitenDersler(), v.alt, o));
   if (!sorular.length) return bosEkran(kap, v);
   const bilinen = new Set(Object.values(K.k).flatMap(w => w.f ? Object.values(w.f).flat().filter(Boolean).map(b => sade(duz(b), K.kod)) : [sade(w.l, K.kod)]));
@@ -38,12 +38,13 @@ export async function dersEkrani(kap, v) {
 
   // yS, yD, yY: günlük sayıma çoktan yazılmış süre, doğru ve yanlış
   const O = { ...(sakli || { kuyruk: sorular.map(s => ({ s, ilk: true })), i: 0, toplam: sorular.filter(s => s.t !== "tanit").length, tamam: 0, dogru: 0, yanlis: [], sure: 0, cevap: 0, yS: 0, yD: 0, yY: 0 }), son: Date.now(), bitti: false };
-  kap.innerHTML = `<div class="ders"><div class="dust"><button type="button" class="kd" data-kapat aria-label="Kapat">${ikon("kapat")}</button><div class="ilerleme" role="progressbar" aria-label="İlerleme"><i style="width:0"></i></div>${v.tur === "ders" ? `<button type="button" class="kd" data-not aria-label="Ünitenin notu">${ikon("not")}</button>` : ""}${sesVar(K.kod) && !sinav ? `<button type="button" class="kd" data-ses></button>` : ""}</div><div class="soru"><div></div></div><div class="dalt"><div></div></div></div>`;
+  kap.innerHTML = `<div class="ders"><div class="dust"><button type="button" class="kd" data-kapat aria-label="Kapat">${ikon("kapat")}</button><div class="ilerleme" role="progressbar" aria-label="İlerleme"><i style="width:0"></i></div>${v.tur === "ders" ? `<button type="button" class="kd" data-not aria-label="Ünitenin notu">${ikon("not")}</button>` : ""}${okunan ? `<button type="button" class="d kucuk" data-met aria-haspopup="dialog">Metne bak</button>` : ""}${sesVar(K.kod) && !sinav ? `<button type="button" class="kd" data-ses></button>` : ""}</div><div class="soru"><div></div></div><div class="dalt"><div></div></div></div>`;
   const govde = $(".soru>div", kap), alt = $(".dalt", kap), ic = $(".dalt>div", kap), cubuk = $(".ilerleme i", kap);
   const sesDugme = $("[data-ses]", kap), sesCiz = () => { if (sesDugme) { sesDugme.innerHTML = ikon(ayar("sesli") ? "ses" : "sessiz"); sesDugme.setAttribute("aria-label", ayar("sesli") ? "Sesi kapat" : "Sesi aç"); } };
-  sesCiz(); if (sesDugme) sesDugme.onclick = () => { ayarla("sesli", !ayar("sesli")); sesCiz(); sus(); bildir(ayar("sesli") ? "Ses açık" : "Sessiz: kendiliğinden okumaz, dinleme sorusu gelmez"); };
+  sesCiz(); if (sesDugme) sesDugme.onclick = () => { ayarla("sesli", !ayar("sesli")); sesCiz(); sus(); bildir(ayar("sesli") ? "Ses açık" : "Sessiz: kendiliğinden okumaz, düğmeye dokununca okur"); };
   $("[data-kapat]", kap).onclick = geri;
   const nt = $("[data-not]", kap); if (nt) nt.onclick = () => pencere(`<div class="nots" style="padding:0">${K.u[v.no].not}</div>`, { ad: "Ünitenin notu" });
+  const mt = $("[data-met]", kap); if (mt) mt.onclick = () => pencere(`<h2 class="yb" lang="${K.kod}">${esc(okunan.ad)}</h2><div class="okp" lang="${K.kod}">${okunan.cumle.map(c => `<p class="yb">${esc(c.y)}</p>`).join("")}</div>`, { ad: "Metin" });
   const say = () => { const s = Date.now(); O.sure += Math.min(60, (s - O.son) / 1000); O.son = s; };
   const sakla = () => { if (v.id && !v.sorular && O.cevap) { const { son, bitti, cevaplandi, ...o } = O; yarimKoy({ id: v.id, h: uh, at: Date.now(), kalan: O.toplam - O.tamam, O: o }); } };
   const kapanis = () => { say(); sus(); const s = Math.round(O.sure - O.yS), dg = O.dogru - O.yD, yn = O.yanlis.length - O.yY; if (dg + yn > 0) { gunEkle({ s, d: dg, y: yn }); O.yS += s; O.yD += dg; O.yY += yn; } };
@@ -68,7 +69,7 @@ export async function dersEkrani(kap, v) {
     if (O.cevaplandi) return; O.cevaplandi = true; say(); O.cevap++;
     const ileri = () => {
       if (q.ilk) { const n = r.kendim ? Object.fromEntries(q.s.og.map(a => [a, 3])) : r.notlar; if (n && Object.keys(n).length) O.notlar = birles(O.notlar, n); if (!sinav && n) ogeIsle(n); if (r.dogru) O.dogru++; else O.yanlis.push({ s: q.s, r }); }
-      // yanlış soru sonda yeniden gelir (en çok iki kez); eşleştirme zaten bitmeden geçilmez
+      // yanlış soru sonda yeniden gelir (en çok iki kez)
       if (r.dogru || r.gecti || sinav || (q.kez || 0) >= 2) O.tamam++; else O.kuyruk.push({ s: q.s, ilk: false, kez: (q.kez || 0) + 1 });
       O.i++; sakla(); goster();
     };
@@ -77,7 +78,7 @@ export async function dersEkrani(kap, v) {
     if (etkin.isaretle) etkin.isaretle(r);
     if (C.sesli() && r.oku && kendiliginden(K.kod)) soyle(r.oku, K.kod);
     const ciz = () => {
-      const iyi = r.dogru || r.gecti, tahminOlur = q.ilk && r.dogru && !r.kendim && q.s.t !== "esle" && q.s.og.length > 0;
+      const iyi = r.dogru || r.gecti, tahminOlur = q.ilk && r.dogru && !r.kendim && q.s.og.length > 0;
       altCiz(iyi ? "iyi" : "kotu", `<div class="ust"><div><h3>${iyi ? (r.kendim ? "Doğru sayıldı" : r.baslik || ovgu[O.cevap % ovgu.length]) : r.baslik || "Doğrusu"}</h3>${r.acik ? `<div class="acik">${r.acik}</div>` : ""}</div><button type="button" class="kd" data-bildir aria-label="Bu soruda hata bildir">${ikon("bayrak")}</button></div>
         <div class="sira">${!r.dogru && r.serbest ? `<button type="button" class="d ikinci" data-say>Benimki de doğru</button>` : ""}${tahminOlur ? `<button type="button" class="d ikinci" data-tahmin>Tahmin ettim</button>` : ""}<button type="button" class="d" data-is>Devam</button></div>`);
       $("[data-is]", ic).onclick = ileri;
@@ -96,7 +97,7 @@ export async function dersEkrani(kap, v) {
     let puan = oturumPuan(v.tur, O.dogru, O.toplam); if (!gecti) puan = 5; if (v.kisa) puan = Math.max(puan, SERI_ESIK);      // kısa tekrar da günü sayar
     if (sinav && O.notlar) ogeIsle(O.notlar);
     if (sinav && gecti) atlananlar(K, v.no);
-    if (v.id && gecti) { dersBitti(v.id, oran); taslariOturt(v.id); }
+    if (v.id && gecti) { dersBitti(v.id, oran, v.ilk); taslariOturt(v.id); }
     gunEkle({ x: puan, o: 1 });
     titre(gecti ? [20, 40, 20, 40, 60] : 30);
     sonucEkrani(kap, { v, K, O, oran, puan, gecti, once });
@@ -192,19 +193,6 @@ const TUR = {
     hopBagla(C); if (yt) kendiOku(C, s.soru);
     return siklar(C, s.x, s.d, !yt, i => ({ dogru: i === s.d, acik: `<p>${s.tur === "bicim" ? bicimAcik(K, w, s.e) : kelimeAcik(K, w)}</p>`, notlar: hepsi(s, i === s.d ? 3 : 1), oku: yt ? "" : oku, yazilan: s.x[i], bek: s.x[s.d] }));
   },
-  esle(C) {
-    const { K, s, govde } = C, hata = new Set(); let a = null, kalan = s.c.length;
-    govde.innerHTML = `<p class="yon">Eşleştir</p><div class="esle">${s.c.map((c, i) => `<button type="button" class="sik yb" lang="${K.kod}" data-l="${c[2]}">${esc(c[0])}</button><button type="button" class="sik" data-r="${esc(s.sag[i])}">${esc(s.sag[i])}</button>`).join("")}</div>`;
-    const B = $$(".sik", govde);
-    B.forEach(b => b.onclick = () => {
-      if (b.dataset.l) soyleIf(C, b.textContent);
-      if (!a || !!a.dataset.l === !!b.dataset.l) { if (a) a.setAttribute("aria-pressed", "false"); a = a === b ? null : b; if (a) a.setAttribute("aria-pressed", "true"); return; }
-      const [l, r] = a.dataset.l ? [a, b] : [b, a], c = s.c.find(x => x[2] === l.dataset.l); a.setAttribute("aria-pressed", "false"); a = null;
-      if (c[1] === r.dataset.r) { [l, r].forEach(z => { z.classList.add("tamam"); z.disabled = true; }); titre(8); if (!--kalan) C.cevapla({ dogru: !hata.size, gecti: true, baslik: hata.size ? "Hepsi eşleşti, şunlara dikkat" : "", acik: hata.size ? s.c.filter(x => hata.has(x[2])).map(x => `<p>${kelimeAcik(K, K.k[x[2]])}</p>`).join("") : "", notlar: Object.fromEntries(s.c.map(x => ["w:" + x[2], hata.has(x[2]) ? 1 : 3])), bek: "" }); }
-      else { hata.add(l.dataset.l); titre([14, 40, 14]); [l, r].forEach(z => { z.classList.remove("sars"); void z.offsetWidth; z.classList.add("sars"); setTimeout(() => z.classList.remove("sars"), 320); }); }
-    });
-    return {};
-  },
   diz(C) {
     const { K, s, govde } = C, c = K.c[s.c], yt = s.yon === "yt", din = s.yon === "dinle", sec = [];
     govde.innerHTML = `<p class="yon">${din ? "Duyduğunu diz" : yt ? "Türkçeye çevir" : `${dilE(K.ad)} çevir`}</p>${din ? `<button type="button" class="hop buyuk" data-oku="${esc(c.y)}" aria-label="Yeniden dinle">${ikon("ses")}</button>` : yt ? `<div class="sesli"><div class="met"><div class="metin yb" lang="${K.kod}">${ipucluCumle(C, c)}</div></div>${hop(K, c.y)}</div><p class="altn" data-altn hidden></p>` : `<div class="metin">${esc(c.tr[0])}</div>`}
@@ -297,22 +285,24 @@ function hedefSonuc(C, c, m, yazili) {
 function sonucEkrani(kap, { v, K, O, oran, puan, gecti, once }) {
   const sinav = v.tur === "sinav", a = v.id && adimBul(v.id), son = a && gecti ? sonraki(v.id) : v.kisa ? siradaki() : null, h = ayar("hedef"), dk = Math.max(1, Math.round(O.sure / 60));
   const yeni = v.tur === "ders" && O.kuyruk.filter(q => q.s.t === "tanit").map(q => K.k[q.s.k]);
+  const okunan = v.tur === "metin" && K.m[v.id];
   const u = a && a.u, vardi = sinav && gecti && u && u.durak;
-  const b = sinav ? (gecti ? (vardi ? `${u.durak}, ${u.mil}. mil` : "Ünite bitti") : "Bu sefer olmadı") : v.tur === "ders" ? "Ders bitti" : v.tur === "metin" ? "Okuma bitti" : v.tur === "serbest" ? "Alıştırma bitti" : "Tekrar bitti";
+  const b = sinav ? (gecti ? (vardi ? `${u.durak}, ${u.mil}. mil` : "Ünite bitti") : "Bu sefer olmadı") : v.tur === "ders" ? "Ders bitti" : v.tur === "metin" ? (okunan && okunan.sinav ? "Okuma sınavı bitti" : "Okuma bitti") : v.tur === "serbest" ? "Alıştırma bitti" : "Tekrar bitti";
   const p = v.kisa ? "Bu kadarı bugüne yeter. Vaktin varsa yol kaldığın yerden sürüyor." : sinav ? (gecti ? (vardi && u.bilgi ? u.bilgi : "Yolun devamı açıldı.") : `Yüzde 80 gerekiyordu. Aşağıdakilere bakıp yeniden girebilirsin.`) : once < h && once + puan >= h ? "Bugünkü hedefini doldurdun." : oran === 100 ? "Hiç yanlışın yok." : O.yanlis.length ? "Yanlışların tekrar listene girdi." : "";
-  kap.innerHTML = `<div class="sonuc"><h1>${esc(b)}</h1>${v.son || p ? `<p>${v.son || esc(p)}</p>` : ""}
+  kap.innerHTML = `<div class="sonuc"><h1>${esc(b)}</h1>${v.son || p ? `<p>${v.son || esc(p)}</p>` : ""}${v.ilk ? `<p class="soluk">Bu metni yardımsız okudun: soruların yüzde ${oran} kadarı doğru. Kelimeler ve Türkçesi artık açık.</p>` : ""}
     <div class="sayilar"><div><b>${O.dogru}/${O.toplam}</b><span>${sinav ? "doğru" : "ilk denemede doğru"}</span></div><div><b>+${puan}</b><span>puan</span></div><div><b>${dk}</b><span>dakika</span></div></div>
     ${yeni && yeni.length ? `<h2 style="font-size:18px;margin-bottom:10px">Yeni kelimelerin</h2><div class="dizi">${yeni.map(w => `<span class="tk yb" lang="${K.kod}">${esc(w.l)}</span>`).join("")}</div>` : ""}
     ${O.yanlis.length ? `<h2 style="font-size:18px;margin:26px 0 2px">${sinav ? "Yanlışların" : "Bir daha bak"}</h2><ul class="yanl">${O.yanlis.slice(0, sinav ? 30 : 6).map(({ s, r }) => yanlisSatir(K, s, r)).join("")}</ul>` : ""}
-    <div class="sira" style="margin-top:28px">${son ? `<button type="button" class="d ana" data-son style="flex:1">${esc(v.kisa ? son.cta : son.tur === "sinav" ? "Sınava gir" : son.tur === "metin" ? "Okumaya geç" : son.u !== u ? "Sıradaki ünite" : "Sıradaki ders")}</button>` : ""}${sinav && !gecti ? `<button type="button" class="d ana" data-yine style="flex:1">Yeniden gir</button>` : ""}<button type="button" class="d${son || (sinav && !gecti) ? "" : " ana"}" data-yol style="flex:1">${v.tur === "ders" || sinav ? "Yola dön" : "Bitir"}</button></div></div>`;
+    <div class="sira" style="margin-top:28px">${son ? `<button type="button" class="d ana" data-son style="flex:1">${esc(v.kisa ? son.cta : son.tur === "sinav" ? "Sınava gir" : son.tur === "metin" ? (son.kapali ? "Hikâyeye geç" : "Okumaya geç") : son.u !== u ? "Sıradaki ünite" : "Sıradaki ders")}</button>` : ""}${sinav && !gecti ? `<button type="button" class="d ana" data-yine style="flex:1">Yeniden gir</button>` : ""}<button type="button" class="d${son || (sinav && !gecti) ? "" : " ana"}" data-yol style="flex:1">${v.tur === "ders" || sinav ? "Yola dön" : "Bitir"}</button></div>${okunan && okunan.kapali ? `<p style="margin-top:14px;text-align:center"><button type="button" class="ln" data-aciklama>Metni kelimeleriyle yeniden oku</button></p>` : ""}</div>`;
   kap.scrollTop = 0;
   $("[data-yol]", kap).onclick = () => v.tur === "ders" || sinav ? basa() : geri();
+  const ak = $("[data-aciklama]", kap); if (ak) ak.onclick = () => degistir("metin", { id: v.id, no: v.no });
   const s = $("[data-son]", kap); if (s) s.onclick = () => degistir(...adimHedef(son));
   const y = $("[data-yine]", kap); if (y) y.onclick = () => degistir("ders", { ...v, tohum: null });
   (s || y || $("[data-yol]", kap)).focus({ preventScroll: true });
 }
 function yanlisSatir(K, s, r) {
-  const soru = s.t === "vurgu" ? yb(s.m, K.kod) : s.tur === "hazir" ? s.soru : s.t === "cekim" ? `${yb(gorunen(K.k[s.k]), K.kod)} tablosu` : s.t === "esle" ? "Eşleştirme" : s.c ? (s.yon === "yt" ? cumleY(K, K.c[s.c]) : esc(K.c[s.c].tr[0])) : s.yon === "yt" ? yb(s.soru, K.kod) : esc(s.soru);
+  const soru = s.t === "vurgu" ? yb(s.m, K.kod) : s.tur === "hazir" ? s.soru : s.t === "cekim" ? `${yb(gorunen(K.k[s.k]), K.kod)} tablosu` : s.c ? (s.yon === "yt" ? cumleY(K, K.c[s.c]) : esc(K.c[s.c].tr[0])) : s.yon === "yt" ? yb(s.soru, K.kod) : esc(s.soru);
   const hedefte = s.t !== "vurgu" && s.tur !== "hazir" && s.yon !== "yt";
-  return `<li><div>${soru}</div>${s.t === "esle" ? r.acik : `<p>${r.yazilan ? `Senin: ${hedefte ? yb(r.yazilan, K.kod) : esc(r.yazilan)}` : ""}</p><p class="dg">${hedefte ? yb(r.bek, K.kod) : esc(r.bek)}</p>`}</li>`;
+  return `<li><div>${soru}</div><p>${r.yazilan ? `Senin: ${hedefte ? yb(r.yazilan, K.kod) : esc(r.yazilan)}` : ""}</p><p class="dg">${hedefte ? yb(r.bek, K.kod) : esc(r.bek)}</p></li>`;
 }

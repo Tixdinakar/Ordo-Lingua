@@ -1,6 +1,7 @@
 // Uygulamanın o anki kursu ve yol üzerindeki adımlar.
 import { D } from "./depo.js";
 import { roma } from "./yardim.js";
+import { metinler } from "./kurs.js";
 
 export const G = { K: null, diller: [] };
 export const bitti = id => !!D().ders[id];
@@ -10,9 +11,14 @@ export function adimlar(u) {
   return [
     { id: u.id + "-n", tur: "not", ad: "Önce not", alt: "Kural ve tablolar", simge: "not", cta: "Notu oku" },
     ...u.ders.map(d => ({ id: d.id, tur: "ders", ad: d.ad, alt: d.alt, simge: "oyna", cta: "Derse başla" })),
-    ...(u.metin ? [{ id: u.metin.id, tur: "metin", ad: "Okuma: " + u.metin.ad, alt: u.metin.alt, simge: "kitap", cta: "Oku" }] : []),
+    ...metinler(u).map(m => ({ id: m.id, tur: "metin", kapali: m.kapali, ad: `${m.sinav ? "Okuma sınavı" : m.kapali ? "Hikâye" : "Okuma"}: ${m.ad}`, alt: m.sinav ? "Hiç görmediğin bir metin, yardımsız" : m.kapali ? m.alt + ", yardımsız" : m.alt, simge: "kitap", cta: "Oku" })),
     { id: u.id + "-s", tur: "sinav", ad: "Ünite sınavı", alt: "Yüzde 80 ile geçilir", simge: "sinav", cta: "Sınava gir" },
   ].map(a => ({ ...a, u }));
+}
+/** Yardımsız okunan metinlerde ilk okuyuşun başarısı: [{m, u, i yüzde}] ve soru sayısına göre ortalaması. */
+export function okumaBasari() {
+  const d = D().ders, L = G.K.acik.flatMap(u => metinler(u).filter(m => m.kapali && d[m.id] && d[m.id].ia).map(m => ({ m, u, i: d[m.id].i }))), n = L.reduce((a, x) => a + x.m.ns, 0);
+  return { L, oran: n ? Math.round(L.reduce((a, x) => a + x.i * x.m.ns, 0) / n) : 0 };
 }
 export const uniteBitti = u => bitti(u.id + "-s");
 export function siradaki() {

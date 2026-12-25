@@ -37,7 +37,7 @@ kelimeler:
   - {k: "laudō, laudāre, laudāvī, laudātum", a: [övmek], iz: "cum laude (övgüyle mezun olmak)"}
   - {k: herī, t: z, a: [dün], iz: "İt. ieri"}
   - {k: saepe, t: z, a: [sık sık]}
-  - {k: "rogō, rogāre, rogāvī, rogātum", a: [sormak], iz: "İng. interrogate"}
+  - {k: "rogō, rogāre, rogāvī, rogātum", a: [sormak], yh: dat, iz: "İng. interrogate"}
   - {k: crās, t: z, a: [yarın], iz: "İng. procrastinate (yarına bırakmak)"}
   - {k: "portō, portāre, portāvī, portātum", a: [taşımak], iz: "portatif, İng. transport"}
   - {k: hodiē, t: z, a: [bugün], iz: "İt. oggi"}

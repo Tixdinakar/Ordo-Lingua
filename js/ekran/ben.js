@@ -1,6 +1,6 @@
 // İlerleme ve ayarlar.
 import { $, $$, esc, ikon, pencere, bildir, tarihYaz, titresimAyarla } from "../yardim.js";
-import { G } from "../durum.js";
+import { G, okumaBasari } from "../durum.js";
 import { P, D, ayar, ayarla, bugun, kaydet, yedek, yedekAl, sifirla } from "../depo.js";
 import { gunToplam, calisti, sinavda, seri } from "../cekirdek/puan.js";
 import { guc, gunTarih, gunNo } from "../cekirdek/tekrar.js";
@@ -25,10 +25,19 @@ export function benEkrani(kap) {
     <h2>Kelimelerin</h2><p class="soluk">${bil.length ? `${W.length} kelimeden ${bil.length} tanesini gördün. Her taş bir kelime; hatırlaman güçlendikçe rengi koyulaşır.` : `Her taş bir kelime. Öğrendikçe renklenir, hatırlaman güçlendikçe koyulaşır.`}</p>
     <div class="mozaik" style="--t:${t}px">${sira.map(w => { const x = guc(og["w:" + w.id]); return `<button type="button" data-w="${w.id}"${x ? ` class="g${x}"` : ""} aria-label="${esc(w.l)}: ${GUC[x]}" title="${esc(w.l)}"></button>`; }).join("")}</div>
     <div class="lej">${GUC.map((x, i) => `<span><i${i ? ` class="g${i}"` : ""}></i>${x}</span>`).join("")}</div>
+    ${okumaHTML(K)}
     ${zayif.length ? `<h2>Üstünde durulacak yerler</h2><ul class="liste">${zayif.map(([x, k]) => `<li><button type="button" data-n="${x.u}"><span class="g"><b>${esc(x.ad)}</b><small>${k.l ? `${k.l} kez unutuldu` : "henüz oturmadı"}. Notuna bak</small></span>${ikon("ileri")}</button></li>`).join("")}</ul>` : ""}</div>`;
   $("[data-ayar]", kap).onclick = () => git("ayarlar");
   $$("[data-w]", kap).forEach(x => x.onclick = () => kelimeAc(x.dataset.w));
+  $$("[data-m]", kap).forEach(x => x.onclick = () => git("metin", { id: x.dataset.m, no: +x.dataset.no }));
   $$("[data-n]", kap).forEach(x => x.onclick = () => git("not", { no: +x.dataset.n }));
+}
+
+/** Okuma başarısı: ilk kez görülen, yardımsız okunan metinlerin sorularından. */
+function okumaHTML(K) {
+  const { L, oran } = okumaBasari(); if (!K.acik.some(u => u.hikaye)) return "";
+  return `<h2>Okuduğunu anlama</h2>${L.length ? `<p class="soluk">İlk kez gördüğün ${L.length} metni yardımsız okudun, soruların yüzde ${oran} kadarını doğru bildin.</p>
+    <ul class="okb">${L.map(({ m, u, i }) => `<li><button type="button" data-m="${m.id}" data-no="${u.no}"><span class="yb" lang="${K.kod}">${esc(m.ad)}</span><small>${m.sinav ? "okuma sınavı" : `${u.no}. ünite`}</small><i aria-hidden="true"><b style="width:${i}%"></b></i><span class="y">%${i}</span></button></li>`).join("")}</ul>` : `<p class="soluk">İlk hikâyeyi yardımsız okuyup sorularını çözünce burada görünür.</p>`}`;
 }
 
 const zaman = t => new Date(t).toLocaleTimeString("tr", { hour: "2-digit", minute: "2-digit" });
@@ -39,7 +48,7 @@ export function ayarlarEkrani(kap) {
     <h2>Çalışma</h2><ul class="liste">
       <li><div class="oge" style="flex-wrap:wrap"><span class="g"><b>Günlük hedef</b><small>Bir ders 10–15 puan</small></span><div class="sekm" style="margin:0" role="group" aria-label="Günlük hedef">${[15, 30, 50].map(x => `<button type="button" data-h="${x}" aria-pressed="${ayar("hedef") === x}" style="padding:0 16px">${x}</button>`).join("")}</div></div></li>
       ${anah("klavye", "Dizmek yerine yaz", "Hedef dile çevirileri klavyeyle yaparsın; daha zor, daha kalıcı")}
-      ${anah("sesli", "Ses", kendiliginden(G.K.kod) ? "Kelimeleri kendiliğinden okur, dinleme sorusu sorar" : sesVar(G.K.kod) ? "Hoparlöre dokununca okur, dinleme sorusu sorar" : "Bu tarayıcıda okuyacak ses bulunamadı. Telefonda Google Konuşma Hizmetleri'nden İtalyanca sesi indirince açılır")}
+      ${anah("sesli", "Ses", kendiliginden(G.K.kod) ? "Kelimeleri kendiliğinden okur" : sesVar(G.K.kod) ? "Hoparlöre dokununca okur" : "Bu tarayıcıda okuyacak ses bulunamadı. Telefonda Google Konuşma Hizmetleri'nden İtalyanca sesi indirince açılır")}
       ${anah("titresim", "Titreşim", "Cevap verince kısa titreşim")}
     </ul>
     <h2>Sınav modu</h2><p class="soluk">Seçtiğin güne kadar seri sayılmaz ve bozulmaz; istersen kısa tekrar yaparsın.</p>

@@ -41,7 +41,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import latince as L          # noqa: E402
 import turkce as T           # noqa: E402
 import kur                   # noqa: E402
-from kur import ozet_cumle, ozet_kelime, ozet_yazi, oku          # noqa: E402
+from kur import METIN, ozet_cumle, ozet_kelime, ozet_yazi, oku          # noqa: E402
 
 AYR = "-v" in sys.argv
 sade = lambda s: L.kisalt(s).lower().replace("v", "u").replace("j", "i")
@@ -710,7 +710,7 @@ def latince_parcalar(u):
         yield "not", m[1]
     for m in re.finditer(r"^\s*> (.+?) = ", u["not"], re.M):
         yield "not", m[1]
-    for s in [s for d in u["dersler"] for s in d.get("sorular", [])] + (u.get("metin") or {}).get("sorular", []):
+    for s in [s for d in u["dersler"] for s in d.get("sorular", [])] + [s for t, _ in METIN for s in (u.get(t) or {}).get("sorular", [])]:
         for a in ("s", "a"):
             for m in EGIK.finditer(s.get(a) or ""):
                 yield "soru", m[1]
@@ -722,10 +722,10 @@ def latince_parcalar(u):
             for m in KEL.findall(w.get(a) or ""):
                 if any(c in "āēīōūȳĀĒĪŌŪ" for c in m):
                     yield "kelime notu", m
-    if u.get("metin"):
-        yield "metin adı", u["metin"]["ad"]
+    for t in (u[t] for t, _ in METIN if u.get(t)):
+        yield "metin adı", t["ad"]
         for a in ("giris", "son"):
-            for m in EGIK.finditer(u["metin"].get(a) or ""):
+            for m in EGIK.finditer(t.get(a) or ""):
                 yield "metin", m[1]
 
 
@@ -926,7 +926,7 @@ def yukle():
     for w in K.values():
         t = (w.get("tr") or {}).get("s") if w["t"] == "i" else None
         w["tb"] = parantezsiz(t[0] if t and t[0] else w["a"][0])
-    return U, K, [(u, c) for u in U for c in [*u["cumle"], *(u["metin"]["cumle"] if u.get("metin") else [])]]
+    return U, K, [(u, c) for u in U for c in [*u["cumle"], *(c for t, _ in METIN if t in u for c in u[t]["cumle"])]]
 
 
 def main():

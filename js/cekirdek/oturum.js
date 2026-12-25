@@ -49,18 +49,16 @@ export function dersKur(K, id, o) {
     return [...S.splice(0, 1), ...V.slice(0, 4), ...S.splice(0, 1), ...V.slice(4, 8), ...S, ...V.slice(8)];
   }
   zamanKur(K, K.sira.slice(0, K.sira.indexOf(id) + 1));
-  const { kelime, cumle } = kapsam(K, id), yeni = d.yeni.map(x => K.k[x]), eski = kelime.filter(w => !d.yeni.includes(w.id));
+  const { kelime, cumle } = kapsam(K, id), yeni = d.yeni.map(x => K.k[x]);
   const havuz = uniteKelime(K, d.u), ilk = !o.no, S = d.c.map(x => K.c[x]);
   if (ilk) for (let i = 0; i < yeni.length; i += 2) {
     const [a, b] = [yeni[i], yeni[i + 1]], orn = w => S.find(c => c.p.some(p => p[1] === w.id));
     q.push(A.tanit(K, a, orn(a))); if (b) q.push(A.tanit(K, b, orn(b)));
     q.push(A.kelimeSec(K, a, "yt", r, havuz)); if (b) q.push(A.kelimeSec(K, b, "ty", r, havuz));
   } else for (const w of r.al(yeni, 3)) q.push(A.kelimeSec(K, w, r() < .5 ? "yt" : "ty", r, havuz));
-  const es = [...yeni, ...r.karistir(eski)].slice(0, 5);
-  if (es.length >= 4) q.push(A.esle(K, es, r));
-  // gramer ve cümleler iç içe; ilk seferde kolaydan zora, tekrar çözüşte daha çok yazarak
+  // gramer ve cümleler iç içe, kolaydan zora. Hedef okumak: Latinceden Türkçeye olan sorular çoğunlukta. Dinleyip dizme yalnız serbest alıştırmada
   const nk = r.karistir(d.n), nok = i => nk.length ? nk[i % nk.length] : null, G = (i, tur) => { const n = nok(i); const s = n && noktaSoru(K, n, kelime, r, tur, d.sahis); if (s) q.push(s); };
-  const sec = ilk ? S.slice(0, 7) : r.al(S, 6), T = ilk ? ["yt", "bosluk", "ty", "dinle", "yt", "ty", "yaz"] : ["ty", "bosluk", "yaz", "dinle", "yt", "yaz"];
+  const sec = ilk ? S.slice(0, 7) : r.al(S, 6), T = ilk ? ["yt", "bosluk", "ty", "yt", "bosluk", "yt", "yaz"] : ["yt", "bosluk", "yaz", "yt", "ty", "yt"];
   G(0, "tablo");
   sec.forEach((c, i) => {
     q.push(cumleSoru(K, c, T[i], r, cumle, o, d.n));
@@ -78,8 +76,6 @@ export function tekrarKur(K, og, biten, bugun, o) {
 }
 function ogelerden(K, H, L, r, en, o) {
   const q = [], bekler = new Map(L), kul = new Set(), havuz = Object.values(K.k).filter(w => !w.oz);
-  const zayif = L.filter(([a]) => a.startsWith("w:")).map(([a]) => K.k[a.slice(2)]);
-  if (zayif.length >= 8) { const e = A.esle(K, zayif.slice(0, 5), r); if (e.c.length >= 4) q.push(e); }   // ısınma: kelimeler ayrıca da sorulur
   for (const [a, k] of L) {
     if (q.length >= en) break;
     if (!bekler.has(a)) continue;
@@ -95,7 +91,7 @@ function ogelerden(K, H, L, r, en, o) {
       const S = H.cumle.filter(c => !kul.has(c.id) && c.p.some(p => p[1] === id)).map(c => [c, A.cumleOg(K, c).filter(x => bekler.has(x)).length + r() * .9]).sort((x, y) => y[1] - x[1]);
       if (S.length && (S[0][1] >= 2 || r() < .5)) {
         const c = S[0][0]; kul.add(c.id);
-        s = cumleSoru(K, c, g <= 1 ? r.sec(["yt", "yt", "bosluk"]) : g === 2 ? r.sec(["ty", "dinle", "yt"]) : r.sec(["yaz", "ty", "dinle"]), r, H.cumle, o);
+        s = cumleSoru(K, c, g <= 1 ? r.sec(["yt", "yt", "bosluk"]) : g === 2 ? r.sec(["ty", "yt", "bosluk"]) : r.sec(["yaz", "ty", "yt"]), r, H.cumle, o);
         if (!s.og.includes(a)) s = A.kelimeSec(K, w, "yt", r, havuz);
       } else s = g <= 1 ? A.kelimeSec(K, w, "yt", r, havuz) : g === 2 ? A.kelimeSec(K, w, "ty", r, havuz) : A.kelimeYaz(K, w);
     }
@@ -138,7 +134,7 @@ export function konuKur(K, og, biten, secim, o) {
     if (!n.tur) { const x = S.filter(s => s.n === id); return x.length ? A.hazirSoru(r.sec(x), r) : null; }
     return noktaSoru(K, id, H.kelime, r, ["yt", "tablo", "ty", "yaz"][(i + Math.floor(i / N.length)) % 4]);
   };
-  const T = ["yt", "bosluk", "ty", "dinle", "yaz"], cumle = i => cumleSoru(K, C[i % C.length], T[(i + Math.floor(i / C.length)) % T.length], r, H.cumle, o);
+  const T = ["yt", "bosluk", "ty", "yt", "yaz"], cumle = i => cumleSoru(K, C[i % C.length], T[(i + Math.floor(i / C.length)) % T.length], r, H.cumle, o);
   const kel = i => { const w = W[i % W.length], t = (i + Math.floor(i / W.length)) % 3; return t === 2 ? A.kelimeYaz(K, w) : A.kelimeSec(K, w, t ? "ty" : "yt", r, havuz); };
   const tur = [[N, nokta], [C, cumle], [N, nokta], [C, cumle], [W, kel]].filter(([L]) => L.length), say = new Map(), gor = new Set(), q = [];
   for (let i = 0; tur.length && q.length < secim.n && i < secim.n * 8; i++) {

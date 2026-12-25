@@ -70,6 +70,9 @@ kelimeler:
   - {k: "tuus, tua, tuum", t: s, a: [senin], iye: 2s, iz: "İt. tuo"}
   - {k: "noster, nostra, nostrum", t: s, a: [bizim], iye: 1p, iz: "Cosa Nostra (bizim iş)"}
   - {k: "vester, vestra, vestrum", t: s, a: [sizin], iye: 2p, iz: "İt. vostro"}
+  - {k: "Cincinnātus, Cincinnātī", c: m, a: [Cincinnatus], ozel: true}
+  - {k: "Cloelia, Cloeliae", c: f, a: [Cloelia], ozel: true}
+  - {k: "Porsenna, Porsennae", c: m, a: [Porsenna], ozel: true}
   - {k: "Pontius, Pontiī", c: m, a: [Pontius], ozel: true}
   - {k: "Hērennius, Hērenniī", c: m, a: [Herennius], ozel: true}
 
@@ -196,3 +199,53 @@ metin:
   son: >-
     Livius'a göre (9.1–6) Pontius iki öğüdü de beğenmez, ortasını seçer: Romalılar silahlarını bırakıp yarı çıplak boyunduruğun altından geçirilir. Boyunduruk, yere dikilmiş iki mızrakla üstlerine bağlanan üçüncüden oluşur.
     Yaşlı Hērennius uyarmıştır: böyle bir karar ne dost kazandırır ne düşman eksiltir. Savaş gerçekten de sürer. Fransızca ve İtalyancada küçük düşürülmeye hâlâ “Caudium çatallarının altından geçmek” denir.
+hikaye:
+  ad: Cincinnātus
+  alt: "Tarladan komutanlığa"
+  giris: >-
+    MÖ 458. Bir Roma ordusu düşman tarafından kuşatılmıştır. Senato çareyi, Tiber'in karşı kıyısında küçük bir tarlası olan yaşlı bir adamda arar.
+  cumleler:
+    - "Cincinnātus in agrō parvō labōrat. = Cincinnatus küçük bir tarlada çalışıyor. {Cincinnātus=nom.s; agrō=abl.s}"
+    - "Agricola bonus et laetus est. = İyi ve mutlu bir çiftçi. | Çiftçi iyi ve mutlu. {agricola=nom.s}"
+    - "Hodiē Rōmānī in perīculō magnō sunt; Cincinnātum vocant. = Bugün Romalılar büyük tehlikede; Cincinnatus'u çağırıyorlar. {rōmānī=nom.p; perīculō=abl.s}"
+    - "Virī fessī ad agrum ambulant et clāmant: Patria tē exspectat! = Yorgun adamlar tarlaya yürüyor ve bağırıyor: “Vatan seni bekliyor!” {virī=nom.p; patria=nom.s; tē=acc.s}"
+    - "Cincinnātus respondet: Ego agricola sum, sed patriam amō. = Cincinnatus cevap veriyor: “Ben çiftçiyim ama vatanı seviyorum.” {Cincinnātus=nom.s; agricola=nom.s}"
+    - "Arma antīqua habet; mox Rōmānōs līberat. = Eski silahları var; az sonra Romalıları kurtarıyor. {arma=acc.p}"
+    - "Nunc Rōmānī laetī rogant: Nōbīscum manēbis? = Şimdi mutlu Romalılar soruyor: “Bizimle kalacak mısın?” {rōmānī=nom.p}"
+    - "Cincinnātus respondet: Arma nōn amō; agrum meum amō. = Cincinnatus cevap veriyor: “Silahları sevmiyorum; tarlamı seviyorum.” {Cincinnātus=nom.s; arma=acc.p}"
+    - "Crās Cincinnātus in agrō parvō labōrābit. = Yarın Cincinnatus küçük tarlada çalışacak. {Cincinnātus=nom.s; agrō=abl.s}"
+  sorular:
+    - {s: "Cincinnatus'un tarlası nasıl?", d: "Küçük", y: ["Yeni", "Uzun", "Güzel", "Büyük"]}
+    - {s: "Gelen adamlar ne diyor?", d: "Vatanın onu beklediğini", y: ["Tarlanın onların olduğunu", "Savaşın çoktan bittiğini", "Silahlarının olmadığını", "Romalıların yorulduğunu"]}
+    - {s: "Cincinnatus'un silahları nasıl?", d: "Eski", y: ["Yeni", "Büyük", "Güzel", "Uzun"]}
+    - {s: "“Bizimle kalacak mısın?” sorusuna ne cevap veriyor?", d: "Silahları bırakıp tarlasına dönüyor", y: ["Romalılarla kalmayı kabul ediyor", "Tarlasını Romalılara bırakıyor", "Silahları kendine alıkoyuyor", "Yarın yeniden savaşacağını söylüyor"]}
+  son: >-
+    Livius'a göre (3.26–29) elçiler onu toprağı işlerken bulur, dictator olduğunu bildirir. Altı aylığına seçilmişken savaşı bitirip görevi on altıncı gün bırakır. ABD'deki Cincinnati şehri adını dolaylı olarak ondan alır.
+okuma:
+  ad: Cloelia
+  alt: "Rehineler nehir kıyısında"
+  giris: >-
+    MÖ 508. Etrüsk kralı Porsenna Roma'yla barış yapmış, karşılığında genç rehineler almıştır. Kampı Tiber'in kıyısındadır.
+  cumleler:
+    - "Porsenna multās puellās tenet; Cloeliam quoque tenet. = Porsenna birçok kız tutuyor; Cloelia'yı da tutuyor. {Porsenna=nom.s}"
+    - "Virī in rīpā sedent et puellās spectant. = Adamlar kıyıda oturuyor ve kızları seyrediyor. {virī=nom.p}"
+    - "Sed hodiē virī fessī sunt: puellās nōn spectant. = Ama bugün adamlar yorgun: kızları seyretmiyorlar. {virī=nom.p}"
+    - "Cloelia puellās vocat: Via nostra in aquā est! = Cloelia kızları çağırıyor: “Yolumuz suda!” {Cloelia=nom.s; via=nom.s}"
+    - "Virī clāmant, sagittae volant, sed puellae nōn manent. = Adamlar bağırıyor, oklar uçuyor ama kızlar kalmıyor. {virī=nom.p; sagittae=nom.p; puellae=nom.p}"
+    - "Mox in patriā sunt; Rōmānī laetī sunt. = Az sonra vatandalar; Romalılar mutlu. {rōmānī=nom.p}"
+    - "Porsenna Rōmānōs monet: Cloeliam exspectō! = Porsenna Romalıları uyarıyor: “Cloelia'yı bekliyorum!” {Porsenna=nom.s}"
+    - "Rōmānī miserī sunt; Cloelia respondet: Ego Porsennam nōn timeō. = Romalılar mutsuz; Cloelia cevap veriyor: “Ben Porsenna'dan korkmuyorum.” {rōmānī=nom.p; Cloelia=nom.s}"
+    - "Tum Cloelia ad Porsennam ambulat. = O zaman Cloelia Porsenna'ya yürüyor. {Cloelia=nom.s}"
+    - "Porsenna puellam videt et rogat: Sine armīs hīc es. Mē nōn timēs? = Porsenna kızı görüyor ve soruyor: “Silahsız buradasın. Benden korkmuyor musun?” {Porsenna=nom.s; mē=acc.s}"
+    - "Cloelia respondet: Patriam meam amō; tē nōn timeō. = Cloelia cevap veriyor: “Vatanımı seviyorum; senden korkmuyorum.” {Cloelia=nom.s; tē=acc.s}"
+    - "Porsenna rīdet; Cloeliam et multōs puerōs līberat. = Porsenna gülüyor; Cloelia'yı ve birçok çocuğu özgür bırakıyor. {Porsenna=nom.s}"
+    - "Nunc Cloelia cum puerīs in patriā est. = Şimdi Cloelia çocuklarla vatanda. {Cloelia=nom.s}"
+  sorular:
+    - {s: "Kızlar neden bugün kaçabiliyor?", d: "Adamlar yorgun olduğu için", y: ["Porsenna orada olmadığı için", "Adamların silahı olmadığı için", "Adamlar kıyıda olmadığı için", "Romalılar geldiği için"]}
+    - {s: "Kızlar nereden kaçıyor?", d: "Sudan", y: ["Ormandan", "Tarlalardan", "Dar bir yoldan", "Şehrin içinden"]}
+    - {s: "Porsenna Romalılardan ne istiyor?", d: "Cloelia'nın gelmesini", y: ["Bütün kızların gelmesini", "Silahların verilmesini", "Romalıların savaşmasını", "Birçok çocuk gönderilmesini"]}
+    - {s: "Bunu duyunca Romalılar nasıl?", d: "Mutsuz", y: ["Mutlu", "Yorgun", "Öfkeli", "Şaşkın"]}
+    - {s: "Cloelia Porsenna'nın yanına nasıl geliyor?", d: "Silahsız", y: ["Kızlarla", "Babasıyla", "Bir atla", "Hediyelerle"]}
+    - {s: "Sonunda Cloelia kiminle dönüyor?", d: "Birçok çocukla", y: ["Tek başına", "Bütün kızlarla", "Romalı adamlarla", "Porsenna'yla"]}
+  son: >-
+    Livius'a göre (2.13) kızlar mızrakların altında Tiber'i yüzerek geçer. Porsenna Cloelia'ya hayran kalır, rehinelerin bir kısmını seçip götürmesine izin verir; o da küçük yaştakileri seçer. Romalılar onu Via Sacra'da at üstünde bir heykelle onurlandırır.

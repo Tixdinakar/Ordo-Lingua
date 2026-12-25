@@ -84,7 +84,8 @@ export const bugun = () => gunNo();
 export const vadesiGelen = kod => { const b = bugun(); return Object.values(D(kod).og).filter(k => k.v <= b).length; };
 /** Öğe notları: {"w:canto": 3, "g:f1-praes": 1} */
 export function ogeIsle(notlar) { const o = D().og, b = bugun(); for (const [a, n] of Object.entries(notlar)) o[a] = isle(o[a], b, n); kaydet(); }
-export function dersBitti(id, basari) { const d = D().ders, e = d[id]; d[id] = { n: (e ? e.n : 0) + 1, b: Math.max(e ? e.b : 0, basari), at: Date.now() }; kaydet(true); }
+/** ilk: yardımsız ilk okuyuşun yüzdesi (i, ia) bir kez yazılır, sonraki çözüşler değiştirmez. */
+export function dersBitti(id, basari, ilk) { const d = D().ders, e = d[id]; d[id] = { n: (e ? e.n : 0) + 1, b: Math.max(e ? e.b : 0, basari), ...(e && e.ia ? { i: e.i, ia: e.ia } : ilk && !e ? { i: basari, ia: Date.now() } : {}), at: Date.now() }; kaydet(true); }
 /** Uzun metinde kalınan yer: bölüm ve cümle. */
 export function yerKoy(id, b, c, m = 0) { const o = D().oku, e = o[id] || {}, m2 = Math.max(e.m || 0, m); if (e.b === b && e.c === c && (e.m || 0) === m2) return; o[id] = { b, c, ...(m2 ? { m: m2 } : {}), at: Date.now() }; kaydet(); }
 /** Birkaç gün ara verilmiş mi? Birikenlerin sayısı ve bozulan seri o gün öne çıkmaz, kısa ve kolay bir tekrarla dönülür. */

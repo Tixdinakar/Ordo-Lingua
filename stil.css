@@ -226,13 +226,8 @@ button.sat:hover b{text-decoration:underline;text-decoration-thickness:2px;text-
 textarea.giris{min-height:96px;resize:none}
 .tus{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tus button{min-width:44px;min-height:44px;padding:0 6px;border-radius:9px;background:var(--yuzey);border:1.5px solid var(--cizgi);font:500 20px var(--yb);text-align:center}
-.esle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
-.esle .sik{min-height:60px;font-size:17px}
-.esle .sik.yb{font-size:19px}
-.esle .sik.tamam{border-color:var(--cizgi);background:transparent;color:var(--soluk);opacity:.55}
-.esle .sik.sars{animation:sars .3s;border-color:var(--yanlis)}
 @keyframes sars{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@media (min-width:700px){.soru>div{padding-top:34px}.itici{flex:0 0 30px}.esle{margin-top:6px}}
+@media (min-width:700px){.soru>div{padding-top:34px}.itici{flex:0 0 30px}}
 @media (max-height:760px){.cekt th small{display:none}.cekt th,.cekt td{padding:6px 12px}.soru .cekt{margin-top:8px}}
 .hec{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:22px 0}
 .hec button{min-width:64px;min-height:72px;padding:4px 14px;border-radius:11px;border:1.5px solid var(--cizgi2);background:var(--yuzey);font:600 30px var(--yb);text-align:center}
@@ -391,3 +386,11 @@ table.uc abbr{text-decoration:none}
 .kunye{font-size:14px;margin-top:26px}
 .d.kucuk{min-height:40px;padding:0 13px;font-size:15px}
 #sekme .say.nokta{min-width:11px;width:11px;height:11px;padding:0}
+.okm .yrd{margin:-8px 0 20px;padding-top:10px;border-top:2px solid var(--sari);font-size:16.5px}
+.okp p{font-size:20px;line-height:1.5;margin:0 0 8px}
+.okb{list-style:none;margin:12px 0 0;padding:0}
+.okb button{display:grid;grid-template-columns:minmax(0,1fr) 84px 52px;align-items:center;gap:2px 12px;width:100%;min-height:52px;padding:7px 0;text-align:left;border-bottom:1px solid var(--cizgi)}
+.okb .yb{font-size:18px;font-weight:600}.okb small{grid-column:1;color:var(--soluk);font-size:14px}
+.okb i{grid-column:2;grid-row:1/3;height:8px;border-radius:4px;background:var(--cizgi);overflow:hidden}
+.okb i b{display:block;height:100%;background:var(--sari)}
+.okb .y{grid-column:3;grid-row:1/3;text-align:right;font-variant-numeric:tabular-nums}

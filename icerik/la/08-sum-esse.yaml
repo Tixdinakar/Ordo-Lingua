@@ -154,3 +154,28 @@ metin:
   son: >-
     Horatius bu buluşmayı kendi şiirinde anlatır: kucaklaşmalar, sevinç, sonra şu dize: *Nīl ego contulerim iūcundō sānus amīcō*,
     “aklım başımdayken hiçbir şeyi hoş bir dostla bir tutmam” (Sermōnēs 1.5.44).
+hikaye:
+  ad: Poēta et lupus
+  alt: "Ormanda karşılaşma"
+  giris: >-
+    Horatius bunu kendi başına gelmiş diye anlatır: Sabin ülkesindeki çiftliğinin yanında, dalgın dalgın şarkı söyleyerek dolaşıyordur.
+  cumleler:
+    - "Horātius in silvā ambulat et cantat. = Horatius ormanda yürüyor ve şarkı söylüyor. {Horātius=nom.s}"
+    - "Poēta gladium nōn habet, nam silvam nōn timet. = Şairin kılıcı yok, çünkü ormandan korkmuyor. {poēta=nom.s}"
+    - "Tum lupum videt. = O zaman bir kurt görüyor."
+    - "Lupus quoque poētam videt. = Kurt da şairi görüyor."
+    - "Horātius in perīculō est; poēta cantat. = Horatius tehlikede; şair şarkı söylüyor. {Horātius=nom.s; poēta=nom.s}"
+    - "Sed lupus nōn manet: poētam timet! = Ama kurt kalmıyor: şairden korkuyor!"
+    - "Hodiē Horātius amīcīs fābulam nārrat. = Bugün Horatius arkadaşlara hikâyeyi anlatıyor. {Horātius=nom.s; amīcīs=dat.p}"
+    - "Amīcī rogant: Ubi est lupus? = Arkadaşlar soruyor: “Kurt nerede?” {amīcī=nom.p}"
+    - "Horātius respondet: In silvā erat, sed nunc ibi nōn est. = Horatius cevap veriyor: “Ormandaydı ama şimdi orada değil.” {Horātius=nom.s}"
+    - "Varius rogat: Lupum nōn timēbās? = Varius soruyor: “Kurttan korkmuyor muydun?” {Varius=nom.s}"
+    - "Poēta respondet: Gladium nōn habēbam, sed cantābam. = Şair cevap veriyor: “Kılıcım yoktu ama şarkı söylüyordum.” {poēta=nom.s}"
+    - "Amīcī rīdent et poētam laudant. = Arkadaşlar gülüyor ve şairi övüyor. {amīcī=nom.p}"
+  sorular:
+    - {s: "Horatius'un yanında neden kılıç yok?", d: "Ormandan korkmadığı için", y: ["Kılıcını arkadaşına verdiği için", "Kılıcını evde unuttuğu için", "Kurt kılıcı görmesin diye", "Ormanda çalıştığı için"]}
+    - {s: "Kurt şairi görünce ne yapıyor?", d: "Korkup gidiyor", y: ["Ona saldırıyor", "Oturup bakıyor", "Peşinden geliyor", "Suya giriyor"]}
+    - {s: "Arkadaşları önce ne soruyor?", d: "Kurdun nerede olduğunu", y: ["Kurttan korkup korkmadığını", "Hangi şarkıyı söylediğini", "Ormanın nerede olduğunu", "Neden korkmadığını"]}
+    - {s: "Varius'a Horatius ne cevap veriyor?", d: "Kılıcı yoktu ama şarkı söylüyordu", y: ["Kurttan korktu ama kaçmadı", "Kılıcı vardı ama kullanmadı", "Kurdu görmedi ama sesini duydu", "Arkadaşlarını çağırdı ama gelmediler"]}
+  son: >-
+    Horatius olayı Carmina 1.22'de anlatır: sevgilisi Lalage için şarkı söylerken kurt, silahsız olduğu hâlde ondan kaçar. Yarı şakadır, şairin silahı şiirdir.

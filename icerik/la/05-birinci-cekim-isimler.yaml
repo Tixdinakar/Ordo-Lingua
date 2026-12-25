@@ -63,6 +63,8 @@ kelimeler:
   - {k: cum, t: e, a: [ile], y: abl, not: "ablativus ile"}
   - {k: "habitō, habitāre, habitāvī, habitātum", a: [yaşamak], iz: "habitat, İt. abitare"}
   - {k: "parō, parāre, parāvī, parātum", a: [hazırlamak], iz: "İng. prepare"}
+  - {k: "Cassandra, Cassandrae", c: f, a: [Cassandra], ozel: true}
+  - {k: "Trōia, Trōiae", c: f, a: [Troya], ozel: true}
   - {k: "Camilla, Camillae", c: f, a: [Camilla], ozel: true}
   - {k: "Diāna, Diānae", c: f, a: [Diana], ozel: true}
 
@@ -151,3 +153,26 @@ metin:
     - {s: "Camilla'yı ne yaralıyor?", d: "Bir mızrak", y: ["Bir ok", "Diana", "Bir çiftçi", "Kendi okları"]}
   son: >-
     Aeneis'te hikâye şöyle biter: Camilla'yı uzaktan mızrakla vuran Arruns'u, Diana'nın gönderdiği peri Opis okla öldürür (Aeneis 11).
+hikaye:
+  ad: Cassandra
+  alt: "Kimsenin inanmadığı kız"
+  giris: >-
+    Trōia, Çanakkale'deki eski Troya şehri. Cassandra oranın kraliçesinin kızıdır ve bir yeteneği vardır; bakalım ne işine yarıyor.
+  cumleler:
+    - "Cassandra cum rēgīnā habitat. = Cassandra kraliçeyle yaşıyor. {Cassandra=nom.s; rēgīnā=abl.s}"
+    - "Saepe in viā ambulat et fābulās nārrat. = Sık sık yolda yürüyor ve hikâyeler anlatıyor."
+    - "Fēminae Cassandram spectant, sed nōn laudant. = Kadınlar Cassandra'yı seyrediyor ama övmüyor. {fēminae=nom.p}"
+    - "Cassandra fēminās vocat: Crās hastae et sagittae volābunt. = Cassandra kadınları çağırıyor: “Yarın mızraklar ve oklar uçacak.” {Cassandra=nom.s; hastae=nom.p; sagittae=nom.p}"
+    - "Trōia pugnābit, sed nōn superābit. = “Troya savaşacak ama yenmeyecek.” {Trōia=nom.s}"
+    - "Rēgīna rogat: Cantābis crās? = Kraliçe soruyor: “Yarın şarkı söyleyecek misin?” {rēgīna=nom.s}"
+    - "Nōn cantābō, nōn saltābō, sed Trōiam semper amābō. = “Şarkı söylemeyeceğim, dans etmeyeceğim ama Troya'yı her zaman seveceğim.”"
+    - "Fēminae cantant et saltant; Cassandra nōn cantat. = Kadınlar şarkı söylüyor ve dans ediyor; Cassandra şarkı söylemiyor. {fēminae=nom.p; Cassandra=nom.s}"
+    - "Mox hastae et sagittae in viīs volant. = Az sonra yollarda mızraklar ve oklar uçuyor. {hastae=nom.p; sagittae=nom.p}"
+    - "Nunc fēminae Cassandram laudant: Fābulam anteā nārrāvistī! = Şimdi kadınlar Cassandra'yı övüyor: “Hikâyeyi daha önce anlattın!” {fēminae=nom.p}"
+  sorular:
+    - {s: "Cassandra hikâye anlatınca kadınlar önce ne yapıyor?", d: "Bakıyor ama övmüyorlar", y: ["Onu övüp dans ediyorlar", "Ona hikâyeler anlatıyorlar", "Kraliçeyi çağırıyorlar", "Silah hazırlamaya başlıyorlar"]}
+    - {s: "Cassandra yarın için ne diyor?", d: "Troya savaşacak, yenmeyecek", y: ["Troya savaşacak ve yenecek", "Kadınlar silah taşıyacak", "Kraliçe şarkı söyleyecek", "Troya'da kimse savaşmayacak"]}
+    - {s: "Kraliçenin sorusuna Cassandra ne cevap veriyor?", d: "Şarkı söylemeyeceğini", y: ["Kraliçeyi sevmediğini", "Yarın dans edeceğini", "Ormana gideceğini", "Bir hikâye anlatacağını"]}
+    - {s: "Kadınlar Cassandra'yı ne zaman övüyor?", d: "Oklar uçmaya başlayınca", y: ["O şarkı söylemeye başlayınca", "Kraliçe onu çağırınca", "İlk hikâyesini anlatınca", "Onunla dans ettikten sonra"]}
+  son: >-
+    Vergilius'un Aeneis'inde (2.246–247) Cassandra tahta at şehre alınırken de konuşur ama tanrının buyruğuyla Troyalılar ona hiç inanmaz.

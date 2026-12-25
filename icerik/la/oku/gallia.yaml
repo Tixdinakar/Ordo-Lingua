@@ -11,6 +11,11 @@ alt: "Helvetlerin göçü ve Orgetorix'in planı"
 giris: >-
   MÖ 58. Bugünkü İsviçre'de yaşayan Helvetler yurtlarını bırakıp Gallia'nın içlerine yürümeye karar verir. Caesar savaşını bu göçle başlatır ve kendinden “Caesar” diye, üçüncü kişi gibi söz eder.
   Cümleleri uzundur ama düzgündür: fiili sonda ara. İlk bölümün son paragrafı burada yok; yayımcılar onu Caesar'ın yazdığından emin değil.
+baski:
+  ad: "T. Rice Holmes, Oxford 1914 (Perseus)"
+  dosya: phi0448.phi001-lat2
+  ayri: [52558, 52564]
+  fark: "Baskıdan iki yerde ayrılıyor: 1.2'de Holmes'ün köşeli ayraca aldığı “et P.” yok, M. ile Romen rakamları açık yazıldı."
 kaynak: {ud: UD_Latin-PROIEL, on: "", lisans: "CC BY-NC-SA 4.0"}
 duzelt:                    # çözümlenmiş metnin düzeltilen yerleri (cümle:kelime:sıra)
   "52558:omnibus:21": {z: {Case: Abl}, neden: "cum omnibus cōpiīs: cum ablativus ister, cōpiīs de ablativus"}

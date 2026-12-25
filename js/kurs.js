@@ -21,6 +21,8 @@ export async function kursYukle(dil) {
 export const onbellege = (dil, K) => Promise.all([getir("dizin.json"), getir(`${K.kod}/kurs.json`, dil.h), ...K.acik.map(u => getir(`${K.kod}/${u.id}.json`, u.h)), ...K.oku.map(m => getir(`${K.kod}/o-${m.id}.json`, m.h))]);
 /** Uzun metin: bölümler, çözümlenmiş kelimeler ve metnin kendi sözlüğü. */
 export const uzunYukle = async (K, id) => K.o[id] ||= await getir(`${K.kod}/o-${id}.json`, K.oku.find(m => m.id === id).h);
+/** Ünitenin okuma metinleri: açıklamalı metin, yardımsız hikâye, bazılarında okuma sınavı. */
+export const metinler = u => [u.metin, u.hikaye, u.okuma].filter(Boolean);
 const suren = new Map();
 export function uniteYukle(K, no) {
   if (K.u[no]) return Promise.resolve(K.u[no]);
@@ -30,11 +32,11 @@ export function uniteYukle(K, no) {
     for (const w of v.kelime) K.k[w.id] = w;
     for (const c of v.cumle) K.c[c.id] = { ...c, u: no };
     for (const d of v.ders) K.d[d.id] = { ...d, u: no };
-    if (v.metin) { K.m[v.metin.id] = { ...v.metin, u: no }; }
+    for (const m of metinler(v)) K.m[m.id] = { ...m, u: no };
     return (K.u[no] = v);
   })().finally(() => suren.delete(a)));
   return suren.get(a);
 }
 /** Bir ünitenin dersi önceki ünitelerin kelimelerini de kullanır: hepsi yüklenir. */
 export const uniteyeKadar = (K, no) => Promise.all(K.acik.filter(u => u.no <= no).map(u => uniteYukle(K, u.no)));
-export const uniteNo = (K, dersId) => (K.acik.find(u => u.ders.some(d => d.id === dersId) || (u.metin && u.metin.id === dersId)) || {}).no;
+export const uniteNo = (K, dersId) => (K.acik.find(u => u.ders.some(d => d.id === dersId) || metinler(u).some(m => m.id === dersId)) || {}).no;

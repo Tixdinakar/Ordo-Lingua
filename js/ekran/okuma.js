@@ -2,7 +2,7 @@
 import { $, $$, esc, ikon, yb, pencere, bildir, roma } from "../yardim.js";
 import { G, bitti, uniteBitti, siradaki } from "../durum.js";
 import { D, ogeIsle, yerKoy, gunEkle, kendiler, kelKoy } from "../depo.js";
-import { uniteyeKadar, uniteYukle, uzunYukle } from "../kurs.js";
+import { uniteyeKadar, uniteYukle, uzunYukle, metinler } from "../kurs.js";
 import { sade } from "../cekirdek/metin.js";
 import { hazirSoru } from "../cekirdek/alistirma.js";
 import { rasgele } from "../cekirdek/rasgele.js";
@@ -12,9 +12,9 @@ import { git, geri, degistir } from "../yon.js";
 import { kelimeAc } from "./sozluk.js";
 
 export function okumaEkrani(kap) {
-  const K = G.K, L = K.acik.filter(u => u.metin), s = siradaki(), simdi = s ? s.u.no : 99;
-  kap.innerHTML = `<div class="sayfa"><h1>Okuma</h1><p class="soluk">Öğrendiğin kelimelerle yazılmış kısa metinler. Bilmediğin kelimeye dokun.</p>
-    <ul class="liste" style="margin-top:18px">${L.map(u => `<li><button type="button" data-m="${u.metin.id}" data-no="${u.no}"><span class="g"><span class="yb" style="font-size:25px;font-weight:650;line-height:1.2;display:block">${esc(u.metin.ad)}</span><small>${esc(u.metin.alt)}. ${u.no > simdi ? `${u.no}. ünitenin kelimeleriyle; sırası gelmedi ama açabilirsin.` : bitti(u.metin.id) ? "Okudun." : "Hazır."}</small></span>${ikon(bitti(u.metin.id) ? "onay" : "ileri")}</button></li>`).join("")}</ul>
+  const K = G.K, L = K.acik.flatMap(u => metinler(u).map(m => [u, m])), s = siradaki(), simdi = s ? s.u.no : 99;
+  kap.innerHTML = `<div class="sayfa"><h1>Okuma</h1><p class="soluk">Öğrendiğin kelimelerle yazılmış kısa metinler. Hikâyelerde kelimeler ve Türkçesi, sen soruları çözünce açılır.</p>
+    <ul class="liste" style="margin-top:18px">${L.map(([u, m]) => `<li><button type="button" data-m="${m.id}" data-no="${u.no}"><span class="g"><span class="yb" style="font-size:25px;font-weight:650;line-height:1.2;display:block">${esc(m.ad)}</span><small>${m.sinav ? "Okuma sınavı: hiç görmediğin bir metin" : esc(m.alt) + (m.kapali ? ", yardımsız" : "")}. ${u.no > simdi ? `${u.no}. ünitenin kelimeleriyle; sırası gelmedi ama açabilirsin.` : bitti(m.id) ? "Okudun." : "Hazır."}</small></span>${ikon(bitti(m.id) ? "onay" : "ileri")}</button></li>`).join("")}</ul>
     ${K.oku.length ? `<h2>Antik metinler</h2><p class="soluk">Romalıların kendi yazdıkları; bilmediğin kelime ve kural çok olacak. Kelimeye dokun, takılınca çeviriyi aç. Yerin saklanır.</p><ul class="liste" style="margin-top:4px">${K.oku.map(m => { const y = D().oku[m.id], n = m.b.length, bit = y && y.m >= n; return `<li><button type="button" data-u="${m.id}"><span class="g"><span class="yb" lang="${K.kod}" style="font-size:25px;font-weight:650;line-height:1.2;display:block">${esc(m.ad)}</span><small>${esc(m.yazar)}, ${esc(m.tr)}. ${bit ? "Okudun." : y ? `${n > 1 ? `${roma(y.b)}. bölüm, ` : ""}${y.c}. cümlede kaldın.` : `${esc(m.alt)}.`}</small></span>${ikon(bit ? "onay" : "ileri")}</button></li>`; }).join("")}</ul>` : ""}
     <p class="soluk" style="margin-top:22px">Yeni ünitelerle yeni metinler gelir. Hedef, Horatius'un bu yolu anlattığı şiiri kendin okuyabilmen.</p></div>`;
   $$("[data-m]", kap).forEach(b => b.onclick = () => git("metin", { id: b.dataset.m, no: +b.dataset.no }));
@@ -25,11 +25,11 @@ export async function metinEkrani(kap, v) {
   const K = G.K;
   try { await uniteyeKadar(K, v.no); } catch (e) { kap.innerHTML = `<div class="sayfa"><p class="bosluk">Metin inmedi. İnternet gelince yeniden dene.</p></div>`; return; }
   if (!kap.isConnected) return;
-  const m = K.m[v.id], ses = sesVar(K.kod), bakilan = new Set();
+  const m = K.m[v.id], ses = sesVar(K.kod), bakilan = new Set(), kapali = m.kapali && !bitti(m.id) && !v.acik;
   kap.innerHTML = `<div class="bar"><button type="button" class="kd" data-geri aria-label="Geri">${ikon("geri")}</button><h1>${esc(m.alt)}</h1></div>
-    <article class="okm"><h1 lang="${K.kod}">${esc(m.ad)}</h1><p class="gir">${m.giris}</p>
-    ${m.cumle.map((c, i) => `<div class="okc"><div class="c" lang="${K.kod}">${c.p.map((p, j) => `<span class="nw"><button type="button" data-c="${i}" data-p="${j}">${esc(p[0])}</button>${esc(p[3])}</span>`).join(" ")}<div class="tr" lang="tr" hidden>${esc(c.tr[0])}</div></div>${ses ? `<button type="button" class="hop sade" data-oku="${i}" aria-label="Cümleyi dinle">${ikon("ses")}</button>` : ""}</div>`).join("")}
-    <div class="sira" style="margin:22px 0 0"><button type="button" class="d" data-tr aria-pressed="false">Türkçesini göster</button><button type="button" class="d ana" data-soru style="flex:1">${m.soru.length} soruya geç</button></div></article>
+    <article class="okm"><h1 lang="${K.kod}">${esc(m.ad)}</h1><p class="gir">${m.giris}</p>${kapali ? `<p class="yrd">Önce kendin oku. ${m.soru.length} soruyu çözünce kelimeler ve Türkçesi açılır.</p>` : ""}
+    ${m.cumle.map((c, i) => `<div class="okc"><div class="c" lang="${K.kod}">${kapali ? esc(c.y) : `${c.p.map((p, j) => `<span class="nw"><button type="button" data-c="${i}" data-p="${j}">${esc(p[0])}</button>${esc(p[3])}</span>`).join(" ")}<div class="tr" lang="tr" hidden>${esc(c.tr[0])}</div>`}</div>${ses ? `<button type="button" class="hop sade" data-oku="${i}" aria-label="Cümleyi dinle">${ikon("ses")}</button>` : ""}</div>`).join("")}
+    <div class="sira" style="margin:22px 0 0">${kapali ? "" : `<button type="button" class="d" data-tr aria-pressed="false">Türkçesini göster</button>`}<button type="button" class="d ana" data-soru style="flex:1">${m.soru.length} soruya geç</button></div>${kapali ? `<p style="margin:16px 0 0;text-align:center"><button type="button" class="ln" data-ac>Çok zor, açıklamaları şimdi aç</button></p>` : ""}</article>
     <div class="dalt" data-serit hidden style="position:sticky;bottom:0"><div></div></div>`;
   $("[data-geri]", kap).onclick = geri;
   const serit = $("[data-serit]", kap), ic = $("div", serit);
@@ -40,10 +40,11 @@ export async function metinEkrani(kap, v) {
     const s = $("[data-s]", ic), k = $("[data-k]", ic); if (s) s.onclick = () => soyle(p[0], K.kod); if (k) k.onclick = () => kelimeAc(w.id);
   });
   $$("[data-oku]", kap).forEach(b => b.onclick = () => soyle(m.cumle[+b.dataset.oku].y, K.kod));
-  const t = $("[data-tr]", kap); t.onclick = () => { const a = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", a); t.textContent = a ? "Türkçesini gizle" : "Türkçesini göster"; $$(".tr", kap).forEach(x => x.hidden = !a); };
+  const ac = $("[data-ac]", kap); if (ac) ac.onclick = () => degistir("metin", { ...v, acik: true });
+  const t = $("[data-tr]", kap); if (t) t.onclick = () => { const a = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", a); t.textContent = a ? "Türkçesini gizle" : "Türkçesini göster"; $$(".tr", kap).forEach(x => x.hidden = !a); };
   $("[data-soru]", kap).onclick = () => {
     const og = D().og, n = {}; for (const a of bakilan) if (og[a]) n[a] = 2; if (Object.keys(n).length) ogeIsle(n);
-    const r = rasgele(v.id + Date.now()); degistir("ders", { tur: "metin", id: v.id, no: v.no, sorular: m.soru.map(s => hazirSoru(s, r)), son: m.son });
+    const r = rasgele(v.id + Date.now()); degistir("ders", { tur: "metin", id: v.id, no: v.no, ilk: kapali, sorular: m.soru.map(s => hazirSoru(s, r)), son: m.son });
   };
   return sus;
 }
@@ -60,7 +61,7 @@ export async function uzunEkrani(kap, v) {
     <article class="okm uzun">${B.no === 1 ? `<h1 lang="${K.kod}">${esc(m.ad)}</h1><p class="soluk">${esc(m.yazar)}, <span lang="${K.kod}">${esc(m.yer)}</span></p><p class="gir">${esc(m.giris)}</p>` : ""}${cok ? `<h2>${roma(B.no)}. ${esc(B.ad)}</h2>` : ""}
     ${B.c.map((c, i) => { const dize = c.p.some(p => p[1].includes("\n")); return `<section class="okc" data-i="${i}"><div class="c" lang="${K.kod}">${dize ? '<div class="dz">' : ""}${c.p.map((p, j) => { const [bir, ...iki] = p[1].split("\n"); return `<span class="nw"><button type="button" data-c="${i}" data-p="${j}">${esc(p[0])}</button>${esc(bir)}</span>${iki.length ? '</div><div class="dz">' + esc(iki.join("")) : " "}`; }).join("")}${dize ? "</div>" : ""}<div class="tr" lang="tr" hidden>${esc(c.tr)}</div></div><div class="yanlar"><button type="button" class="kd trd" data-ct="${i}" aria-expanded="false" aria-label="Bu cümlenin Türkçesi">TR</button>${ses ? `<button type="button" class="hop sade" data-oku="${i}" aria-label="Cümleyi dinle">${ikon("ses")}</button>` : ""}</div></section>`; }).join("")}
     <div class="sira" style="margin:26px 0 0"><button type="button" class="d ana" data-son style="flex:1">${B.no < son ? `Sonraki bölüm: ${esc(m.bolum.find(b => b.no === B.no + 1).ad)}` : "Metni bitir"}</button></div>
-    <p class="soluk kunye">Kelimelerin çözümlemesi: ${esc(m.kay)}, Universal Dependencies (${esc(m.lisans)}). Çeviri bu uygulama için yapıldı; anlamı izler, güzel Türkçe aramaz.</p></article>
+    <p class="soluk kunye">Metin: ${esc(m.bas)}; uzunluk çizgileri sonradan eklendi. ${esc(m.far)}${m.far ? " " : ""}Kelimelerin çözümlemesi: ${esc(m.kay)}, Universal Dependencies (${esc(m.lisans)}). Çeviri bu uygulama için yapıldı; anlamı izler, güzel Türkçe aramaz.</p></article>
     <div class="dalt" data-serit hidden style="position:sticky;bottom:0"><div></div></div>`;
   $("[data-geri]", kap).onclick = geri;
   const S = $$(".okc", kap), serit = $("[data-serit]", kap), ic = $("div", serit);

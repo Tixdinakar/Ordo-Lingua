@@ -8,6 +8,7 @@ Hiçbir şey yalnız Claude'un bildiğiyle kalmaz:
   kelimenin aslı, hâli, zamanı    elle çözümlenmiş metin (UD_Latin-PROIEL, UD_Latin-Perseus)
   uzunluk çizgileri               Morpheus'un biçim listesi (mac/macrons.txt, kapalı hecede de) ve Collatinus
   Türkçe karşılık                 Lewis & Short'un tanımları (sozluk.tsv'deki İngilizce köprüyle)
+  metnin kendisi                  Perseus'taki baskı (metin.json), harfi harfine
   cümlenin çevirisi               her ad, fiil, sıfat ve sayının karşılığı çeviride aranır; başka türlü söylenen `ser` ile elle onaylanır
 Tutmayan bir şey varsa <id>.json yazılmaz; kur.py eski ya da eksik dosyayı yayımlatmaz (parmak izi: z).
 """
@@ -112,7 +113,12 @@ def tr_kok(a):
     return o
 
 
+def harf(s):
+    return re.findall(r"[a-z]+", sade(re.sub(r"[\u0300-\u036f]", "", unicodedata.normalize("NFD", s))).lower().replace("v", "u").replace("j", "i"))
+
+
 def main():
+    BASKI = json.loads((KAY / "metin.json").read_text())
     U, K, _ = D.yukle()
     ders = collections.defaultdict(list)
     for w in K.values():
@@ -279,6 +285,11 @@ def main():
                     sor.append(f"sözlük {e['l']}: “{a}” ({en}) Lewis & Short'ta yok")
                 elif not ok:
                     gorulen_e.add(f"{key}={a}")
+        # harfi harfine baskıdaki metin mi? Bilerek ayrılan cümleler `ayri` listesinde, okura `fark` olarak yazılır
+        bsk = " " + " ".join(harf(BASKI[M["baski"]["dosya"]])) + " "
+        ay = {c["ud"][0] for B in M["bolumler"] for c in B["cumleler"] if " " + " ".join(harf(c["la"])) + " " not in bsk}
+        if x := ay ^ set(M["baski"].get("ayri") or []):
+            sor.append(f"baskıdaki metinden ayrılıyor ya da listede fazla: {sorted(x)}")
         if f := set(M.get("elle") or {}) - gorulen_e:
             sor.append(f"elle listesinde gereksiz: {', '.join(sorted(f))}")
         nc, nk = sum(len(b["c"]) for b in cikti), sum(len(c["p"]) for b in cikti for c in b["c"])
@@ -290,7 +301,7 @@ def main():
             y.unlink(missing_ok=True)
         else:
             o = {k: M[k] for k in ("id", "ad", "tr", "yazar", "yer", "alt", "giris")}
-            o |= {"kay": M["kaynak"]["ud"].replace("_", " "), "lisans": M["kaynak"]["lisans"], "bolum": cikti, "s": [v[1] for v in sorted(sozd.values())], "oz": sorted(v[0] for k, v in sozd.items() if k in SOZ and SOZ[k]["t"] == "öz")}
+            o |= {"bas": M["baski"]["ad"], "far": M["baski"].get("fark", ""), "kay": M["kaynak"]["ud"].replace("_", " "), "lisans": M["kaynak"]["lisans"], "bolum": cikti, "s": [v[1] for v in sorted(sozd.values())], "oz": sorted(v[0] for k, v in sozd.items() if k in SOZ and SOZ[k]["t"] == "öz")}
             y.write_text(json.dumps({"z": oku_parmak(p), "sira": M["sira"], "m": o}, ensure_ascii=False, separators=(",", ":")))
     if f := set(SOZ) - kul:
         print("sözlükte kullanılmayan:", ", ".join(sorted(f)))
