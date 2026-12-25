@@ -1,0 +1,243 @@
+no: 14
+kaynak:
+  perek: "Üçüncü Çekim İsimler"
+  cevik: [{no: 15, ad: Üçüncü Çekim İsimler}, {no: 16, ad: Üçüncü Çekim İsimler}]
+  familia: "9–12. bölüm (ünsüz ve i gövdeleri; -men, -us, -ut nötrleri)"
+
+noktalar:
+  - {id: i3-n, ad: "Üçüncü çekim, nötrler", tur: isim, sinif: "3", cins: n, hal: [nom, acc, gen, dat, abl]}
+  - {id: i3-nom, ad: "Üçüncü çekim, nominativus", tur: isim, sinif: "3", cins: mf, hal: [nom]}
+  - {id: i3-acc, ad: "Üçüncü çekim, accusativus", tur: isim, sinif: "3", cins: mf, hal: [acc]}
+  - {id: i3-gen, ad: "Üçüncü çekim, genetivus ve dativus", tur: isim, sinif: "3", cins: mf, hal: [gen, dat]}
+  - {id: i3-abl, ad: "Üçüncü çekim, ablativus", tur: isim, sinif: "3", cins: mf, hal: [abl]}
+
+not: |
+  Genetivusu **-is** ile biten isimler üçüncü çekimdir. Eril de var, dişil de, nötr de. Latincenin en kalabalık isim grubu budur; tıp terimlerinin yarısı da buradan gelir.
+
+  ## Gövde yalın hâlde saklanır
+
+  Yalın hâlin belli bir eki yoktur, gövdeyi genetivus gösterir. Ekler o gövdeye gelir:
+
+  | Yalın | Genetivus | Gövde |
+  | *rēx* | *rēg[is]* | rēg- |
+  | *mīles* | *mīlit[is]* | mīlit- |
+  | *homō* | *homin[is]* | homin- |
+  | *corpus* | *corpor[is]* | corpor- |
+
+  Bu yüzden kelimeyi genetivusuyla öğren. Türkçeye geçen kelimeler de çoğu zaman gövdeyi taşır: kapital, legal, vokal.
+
+  ## Eril ve dişil
+
+  {{isim rēx}}
+
+  *rēgēs* hem “krallar” hem “kralları”dır. Hangisi olduğunu fiil söyler: *Rēgēs vocant*, krallar çağırıyor; *Rēgēs vocat*, kralları çağırıyor. Dativus ile ablativus da çoğulda aynıdır: *rēgibus*.
+
+  ## Nötr
+
+  Bildiğin kural geçerli: yalın hâl ile accusativus aynıdır, çoğulları **-a** ile biter.
+
+  {{isim corpus}}
+
+  ! *-us* ile biten her isim *dominus* gibi değildir. *corpus* üçüncü çekimdendir ve nötrdür, çoğulu *corpora* olur.
+
+  ## Genetivus çoğulu -ium olanlar
+
+  Yalın hâli ile genetivusunun hece sayısı eşit olanlar (*hostis, hostis*) ve gövdesi iki ünsüzle bitenler (*urbs, urb[is]*) genetivus çoğulunda **-ium** alır: *hostium, urbium*. *pater, māter, frāter* kuralın dışındadır: *patrum, mātrum*. *mare* gibi nötrlerde i daha da çok görünür: *in marī*, çoğulu *maria*.
+
+  ## Sıfat yine cinse uyar, eke değil
+
+  Ekleri benzemese de hâli, sayısı, cinsi aynıdır:
+
+  > Rēgem bonum habēmus. = İyi bir kralımız var.
+  > Urbs antīqua est. = Kent eski.
+
+  ## Üç yeni edat
+
+  *per* “içinden”, *contrā* “karşı” accusativus ister: *per silvam, contrā hostēs*. *dē* “hakkında” ablativus ister: *dē rēge*.
+
+kelimeler:
+  - {k: "rēx, rēgis", c: m, a: [kral], iz: "Tyrannosaurus rex; rēgīna'nın erili"}
+  - {k: "mīles, mīlitis", c: m, a: [asker], iz: "militan, İng. military"}
+  - {k: "dux, ducis", c: m, a: [komutan], iz: "dūcō'dan: götüren; dük"}
+  - {k: "homō, hominis", c: m, a: [insan, adam], iz: "Homo sapiens", not: "vir erkek demektir, homō insan"}
+  - {k: "hostis, hostis", c: m, i: true, a: [düşman], iz: "İng. hostile"}
+  - {k: "pater, patris", c: m, a: [baba], iz: "paternal, İt. padre"}
+  - {k: "māter, mātris", c: f, a: [anne], iz: "tıpta dura mater (sert beyin zarı)"}
+  - {k: "frāter, frātris", c: m, a: [kardeş], tani: true, iz: "İt. fratello", not: "erkek kardeş"}
+  - {k: "vōx, vōcis", c: f, a: [ses], iz: "vokal; İng. voice"}
+  - {k: "urbs, urbis", c: f, i: true, a: [kent, şehir], iz: "İng. urban, suburb", not: "büyük şehir; Romalılar yalnız urbs deyince Roma'yı anlar"}
+  - {k: "cīvis, cīvis", c: m, i: true, a: [vatandaş], iz: "sivil, İng. civic"}
+  - {k: "nāvis, nāvis", c: f, i: true, a: [gemi], iz: "navigasyon; os naviculare (kayıksı kemik)"}
+  - {k: per, t: e, a: [içinden, boyunca], y: acc, iz: "per os (ağız yoluyla)", not: "accusativus ile"}
+  - {k: "mōns, montis", c: m, i: true, a: [dağ], tani: true, iz: "İng. mountain, İt. monte"}
+  - {k: "pāx, pācis", c: f, a: [barış], iz: "Pax Romana; İng. peace"}
+  - {k: "legiō, legiōnis", c: f, a: [lejyon], iz: "lejyoner"}
+  - {k: contrā, t: e, a: [karşı], y: acc, iz: "kontra, kontrasepsiyon", not: "accusativus ile"}
+  - {k: "mors, mortis", c: f, i: true, a: [ölüm], iz: "mortalite, rigor mortis"}
+  - {k: "nox, noctis", c: f, i: true, a: [gece], tani: true, iz: "noktüri (gece idrara kalkma)"}
+  - {k: "nōmen, nōminis", c: n, a: [ad], iz: "nominativus (adlandıran hâl); Nomina Anatomica"}
+  - {k: "flūmen, flūminis", c: n, a: [nehir], iz: "İt. fiume"}
+  - {k: "corpus, corporis", c: n, a: [beden], iz: "corpus luteum, korporal"}
+  - {k: "caput, capitis", c: n, a: [baş], iz: "caput femoris (uyluk kemiğinin başı)"}
+  - {k: "vulnus, vulneris", c: n, a: [yara], tani: true, iz: "vulnerō'nun kökü: yaralamak"}
+  - {k: "virtūs, virtūtis", c: f, a: [cesaret, erdem], iz: "vir'den; İng. virtue"}
+  - {k: "iter, itineris", c: n, a: [yolculuk], iz: "İng. itinerary; Via Appia'nın durak listesi Itinerarium"}
+  - {k: "lēx, lēgis", c: f, a: [yasa], iz: "legal, İt. legge"}
+  - {k: dē, t: e, a: [hakkında, "-den aşağı"], y: abl, not: "ablativus ile"}
+  - {k: "mare, maris", c: n, i: true, a: [deniz], tani: true, iz: "marina, İt. mare"}
+  - {k: "leō, leōnis", c: m, a: [aslan], tani: true, iz: "Leo burcu"}
+  - {k: "pēs, pedis", c: m, a: [ayak], tani: true, iz: "pedal, pedikür"}
+  - {k: "spīna, spīnae", c: f, a: [diken], tani: true, iz: "spina bifida, spinal"}
+  - {k: "trahō, trahere, trāxī, tractum", a: [çekmek], tani: true, iz: "traksiyon, traktör"}
+  - {k: "pīrāta, pīrātae", c: m, a: [korsan], tani: true, iz: "İng. pirate"}
+  - {k: "Caesar, Caesaris", c: m, a: [Caesar], ozel: true}
+  - {k: "Androclus, Androclī", c: m, a: [Androclus], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "Kral ve askerleri"
+    alt: "rēx, rēgem; mīlitēs"
+    yeni: [rex, miles, dux, homo, hostis]
+    noktalar: [i3-nom, i3-acc]
+    cumleler:
+      - "Rēx mīlitēs vocat. = Kral askerleri çağırıyor. {mīlitēs=acc.p}"
+      - "Mīles ducem audit. = Asker komutanı dinliyor. | Asker komutanı duyuyor."
+      - "Rēgem bonum habēmus. = İyi bir kralımız var. {bonum=acc.sm}"
+      - "Mīlitēs fessī sunt. = Askerler yorgun. | Askerler yorgunlar. {mīlitēs=nom.p}"
+      - "Hominem in silvā videō. = Ormanda bir insan görüyorum. | Ormanda bir adam görüyorum. | Ormanda insanı görüyorum. | Ormanda adamı görüyorum."
+      - "Hostēs oppidum oppugnant. = Düşmanlar şehre saldırıyor. | Düşmanlar şehre saldırıyorlar. | Düşmanlar kasabaya saldırıyor. {hostēs=nom.p; oppidum=acc.s}"
+      - "Dux hostēs nōn timet. = Komutan düşmanlardan korkmuyor. | Komutan düşmanlardan korkmaz. {hostēs=acc.p}"
+      - "Hominēs currunt, dux eōs vocat. = İnsanlar koşuyor, komutan onları çağırıyor. | İnsanlar koşuyorlar, komutan onları çağırıyor. | Adamlar koşuyor, komutan onları çağırıyor. {hominēs=nom.p}"
+  - id: 2
+    ad: "Annenin sesi"
+    alt: "-is, -um; -ī, -ibus"
+    yeni: [pater, mater, frater, vox]
+    noktalar: [i3-gen, i3-acc]
+    cumleler:
+      - "Vōcem mātris audiō. = Annenin sesini duyuyorum. | Annenin sesini dinliyorum. {mātris=gen.s}"
+      - "Patrī meō epistulam scrībō. = Babama bir mektup yazıyorum. | Babama mektup yazıyorum. | Babama mektubu yazıyorum. {patrī=dat.s; meō=dat.sm}"
+      - "Mīlitēs rēgis in castrīs manent. = Kralın askerleri kampta kalıyor. | Kralın askerleri kampta kalıyorlar. {mīlitēs=nom.p; rēgis=gen.s}"
+      - "Dux mīlitibus aurum trādit. = Komutan askerlere altın teslim ediyor. | Komutan askerlere altını teslim ediyor. {mīlitibus=dat.p; aurum=acc.s}"
+      - "Māter puerōrum cantat. = Çocukların annesi şarkı söylüyor."
+      - "Arma hostium cēpimus. = Düşmanların silahlarını aldık. {arma=acc.p}"
+      - "Frātrēs meī dormiunt. = Kardeşlerim uyuyor. | Kardeşlerim uyuyorlar. | Benim kardeşlerim uyuyor. {frātrēs=nom.p; meī=nom.pm}"
+      - "Pater vōcēs hominum audit et portam claudit. = Baba insanların seslerini duyuyor ve kapıyı kapatıyor. | Baba adamların seslerini duyuyor ve kapıyı kapatıyor. {vōcēs=acc.p}"
+  - id: 3
+    ad: "Kent ve gemiler"
+    alt: "-ium alanlar; per + accusativus"
+    yeni: [urbs, civis, navis, per, mons]
+    noktalar: [i3-nom, i3-gen]
+    cumleler:
+      - "Urbs antīqua est. = Kent eski. | Şehir eski. {antīqua=nom.sf}"
+      - "Cīvēs urbem suam dēfendunt. = Vatandaşlar kendi kentini savunuyor. | Vatandaşlar kentini savunuyor. | Vatandaşlar kendi kentini savunuyorlar. {cīvēs=nom.p}"
+      - "Nāvēs ad īnsulam veniunt. = Gemiler adaya geliyor. | Gemiler adaya geliyorlar. {nāvēs=nom.p}"
+      - "Per silvam ambulāmus. = Ormanın içinden yürüyoruz. | Orman boyunca yürüyoruz."
+      - "Mūrī urbium magnī erant. = Kentlerin surları büyüktü. | Şehirlerin surları büyüktü. | Kentlerin duvarları büyüktü. {mūrī=nom.p; magnī=nom.pm}"
+      - "Vōcēs cīvium audīmus. = Vatandaşların seslerini duyuyoruz. | Vatandaşların seslerini dinliyoruz. {vōcēs=acc.p; audīmus=praes.1p}"
+      - "Hostēs per agrōs fugiunt. = Düşmanlar tarlaların içinden kaçıyor. | Düşmanlar tarlaların içinden kaçıyorlar. {hostēs=nom.p}"
+      - "Urbs nostra in monte est. = Kentimiz dağda. | Bizim kentimiz dağda. | Şehrimiz dağda. {nostra=nom.sf}"
+      - "Nāvem rēgis in īnsulā vīdimus. = Kralın gemisini adada gördük. {rēgis=gen.s}"
+  - id: 4
+    ad: "Barış mı, savaş mı?"
+    alt: "ablativus -e, -ibus; contrā + accusativus"
+    yeni: [pax, legio, contra, mors, nox]
+    noktalar: [i3-abl, i3-acc]
+    cumleler:
+      - "Cum mātre meā in urbe habitō. = Annemle kentte yaşıyorum. | Annemle şehirde yaşıyorum."
+      - "Mīlitēs pācem petunt. = Askerler barış istiyor. | Askerler barış istiyorlar. | Askerler barışı istiyor. {mīlitēs=nom.p}"
+      - "Contrā hostēs pugnābimus. = Düşmanlara karşı savaşacağız."
+      - "Legiō cum hostibus pugnat. = Lejyon düşmanlarla savaşıyor."
+      - "Mortem nōn timēmus. = Ölümden korkmuyoruz. | Ölümden korkmayız."
+      - "Sine duce legiō fugiet. = Lejyon komutansız kaçacak. | Komutansız lejyon kaçacak. | Lejyon komutan olmadan kaçacak."
+      - "Nox venit; cīvēs portās claudunt. = Gece geliyor; vatandaşlar kapıları kapatıyor. | Gece geliyor; vatandaşlar kapıları kapatıyorlar. {venit=praes.3s; cīvēs=nom.p; portās=acc.p}"
+      - "Legiōnēs ex urbe discēdunt. = Lejyonlar kentten ayrılıyor. | Lejyonlar kentten ayrılıyorlar. | Lejyonlar şehirden ayrılıyor. {legiōnēs=nom.p}"
+      - "Contrā mortem medicus quoque pugnat. = Ölüme karşı doktor da savaşıyor. | Doktor da ölüme karşı savaşıyor. {medicus=nom.s}"
+  - id: 5
+    ad: "Beden ve nehir"
+    alt: "nötrler: corpus, corpora"
+    yeni: [nomen, flumen, corpus, caput, vulnus]
+    noktalar: [i3-n]
+    cumleler:
+      - "Nōmen tuum nesciō. = Adını bilmiyorum. | Senin adını bilmiyorum. {nōmen=acc.s; tuum=acc.sn}"
+      - "Flūmen magnum est. = Nehir büyük. {flūmen=nom.s; magnum=nom.sn}"
+      - "Nōmina mīlitum sciō. = Askerlerin adlarını biliyorum. {nōmina=acc.p}"
+      - "Puer in flūmen salit. = Çocuk nehrin içine atlıyor. | Çocuk nehre atlıyor. {puer=nom.s; flūmen=acc.s; salit=praes.3s}"
+      - "Servus aquam in capite portat. = Köle suyu başta taşıyor. | Köle suyu başında taşıyor. | Köle başında su taşıyor. {servus=nom.s}"
+      - "Medicus vulnera hominis videt. = Doktor insanın yaralarını görüyor. | Doktor adamın yaralarını görüyor. {medicus=nom.s; vulnera=acc.p; hominis=gen.s}"
+      - "Corpora hostium in flūmine sunt. = Düşmanların bedenleri nehirde. {corpora=nom.p}"
+      - "Mīles caput et corpus scūtō dēfendit. = Asker başını ve bedenini kalkanla savunuyor. | Asker başı ve bedeni kalkanla savunuyor. {caput=acc.s; corpus=acc.s; scūtō=abl.s; dēfendit=praes.3s}"
+  - id: 6
+    ad: "Yolculuk hakkında"
+    alt: "dē + ablativus; hepsi bir arada"
+    yeni: [virtus, iter, lex, de, mare]
+    noktalar: [i3-gen, i3-abl, i3-n]
+    cumleler:
+      - "Cīvēs virtūtem ducis laudant. = Vatandaşlar komutanın cesaretini övüyor. | Vatandaşlar komutanın cesaretini övüyorlar. {cīvēs=nom.p; ducis=gen.s}"
+      - "Dē itinere meō scrībō. = Yolculuğum hakkında yazıyorum. | Benim yolculuğum hakkında yazıyorum. {meō=abl.sn}"
+      - "Iter longum erat. = Yolculuk uzundu. {iter=nom.s; longum=nom.sn}"
+      - "Lēgēs bonae urbem custōdiunt. = İyi yasalar kenti koruyor. | İyi yasalar kenti koruyorlar. | İyi yasalar şehri koruyor. {lēgēs=nom.p; bonae=nom.pf}"
+      - "Dē virtūte mīlitum legimus. = Askerlerin cesareti hakkında okuyoruz. {legimus=praes.1p}"
+      - "Nāvēs in marī erant. = Gemiler denizdeydi. | Gemiler denizdeydiler. {nāvēs=nom.p}"
+      - "Cīvēs lēgem novam petunt. = Vatandaşlar yeni bir yasa istiyor. | Vatandaşlar yeni bir yasa istiyorlar. | Vatandaşlar yeni yasayı istiyor. {cīvēs=nom.p}"
+      - "Sine virtūte urbem nōn dēfendētis. = Kenti cesaretsiz savunmayacaksınız. | Kenti cesaret olmadan savunmayacaksınız. | Cesaretsiz kenti savunmayacaksınız."
+  - id: 7
+    ad: "Aslan, diken, korsan"
+    alt: "okumadan önce"
+    yeni: [leo, pes, spina, traho, pirata]
+    noktalar: [i3-nom, i3-acc, i3-abl]
+    cumleler:
+      - "Leō in monte dormit. = Aslan dağda uyuyor. {leō=nom.s}"
+      - "Pīrātae nāvem capiunt. = Korsanlar gemiyi yakalıyor. | Korsanlar gemiyi yakalıyorlar. | Korsanlar bir gemi yakalıyor. {pīrātae=nom.p}"
+      - "Spīna in pede puerī est. = Diken çocuğun ayağında. {spīna=nom.s; puerī=gen.s}"
+      - "Mīlitēs contrā leōnem pugnant. = Askerler aslana karşı savaşıyor. | Askerler aslana karşı savaşıyorlar. | Askerler bir aslana karşı savaşıyor. {mīlitēs=nom.p}"
+      - "Medicus spīnam ex pede puerī trahit. = Doktor dikeni çocuğun ayağından çekiyor. {medicus=nom.s; puerī=gen.s}"
+      - "Pāx bona est, bellum malum est. = Barış iyi, savaş kötü. | Barış iyidir, savaş kötüdür. {bona=nom.sf; bellum=nom.s; malum=nom.sn}"
+      - "Vōcem leōnis audīvistī et fūgistī. = Aslanın sesini duydun ve kaçtın. {leōnis=gen.s}"
+
+metin:
+  ad: Caesar et pīrātae
+  alt: "Güler yüzlü esir"
+  giris: >-
+    MÖ 75 dolayları. Genç Caesar, Rodos'a okumaya giderken korsanların eline düşer.
+  cumleler:
+    - "Caesar cum amīcīs in nāve est. = Caesar arkadaşlarıyla gemide. {Caesar=nom.s; amīcīs=abl.p}"
+    - "Subitō pīrātae nāvem capiunt et magnam pecūniam petunt. = Korsanlar birden gemiyi yakalıyor ve büyük bir para istiyor. {pīrātae=nom.p}"
+    - "Caesar rīdet et dīcit: Vir magnus sum; amīcī meī vōbīs aurum mittent. = Caesar gülüyor ve diyor: “Büyük bir adamım; arkadaşlarım size altın gönderecek.” {Caesar=nom.s; vir=nom.s; magnus=nom.sm; amīcī=nom.p; meī=nom.pm; vōbīs=dat.p; aurum=acc.s}"
+    - "Amīcōs ad urbem mittit et cum pīrātīs in īnsulā manet. = Arkadaşlarını kente gönderiyor ve korsanlarla adada kalıyor. {pīrātīs=abl.p}"
+    - "Ibi fābulās scrībit et eās pīrātīs legit, sed eī nōn audiunt. = Orada hikâyeler yazıyor ve onları korsanlara okuyor ama onlar dinlemiyor. {fābulās=acc.p; pīrātīs=dat.p; eī=nom.pm; legit=praes.3s}"
+    - "Tum Caesar clāmat: Hominēs malī estis; mox vōs pūniam! = O zaman Caesar bağırıyor: “Kötü insanlarsınız; yakında sizi cezalandıracağım!” {Caesar=nom.s; hominēs=nom.p; malī=nom.pm; vōs=acc.p}"
+    - "Pīrātae eum nōn timent et rīdent. = Korsanlar ondan korkmuyor ve gülüyor. {pīrātae=nom.p}"
+    - "Tandem amīcī cum pecūniā veniunt; pīrātae Caesarem līberant. = Sonunda arkadaşları parayla geliyor; korsanlar Caesar'ı özgür bırakıyor. {amīcī=nom.p; pīrātae=nom.p}"
+    - "Is statim ad urbem venit; ibi nāvēs et mīlitēs parat et ad īnsulam nāvigat. = O hemen kente geliyor; orada gemiler ve askerler hazırlıyor ve gemiyle adaya gidiyor. {is=nom.sm; venit=praes.3s; nāvēs=acc.p; mīlitēs=acc.p}"
+    - "Pīrātae dormiunt; Caesar eōs capit et necat. = Korsanlar uyuyor; Caesar onları yakalıyor ve öldürüyor. {pīrātae=nom.p; Caesar=nom.s}"
+  sorular:
+    - {s: "Korsanlar para isteyince Caesar ne yapıyor?", d: "Gülüyor", y: ["Kaçıyor", "Susuyor", "Savaşıyor", "Ağlıyor"]}
+    - {s: "Caesar arkadaşlarını neden kente gönderiyor?", d: "Para bulmaları için", y: ["Asker getirmeleri için", "Hikâyelerini satmaları için", "Yeni bir gemi yapmaları için", "Onu orada beklemeleri için"]}
+    - {s: "Korsanlar “vōs pūniam” sözüne nasıl karşılık veriyor?", d: "Ciddiye almıyorlar", y: ["Caesar'ı öldürüyorlar", "Daha çok para istiyorlar", "Adadan kaçıyorlar", "Özür diliyorlar"]}
+  son: >-
+    Suetonius (Caesar 4) ve Plutarkhos (Caesar 2) anlatır. Plutarkhos'a göre korsanlar yirmi talent istemiş, Caesar kendini ucuz bulup elli önermişti; yazdığı şiirleri beğenmeyenlere de barbar diyordu.
+hikaye:
+  ad: Androclus et leō
+  alt: "Unutmayan aslan"
+  giris: >-
+    Androclus Afrika'da bir köledir.
+  cumleler:
+    - "Androclus dominum malum habēbat. = Androclus'un kötü bir efendisi vardı. {Androclus=nom.s; malum=acc.sm}"
+    - "Tandem ex urbe fugit et in montēs venit. = Sonunda kentten kaçıyor ve dağlara geliyor. | Sonunda kentten kaçıyor ve dağların içine geliyor. {fugit=praes.3s; montēs=acc.p; venit=praes.3s}"
+    - "Ibi leō magnus ad eum venit; homō miser mortem exspectat. = Orada büyük bir aslan ona geliyor; zavallı adam ölümü bekliyor. {magnus=nom.sm; venit=praes.3s; miser=nom.sm}"
+    - "Sed leō eī pedem suum mōnstrat: in pede spīna est. = Ama aslan ona kendi ayağını gösteriyor: ayakta bir diken var. {eī=dat.sm; spīna=nom.s}"
+    - "Androclus spīnam ex pede trahit; leō laetus cum homine manet. = Androclus dikeni ayaktan çekiyor; mutlu aslan adamla kalıyor. {Androclus=nom.s}"
+    - "Sed mox mīlitēs servum capiunt et ad urbem dūcunt. = Ama az sonra askerler köleyi yakalıyor ve kente götürüyor. {mīlitēs=nom.p}"
+    - "Cīvēs eum contrā leōnem mittunt. = Vatandaşlar onu bir aslana karşı gönderiyor. {cīvēs=nom.p}"
+    - "Leō ad hominem currit, sed eum cognōscit et ad pedēs eius sedet. = Aslan adama koşuyor ama onu tanıyor ve onun ayaklarının yanında oturuyor. {pedēs=acc.p; eius=gen.sm}"
+    - "Populus rogat: Cūr leō hominem nōn necat? = Halk soruyor: “Aslan neden adamı öldürmüyor?” {populus=nom.s}"
+    - "Androclus respondet: Spīnam ex pede eius trāxī; nunc frātrēs sumus. = Androclus cevap veriyor: “Dikeni onun ayağından çektim; şimdi kardeşiz.” {Androclus=nom.s; eius=gen.sm; frātrēs=nom.p}"
+    - "Cīvēs servum et leōnem līberant. = Vatandaşlar köleyi ve aslanı özgür bırakıyor. {cīvēs=nom.p}"
+    - "Nunc Androclus cum leōne per viās urbis ambulat. = Şimdi Androclus aslanla kentin yolları boyunca yürüyor. {Androclus=nom.s; viās=acc.p}"
+  sorular:
+    - {s: "Aslan dağda Androclus'a ne gösteriyor?", d: "Ayağındaki dikeni", y: ["Mağarasının yolunu", "Yaralı başını", "Yakaladığı askeri", "Kentin kapısını"]}
+    - {s: "Kentte Androclus'un başına ne geliyor?", d: "Bir aslanın karşısına çıkarılıyor", y: ["Efendisine geri veriliyor", "Asker yapılıyor", "Doktor olarak çalıştırılıyor", "Denize atılıyor"]}
+    - {s: "Aslan Androclus'u neden öldürmüyor?", d: "Onu tanıdığı için", y: ["Tok olduğu için", "Halktan korktuğu için", "Ayağı acıdığı için", "Askerler tuttuğu için"]}
+    - {s: "Sonunda aslana ne oluyor?", d: "Köleyle birlikte özgür kalıyor", y: ["Dağa tek başına dönüyor", "Askerlerce öldürülüyor", "Kentin kapısını koruyor", "Efendiye satılıyor"]}
+  son: >-
+    Gellius (5.14) hikâyeyi Apion'dan aktarır; Apion olayı Roma'da kendi gözüyle gördüğünü söylermiş. Halk ikisini sokakta görünce “aslanın ev sahibi bu adam, adamın doktoru bu aslan” dermiş.

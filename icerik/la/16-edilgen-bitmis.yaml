@@ -1,0 +1,241 @@
+no: 16
+kaynak:
+  perek: "Edilgen çatı: perfectum, plusquamperfectum, futurum perfectum; participium perfectum"
+  familia: "21–22. bölüm (captus est)"
+
+noktalar:
+  - {id: ep-perf, ad: "captus est: edilgen perfectum", tur: fiil, sinif: hep, zaman: eperf}
+  - {id: ep-plup, ad: "captus erat: edilgen plusquamperfectum", tur: fiil, sinif: hep, zaman: eplup}
+  - {id: ep-futp, ad: "captus erit: edilgen futurum perfectum", tur: fiil, sinif: hep, zaman: efutp}
+
+edilgen:
+  hep: []
+  o: [deleo, condo, aedifico, frango, tego]
+  bitmis: [facio]      # factus est var, “facitur” yok (yerine fit)
+
+not: |
+  Bitmiş zamanların edilgeni **iki kelimedir**: fiilin ortacı + *sum*.
+
+  > Captīvus līberātus est. = Esir özgür bırakıldı.
+  > Urbs dēlēta est. = Kent yok edildi.
+  > Templum aedificātum est. = Tapınak inşa edildi.
+
+  ## Ortaç nereden gelir?
+
+  Fiili öğrenirken yazdığın dördüncü biçimden. *-um* yerine sıfat ekleri gelir:
+
+  | Fiil | Dördüncü biçim | Ortaç |
+  | *amō* | *amātum* | *amātus, -a, -um* sevilmiş |
+  | *capiō* | *captum* | *captus, -a, -um* yakalanmış |
+  | *mittō* | *missum* | *missus, -a, -um* gönderilmiş |
+
+  Tıpta çok tanıdıktır: *frāctum* kırılmış (fraktür), *sectum* kesilmiş (seksiyon).
+
+  ## Ortaç özneye uyar
+
+  Bir sıfat gibi öznenin cinsini ve sayısını alır, kişiyi ve zamanı *sum* söyler:
+
+  {{fiil capiō eperf}}
+
+  Kadın *capta sum* der, kadınlar *captae sumus*. Nötr çoğul *capta sunt*: *Oppida capta sunt*.
+
+  ## Üç zaman
+
+  | *sum*'un zamanı | Anlam |
+  | *captus [est]* | yakalandı |
+  | *captus [erat]* | yakalanmıştı |
+  | *captus [erit]* | yakalanmış olacak |
+
+  ! *captus est* “yakalanıyor” değildir, *est* şimdiki zaman gibi görünse de. Yakalanıyor: *capitur*. Yakalandı: *captus est*.
+
+  İşi yapan burada da *ab* ile, araç yalın ablativusla söylenir: *ā Graecīs, igne*.
+
+  ## etiam
+
+  “Bile, de” demektir ve vurguladığı kelimenin **önüne** gelir: *etiam rēx*, kral bile. *quoque* ise arkasına gelirdi: *rēx quoque*.
+
+kelimeler:
+  - {k: "dēleō, dēlēre, dēlēvī, dēlētum", a: [yok etmek], iz: "genetikte delesyon; İng. delete"}
+  - {k: "condō, condere, condidī, conditum", a: [kurmak], not: "şehir kurmak", iz: "Livius'un tarihi Ab urbe conditā"}
+  - {k: "aedificō, aedificāre, aedificāvī, aedificātum", a: [inşa etmek], iz: "İng. edifice"}
+  - {k: "Graecus, Graecī", c: m, a: [Yunan], iz: "grek"}
+  - {k: posteā, t: z, a: [sonradan], iz: "post + eā"}
+  - {k: "pāstor, pāstōris", c: m, a: [çoban], iz: "pastoral"}
+  - {k: "lupa, lupae", c: f, a: [dişi kurt], tani: true}
+  - {k: "frangō, frangere, frēgī, frāctum", a: [kırmak], iz: "fraktür, fragman"}
+  - {k: "lapis, lapidis", c: m, a: [taş], iz: "lapis lazuli; İng. dilapidated"}
+  - {k: "dolus, dolī", c: m, a: [hile]}
+  - {k: iterum, t: z, a: [yeniden], iz: "İng. reiterate"}
+  - {k: "lacrima, lacrimae", c: f, a: [gözyaşı], iz: "glandula lacrimalis (gözyaşı bezi)"}
+  - {k: "scelus, sceleris", c: n, a: [suç], tani: true}
+  - {k: "sanguis, sanguinis", c: m, a: [kan], iz: "İt. sangue; İng. sanguine"}
+  - {k: "sacerdōs, sacerdōtis", c: m, a: [rahip]}
+  - {k: "sōl, sōlis", c: m, a: [güneş], iz: "solaryum, solar pleksus"}
+  - {k: "sepulcrum, sepulcrī", c: n, a: [mezar], tani: true}
+  - {k: etiam, t: z, a: [bile, de], not: "vurguladığı kelimenin önünde durur"}
+  - {k: "turba, turbae", c: f, a: [kalabalık], iz: "türbülans, İng. disturb"}
+  - {k: "circulus, circulī", c: m, a: [daire], iz: "sirkülasyon; circulus arteriosus (Willis halkası)"}
+  - {k: "lignum, lignī", c: n, a: [tahta, odun], tani: true, iz: "lignin"}
+  - {k: "tegō, tegere, tēxī, tēctum", a: [örtmek], tani: true, iz: "protekt; tectum (orta beyin çatısı)"}
+  - {k: "Trōiānus, Trōiānī", c: m, a: [Troyalı], tani: true}
+  - {k: "Rōmulus, Rōmulī", c: m, a: [Romulus], ozel: true}
+  - {k: "Remus, Remī", c: m, a: [Remus], ozel: true}
+  - {k: "Rōma, Rōmae", c: f, a: [Roma], ozel: true}
+  - {k: "Archimēdēs, Archimēdis", c: m, a: [Archimedes], ozel: true, cogul: false}
+  - {k: "Mārcellus, Mārcellī", c: m, a: [Marcellus], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "Kent yok edildi"
+    alt: "captus est, capta est, captum est"
+    yeni: [deleo, condo, aedifico, graecus, postea]
+    noktalar: [ep-perf]
+    sahis: [3s, 3p]
+    cumleler:
+      - "Urbs ā Graecīs dēlēta est. = Kent Yunanlar tarafından yok edildi. | Şehir Yunanlar tarafından yok edildi."
+      - "Templum aedificātum est. = Tapınak inşa edildi. {templum=nom.s}"
+      - "Captīvus līberātus est. = Esir özgür bırakıldı. | Esir kurtarıldı."
+      - "Oppidum ā nautīs conditum est. = Şehir denizciler tarafından kuruldu. | Kasaba denizciler tarafından kuruldu. {oppidum=nom.s}"
+      - "Epistula ad patrem missa est. = Mektup babaya gönderildi. | Mektup babasına gönderildi. {epistula=nom.s}"
+      - "Posteā pōns ā cōnsule aedificātus est. = Sonradan köprü konsül tarafından inşa edildi. | Köprü sonradan konsül tarafından inşa edildi. {pōns=nom.s}"
+      - "Dux ab hostibus captus est. = Komutan düşmanlar tarafından yakalandı. | Komutan düşmanlar tarafından alındı."
+      - "Graecī multās urbēs condidērunt. = Yunanlar birçok kent kurdu. | Yunanlar birçok kent kurdular. | Yunanlar birçok şehir kurdu. {graecī=nom.p; urbēs=acc.p}"
+    sorular:
+      - {n: ep-perf, s: "*Puella vocāta est* ne demek?", d: "Kız çağrıldı", y: ["Kız çağrılıyor", "Kız çağırdı", "Kız çağrılacak", "Kız çağırıyordu"], a: "*est* yalnız başına “-dir”dir ama ortaçla birlikte bitmiş geçmişi kurar. “Çağrılıyor” *vocātur* olurdu."}
+      - {n: ep-perf, s: "*Oppidum … est.* “Şehir terk edildi” için hangisi gelir?", d: "relictum", y: ["relictus", "relicta", "relictī", "relīquit"], a: "*oppidum* nötr tekildir, ortaç ona uyar."}
+  - id: 2
+    ad: "Kapılar kırıldı"
+    alt: "çoğul: captī, captae, capta sunt"
+    yeni: [pastor, lupa, frango, lapis]
+    noktalar: [ep-perf]
+    sahis: [3s, 3p]
+    cumleler:
+      - "Portae frāctae sunt. = Kapılar kırıldı. {portae=nom.p}"
+      - "Captīvī ad rēgem ductī sunt. = Esirler krala götürüldü. | Esirler krala götürüldüler. {captīvī=nom.p}"
+      - "Arma in flūmen iacta sunt. = Silahlar nehrin içine atıldı. | Silahlar nehre atıldı. {arma=nom.p; flūmen=acc.s}"
+      - "Equī ā pāstōre inventī sunt. = Atlar çoban tarafından bulundu. | Atlar bir çoban tarafından bulundu. {equī=nom.p}"
+      - "Lapidēs ad mūrum portātī sunt. = Taşlar duvara taşındı. | Taşlar sura taşındı. {lapidēs=nom.p}"
+      - "Multa oppida occupāta sunt. = Birçok şehir ele geçirildi. | Birçok kasaba ele geçirildi. {multa=nom.pn; oppida=nom.p}"
+      - "Verba mea nōn audīta sunt. = Sözlerim dinlenmedi. | Sözlerim duyulmadı. | Benim sözlerim dinlenmedi. {verba=nom.p; mea=nom.pn}"
+      - "Pontēs ā Gallīs dēlētī sunt. = Köprüler Galyalılar tarafından yok edildi. {pontēs=nom.p}"
+      - "Lupa pāstōrem nōn timet. = Dişi kurt çobandan korkmuyor. | Dişi kurt çobandan korkmaz. {lupa=nom.s}"
+      - "Puerī lapide portam frēgērunt. = Çocuklar taşla kapıyı kırdı. | Çocuklar kapıyı taşla kırdı. | Çocuklar taşla kapıyı kırdılar. {puerī=nom.p}"
+  - id: 3
+    ad: "Hileyle yenildik"
+    alt: "captus sum, captī sumus"
+    yeni: [dolus, iterum, lacrima, scelus]
+    noktalar: [ep-perf]
+    cumleler:
+      - "Dolō victī sumus. = Hileyle yenildik. {dolō=abl.s}"
+      - "Cūr nōn vocātus es? = Neden çağrılmadın? | Niçin çağrılmadın?"
+      - "Ab amīcīs relictus sum. = Arkadaşlar tarafından terk edildim. | Arkadaşlar tarafından bırakıldım."
+      - "Iterum missī estis. = Yeniden gönderildiniz."
+      - "Ā patre meō inventa sum. = Babam tarafından bulundum. {meō=abl.sm}"
+      - "Scelus rēgis nōn pūnītum est. = Kralın suçu cezalandırılmadı. {scelus=nom.s; rēgis=gen.s}"
+      - "Lacrimīs mātris monitī sumus. = Annenin gözyaşlarıyla uyarıldık. {lacrimīs=abl.p; mātris=gen.s}"
+      - "Iterum dolum parātis; nōn audiēminī. = Yeniden bir hile hazırlıyorsunuz; dinlenmeyeceksiniz. | Yeniden hile hazırlıyorsunuz; dinlenmeyeceksiniz. {parātis=praes.2p}"
+      - "Posteā in urbem ductī sumus. = Sonradan kentin içine götürüldük. | Sonradan kente götürüldük."
+      - "Lacrimās puellae vīdimus. = Kızın gözyaşlarını gördük. {puellae=gen.s}"
+  - id: 4
+    ad: "Çoktan kapatılmıştı"
+    alt: "captus erat, captī erant"
+    yeni: [sanguis, sacerdos, sol, sepulcrum]
+    noktalar: [ep-plup]
+    cumleler:
+      - "Templum ā sacerdōtibus clausum erat. = Tapınak rahipler tarafından kapatılmıştı. {templum=nom.s}"
+      - "Mīlitēs ad castra missī erant. = Askerler kampa gönderilmişti. | Askerler kampa gönderilmişlerdi. {mīlitēs=nom.p; castra=acc.p}"
+      - "Urbs iam occupāta erat. = Kent çoktan ele geçirilmişti. | Şehir çoktan ele geçirilmişti."
+      - "Sanguis in lapide inventus erat. = Kan taşta bulunmuştu. | Taşta kan bulunmuştu. {sanguis=nom.s}"
+      - "Sepulcrum rēgis apertum erat. = Kralın mezarı açılmıştı. {sepulcrum=nom.s; rēgis=gen.s}"
+      - "Sacerdōs ā deō monitus erat. = Rahip tanrı tarafından uyarılmıştı. {sacerdōs=nom.s}"
+      - "Dolus hostium inventus erat. = Düşmanların hilesi bulunmuştu. {dolus=nom.s}"
+      - "Sōlem in aquā vidēmus. = Güneşi suda görüyoruz."
+      - "Ante noctem ad flūmen ductī erāmus. = Geceden önce nehre götürülmüştük. {flūmen=acc.s}"
+      - "Sōl ex marī venit. = Güneş denizden geliyor. {sōl=nom.s; venit=praes.3s}"
+      - "Lapidēs in sepulcrō inventī erant. = Taşlar mezarda bulunmuştu. {lapidēs=nom.p}"
+  - id: 5
+    ad: "Kral bile"
+    alt: "etiam; captus erit; hepsi bir arada"
+    yeni: [etiam, turba, circulus, lignum, tego, troianus]
+    noktalar: [ep-perf, ep-plup, ep-futp]
+    cumleler:
+      - "Etiam rēx victus est. = Kral bile yenildi. {rēx=nom.s}"
+      - "Equus ex lignō factus est. = At tahtadan yapıldı. {equus=nom.s}"
+      - "Ante noctem captīvī līberātī erunt. = Geceden önce esirler özgür bırakılmış olacak. | Esirler geceden önce özgür bırakılmış olacak. | Geceden önce esirler kurtarılmış olacak. {captīvī=nom.p}"
+      - "Corpus rēgis scūtō tēctum est. = Kralın bedeni kalkanla örtüldü. | Kralın bedeni bir kalkanla örtüldü. {corpus=nom.s; rēgis=gen.s; scūtō=abl.s}"
+      - "Puer circulum in terrā facit. = Çocuk toprakta bir daire yapıyor. | Çocuk toprakta daire yapıyor. {puer=nom.s}"
+      - "Turba etiam in templum vēnit. = Kalabalık tapınağın içine bile geldi. | Kalabalık tapınağa bile geldi. {turba=nom.s; templum=acc.s}"
+      - "Gladius sanguine tēctus erat. = Kılıç kanla örtülmüştü. {gladius=nom.s}"
+      - "Ante noctem pōns aedificātus erit. = Geceden önce köprü inşa edilmiş olacak. | Köprü geceden önce inşa edilmiş olacak. {pōns=nom.s}"
+      - "Trōiānī circulōs in scūtīs habent. = Troyalıların kalkanlarda daireleri var. | Troyalılar kalkanlarda dairelere sahip. {trōiānī=nom.p}"
+      - "Poēta ā turbā audītus est, sed nōn laudātus est. = Şair kalabalık tarafından dinlendi ama övülmedi. {poēta=nom.s}"
+
+metin:
+  ad: Rōmulus et Remus
+  alt: "Kanla kurulan kent"
+  giris: >-
+    Tahtını kardeşinden çalan bir kral, ileride hak iddia edeceklerinden korktuğu ikiz bebekleri öldürtmek ister.
+  cumleler:
+    - "Rōmulus et Remus in flūmen iactī sunt. = Romulus ve Remus nehrin içine atıldı. | Romulus ve Remus nehre atıldı. {Rōmulus=nom.s; Remus=nom.s; flūmen=acc.s}"
+    - "Sed puerī aquā ad rīpam portātī sunt; ibi ā lupā inventī sunt. = Ama çocuklar suyla kıyıya taşındı; orada dişi kurt tarafından bulundular. {puerī=nom.p}"
+    - "Posteā pāstor eōs vīdit et ad agrum suum portāvit. = Sonradan bir çoban onları gördü ve kendi tarlasına taşıdı. {pāstor=nom.s}"
+    - "Frātrēs diū cum pāstōribus habitāvērunt. = Kardeşler uzun süre çobanlarla yaşadı. {frātrēs=nom.p}"
+    - "Tandem urbs nova ā frātribus condita est. = Sonunda kardeşler tarafından yeni bir kent kuruldu. {urbs=nom.s; nova=nom.sf}"
+    - "Rōmulus mūrum aedificābat; Remus mūrum parvum vīdit et rīsit. = Romulus bir sur inşa ediyordu; Remus küçük suru gördü ve güldü. {Rōmulus=nom.s; Remus=nom.s}"
+    - "Statim ā frātre necātus est. = Hemen kardeşi tarafından öldürüldü."
+    - "Rōma sanguine frātris condita est. = Roma kardeşin kanıyla kuruldu. {Rōma=nom.s; frātris=gen.s}"
+  sorular:
+    - {s: "Çocuklar kıyıya nasıl ulaşıyor?", d: "Su onları taşıyor", y: ["Dişi kurt çekiyor", "Çoban yüzerek alıyor", "Yüzerek kendileri çıkıyor", "Bir gemiyle geliyorlar"]}
+    - {s: "Remus neden öldürülüyor?", d: "Surla alay ettiği için", y: ["Kenti tek başına kurduğu için", "Çobanı öldürdüğü için", "Kardeşinden kaçtığı için", "Suru yıktığı için"]}
+    - {s: "*Ā frātribus condita est*: kenti kim kurdu?", d: "İki kardeş", y: ["Çobanlar", "Dişi kurt ve çoban", "Kral ve askerleri", "Yalnız Remus"]}
+  son: >-
+    Livius (1.4–7) iki anlatım verir: birinde Remus kuşların kime işaret ettiği üzerine çıkan kavgada ölür, daha yaygın olanda alçak surun üstünden atladığı için.
+hikaye:
+  ad: Archimēdēs et mīles
+  alt: "Dairelerime dokunma"
+  giris: >-
+    MÖ 212. Syrakusai'yi kuşatan Romalıların başında Marcellus vardır. Archimedes'in makineleri onları iki yıl oyalamıştır.
+  cumleler:
+    - "Urbs diū dēfēnsa erat, sed tandem dolō occupāta est. = Kent uzun süre savunulmuştu ama sonunda hileyle ele geçirildi. {urbs=nom.s; dolō=abl.s}"
+    - "Portae apertae sunt; mīlitēs in viās cucurrērunt. = Kapılar açıldı; askerler yollara koştu. {portae=nom.p; mīlitēs=nom.p; viās=acc.p}"
+    - "Archimēdēs clāmōrem nōn audīvit: in terrā circulōs faciēbat. = Archimedes bağırışı duymadı: toprakta daireler yapıyordu. {Archimēdēs=nom.s}"
+    - "Subitō mīles ad eum vēnit et rogāvit: Quis es? = Birden bir asker ona geldi ve sordu: “Kimsin?”"
+    - "Archimēdēs dīxit: Cūr circulōs meōs dēlēs? = Archimedes dedi: “Neden dairelerimi yok ediyorsun?” {Archimēdēs=nom.s}"
+    - "Mīles nōmen eius nesciēbat; statim eum gladiō occīdit. = Asker onun adını bilmiyordu; hemen onu kılıçla vurup öldürdü. {nōmen=acc.s; eius=gen.sm; gladiō=abl.s; occīdit=perf.3s}"
+    - "Circulī sanguine tēctī sunt. = Daireler kanla örtüldü. {circulī=nom.p}"
+    - "Mārcellus mortem eius audīvit et posteā eī sepulcrum pulchrum aedificāvit. = Marcellus onun ölümünü duydu ve sonradan ona güzel bir mezar inşa etti. {eī=dat.sm; Mārcellus=nom.s; eius=gen.sm; sepulcrum=acc.s; pulchrum=acc.sn}"
+    - "Nōmen mīlitis nescīmus, sed Archimēdēs etiam nunc laudātur. = Askerin adını bilmiyoruz ama Archimedes şimdi bile övülüyor. {nōmen=acc.s; mīlitis=gen.s; Archimēdēs=nom.s}"
+  sorular:
+    - {s: "Kent nasıl alınmış?", d: "Bir hileyle", y: ["Uzun bir açlıkla", "Gemilerle", "Archimedes'in yardımıyla", "Ateşle"]}
+    - {s: "Asker geldiğinde Archimedes ne yapıyor?", d: "Toprağa daire çiziyor", y: ["Kapıyı savunuyor", "Mezarını hazırlıyor", "Uyuyor", "Mektup yazıyor"]}
+    - {s: "Archimedes askere ne diyor?", d: "Dairelerini neden bozduğunu soruyor", y: ["Kim olduğunu söylüyor", "Para öneriyor", "Marcellus'u görmek istediğini söylüyor", "Kenti teslim ediyor"]}
+    - {s: "Marcellus haberi alınca ne yapıyor?", d: "Archimedes'e mezar yaptırıyor", y: ["Askeri övüyor", "Kenti yok ediyor", "Daireleri sildiriyor", "Kentten ayrılıyor"]}
+  son: >-
+    Livius (25.31) ve Plutarkhos (Marcellus 19) anlatır. Yüz elli yıl sonra Sicilya'da görev yapan Cicero, çalılar altında kalmış mezarı üstündeki küre ve silindirden tanıyıp temizletti (Tusculanae 5.64–66).
+okuma:
+  ad: Equus Trōiānus
+  alt: "Üçüncü okuma sınavı"
+  giris: >-
+    Yunanlar on yıldır Troya önündedir. Kenti silahla alamayacaklarını anlarlar.
+  cumleler:
+    - "Graecī diū contrā Trōiānōs pugnāverant, sed urbs nōn occupāta erat. = Yunanlar uzun süre Troyalılara karşı savaşmıştı ama kent ele geçirilmemişti. {graecī=nom.p; urbs=nom.s}"
+    - "Tandem magnus equus ex lignō factus est; in eō mīlitēs erant. = Sonunda tahtadan büyük bir at yapıldı; onda askerler vardı. {equus=nom.s; magnus=nom.sm; eō=abl.sm; mīlitēs=nom.p}"
+    - "Tum Graecī castra relīquērunt et nāvibus discessērunt. = O zaman Yunanlar kampı terk etti ve gemilerle ayrıldı. {graecī=nom.p; castra=acc.p; nāvibus=abl.p}"
+    - "Trōiānī laetī ex urbe vēnērunt et equum spectāvērunt. = Mutlu Troyalılar kentten geldi ve atı seyretti. {trōiānī=nom.p; laetī=nom.pm}"
+    - "Sed sacerdōs clāmāvit: Dōnum Graecōrum malum est; eōs semper timeō! = Ama bir rahip bağırdı: “Yunanların hediyesi kötü; onlardan her zaman korkuyorum!” {sacerdōs=nom.s; dōnum=nom.s; malum=nom.sn}"
+    - "Hastam in equum iēcit, sed verba eius nōn audīta sunt. = Mızrağı ata attı ama onun sözleri dinlenmedi. {verba=nom.p; eius=gen.sm}"
+    - "Mūrus frāctus est et equus in urbem ductus est. = Sur kırıldı ve at kentin içine götürüldü. | Sur kırıldı ve at kente götürüldü. {mūrus=nom.s; equus=nom.s}"
+    - "Nox erat; Trōiānī fessī dormiēbant. = Geceydi; yorgun Troyalılar uyuyordu. {trōiānī=nom.p; fessī=nom.pm}"
+    - "Tum equus ā mīlitibus apertus est; eī portās urbis aperuērunt. = O zaman at askerler tarafından açıldı; onlar kentin kapılarını açtı. {equus=nom.s; eī=nom.pm; portās=acc.p; urbis=gen.s}"
+    - "Nāvēs Graecōrum iterum vēnerant; undique cōpiae in viās currēbant. = Yunanların gemileri yeniden gelmişti; birlikler her yandan yollara koşuyordu. {nāvēs=nom.p; cōpiae=nom.p; viās=acc.p}"
+    - "Rēx in templō necātus est, fēminae captae sunt, urbs ā Graecīs dēlēta est. = Kral tapınakta öldürüldü, kadınlar yakalandı, kent Yunanlar tarafından yok edildi. {rēx=nom.s; fēminae=nom.p; urbs=nom.s}"
+    - "Posteā ea fābula ā multīs poētīs nārrāta est. = Sonradan o hikâye birçok şair tarafından anlatıldı. {ea=nom.sf; fābula=nom.s; multīs=abl.pm}"
+  sorular:
+    - {s: "Hikâye başladığında kentin durumu neydi?", d: "Uzun savaşa karşın alınamamıştı", y: ["Yeni kurulmuştu", "Yunanlara teslim edilmişti", "Ateşle yok edilmişti", "Halkı kaçmıştı"]}
+    - {s: "Atın içinde ne vardı?", d: "Askerler", y: ["Altın", "Silahlar ama hiç insan yok", "Rahipler", "Yiyecek"]}
+    - {s: "Rahip ne yaptı?", d: "Halkı uyarıp mızrak attı", y: ["Atı kente götürdü", "Kapıları açtı", "Yunanlarla anlaştı", "Tapınağa kaçtı"]}
+    - {s: "At kente nasıl girdi?", d: "Troyalılar suru yıktığı için", y: ["Yunanlar kapıyı kırdığı için", "Gece gizlice itildiği için", "Rahip izin verdiği için", "Nehirden getirildiği için"]}
+    - {s: "Askerler attan çıkınca ilk ne yaptı?", d: "Kapıları açtı", y: ["Kralı öldürdü", "Uyudu", "Gemilere koştu", "Tapınağı yaktı"]}
+    - {s: "Kentin sonu ne oldu?", d: "Yunanlar onu yok etti", y: ["Yunanlara para ödedi", "Yeniden savunuldu", "Rahipler tarafından yönetildi", "Halkı gemilerle kaçtı"]}
+  son: >-
+    Vergilius, Aeneis'in ikinci kitabında anlatır; rahip Laocoon'un orada söylediği “hediye getirseler de Danaoslardan korkarım” sözü bugün hâlâ kullanılır.

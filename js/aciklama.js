@@ -1,6 +1,6 @@
 // Cevaptan sonraki kısa açıklamalar: ne doğruydu, neden. HTML döndürür.
 import { esc, ekli } from "./yardim.js";
-import { bicim, anlam, duz, gorunen, CINS } from "./cekirdek/alistirma.js";
+import { bicim, anlam, duz, gorunen, isaretMi, CINS } from "./cekirdek/alistirma.js";
 import { DILLER, KISI, zamanAd, halAd } from "./cekirdek/diller.js";
 import { hecele, vurgu, okunus } from "./cekirdek/latince.js";
 import { bulunma } from "./cekirdek/turkce.js";
@@ -18,6 +18,8 @@ export function anlamC(K, c, i) {
 /** "cantā·bā·mus: imperfectum, biz. bā zamanı, mus kişiyi gösterir." an: cümledeki anlamı biliniyorsa */
 export function bicimAcik(K, w, e, an) {
   const [a, b] = e.split("."), s = bicim(K, w, e), p = s.split("|");
+  if (a === "epp") return `${y(K, ekli(s))}: ${y(K, esc(w.l))} fiilinin ortacı, ${SAYI[b[0]]} ${CINS[b[1]]}. Özneye sıfat gibi uyar, ${y(K, "sum")} ile birlikte edilgen bitmiş zamanı kurar.`;
+  if (w.t === "f" && s.includes(" ")) return `${y(K, esc(s))}: ${zamanAd(K.kod, a)[0]}. Ortaç özneye uyar, kişiyi ve zamanı ${y(K, esc(s.split(" ")[1]))} söyler.`;
   if (w.t === "f") {
     const z = zamanAd(K.kod, a);
     const ek = p.length === 3 ? ` ${y(K, `<u>-${esc(p[1])}-</u>`)} zamanı, ${y(K, `<b>-${esc(p[2])}</b>`)} ${KISIYI[b]} gösterir.` : p.length === 2 ? ` ${y(K, `<b>-${esc(p[1])}</b>`)} “${KISI[b]}” eki.` : "";
@@ -39,7 +41,7 @@ export function yerindeAcik(K, c, i) {
     const [m, oid, oe] = c.p[bag[1]], o = K.k[oid], sc = e.split(".")[1];
     return `${bicimAcik(K, w, e)} ${oe.split(".")[1] === sc[0] ? `${y(K, esc(m))} ${CINS[o.c]}; sıfat onun cinsini, sayısını ve hâlini alır.` : "Özne iki kişi, biri erkek: sıfat eril çoğul olur."}`;
   }
-  if (w.s === "is") {
+  if (isaretMi(w)) {
     const z = (c.z || []).find(x => x[0] === i);
     return `${bicimAcik(K, w, e)} “${esc(yerinde || w.a[0])}”${z ? `; ${y(K, esc(c.p[z[1]][0]))} yerine, ${CINS[e.slice(-1)]}` : ""}.`;
   }

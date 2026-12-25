@@ -1,6 +1,6 @@
 // Sözlük ve gramer notları.
 import { $, $$, esc, ikon, pencere, ekli, roma, tarihYaz } from "../yardim.js";
-import { G } from "../durum.js";
+import { G, siradaki } from "../durum.js";
 import { D, bugun } from "../depo.js";
 import { uniteYukle } from "../kurs.js";
 import { sade } from "../cekirdek/metin.js";
@@ -47,7 +47,8 @@ export async function kelimeAc(id) {
   const k = D().og["w:" + id], orn = Object.values(K.c).filter(c => c.p.some(p => p[1] === id)).slice(0, 4), Dl = DILLER[K.kod];
   let tablo = "";
   if (w.t === "f") {
-    const Z = Object.keys(w.f);
+    const sr = siradaki(), no = Math.max(sr ? sr.u.no : 99, w.u), acik = z => K.nokta.some(n => n.tur === "fiil" && n.zaman === z && (n.sinif === w.s || n.sinif === "hep") && n.u <= no);
+    const Z = Object.keys(w.f).filter((z, i) => !i || acik(z));                         // henüz gelinmemiş zamanlar gösterilmez
     tablo = `<div class="hap" data-zam>${Z.map((z, i) => `<button type="button" data-z="${z}" aria-pressed="${!i}">${zamanAd(K.kod, z)[0]}</button>`).join("")}</div><div data-tab></div>`;
   } else if (w.t === "i") {                           // zamirin ve yalnız çoğulu olan ismin tek sütunu var; sē'nin yalın hâli yok
     const Y = ["s", "p"].filter(s => w.f[s]), H = Dl.halSira.filter(h => Y.some(s => w.f[s][Dl.haller.indexOf(h)]));

@@ -92,6 +92,11 @@ def uzunluk_farki(benim, onlarin, kume=False):
     return [i for i, (x, y) in enumerate(zip(a, b)) if i < len(ac) and ac[i] and y[1] is not None and (x[1] == 1) != (y[1] == 1)]
 
 
+def tekili(l):
+    """yalnız çoğulu öğretilen isim: cōpiae -> cōpia, castra -> castrum"""
+    return l[:-1] if l.endswith("ae") else l[:-1] + "um" if l.endswith("a") else l[:-1] + "us" if l[-1] in "iī" else l
+
+
 class Collatinus:
     HAL = {"nominatif": "nom", "vocatif": "voc", "accusatif": "acc", "génitif": "gen", "datif": "dat", "ablatif": "abl"}
     ZAM = {"présent": "praes", "imparfait": "impf", "futur": "fut", "parfait": "perf", "PQP": "plup", "plus-que-parfait": "plup", "futur antérieur": "futp"}
@@ -122,6 +127,12 @@ class Collatinus:
         x = re.match(r"^([123]).* (singulier|pluriel) indicatif (.+) actif$", m)
         if x and x[3] in self.ZAM:
             return self.ZAM[x[3]] + "." + x[1] + ("s" if x[2] == "singulier" else "p")
+        x = re.match(r"^nominatif (masculin|féminin|neutre) (singulier|pluriel) participe parfait passif$", m)
+        if x:
+            return f"epp.{'s' if x[2] == 'singulier' else 'p'}{x[1][0]}"
+        x = re.match(r"^([123]).* (singulier|pluriel) indicatif (.+) passif$", m)
+        if x and self.ZAM.get(x[3]) in ("praes", "impf", "fut"):
+            return "e" + self.ZAM[x[3]] + "." + x[1] + ("s" if x[2] == "singulier" else "p")
         return None
 
     def adaylar(self, l):
@@ -148,8 +159,10 @@ class Collatinus:
         """Benim üretecimden bağımsız çekim. Aynı yazılan maddelerden (volō uçmak / volō istemek) çekimi benimkiyle en çok örtüşen seçilir."""
         if w["id"] not in self.bellek:
             ben = {(f"{a}.{T.SAHIS[i]}" if w["t"] == "f" else f"{L.HAL[i]}.{a}"): L.duz(b) for a, B in w["f"].items() for i, b in enumerate(B) if b}
-            aday = []
-            for no, m in self.adaylar(L.kisalt(w["l"])):
+            aday, ad = [], [*self.adaylar(L.kisalt(w["l"]))]
+            if not ad and w["t"] == "i" and "s" not in w["f"]:            # cōpiae sözlüklerde cōpia'nın içindedir
+                ad = [*self.adaylar(tekili(L.kisalt(w["l"])))]
+            for no, m in ad:
                 r = self.cek(m, sifat=w["t"] == "s")
                 aday.append((-sum(any(uzunluk_farki(b, x) == [] for x in r.get(e, [])) for e, b in ben.items()), no, r))
             self.bellek[w["id"]] = min(aday, key=lambda x: x[:2])[2] if aday else {}
@@ -271,11 +284,15 @@ ZAM = {"praes": lambda z: z.get("Tense") == "Pres", "impf": lambda z: z.get("Ten
 def oy(tag, z):
     """Çözümleyicinin bulduğu, benim etiketimle uyuşuyor mu?"""
     a, b = tag.split(".")
+    if a == "epp":
+        return z.get("VerbForm") == "Part" and z.get("Case") in (None, "Nom") and z.get("Number") == ("Sing" if b[0] == "s" else "Plur") and z.get("Gender", "")[:1].lower() in ("", b[1])
     if len(b) == 2 and b[1] in "mfn":                              # sıfat; çözümleyici cinsi bazen yazmaz
         return z.get("Case", "").lower() == a and z.get("Number") == ("Sing" if b[0] == "s" else "Plur") and z.get("Gender", "")[:1].lower() in ("", b[1])
     if a in L.HAL:
         return z.get("Case", "").lower() == a and z.get("Number") == ("Sing" if b == "s" else "Plur")
-    return z.get("Person") == b[0] and z.get("Number") == ("Sing" if b[1] == "s" else "Plur") and ZAM[a](z)
+    if a[0] == "e" and z.get("Voice") != "Pass":
+        return False
+    return z.get("Person") == b[0] and z.get("Number") == ("Sing" if b[1] == "s" else "Plur") and ZAM[a.lstrip("e")](z)
 
 
 class Metin:
@@ -299,11 +316,11 @@ class Metin:
 
 
 # ---------- 3. Türkçe karşılık ----------
-YAKIN = {"filia", "filius", "amicus", "amica", "puer", "dominus", "servus", "magister"}   # Türkçede kendiliğinden iyelik alır: cum fīliā “kızıyla”
-SERBEST = {"in+abl", "cum+abl", "ad+acc", "ex+abl", "sine+abl"}               # yer, yön, eşlik her fiille olur; fiil başına örnek aranmaz
+YAKIN = {"dextra", "venter", "dens", "os",  "uxor", "cor", "mens",  "sinistra", "caput", "corpus", "pes", "pater", "mater", "frater", "filia", "filius", "amicus", "amica", "puer", "dominus", "servus", "magister"}   # Türkçede kendiliğinden iyelik alır: cum fīliā “kızıyla”
+SERBEST = {"in+acc", "per+acc", "contra+acc", "supra+acc", "de+abl", "ab+abl", "post+acc", "ante+acc", "inter+acc", "trans+acc", "apud+acc", "in+abl", "cum+abl", "ad+acc", "ex+abl", "sine+abl"}               # yer, yön, eşlik her fiille olur; fiil başına örnek aranmaz
 ESANLAM = {"semper": ["her zaman", "hep"], "iam": ["çoktan", "artık"], "saepe": ["sık sık", "çoğu zaman"], "mox": ["yakında", "az sonra", "birazdan"],
            "et": ["ve"], "sed": ["ama", "fakat", ","], "nunc": ["şimdi", "artık"], "hodie": ["bugün"], "heri": ["dün"], "cras": ["yarın"], "antea": ["daha önce", "önceden"],
-           "non": [], "quoque": ["da", "de", "ta", "te"], "numquam": ["hiç", "asla", "hiçbir zaman"], "tum": ["o zaman", "sonra", "o sırada"], "nam": ["çünkü"]}
+           "non": [], "quoque": ["da", "de", "ta", "te"], "etiam": ["bile", "da", "de", "ta", "te"], "numquam": ["hiç", "asla", "hiçbir zaman"], "tum": ["o zaman", "sonra", "o sırada"], "nam": ["çünkü"]}
 DOLGU = {"bir", "ve", "ile", "ama"}
 SE = {"gen": ["kendinin", "kendisinin", "kendilerinin"], "dat": ["kendine", "kendisine", "kendilerine"], "acc": ["kendini", "kendisini", "kendilerini"], "abl": ["kendiyle", "kendisiyle", "kendileriyle", "kendinden", "kendisinden"]}
 trk = lambda s: s.replace("I", "ı").replace("İ", "i").lower()
@@ -312,7 +329,9 @@ parantezsiz = lambda s: re.sub(r"\s*\(.*?\)", "", s)
 
 def iyelik(ad, hal):
     """kraliçenin kızı, kızını, kızına, kızıyla; biten ek 3. kişi iyelik"""
-    k = T.isim(ad, "acc") if ad[-1] not in T.UNLU or trk(ad) in T.GOVDE else ad + "s" + T.dort(ad)
+    if ad == "gözyaşılar":
+        ad = "gözyaşları"
+    k = ad if ad.startswith("gözyaş") else T.isim(ad, "acc") if ad[-1] not in T.UNLU or trk(ad) in T.GOVDE else ad + "s" + T.dort(ad)
     a, d = T.iki(k), T.dort(k)
     return {"nom": [k], "acc": [k + "n" + d], "dat": [k + "n" + a], "gen": [k + "n" + d + "n"], "abl": [k + "yl" + a, k + " ile", k + "nd" + a + "n"], "loc": [k + "nd" + a], "voc": [k]}[hal]
 
@@ -421,6 +440,12 @@ def bag(K, c):
     return kur.baglar(c["p"], c.get("c") or [0] * len(c["p"]), c["tr"])
 
 
+def ortac(K, c):
+    """{ortacın sırası: sum'un sırası}: captus est tek fiildir"""
+    kur.W.update({x: K[x] for x in K if x not in kur.W})
+    return {i: j for i, j in kur.ortaclar(c["p"], c.get("c") or [0] * len(c["p"])) if j is not None}
+
+
 def edati(c, i):
     return kur.edat(c["p"], i)
 
@@ -430,16 +455,25 @@ def turkce_bek(K, c, i):
     P = c["p"]
     wid, tag = P[i][1:3]
     w = K[wid]
+    ort = ortac(K, c) if any(p[2].startswith("epp.") for p in P) else {}
+    if i in ort.values():                                                  # captus est: anlam ortaçta aranır
+        return []
     if w["t"] == "f" and tag:
         z, s = tag.split(".")
         neg, o = olumsuz(K, c, i), []
+        if i in ort:
+            z, s = P[ort[i]][2].split(".")
+            z, neg = "e" + {"praes": "perf", "impf": "plup", "fut": "futp"}.get(z, z), any(j and P[j - 1][1] in ("non", "numquam") for j in (i, ort[i])) 
         # "Kadınlar çalışıyor": -lar yalnız çoğul özne cümlede yazılıysa düşer
         sah = {s, "3s"} if s == "3p" and any(p[2].startswith("nom") for p in P) else {s}
         if w["s"] == "sum":
             return ([VAR[z][neg]] if s[0] == "3" else []) + (["vardır"] if s[0] == "3" and z == "praes" and not neg else []) + ([T.fiil(q, z, k, neg) for q in ("bulunmak", "olmak") for k in sah] if z not in ("praes", "impf") else [])
         if wid == "habeo":
             o = [VAR[z][neg]]
-        for mm in w["a"]:
+        AN = w["a"]
+        if z[0] == "e":
+            z, AN = z[1:], [T.edilgen(x) for x in AN]
+        for mm in AN:
             for ss in sah:
                 o.append(T.fiil(mm, z, ss, neg))
                 if z == "praes" and mm != "sahip olmak":
@@ -449,7 +483,7 @@ def turkce_bek(K, c, i):
             if "?" in P[cumlecik(c, i)[-1]][3]:
                 o.append(soru_eki(mm, z, s, neg))
             # ortak ek yalnız sonda: "şarkı söylüyor ve dans ediyoruz", "yürüyor ve şarkı söylüyordum"
-            if any(P[j][1] == "et" for j in range(i, len(P))) and any(q[2] == tag for q in P[i + 1:]):
+            if any(P[j][1] == "et" for j in range(i, len(P))) and any(q[2].lstrip("e") == tag.lstrip("e") for q in P[i + 1:]):
                 o += [T.fiil(mm, z, "3s", neg), T.fiil(mm, "praes" if z == "impf" else z, "3s", neg)]
             on = T.bol(mm)[0]
             if on and sum(q[1] == wid for q in P) > 1:                    # ikinci kez geçince "şarkı" söylenmeyebilir
@@ -463,64 +497,73 @@ def turkce_bek(K, c, i):
         iy, sy = next((y["iy"] for y in S if y.get("iy")), None), any(y.get("sy") for y in S)
         fi = fiili(K, c, i)
         f = K[P[fi][1]] if fi is not None else None
-        yer = T.HAL_EDAT.get(edat)                                        # in: loc, cum: ile, ad: dat, ex: den
+        yerler = T.EDAT.get(f"{edat}+{h}", [])                            # in + abl: ormanda · in + acc: ormanın içine, ormana
+        yer, soz = yerler[0] if yerler else (None, "")
         if h == "acc" and not edat and f and f.get("yh"):
-            yer = {"abl": "den", "dat": "dat"}[f["yh"]]
+            yerler = [({"abl": "den", "dat": "dat"}[f["yh"]], "")]
         if w["s"] == "zamir":
             if wid == "se":
-                return SE[{"den": "abl", "ile": "abl"}.get(yer) or yer or h]
-            ile, den = x[4].split(" / ")
-            if yer == "siz":
-                return [T.siz(x[0]), x[0] + " olmadan"]
-            return {"ile": [ile], "den": [den], "dat": [x[2]]}.get(yer) or ([ile, den] if h == "abl" else [x[J.index(h)]])
+                return [b + (" " + soz if soz else "") for yer, soz in yerler or [(h, "")] for b in SE[{"den": "abl", "ile": "abl"}.get(yer) or yer]]
+            if yerler:
+                return [T.yer_bicim(x, *y) for y in yerler] + ([x[0] + " olmadan"] if yer == "siz" else [])
+            return x[4].split(" / ") if h == "abl" else [x[J.index(h)]]
         if w.get("oz"):
             return [trk(parantezsiz(w["tb"]))]
         sonra_gen = any(p[2].startswith("gen") for p in P[i + 1:i + 2] + P[max(0, i - 1):i])
         habeo, o = f and f["id"] == "habeo", []
         for ad in dict.fromkeys([parantezsiz(w["tb"]), *(parantezsiz(a) for a in w["a"])]):        # arkadaş, dost
-            if iy:                                                        # equus meus: atım, atımı, atımla; ek ismin üstünde
-                ad = iyelik_kisi(ad, iy, "s" if sy else s)[0]
-            x = [T.isim(ad, k, "s" if iy or sy or w.get("tk") else s) for k in J]            # multī servī: birçok köle
-            cog, tek = x[0], ad
+            tekil = iy or sy or w.get("tk")
+            if iy == "3s":                                                # equum suum: kendi atını
+                cog = tek = iyelik(ad + "l" + T.iki(ad) + "r" if s == "p" and not sy and not w.get("tk") else ad, "nom")[0]
+                x = [iyelik(ad + "l" + T.iki(ad) + "r" if s == "p" and not sy and not w.get("tk") else ad, k)[0] for k in J]
+                y3 = iyelik(ad + "l" + T.iki(ad) + "r" if s == "p" and not sy and not w.get("tk") else ad, "abl")
+                x[J.index("abl")] = y3[0] + " / " + y3[2]
+            else:
+                if iy:                                                    # equus meus: atım, atımı, atımla; ek ismin üstünde
+                    ad = iyelik_kisi(ad, iy, "s" if sy else s)[0]
+                x = [T.isim(ad, k, "s" if tekil else s) for k in J]       # multī servī: birçok köle
+                cog, tek = x[0], ad
             ile, den = x[J.index("abl")].split(" / ")
+            bagli = (sonra_gen or wid in YAKIN) and iy != "3s"
+            if yerler and w["t"] == "i":
+                for yer, soz in yerler:
+                    b = [T.yer_bicim(x, yer)] if yer != "loc" or iy != "3s" else [iyelik(ad, "loc")[0] if s == "s" or sy or w.get("tk") else iyelik(ad + "l" + T.iki(ad) + "r", "loc")[0]]
+                    if yer == "ile":
+                        b.append(cog + " ile")
+                    if yer == "siz":
+                        b = [T.siz(ad), cog + " olmadan"]
+                    if bagli:
+                        b += iyelik(cog, {"loc": "loc", "ile": "abl", "den": "abl", "siz": "nom"}.get(yer, yer))
+                    o += [z + (" " + soz if soz else "") for z in b]
+                continue
             if h == "nom":
                 o += [cog, tek]
                 if habeo:
-                    o += [x[J.index("gen")], *iyelik(cog, "gen")]
+                    o += [x[J.index("gen")], *([] if iy == "3s" else iyelik(cog, "gen"))]
                 if i + 1 < len(P) and P[i + 1][1] == "et":                # rēgīna et puella: kraliçeyle kız
                     o += [ile, cog + " ile"]
-            elif yer == "loc":
-                o.append(cog + ("t" if cog[-1] in T.SERT else "d") + T.iki(cog))
-            elif yer == "ile":
-                o += [ile, cog + " ile"]
-            elif yer == "siz":
-                o += [T.siz(ad), cog + " olmadan"]
-            elif yer == "dat":
-                o.append(x[J.index("dat")])
-            elif yer == "den":
-                o.append(den)
             elif h == "acc":
                 o += [x[J.index("acc")], cog, tek]
                 if habeo:
-                    o += [*iyelik_kisi(ad, P[fi][2].split(".")[1], "s" if sy else s), x[J.index("dat")]]
+                    o += [*([] if iy == "3s" else iyelik_kisi(ad, P[fi][2].split(".")[1], "s" if sy else s)), x[J.index("dat")]]
             elif h in ("gen", "dat"):
                 o.append(x[J.index(h)])
             elif h == "voc":
                 o += [cog, x[J.index("voc")], *iyelik_kisi(ad, "1s", s)]
             else:
                 o += [ile, den, cog + " ile"]
-            if (sonra_gen or wid in YAKIN) and h not in ("gen", "voc"):
-                o += iyelik(cog, {"loc": "loc", "ile": "abl", "den": "abl", "dat": "dat"}.get(yer, h))
+            if bagli and h not in ("gen", "voc"):
+                o += iyelik(cog, h)
                 if habeo and h == "acc":
                     o += iyelik(cog, "nom")
         return o
     if w["t"] == "s" and w["s"] in L.ISARET and not any(a == i for a, _, _ in bag(K, c)):
         h, s = tag.split(".")
-        yer = T.HAL_EDAT.get(edati(c, i), "")
+        yerler = T.EDAT.get(f"{edati(c, i)}+{h}", [])
         fi = fiili(K, c, i)
-        if h == "acc" and not yer and fi is not None and K[P[fi][1]].get("yh"):
-            yer = {"abl": "den", "dat": "dat"}[K[P[fi][1]]["yh"]]
-        return [T.isaret(w["s"], h, s[0], yer)]
+        if h == "acc" and not yerler and fi is not None and K[P[fi][1]].get("yh"):
+            yerler = [({"abl": "den", "dat": "dat"}[K[P[fi][1]]["yh"]], "")]
+        return [T.isaret(x, h, s[0], *y) for y in yerler or [("", "")] for x in ([w["s"], "is"] if w["s"] == "ille" else [w["s"]])]      # ille: şu, o
     if w["t"] == "s":
         return [trk(a) for a in w["a"]]
     if wid == "non" and not any(K[P[j][1]]["t"] == "f" for j in cumlecik(c, i)):
@@ -543,6 +586,8 @@ def turkce_denet(K, c, tr, ilk=False):
     for i, h, yk in B:                          # Türkçede sıfat isminin hemen önünde durur: başka ismin önüne kaymışsa çeviri yanlıştır
         if h is None or h < 0 or yk:
             continue
+        if K[P[i][1]].get("iy") and sum(q[1] == P[i][1] for q in P) > 1:          # “oğullarım benim mücevherlerim”: benim bir kez söylenir
+            continue
         w, kat = K[P[i][1]], [trk(a) for j, h2, y2 in B if h2 == h and j != i for a in K[P[j][1]]["a"]]
         n_ = [trk(x) for x in turkce_bek(K, c, h)]
         if K[P[h][1]]["t"] == "i" and any(K[P[j][1]].get("s") == "sum" for j in cumlecik(c, h)):
@@ -558,24 +603,25 @@ def turkce_denet(K, c, tr, ilk=False):
         kalan = kalan.replace(f" {x} ", " ", 1) if f" {x} " in kalan else kalan
 
     # olmak: yüklem ismin ya da yer bildirenin üstüne biner (şairim, bahçedeydik)
+    ort = ortac(K, c)
     for i, p in enumerate(P):
-        if K[p[1]]["t"] != "f" or K[p[1]]["s"] != "sum":
+        if K[p[1]]["t"] != "f" or K[p[1]]["s"] != "sum" or i in ort.values():
             continue
         z, s = p[2].split(".")
         neg, bulunan = olumsuz(K, c, i), []
         for j in cumlecik(c, i):
             w, tag = K[P[j][1]], P[j][2]
-            if j == i or not (w["t"] == "i" and (tag.startswith("nom") or edati(c, j)) or w["t"] == "s" and any(a == j and y for a, _, y in B) or w["t"] == "z" and w.get("y") == "yer"):
+            if j == i or not (w["t"] == "i" and (tag.startswith("nom") or edati(c, j)) or w["t"] == "s" and any(a == j and y for a, _, y in B) or w["t"] == "s" and w["s"] in L.ISARET and edati(c, j) and not any(a == j for a, _, _ in B) or w["t"] == "z" and w.get("y") == "yer"):
                 continue
             bk = turkce_bek(K, c, j) or []
             if w.get("oz"):
                 ad = w["tb"]
                 bk = [trk(ad)] + ([trk(ad + "'" + T.isim(ad, "abl").split(" / ")[1][len(ad):][:2])] if edati(c, j) == "in" else [])
-            for b in bk:
+            for b in map(trk, bk):
                 for x in ek_fiil(b, z, s, neg):
                     if f" {x} " in m:
                         # çıplak isim (sıfır ek) yalnız cümlenin sonunda yüklemdir: "Kız bahçede."
-                        bulunan.append((x not in bk or re.search(re.escape(f" {x} ") + r"(?:, |$)", m) is not None, len(x), j, x))
+                        bulunan.append((x not in map(trk, bk) or re.search(re.escape(f" {x} ") + r"(?:, |ama |$)", m) is not None, len(x), j, x))
         if bulunan and max(bulunan)[0]:
             _, _, j, x = max(bulunan)
             tamam |= {i, j}
@@ -593,7 +639,10 @@ def turkce_denet(K, c, tr, ilk=False):
         b = sorted({trk(x) for x in b}, key=len, reverse=True)
         if K[p[1]].get("oz"):
             bul = next((x for x in b if re.search(r" " + re.escape(x) + r"(?:'\w+)? ", kalan)), None)
+            sz = [y for _, y in T.EDAT.get(f"{edati(c, i)}+{p[2].split('.')[0]}", []) if y and f" {y} " in kalan]
             kalan = re.sub(r" " + re.escape(b[0]) + r"(?:'\w+)? ", " ", kalan, count=1)
+            if sz:                                                        # in Italiam: İtalya'nın içine
+                sil(sz[0])
         else:
             bul = next((x for x in b if f" {x} " in kalan), None) or next((x for x in b if f" {x} " in m), None)
             if bul:
@@ -627,6 +676,18 @@ def uyum(K, c):
     cl = c.get("c") or [0] * len(P)
     B = bag(K, c)
     o += [f"{P[i][0]} ({P[i][2]}) hiçbir isme uymuyor" for i, h, _ in B if h is None]
+    ort = ortac(K, c)
+    o += [f"{p[0]}: yanında sum yok" for i, p in enumerate(P) if p[2].startswith("epp.") and i not in ort]
+    for i, j in ort.items():                                                # captus est: ortaç özneye ve sum'a uyar
+        N = [q for q in range(len(P)) if cl[q] == cl[i] and P[q][2].startswith("nom") and K[P[q][1]]["t"] == "i"]
+        sc, A = P[i][2].split(".")[1], [q for q in N if K[P[q][1]]["s"] != "zamir"]
+        if P[j][2][-1] != sc[0]:
+            o.append(f"{P[i][0]} ile {P[j][0]} sayıca uymuyor")
+        C = {K[P[q][1]]["c"] for q in A}
+        if A and sc[1] != ("m" if "m" in C else "f" if "f" in C else "n"):
+            o.append(f"{P[i][0]} öznenin cinsine uymuyor: {P[A[0]][0]}")
+        if not A and any(P[q][2].startswith("nom.") and K[P[q][1]]["s"] in L.ISARET and P[q][2][-1] != sc[1] for q in range(len(P)) if cl[q] == cl[i] and K[P[q][1]]["t"] == "s"):
+            o.append(f"{P[i][0]} zamirin cinsine uymuyor")
     for i, h, yk in B:
         if yk and h is not None:                                            # yüklem sıfatın sayısı fiilinkiyle bir
             f = next((P[j][2] for j in cumlecik(c, i) if K[P[j][1]].get("s") == "sum"), "")
@@ -638,8 +699,18 @@ def uyum(K, c):
             o.append("multus burada yalnız çoğul öğretiliyor")
     for n in sorted(set(cl) - {-1}):
         ix = [i for i, x in enumerate(cl) if x == n]
-        fi = [i for i in ix if K[P[i][1]]["t"] == "f" and P[i][2]]
+        fi = [i for i in ix if K[P[i][1]]["t"] == "f" and P[i][2] and i not in ort]         # captus est'te kişiyi sum söyler
         yk = [i for i in ix if P[i][2].startswith("nom") and K[P[i][1]]["t"] == "i"]
+        pas = lambda i: P[i][2][0] == "e" or i in ort.values()
+        if any(map(pas, fi)):                                 # edilgen: nesne yok, yapan kişi ab ile
+            if all(map(pas, fi)) and any(P[i][2].startswith("acc") and not edati(c, i) for i in ix):
+                o.append("edilgen fiilin nesnesi olmaz")
+            for i in ix:
+                if P[i][2].startswith("abl") and not edati(c, i) and P[i][1] in KISI:
+                    o.append(f"{P[i][0]}: edilgende işi yapan kişi ab ile söylenir")
+        for i in ix:
+            if edati(c, i) == "ab" and P[i][1] not in KISI and K[P[i][1]]["t"] == "i" and not K[P[i][1]].get("oz") and any(map(pas, fi)) and any("tarafından" in t for t in c["tr"]):
+                o.append(f"{P[i][0]}: araç ab almaz, yalın ablativus olur")
         if not fi:
             if not (n and any(K[x[1]]["t"] == "f" for x in P)):
                 o.append("yüklem yok")
@@ -648,7 +719,7 @@ def uyum(K, c):
         ad = [i for i in yk if i not in zam]
         ve = any(P[j][1] == "et" for j in ix)
         for i in fi:
-            k, sm = P[i][2].split(".")[1], K[P[i][1]]["s"] == "sum"
+            k, sm = P[i][2].split(".")[1], K[P[i][1]]["s"] == "sum" and i not in ort.values()
             if zam:
                 kis = {ZAMIR_KISI[P[j][1]] for j in zam}
                 bek = kis if len(kis) == 1 and not (ve and ad) else {"1p"} if kis & {"1s", "1p"} else {"2p"}
@@ -659,6 +730,7 @@ def uyum(K, c):
             elif ad:
                 sayi = {P[j][2][-1] for j in ad}
                 birden = len(ad) > 1 and any(P[j][1] == "et" for j in range(ad[0], ad[-1]))
+                yada = len(ad) > 1 and any(P[j][1] == "aut" for j in range(ad[0], ad[-1]))          # Cibus aut aqua portātur
                 if sm:                                                      # Poēta sum · Virī poētae sunt · Dominus et servus amīcī sunt
                     if len(sayi) > 1 and not birden:
                         o.append("özne ile yüklem isminin sayısı uymuyor")
@@ -666,14 +738,14 @@ def uyum(K, c):
                         o.append(f"özne ile yüklem uymuyor: {' '.join(P[j][0] for j in ad)} / {P[i][0]} ({k})")
                 elif k != ("3p" if birden or P[ad[0]][2] == "nom.p" else "3s"):
                     o.append(f"özne ile yüklem uymuyor: {' '.join(P[j][0] for j in ad)} / {P[i][0]} ({k})")
-                elif len(ad) > 1 and not birden:
+                elif len(ad) > 1 and not birden and not yada:
                     o.append(f"iki özne: {' '.join(P[j][0] for j in ad)}")
         nes = [i for i in ix if P[i][2].startswith("acc") and K[P[i][1]]["t"] == "i" and not edati(c, i)]
         if len(nes) > 1 and not ve and K[P[fi[0]][1]]["id"] != "doceo":
             o.append(f"iki nesne: {' '.join(P[i][0] for i in nes)}")
         for i in fi:
             f = K[P[i][1]]
-            if f["s"] == "sum" and nes:
+            if f["s"] == "sum" and nes and i not in ort.values():
                 o.append(f"sum nesne almaz: {P[nes[0]][0]}")
             if f.get("yh") and not nes and any(P[j][2].startswith("abl") and not edati(c, j) for j in ix):
                 o.append(f"{f['l']} ablativus değil accusativus ister")
@@ -683,13 +755,17 @@ def uyum(K, c):
                 o.append("habeō: sahip olan genetivus değil nominativus olmalı")
     for i, p in enumerate(P):
         w = K[p[1]]
-        if w["t"] == "e" and (i + 1 >= len(P) or not P[i + 1][2].startswith(w["y"])):
+        if w["t"] == "e" and (i + 1 >= len(P) or not P[i + 1][2].startswith(tuple(w["y"].split("|")))):
             o.append(f"{p[0]} + {w['y']} değil")
         if p[2].startswith("voc") and cl[i] != -1:
             o.append(f"seslenme virgülle ayrılmamış: {p[0]}")
-        if p[1] == "se" and any(P[j][2].split(".")[-1][0] != "3" for j in cumlecik(c, i) if K[P[j][1]]["t"] == "f"):
-            o.append("sē yalnız üçüncü kişiyle")
+        if p[1] in ("se", "suus") and any(P[j][2].split(".")[-1][0] != "3" for j in cumlecik(c, i) if K[P[j][1]]["t"] == "f"):
+            o.append(f"{w['l']} yalnız üçüncü kişiyle")
     return o
+
+
+KISI = set("puella regina femina agricola nauta poeta filia dominus servus amicus filius puer vir magister lupus medicus captivus nuntius gallus legatus populus socius romanus poenus scriba sabinus rex miles dux homo hostis "
+           "senex iuvenis gens uxor graecus troianus lupa pastor sacerdos turba pater mater frater civis legio leo pirata ego tu nos vos se consul imperator mulier canis obses anser senator deus copiae delphinus equus".split())
 
 
 def kaliplar(K, c):
@@ -789,8 +865,11 @@ def ornek_denet(S, K, ek, elle):
             for k, b in enumerate(B):
                 if b:
                     dz[L.duz(b)].add((w["id"], f"{a}.{T.SAHIS[k]}" if w["t"] == "f" else f"{L.HAL[k]}.{a}"))
+        for a, b in (w.get("pp") or {}).items():
+            dz[L.duz(b)].add((w["id"], f"epp.{a}"))
         if w["t"] not in "fis":
-            dz[w["l"]].add((w["id"], ""))
+            for x in (w.get("k") or w["l"]).split(", ") if w["t"] == "e" else [w["l"]]:
+                dz[x].add((w["id"], ""))
     for p in sorted((KOK / "icerik/la").glob("[0-9]*.yaml")):
         for m in re.finditer(r"^\s*> (.+?) = (.+?)\s*$", oku(p)["not"], re.M):
             la, ke = m[1], list(KEL.finditer(m[1]))
@@ -842,6 +921,8 @@ def kelime_denet(S, w):
             s.append("Collatinus'ta yok")
         for a, B in w["f"].items():
             for i, b in enumerate(B):
+                if " " in b:                                                # captus sum: ortaç aşağıda ayrıca karşılaştırılır
+                    continue
                 e = f"{a}.{T.SAHIS[i]}" if w["t"] == "f" else f"{L.HAL[i]}.{a}"
                 var = T_.get(e) or (T_.get(e[:-1] + ("p" if e[-1] == "s" else "s")) if w["s"] == "zamir" else None)
                 if not b or not var or f"{w['id']} {e}" in S.ist:
@@ -852,6 +933,13 @@ def kelime_denet(S, w):
                     s.append(f"{e} biçimi farklı: bende {b}, Collatinus'ta {var[0]}")
                 elif all(uzunluk_farki(b, x) for x in ayni):
                     s.append(f"{e} uzunluğu farklı: bende {b}, Collatinus'ta {ayni[0]}")
+        for a, b in (w.get("pp") or {}).items():
+            var, b = T_.get(f"epp.{a}") or [], L.duz(b)
+            n += bool(var)
+            if var and f"{w['id']} epp" not in S.ist and not any(ciplak(x) == sade(b) and not uzunluk_farki(b, x) for x in var):
+                s.append(f"epp.{a} ortacı farklı: bende {b}, Collatinus'ta {var[0]}")
+        if "epraes" in w["f"] and not any(e.startswith("epraes") for e in T_):            # faciō: facitur değil fit
+            s.append("Collatinus edilgen praesensini vermiyor")
         if T_ and not n:
             s.append("Collatinus'la hiçbir biçimi karşılaştırılamadı")
         d["collatinus"] = n
@@ -862,6 +950,9 @@ def kelime_denet(S, w):
             s.append(f"uzunluk farklı: bende {mad}, Collatinus'ta {m[0]}")
     # Lewis & Short: uzunluk, cins, çekim, anlam
     A = S.ls.get(sade(mad)) or []
+    if not A and w["t"] == "i" and "s" not in w["f"]:
+        mad = tekili(mad)
+        A = S.ls.get(sade(mad)) or []
     uy = [x for x in A if uzunluk_farki(mad, x[0], True) == []]
     if A and not uy:
         s.append(f"Lewis & Short'ta uzunluk farklı: {A[0][0]}")
@@ -1059,7 +1150,13 @@ def sina():
             if not p[2] or w.get("oz"):
                 continue
             h0 = p[2].split(".")[0]
-            baska = [(f"{a}.{T.SAHIS[k]}" if w["t"] == "f" else f"{L.HAL[k]}.{a}", L.duz(b)) for a, B in w["f"].items() for k, b in enumerate(B) if b]
+            if p[2].startswith("epp."):
+                e, b = r.choice([(f"epp.{a}", L.duz(b)) for a, b in w["pp"].items() if L.duz(b) != p[0]])
+                x = copy.deepcopy(c)
+                x["p"][i][0], x["p"][i][2] = b, e
+                dene.append(("yanlış ek (Latince)", c, x, f"{c['y']} · {p[0]} yerine {b} ({e})"))
+                continue
+            baska = [(f"{a}.{T.SAHIS[k]}" if w["t"] == "f" else f"{L.HAL[k]}.{a}", L.duz(b)) for a, B in w["f"].items() for k, b in enumerate(B) if b and " " not in b]
             baska = [(e, b) for e, b in baska if e != p[2] and not e.startswith("voc") and h0 != "voc" and (w["t"] == "f" or e.split(".")[0] != h0 or w["t"] == "s" and b != p[0])]
             if baska:
                 e, b = r.choice(baska)
@@ -1069,7 +1166,7 @@ def sina():
             if w["s"] in ("zamir", "sum"):
                 continue
             es = [z for z in K.values() if z["t"] == w["t"] and z["id"] not in (w["id"], "habeo") and not z.get("oz") and z["s"] not in ("zamir", "sum") and not set(z["a"]) & set(w["a"])
-                  and (w["t"] == "f" or p[2].split(".")[1] in z["f"])]
+                  and (w["t"] == "f" and p[2].split(".")[0] in z["f"] or w["t"] != "f" and p[2].split(".")[1] in z["f"])]
             if es:
                 z, (a, b) = r.choice(es), p[2].split(".")
                 y = L.duz(z["f"][a][T.SAHIS.index(b)] if w["t"] == "f" else z["f"][b][L.HAL.index(a)])
@@ -1080,7 +1177,7 @@ def sina():
             var = [b for b in bek if re.search(rf"(?<!\w){re.escape(b)}(?!\w)", tr0)]
             if var:
                 b = max(var, key=len)
-                yan = [T.fiil(w["a"][0], a2, s2) for a2 in w["f"] for s2 in T.SAHIS] if w["t"] == "f" else [T.isim(w["tb"], h, s2) for h in ("nom", "acc", "dat", "gen") for s2 in "sp"]
+                yan = [b2 for B2 in w["tr"].values() for b2 in B2] if w["t"] == "f" else [T.isim(w["tb"], h, s2) for h in ("nom", "acc", "dat", "gen") for s2 in "sp"]
                 yan = [q for q in yan if trk(q) not in bek]
                 if yan:
                     x = copy.deepcopy(c)

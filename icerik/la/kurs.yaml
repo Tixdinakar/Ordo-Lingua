@@ -41,11 +41,18 @@ bolumler:
          cevik: [13], bilgi: "Horatius'a göre hancı burada zayıf ardıç kuşlarını kızartırken az kalsın hanı yakıyordu (Sermōnēs 1.5)."}
       - {no: 12, ad: "İşaret zamiri: is, ea, id", durak: Equus Tuticus, mil: 184,
          bilgi: "Horatius bu civarda adı “dizeye sığmayan” küçük bir kasabada kaldığını söyler (Sermōnēs 1.5); eskiler orayı burası sanırdı."}
-      - {no: 13, ad: "Dördüncü çekim fiiller", cevik: [14]}
-      - {no: 14, ad: "Üçüncü çekim isimler", cevik: [15, 16]}
-      - {no: 15, ad: "Edilgen çatı: şimdiki zaman, geçmişte süren, gelecek", cevik: [17]}
-      - {no: 16, ad: "Edilgen çatı: bitmiş zamanlar"}
-      - {no: 17, ad: "Üçüncü çekim sıfatlar"}
-      - {no: 18, ad: "İşaret zamirleri: hic, ille"}
+      # Aecae'den sonrası Itinerarium Antonini 116–118 (Via Traiana): Herdoniae 19, Canusium 26, Rubī 23, Butuntum 11, Barium 12, Turres 21, Egnatia 16, Speluncae 20, Brundisium 19
+      - {no: 13, ad: "Dördüncü çekim fiiller", durak: Aecae, mil: 202,
+         cevik: [14], bilgi: "Livius'a göre Romalılar Hannibal'le savaşırken Apulia'daki bu şehri de kuşattı (24.20)."}
+      - {no: 14, ad: "Üçüncü çekim isimler", durak: Herdōnia, mil: 221,
+         cevik: [15, 16], bilgi: "Hannibal bu şehrin yakınında iki Roma ordusunu yendi (Livius 25.21 ve 27.1)."}
+      - {no: 15, ad: "Edilgen çatı: şimdiki zaman, geçmişte süren, gelecek", durak: Canusium, mil: 247,
+         cevik: [17], bilgi: "Cannae bozgunundan kurtulan Romalılar gece bu şehre sığındı (Livius 22.52)."}
+      - {no: 16, ad: "Edilgen çatı: bitmiş zamanlar", durak: Rubī, mil: 270,
+         bilgi: "Horatius buraya, yağmurun bozduğu uzun bir yoldan sonra yorgun argın varır (Sermōnēs 1.5)."}
+      - {no: 17, ad: "Üçüncü çekim sıfatlar", durak: Barium, mil: 293,
+         bilgi: "Horatius bu limanı “balığı bol” diye anar (Sermōnēs 1.5)."}
+      - {no: 18, ad: "İşaret zamirleri: hic, ille", durak: Egnātia, mil: 330,
+         bilgi: "Horatius, tapınakta tütsünün ateşsiz eridiğine inandırmaya çalışan yerlilere güler (Sermōnēs 1.5)."}
       - {no: 19, ad: "İlgi zamiri: quī, quae, quod"}
       - {no: 20, ad: "Dördüncü ve beşinci çekim isimler"}

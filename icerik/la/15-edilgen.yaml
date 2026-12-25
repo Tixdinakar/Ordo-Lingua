@@ -1,0 +1,240 @@
+no: 15
+kaynak:
+  perek: "Edilgen çatı: praesens, imperfectum, futurum"
+  cevik: [{no: 17, ad: Edilgen Fiiller}]
+  familia: "6. bölüm (vocātur ab), 24 (şahıs ekleri)"
+
+noktalar:
+  - {id: e1-praes, ad: "Edilgen praesens, birinci çekim", tur: fiil, sinif: "1", zaman: epraes}
+  - {id: e2-praes, ad: "Edilgen praesens, ikinci çekim", tur: fiil, sinif: "2", zaman: epraes}
+  - {id: e3-praes, ad: "Edilgen praesens, üçüncü çekim", tur: fiil, sinif: "3", zaman: epraes}
+  - {id: e3i-praes, ad: "Edilgen praesens, capiō türü", tur: fiil, sinif: "3i", zaman: epraes}
+  - {id: e4-praes, ad: "Edilgen praesens, dördüncü çekim", tur: fiil, sinif: "4", zaman: epraes}
+  - {id: e1-impf, ad: "Edilgen imperfectum, birinci çekim", tur: fiil, sinif: "1", zaman: eimpf}
+  - {id: e2-impf, ad: "Edilgen imperfectum, ikinci çekim", tur: fiil, sinif: "2", zaman: eimpf}
+  - {id: e3-impf, ad: "Edilgen imperfectum, üçüncü çekim", tur: fiil, sinif: "3", zaman: eimpf}
+  - {id: e4-impf, ad: "Edilgen imperfectum, dördüncü çekim", tur: fiil, sinif: "4", zaman: eimpf}
+  - {id: e1-fut, ad: "Edilgen futurum, birinci çekim", tur: fiil, sinif: "1", zaman: efut}
+  - {id: e2-fut, ad: "Edilgen futurum, ikinci çekim", tur: fiil, sinif: "2", zaman: efut}
+  - {id: e3-fut, ad: "Edilgen futurum, üçüncü çekim", tur: fiil, sinif: "3", zaman: efut}
+  - {id: e3i-fut, ad: "Edilgen futurum, capiō türü", tur: fiil, sinif: "3i", zaman: efut}
+  - {id: e4-fut, ad: "Edilgen futurum, dördüncü çekim", tur: fiil, sinif: "4", zaman: efut}
+  - {id: e-ab, ad: "İşi yapan: ab'li mi, ab'siz mi?"}
+
+edilgen:            # edilgeni sorulan fiiller. o: yalnız üçüncü kişide anlamlı (mektup yazılır, ben yazılmam). videor “görünmek” olduğu için, faciō'nun edilgeni başka fiil (fīō) olduğu için yok
+  hep: [amo, laudo, voco, exspecto, libero, vulnero, supero, neco, moneo, teneo, terreo, capio, audio, duco, mitto, vinco, defendo, custodio, relinquo, trado, porto, punio, rego, pello, interficio, invenio]
+  o: [scribo, lego, dico, aperio, claudo, peto, pono, moveo, occupo, narro, paro, bibo, munio, muto, iacio]
+
+not: |
+  “Kız çağırıyor” etken, “kız çağrılıyor” edilgen cümledir. Türkçe fiilin gövdesine -il, -in koyar; Latince yalnız **son eki** değiştirir.
+
+  | | Etken | Edilgen |
+  | ben | *-ō, -m* | *[-or], [-r]* |
+  | sen | *-s* | *[-ris]* |
+  | o | *-t* | *[-tur]* |
+  | biz | *-mus* | *[-mur]* |
+  | siz | *-tis* | *[-minī]* |
+  | onlar | *-nt* | *[-ntur]* |
+
+  r'yi gördün mü edilgen düşün; bir tek *-minī*'de yoktur.
+
+  {{fiil amō epraes}}
+
+  Gövde ve zaman eki yerinde durur: *amā[bā]tur* seviliyordu, *amā[bi]tur* sevilecek, *reg[ē]tur* yönetilecek.
+
+  ! “Sen” biçiminde kısa i, e olur: *reg[eris]* yönetiliyorsun, *amā[beris]* sevileceksin. Üçüncü çekimde gelecek zamanı yalnız uzunluk ayırır: *regēris* yönetileceksin.
+
+  ## Kim tarafından, neyle?
+
+  İşi yapan **kişi** *ab* ya da *ā* + ablativus ile söylenir. Ünlü ve h önünde hep *ab*, m, p, b, f, v önünde hep *ā* gelir; öbür ünsüzlerin önünde ikisi de olur. **Araç** edatsız, yalın ablativustur:
+
+  > Mīles ab hoste vulnerātur. = Asker düşman tarafından yaralanıyor.
+  > Mīles hastā vulnerātur. = Asker mızrakla yaralanıyor.
+
+  *ab*'ın asıl anlamı “-den”dir: *ab urbe* kentten. Hayvanlar da kişi gibi *ab* alır.
+
+  ## Etkenden edilgene
+
+  Etken cümlenin nesnesi özne olur, öznesi *ab* ile ablativusa geçer:
+
+  > Rēx urbem regit. = Kral kenti yönetiyor.
+  > Urbs ā rēge regitur. = Kent kral tarafından yönetiliyor.
+
+  Caesar'da edilgene her sayfada rastlarsın, çünkü çoğu zaman işi kimin yaptığı değil ne olduğu önemlidir.
+
+  ## post, ante
+
+  İkisi de accusativus ister: *post bellum* savaştan sonra. *ante* hem “önünde” hem “önce”dir: *ante templum*, *ante noctem*.
+
+kelimeler:
+  - {k: "ab, ā", t: e, a: [tarafından, "-den"], y: abl, iz: "tıpta abduktör (uzağa götüren)", not: "ablativus ile; ünlü ve h önünde ab"}
+  - {k: "terreō, terrēre, terruī, territum", a: [korkutmak], iz: "terör, İng. terrible"}
+  - {k: "cōnsul, cōnsulis", c: m, a: [konsül], iz: "konsolos"}
+  - {k: "canis, canis", c: m, a: [köpek], iz: "dens caninus (köpek dişi)"}
+  - {k: "clāmor, clāmōris", c: m, a: [bağırış], iz: "clāmō'dan; İng. clamor"}
+  - {k: "regō, regere, rēxī, rēctum", a: [yönetmek], iz: "rēx'in fiili; rejim, rektum (düz bağırsak)"}
+  - {k: "pōns, pontis", c: m, i: true, a: [köprü], iz: "beyin sapındaki pons"}
+  - {k: "mūniō, mūnīre, mūnīvī, mūnītum", a: [sağlamlaştırmak], tani: true, iz: "mūrus'un kökünden"}
+  - {k: "cibus, cibī", c: m, a: [yiyecek], iz: "İt. cibo"}
+  - {k: "mūtō, mūtāre, mūtāvī, mūtātum", a: [dönüştürmek, değiştirmek], iz: "mutasyon"}
+  - {k: "timor, timōris", c: m, a: [korku], iz: "timeō'dan; İng. timid"}
+  - {k: "imperātor, imperātōris", c: m, a: [başkomutan], iz: "imparator, imperium"}
+  - {k: "interficiō, interficere, interfēcī, interfectum", a: [öldürmek], tani: true, not: "Caesar'ın en çok kullandığı “öldürmek”"}
+  - {k: "ignis, ignis", c: m, i: true, a: [ateş], iz: "İng. ignite"}
+  - {k: "pellō, pellere, pepulī, pulsum", a: [püskürtmek], iz: "pulsus (nabız), İng. expel"}
+  - {k: "cōpiae, cōpiārum", c: f, a: [birlik], iz: "kopya, İng. copious", not: "askerî birlikler; yalnız çoğulu"}
+  - {k: "obses, obsidis", c: m, a: [rehine], tani: true}
+  - {k: aut, t: b, a: [ya da], iz: "İt. o, Fr. ou"}
+  - {k: post, t: e, a: [sonra], y: acc, iz: "postoperatif, post mortem", not: "accusativus ile"}
+  - {k: ante, t: e, a: [önce, önünde], y: acc, iz: "antenatal, anterior", not: "accusativus ile"}
+  - {k: "labor, labōris", c: m, a: [emek, iş], iz: "laboratuvar; labōrō'nun kökü"}
+  - {k: "deus, deī", c: m, a: [tanrı], cogul: false, voc: false, iz: "İt. dio", not: "çoğulu düzensizdir, sonra gelecek"}
+  - {k: "arbor, arboris", c: f, a: [ağaç], iz: "arboretum, dendritlerin arborizasyonu", not: "ağaç adları gibi dişildir"}
+  - {k: "ānser, ānseris", c: m, a: [kaz], tani: true, iz: "pes anserinus (kaz ayağı)"}
+  - {k: "Mānlius, Mānliī", c: m, a: [Manlius], ozel: true}
+  - {k: "Capitōlium, Capitōliī", c: n, a: [Capitolium], ozel: true}
+  - {k: "Midās, Midae", c: m, a: [Midas], ozel: true}
+  - {k: "Bacchus, Bacchī", c: m, a: [Bacchus], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "Kız çağrılıyor"
+    alt: "-tur, -ntur; ab + ablativus"
+    yeni: [ab, terreo, consul, canis, clamor]
+    noktalar: [e1-praes, e2-praes]
+    sahis: [3s, 3p]
+    cumleler:
+      - "Puella ā mātre vocātur. = Kız annesi tarafından çağrılıyor. | Kız anne tarafından çağrılıyor. {puella=nom.s}"
+      - "Cōnsul ā cīvibus laudātur. = Konsül vatandaşlar tarafından övülüyor. {cōnsul=nom.s}"
+      - "Puerī ā cane terrentur. = Çocuklar köpek tarafından korkutuluyor. | Çocuklar köpek tarafından korkutuluyorlar. | Çocuklar bir köpek tarafından korkutuluyor. {puerī=nom.p}"
+      - "Mīles hastā vulnerātur. = Asker mızrakla yaralanıyor. | Asker bir mızrakla yaralanıyor. {mīles=nom.s}"
+      - "Fābula ā magistrō nārrātur. = Hikâye öğretmen tarafından anlatılıyor. {fābula=nom.s}"
+      - "Captīvī ab hostibus tenentur. = Esirler düşmanlar tarafından tutuluyor. | Esirler düşmanlar tarafından tutuluyorlar. {captīvī=nom.p}"
+      - "Canis clāmōre puerōrum terrētur. = Köpek çocukların bağırışıyla korkutuluyor. {canis=nom.s}"
+      - "Frūmentum ā servīs portātur. = Tahıl köleler tarafından taşınıyor. {frūmentum=nom.s}"
+  - id: 2
+    ad: "Kent yönetiliyor"
+    alt: "-itur, -untur; kişi mi, araç mı?"
+    yeni: [rego, pons, munio, cibus, muto]
+    noktalar: [e3-praes, e4-praes, e-ab]
+    sahis: [3s, 3p]
+    cumleler:
+      - "Urbs ā rēge regitur. = Kent kral tarafından yönetiliyor. | Şehir kral tarafından yönetiliyor."
+      - "Epistula ā scrībā scrībitur. = Mektup kâtip tarafından yazılıyor. {epistula=nom.s}"
+      - "Clāmor cīvium in viīs audītur. = Vatandaşların bağırışı yollarda duyuluyor. {clāmor=nom.s}"
+      - "Pōns ā mīlitibus mūnītur. = Köprü askerler tarafından sağlamlaştırılıyor. {pōns=nom.s}"
+      - "Cibus ad nāvēs mittitur. = Yiyecek gemilere gönderiliyor."
+      - "Lupus ab agricolā capitur. = Kurt çiftçi tarafından yakalanıyor. | Kurt bir çiftçi tarafından yakalanıyor. {lupus=nom.s}"
+      - "Portae ā servīs aperiuntur. = Kapılar köleler tarafından açılıyor. {portae=nom.p}"
+      - "Aqua in aurum mūtātur. = Su altına dönüştürülüyor. {aqua=nom.s}"
+    sorular:
+      - {n: e-ab, s: "“Asker düşman tarafından yaralanıyor”: *Mīles … vulnerātur.*", d: "ab hoste", y: ["hoste", "hostem", "cum hoste", "ad hostem"], a: "İşi yapan kişi *ab* + ablativus alır."}
+      - {n: e-ab, s: "“Kurt okla yaralanıyor”: *Lupus … vulnerātur.*", d: "sagittā", y: ["ā sagittā", "sagittam", "cum sagittā", "sagittae"], a: "Ok araçtır, işi yapan değil: edatsız ablativus."}
+      - {n: e-ab, s: "*Rēx cīvēs regit* cümlesinin edilgeni hangisi?", d: "Cīvēs ā rēge reguntur.", y: ["Cīvēs ā rēge regunt.", "Rēx ā cīvibus regitur.", "Cīvēs rēgem reguntur.", "Rēx cīvēs regitur."], a: "Nesne *cīvēs* özne olur, fiil ona uyar: *reguntur*. Özne *rēx* ise *ā rēge*'ye döner."}
+  - id: 3
+    ad: "Seviliyorsun"
+    alt: "-or, -ris, -mur, -minī"
+    yeni: [timor, imperator, interficio, ignis]
+    noktalar: [e1-praes, e3-praes, e3i-praes, e4-praes]
+    cumleler:
+      - "Ab amīcīs meīs exspector. = Arkadaşlarım tarafından bekleniyorum. {meīs=abl.pm}"
+      - "Cūr nōn audīmur? = Neden duyulmuyoruz? | Neden dinlenmiyoruz? | Niçin duyulmuyoruz?"
+      - "Ab imperātōre laudāminī. = Başkomutan tarafından övülüyorsunuz."
+      - "Ā mātre tuā vocāris. = Annen tarafından çağrılıyorsun. {tuā=abl.sf}"
+      - "Ab hostibus capimur! = Düşmanlar tarafından yakalanıyoruz!"
+      - "Timōre nōn regimur. = Korkuyla yönetilmiyoruz."
+      - "Multī mīlitēs igne interficiuntur. = Birçok asker ateşle öldürülüyor. {multī=nom.pm; mīlitēs=nom.p}"
+      - "Ad castra imperātōris dūceris. = Başkomutanın kampına götürülüyorsun. {castra=acc.p; imperātōris=gen.s; dūceris=epraes.2s}"
+  - id: 4
+    ad: "Düşmanlar püskürtülüyordu"
+    alt: "-bātur, -bantur"
+    yeni: [pello, copiae, obses, aut]
+    noktalar: [e1-impf, e2-impf, e3-impf, e4-impf]
+    cumleler:
+      - "Hostēs ā cōpiīs nostrīs pellēbantur. = Düşmanlar birliklerimiz tarafından püskürtülüyordu. | Düşmanlar birliklerimiz tarafından püskürtülüyorlardı. {hostēs=nom.p}"
+      - "Obsidēs in castrīs tenēbantur. = Rehineler kampta tutuluyordu. | Rehineler kampta tutuluyorlardı. {obsidēs=nom.p}"
+      - "Ignis in templō custōdiēbātur. = Ateş tapınakta korunuyordu. {ignis=nom.s}"
+      - "Cōpiae contrā Gallōs mittēbantur. = Birlikler Galyalılara karşı gönderiliyordu. | Birlikler Galyalılara karşı gönderiliyorlardı. {cōpiae=nom.p}"
+      - "Ab imperātōre nōn audiēbāmur. = Başkomutan tarafından duyulmuyorduk. | Başkomutan tarafından dinlenmiyorduk."
+      - "Cibus aut aqua in oppidum portābātur. = Yiyecek ya da su şehrin içine taşınıyordu. | Yiyecek ya da su şehre taşınıyordu. {aqua=nom.s; oppidum=acc.s}"
+      - "Timōrem virtūte pellimus. = Korkuyu cesaretle püskürtüyoruz."
+      - "Gladiō aut hastā pugnābis. = Kılıçla ya da mızrakla savaşacaksın. {gladiō=abl.s}"
+      - "Anteā ab amīcīs laudābāris, nunc relinqueris. = Daha önce arkadaşlar tarafından övülüyordun, şimdi terk ediliyorsun. | Önceden arkadaşlar tarafından övülüyordun, şimdi terk ediliyorsun. {relinqueris=epraes.2s}"
+  - id: 5
+    ad: "Savaştan sonra"
+    alt: "-bitur, -ētur; post ve ante"
+    yeni: [post, ante, labor]
+    noktalar: [e1-fut, e2-fut, e3-fut, e3i-fut, e4-fut]
+    cumleler:
+      - "Post bellum līberābimur. = Savaştan sonra özgür bırakılacağız. | Savaştan sonra kurtarılacağız."
+      - "Labor tuus laudābitur. = Emeğin övülecek. | Senin emeğin övülecek. {labor=nom.s}"
+      - "Captīvī ante noctem trādentur. = Esirler geceden önce teslim edilecek. | Esirler geceden önce teslim edilecekler. {captīvī=nom.p}"
+      - "Crās ad cōnsulem dūcēris. = Yarın konsüle götürüleceksin."
+      - "Urbs ā cīvibus dēfendētur. = Kent vatandaşlar tarafından savunulacak. | Şehir vatandaşlar tarafından savunulacak."
+      - "Ante templum ab amīcō exspectāberis. = Tapınağın önünde arkadaş tarafından bekleneceksin. | Tapınağın önünde bir arkadaş tarafından bekleneceksin. {templum=acc.s}"
+      - "Mox ab hostibus inveniēmur. = Yakında düşmanlar tarafından bulunacağız."
+      - "Post mortem rēgis ā cōnsulibus regēminī. = Kralın ölümünden sonra konsüller tarafından yönetileceksiniz."
+      - "Labōre et armīs hostēs vincentur. = Düşmanlar emekle ve silahlarla yenilecek. {armīs=abl.p; hostēs=nom.p}"
+  - id: 6
+    ad: "Tanrı, ağaç, kaz"
+    alt: "etken ve edilgen bir arada, okumadan önce"
+    yeni: [deus, arbor, anser]
+    noktalar: [e1-praes, e3-praes, e2-praes, e-ab]
+    cumleler:
+      - "Dōna deō ā rēge trāduntur. = Hediyeler kral tarafından tanrıya teslim ediliyor. {dōna=nom.p; deō=dat.s}"
+      - "Magna arbor ante templum est. = Tapınağın önünde büyük bir ağaç var. {magna=nom.sf; templum=acc.s}"
+      - "Ānserēs ā puerō ad flūmen dūcuntur. = Kazlar çocuk tarafından nehre götürülüyor. | Kazlar bir çocuk tarafından nehre götürülüyor. {ānserēs=nom.p; flūmen=acc.s}"
+      - "Deus hominem in arborem mūtat. = Tanrı insanı ağaca dönüştürüyor. | Tanrı adamı ağaca dönüştürüyor. | Tanrı bir insanı ağaca dönüştürüyor."
+      - "Canis ānserem terret, sed ā puerō terrētur. = Köpek kazı korkutuyor ama çocuk tarafından korkutuluyor. {canis=nom.s}"
+      - "Arborēs et mūrī templum custōdiunt. = Ağaçlar ve duvarlar tapınağı koruyor. | Ağaçlar ve surlar tapınağı koruyor. {arborēs=nom.p; mūrī=nom.p; templum=acc.s}"
+      - "Pontem ante noctem relinquēmus. = Köprüyü geceden önce terk edeceğiz. | Köprüyü geceden önce bırakacağız."
+      - "Clāmōre ānserum monēmur. = Kazların bağırışıyla uyarılıyoruz."
+    sorular:
+      - {n: e-ab, s: "“Hikâye annem tarafından anlatılıyor”: *Fābula … nārrātur.*", d: "ā mātre meā", y: ["mātre meā", "mātrem meam", "ad mātrem meam", "mātrī meae"], a: "Anlatan kişi *ā* + ablativus."}
+      - {n: e-ab, s: "“Köprü ateşle yok ediliyor” cümlesinde “ateşle” nasıl söylenir?", d: "igne", y: ["ab igne", "ignem", "cum igne", "in ignem"], a: "Ateş araçtır; edatsız ablativus yeter."}
+
+metin:
+  ad: Ānserēs Capitōliī
+  alt: "Köpekler susunca"
+  giris: >-
+    Brennus'un Galyalıları Roma'yı aldığında direnenler Capitolium tepesine çekilir. Yiyecek azdır, ama tapınaktaki kutsal kazlara dokunulmaz.
+  cumleler:
+    - "Urbs ā Gallīs tenētur; Capitōlium ā Rōmānīs dēfenditur. = Kent Galyalılar tarafından tutuluyor; Capitolium Romalılar tarafından savunuluyor. {Capitōlium=nom.s}"
+    - "Nox est; mīlitēs fessī dormiunt. = Gece; yorgun askerler uyuyor. {nox=nom.s; mīlitēs=nom.p; fessī=nom.pm}"
+    - "Gallī ad mūrum Capitōliī veniunt, sed ā canibus nōn audiuntur. = Galyalılar Capitolium'un suruna geliyor ama köpekler tarafından duyulmuyor. {gallī=nom.p}"
+    - "Ante templum multī ānserēs sunt. = Tapınağın önünde birçok kaz var. {templum=acc.s; multī=nom.pm; ānserēs=nom.p}"
+    - "Ab eīs Gallī audiuntur; magnus clāmor est. = Galyalılar onlar tarafından duyuluyor; büyük bir bağırış var. {eīs=abl.pm; gallī=nom.p; magnus=nom.sm}"
+    - "Mānlius clāmōre ānserum monētur et ad mūrum currit. = Manlius kazların bağırışıyla uyarılıyor ve sura koşuyor. {Mānlius=nom.s}"
+    - "Gallum in mūrō videt et eum scūtō pellit. = Surda bir Galyalı görüyor ve onu kalkanla püskürtüyor. {gallum=acc.s; scūtō=abl.s}"
+    - "Tum mīlitēs conveniunt; Gallī gladiīs et hastīs pelluntur. = Sonra askerler toplanıyor; Galyalılar kılıçlarla ve mızraklarla püskürtülüyor. {mīlitēs=nom.p; gallī=nom.p; gladiīs=abl.p; hastīs=abl.p}"
+    - "Ānserēs ā populō semper laudābuntur. = Kazlar halk tarafından her zaman övülecek. {ānserēs=nom.p}"
+  sorular:
+    - {s: "Galyalıları kim duyuyor?", d: "Kazlar", y: ["Köpekler", "Uyuyan askerler", "Manlius'un köleleri", "Tapınaktaki kâtip"]}
+    - {s: "Manlius Galyalıyı neyle püskürtüyor?", d: "Kalkanıyla", y: ["Kılıcıyla", "Mızrağıyla", "Ateşle", "Bağırışıyla"]}
+    - {s: "Metne göre kenti o sırada kim tutuyor?", d: "Galyalılar", y: ["Romalılar", "Sabinler", "Kartacalılar", "Vatandaşlar"]}
+  son: >-
+    Livius'a göre (5.47) aç kalan Romalılar bile Iuno'nun kutsal kazlarına dokunmamıştı. Romalılar sonradan her yıl bir kazı süslü bir tahtırevanda gezdirir, köpekleri ise cezalandırırdı.
+hikaye:
+  ad: Midās et aurum
+  alt: "Altına dönüşen her şey"
+  giris: >-
+    Midas Phrygia'nın zengin kralıdır. Tanrı Bacchus'un bir dostuna iyi bakar; tanrı da ona bir dilek hakkı verir.
+  cumleler:
+    - "Midās rēx clārus erat et semper aurum petēbat. = Midas ünlü bir kraldı ve her zaman altın istiyordu. {Midās=nom.s; clārus=nom.sm; aurum=acc.s}"
+    - "Bacchus eum vocat et rogat: Quid petis? = Bacchus onu çağırıyor ve soruyor: “Ne istiyorsun?” {Bacchus=nom.s}"
+    - "Midās respondet: Aurum petō; dextrā meā terram in aurum mūtābō! = Midas cevap veriyor: “Altın istiyorum; sağ elimle toprağı altına dönüştüreceğim!” {Midās=nom.s; dextrā=abl.s; meā=abl.sf; aurum=acc.s}"
+    - "Deus rīdet et dīcit: Id dōnum habēbis. = Tanrı gülüyor ve diyor: “O hediyeye sahip olacaksın.” {id=acc.sn; dōnum=acc.s}"
+    - "Rēx arborem dextrā tenet; ea statim in aurum mūtātur. = Kral bir ağacı sağ elle tutuyor; o hemen altına dönüştürülüyor. {ea=nom.sf}"
+    - "Rēx laetus cibum et aquam petit. = Mutlu kral yiyecek ve su istiyor."
+    - "Sed cibus in aurum mūtātur; aqua quoque mūtātur. = Ama yiyecek altına dönüştürülüyor; su da dönüştürülüyor. {aqua=nom.s}"
+    - "Midās clāmat: Aurō meō necor! = Midas bağırıyor: “Altınımla öldürülüyorum!” {Midās=nom.s; aurō=abl.s; meō=abl.sn}"
+    - "Tandem deus eum audit et respondet: Corpus tuum in flūmen iaciēs et līberāberis. = Sonunda tanrı onu duyuyor ve cevap veriyor: “Bedenini nehrin içine atacaksın ve kurtarılacaksın.” {corpus=acc.s; tuum=acc.sn; flūmen=acc.s}"
+    - "Midās in aquam salit; corpus eius aquā līberātur. = Midas suyun içine atlıyor; onun bedeni suyla kurtarılıyor. {Midās=nom.s; corpus=nom.s; eius=gen.sm}"
+    - "Aurum in flūmine manet; nunc quoque ibi invenītur. = Altın nehirde kalıyor; şimdi de orada bulunuyor. {aurum=nom.s; flūmine=abl.s}"
+  sorular:
+    - {s: "Midas tanrıdan ne istiyor?", d: "Eliyle altın yapabilmeyi", y: ["Daha büyük bir krallık", "Altın bir ağaç", "Bol yiyecek", "Uzun bir yaşam"]}
+    - {s: "Midas mutluyken ne istiyor?", d: "Yiyecek ve su", y: ["Bir ağaç daha", "Daha çok altın", "Tanrıya bir hediye", "Nehirde yüzmek"]}
+    - {s: "“Aurō meō necor” derken neden korkuyor?", d: "Yiyip içemediği için ölmekten", y: ["Altını için öldürülmekten", "Altını nehirde yitirmekten", "Tanrının onu altına çevirmesinden", "Halkın altını çalmasından"]}
+    - {s: "Altın bugün nerede bulunuyor?", d: "Midas'ın atladığı nehirde", y: ["Kralın sarayında", "Bacchus'un tapınağında", "Ağacın altında", "Denizde"]}
+  son: >-
+    Ovidius'un anlattığı hikâyedir (Metamorphoses 11.85–145). Nehir Lydia'daki Paktolos'tur (bugün Manisa'da Sart Çayı); kumunda gerçekten altın çıkardı.

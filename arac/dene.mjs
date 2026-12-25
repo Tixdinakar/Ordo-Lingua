@@ -188,6 +188,20 @@ const SENARYO = {
       await foto(p, e + "sonuc"); await olc(p, "çözümleme sonuç"); await c.close();
     }
   },
+  async "edilgen"() {
+    for (const [en, boy, tema] of [[360, 740, "light"], [800, 1280, "dark"]]) {
+      const { c, p, ac } = await cihaz({ en, boy, tema }); await ac(); await doldur(p, 400); const e = `e-${en}-`;
+      const S = await p.evaluate(async () => {
+        const A = await import("./js/cekirdek/alistirma.js"), { rasgele } = await import("./js/cekirdek/rasgele.js"), K = DIL.G.K, r = rasgele("e"), k = K.k.amo, C = Object.values(K.c).find(c => c.y.startsWith("Hostēs ā cōpiīs"));
+        const n = K.n["e1-praes"], hazir = Object.values(K.d).flatMap(d => d.soru || []).find(x => x.n === "e-ab");
+        return [A.cekim(K, n, k, r), A.bicimSec(K, n, k, "epraes.2s", "yt", r), A.bicimYaz(K, n, k, "epraes.3p"), A.bosluk(K, C, r, ["e3-impf"]), A.hazirSoru(hazir, r), A.cumleDiz(K, C, "yt", r, Object.values(K.c)),
+          ...(K.n["ep-perf"] ? [A.cekim(K, K.n["ep-perf"], K.k.capio, r), A.bicimYaz(K, K.n["ep-perf"], K.k.capio, "eperf.3s"), A.bosluk(K, Object.values(K.c).find(c => c.y.startsWith("Portae frāctae")), r, ["ep-perf"])] : [])];
+      });
+      let j = 0; await gitEkran(p, "ders", { tur: "serbest", sorular: S }); await oturum(p, { yanlis: i => i === 3, sonra: async s => { await p.waitForTimeout(200); await foto(p, `${e}${++j}-${s.t}`); await olc(p, "edilgen " + s.t); } });
+      await p.evaluate(async () => (await import("./js/ekran/sozluk.js")).kelimeAc("capio")); await p.waitForSelector(".ortu.ac"); await p.waitForTimeout(260); bekle(/edilgen perfectum/.test(await p.innerText(".ortu")), "capiō kartında edilgen perfectum yok"); await foto(p, e + "kart"); await olc(p, "capiō kartı"); await p.goBack(); await p.waitForTimeout(280);
+      await gitEkran(p, "not", { no: 15 }); await p.waitForTimeout(200); await olc(p, "not 15"); if (FOTO) await p.screenshot({ path: join(FOTO, e + "not.png"), fullPage: true }); await c.close();
+    }
+  },
   async "tekrar"() {
     const { c, p, ac } = await cihaz(); await ac(); await doldur(p, 25, 6);
     const n = await p.evaluate(async () => (await import("./js/depo.js")).vadesiGelen()); bekle(n > 20, "vadesi gelen yok: " + n);
@@ -327,7 +341,7 @@ const SENARYO = {
       await gitEkran(p, "ders", { tur: "serbest", id: null, no: 9, sorular: [{ t: "yaz", tur: "cumle", yon: "ty", c: id, og: [] }] }); await p.waitForSelector("#cevap"); await p.fill("#cevap", yaz); await p.click("[data-is]"); await p.waitForSelector(".dalt.iyi,.dalt.kotu");
       bekle((await p.$(".dalt.iyi") !== null) === iyi, `${yaz}: ${iyi ? "doğru sayılmalıydı" : "yanlış sayılmalıydı"}`); bekle(sonuc.test(await p.innerText(".dalt")), `${yaz} açıklaması: ${await p.innerText(".dalt")}`); await p.waitForTimeout(220); await foto(p, "92-" + yaz.replace(/ /g, "-")); await p.goBack(); await p.waitForTimeout(150);
     }
-    for (const [no, id] of [[6, "la06-m"], [7, "la07-m"], [8, "la08-m"], [9, "la09-m"], [11, "la11-m"], [12, "la12-m"]]) { await gitEkran(p, "metin", { id, no }); await p.waitForTimeout(150); await p.click("[data-tr]"); await foto(p, "93-" + id); await olc(p, id); await p.goBack(); await p.waitForTimeout(100); }
+    for (const [no, id] of [[6, "la06-m"], [7, "la07-m"], [8, "la08-m"], [9, "la09-m"], ...(await p.evaluate(() => DIL.G.K.acik.filter(u => u.no > 10).flatMap(u => [u.metin, u.hikaye, u.okuma].filter(Boolean).map(m => [u.no, m.id]))))]) { await gitEkran(p, "metin", { id, no }); await p.waitForTimeout(150); if (await p.$("[data-tr]")) await p.click("[data-tr]"); await foto(p, "93-" + id); await olc(p, id); await p.goBack(); await p.waitForTimeout(100); }
     await c.close();
   },
   async "aradan sonra"() {

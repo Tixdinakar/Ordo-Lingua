@@ -56,7 +56,7 @@ kelimeler:
   - {k: "terra, terrae", c: f, a: [toprak, ülke], iz: "teras, İt. terra"}
   - {k: "trādō, trādere, trādidī, trāditum", a: [teslim etmek], iz: "İng. tradition (elden ele geçen)"}
   - {k: "frūmentum, frūmentī", c: n, a: [tahıl], iz: "İt. frumento (buğday)"}
-  - {k: "cognōscō, cognōscere, cognōvī, cognitum", a: [öğrenmek], iz: "kognitif (bilişsel)"}
+  - {k: "cognōscō, cognōscere, cognōvī, cognitum", a: [öğrenmek, tanımak], iz: "kognitif (bilişsel)"}
   - {k: "praemium, praemiī", c: n, a: [ödül], tani: true, iz: "prim, İng. premium"}
   - {k: cotīdiē, t: z, a: [her gün], tani: true, iz: "reçetede quotidie (q.d.): günde bir"}
   - {k: "cōnsilium, cōnsiliī", c: n, a: [plan, öğüt], iz: "konsültasyon ile aynı kökten"}

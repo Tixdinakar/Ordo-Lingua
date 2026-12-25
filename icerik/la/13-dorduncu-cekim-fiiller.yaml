@@ -1,0 +1,288 @@
+no: 13
+kaynak:
+  perek: "Dördüncü Çekim Fiiller; -iō ile biten üçüncü çekim fiiller; suus"
+  cevik: [{no: 14, ad: Dördüncü Çekim Fiiller}]
+  familia: "3–12. bölüm (audit, venit, dormit, capit, facit), 19–21 (geçmiş ve gelecek zamanlar), 4 (suus)"
+
+noktalar:
+  - {id: f4-praes, ad: "Dördüncü çekim, praesens", tur: fiil, sinif: "4", zaman: praes}
+  - {id: f4-impf, ad: "Dördüncü çekim, imperfectum", tur: fiil, sinif: "4", zaman: impf}
+  - {id: f4-fut, ad: "Dördüncü çekim, futurum", tur: fiil, sinif: "4", zaman: fut}
+  - {id: f4-perf, ad: "Dördüncü çekim, perfectum", tur: fiil, sinif: "4", zaman: perf}
+  - {id: f3i-praes, ad: "-iō'lu üçüncü çekim, praesens", tur: fiil, sinif: "3i", zaman: praes}
+  - {id: f3i-impf, ad: "-iō'lu üçüncü çekim, imperfectum", tur: fiil, sinif: "3i", zaman: impf}
+  - {id: f3i-fut, ad: "-iō'lu üçüncü çekim, futurum", tur: fiil, sinif: "3i", zaman: fut}
+  - {id: f3i-perf, ad: "-iō'lu üçüncü çekim, perfectum", tur: fiil, sinif: "3i", zaman: perf}
+  - {id: e-in, ad: "in: içinde mi, içine mi?"}
+  - {id: suus, ad: "suus ile eius: kendi mi, onun mu?"}
+
+not: |
+  Mastarı uzun **-īre** ile biten fiiller dördüncü çekimdir: *audīre*, duymak. Gövdedeki ī hiç kaybolmaz, yalnız başka bir ünlünün önünde kısalır.
+
+  {{fiil audiō praes}}
+
+  ## Öteki zamanlar
+
+  Üçüncü çekimin ekleri gelir, önlerinde i durur: *audi[ēba]m* duyuyordum, *audi[a]m* duyacağım, *audi[ē]s* duyacaksın. Yani burada da *-bō* yok.
+
+  Perfectum çoğunda *-īvī*: *audīvī, dormīvī*. *veniō* ile *inveniō*'da ünlü uzar: *vēnī, invēnī*.
+
+  ! *venit* “geliyor”, *vēnit* “geldi”.
+
+  ## capiō: i'si olan üçüncü çekim
+
+  *capere, facere, fugere* mastarıyla üçüncü çekimdendir ama birçok biçiminde araya bir i girer: *capiō, capiunt, capiēbam, capiam*. Kalan biçimleri *dīcō* gibidir, i'leri kısadır:
+
+  {{fiil capiō praes}}
+
+  Yan yana koyunca fark görünür: *audīmus* ama *capimus*, *audītis* ama *capitis*.
+
+  ## in: nerede, nereye?
+
+  *in* iki hâl alır. Ablativus yeri, accusativus gidilen yönü söyler:
+
+  > Puer in silvā currit. = Çocuk ormanda koşuyor.
+  > Puer in silvam currit. = Çocuk ormanın içine koşuyor.
+
+  *ad silvam* ormana kadar gelir, *in silvam* içine girer. Türkçede ikisine de “ormana” diyebiliriz.
+
+  ## suus ile eius: kendi mi, onun mu?
+
+  *suus, sua, suum* cümlenin **öznesine** geri döner, *eius* başka birine gider:
+
+  > Puella equum suum amat. = Kız kendi atını seviyor.
+  > Puella amīcum habet et equum eius amat. = Kızın bir arkadaşı var ve onun atını seviyor.
+
+  Türkçede “kız atını seviyor” ikisine de gelebilir, Latince gelmez. *suus* sahibinin sayısına bakmaz; özne çoğulsa “kendi” yine *suus*'tur: *Puerī equōs suōs vocant*. Eki, *meus* gibi, sahip olunan şeye uyar.
+
+  ! Kime ait olduğu zaten belliyse Latince sahibi çoğu zaman hiç yazmaz: *Dominus servōs vocat*, efendi (kendi) kölelerini çağırıyor.
+
+kelimeler:
+  - {k: "audiō, audīre, audīvī, audītum", a: [duymak, dinlemek], iz: "odyoloji, audio"}
+  - {k: "veniō, venīre, vēnī, ventum", a: [gelmek], iz: "Caesar'ın vēnī, vīdī, vīcī'si; İt. venire"}
+  - {k: "dormiō, dormīre, dormīvī, dormītum", a: [uyumak], iz: "İng. dormitory (yurt)"}
+  - {k: "custōdiō, custōdīre, custōdīvī, custōdītum", a: [korumak], iz: "İng. custody (gözetim)"}
+  - {k: "mūrus, mūrī", c: m, a: [duvar, sur], iz: "tıpta intramural (duvar içi), İt. muro"}
+  - {k: "sciō, scīre, scīvī, scītum", a: [bilmek], iz: "İng. science"}
+  - {k: "nesciō, nescīre, nescīvī, nescītum", a: [bilmemek], iz: "sciō'nun olumsuzu"}
+  - {k: quid, t: z, y: yer, a: [ne], iz: "quid prō quō", not: "soru sorar"}
+  - {k: quis, t: z, y: yer, a: [kim], not: "soru sorar"}
+  - {k: "aperiō, aperīre, aperuī, apertum", a: [açmak], iz: "aperitif; tıpta apertūra (açıklık)"}
+  - {k: "inveniō, invenīre, invēnī, inventum", a: [bulmak], iz: "İng. invent; envanter (bulunanlar)"}
+  - {k: "conveniō, convenīre, convēnī, conventum", a: [toplanmak], iz: "İng. convention"}
+  - {k: "malus, mala, malum", t: s, a: [kötü], iz: "malign (kötü huylu), malarya (kötü hava)", ile: [servus, dominus, puer, vir, nauta, consilium, verbum, amicus]}
+  - {k: "pūniō, pūnīre, pūnīvī, pūnītum", a: [cezalandırmak], tani: true, iz: "İng. punish"}
+  - {k: "aurum, aurī", c: n, a: [altın], iz: "altının simgesi Au"}
+  - {k: "pecūnia, pecūniae", c: f, a: [para], iz: "İng. pecuniary"}
+  - {k: tandem, t: z, a: [sonunda]}
+  - {k: "sentiō, sentīre, sēnsī, sēnsum", a: [hissetmek], tani: true, iz: "sensör, sensitif"}
+  - {k: "capiō, capere, cēpī, captum", a: [yakalamak, almak], iz: "captīvus (yakalanmış, esir); İng. capture"}
+  - {k: "faciō, facere, fēcī, factum", a: [yapmak], iz: "fabrika, faktör; İt. fare"}
+  - {k: "fugiō, fugere, fūgī, fugitum", a: [kaçmak], iz: "fuga'nın kökünden; santrifüj (merkezden kaçan)"}
+  - {k: subitō, t: z, a: [birden], iz: "İt. subito"}
+  - {k: "iaciō, iacere, iēcī, iactum", a: [atmak], iz: "enjeksiyon (içine atmak)"}
+  - {k: "saliō, salīre, saluī, saltum", a: [atlamak], iz: "salto; İt. salire (çıkmak)"}
+  - {k: "scūtum, scūtī", c: n, a: [kalkan], iz: "skutum (uzun Roma kalkanı)"}
+  - {k: "flamma, flammae", c: f, a: [alev], iz: "enflamasyon (iltihap)"}
+  - {k: "delphīnus, delphīnī", c: m, a: [yunus], tani: true, iz: "İng. dolphin"}
+  - {k: "armilla, armillae", c: f, a: [bilezik], tani: true}
+  - {k: "suus, sua, suum", t: s, a: [kendi], iye: 3s, not: "öznenin kendisine ait"}
+  - {k: "dextra, dextrae", c: f, a: [sağ el], iz: "dekstrokardi (kalbin sağda olması)"}
+  - {k: "sinistra, sinistrae", c: f, a: [sol el], tani: true, iz: "tıpta sinister (sol)"}
+  - {k: "scrība, scrībae", c: m, a: [kâtip], tani: true, iz: "scrībō'dan: yazmak"}
+  - {k: "clārus, clāra, clārum", t: s, a: [ünlü], tani: true, iz: "İng. clear, declare", ile: [poeta, magister, vir, regina, oppidum, templum]}
+  - {k: "Sabīnus, Sabīnī", c: m, a: [Sabin], tani: true, not: "Roma'nın komşusu olan halktan"}
+  - {k: "Mūcius, Mūciī", c: m, a: [Mucius], ozel: true}
+  - {k: "Tarpēia, Tarpēiae", c: f, a: [Tarpeia], ozel: true}
+  - {k: "Tatius, Tatiī", c: m, a: [Tatius], ozel: true}
+  - {k: "Periander, Periandrī", c: m, a: [Periander], ozel: true}
+  - {k: "Ītalia, Ītaliae", c: f, a: [İtalya], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "Duyuyorum, geliyorum"
+    alt: "praesens, -iō, -īs, -it"
+    yeni: [audio, venio, dormio, custodio, murus]
+    noktalar: [f4-praes]
+    cumleler:
+      - "Verba rēgīnae audiō. = Kraliçenin sözlerini dinliyorum. | Kraliçenin sözlerini duyuyorum. {verba=acc.p; rēgīnae=gen.s}"
+      - "Puer in hortō dormit. = Çocuk bahçede uyuyor. {puer=nom.s; hortō=abl.s}"
+      - "Amīcī nostrī ad oppidum veniunt. = Arkadaşlarımız şehre geliyor. | Arkadaşlarımız şehre geliyorlar. | Bizim arkadaşlarımız şehre geliyor. {amīcī=nom.p; oppidum=acc.s}"
+      - "Virī portam custōdiunt. = Adamlar kapıyı koruyor. | Adamlar kapıyı koruyorlar. {virī=nom.p}"
+      - "Cūr nōn dormīs? = Neden uyumuyorsun? | Niçin uyumuyorsun?"
+      - "Ex agrīs ad mūrum venīmus. = Tarlalardan duvara geliyoruz. | Tarlalardan sura geliyoruz."
+      - "Puellae magistrum audiunt, puerī dormiunt. = Kızlar öğretmeni dinliyor, çocuklar uyuyor. | Kızlar öğretmeni dinliyorlar, çocuklar uyuyorlar. | Kızlar öğretmeni dinliyor, çocuklar uyuyorlar. {puellae=nom.p; puerī=nom.p}"
+      - "Mūrōs oppidī custōdītis. = Şehrin surlarını koruyorsunuz. | Şehrin duvarlarını koruyorsunuz. | Kasabanın surlarını koruyorsunuz. {oppidī=gen.s}"
+  - id: 2
+    ad: "Kim, ne?"
+    alt: "imperfectum, -iēbam"
+    yeni: [scio, nescio, quid, quis]
+    noktalar: [f4-impf]
+    cumleler:
+      - "Quis portam custōdiēbat? = Kapıyı kim koruyordu? | Kim kapıyı koruyordu?"
+      - "Quid scīs? = Ne biliyorsun?"
+      - "Servī ex agrō veniēbant. = Köleler tarladan geliyordu. | Köleler tarladan geliyorlardı. {servī=nom.p}"
+      - "Cōnsilium rēgīnae sciēbāmus. = Kraliçenin planını biliyorduk. {cōnsilium=acc.s; rēgīnae=gen.s}"
+      - "Quid nūntius dīcit? = Haberci ne söylüyor? | Haberci ne diyor? | Ne söylüyor haberci? {nūntius=nom.s}"
+      - "Viam nesciēbam. = Yolu bilmiyordum."
+      - "Quid petunt? Nescīmus. = Ne istiyorlar? Bilmiyoruz."
+      - "Puerī in silvā dormiēbant, lupus veniēbat. = Çocuklar ormanda uyuyordu, kurt geliyordu. | Çocuklar ormanda uyuyorlardı, kurt geliyordu. {puerī=nom.p; lupus=nom.s}"
+      - "Cūr nūntium nōn audiēbātis? = Neden haberciyi dinlemiyordunuz? | Haberciyi neden dinlemiyordunuz? | Niçin haberciyi dinlemiyordunuz? | Neden haberciyi duymuyordunuz?"
+  - id: 3
+    ad: "Kapıyı kim açacak?"
+    alt: "futurum, -iam, -iēs, -iet"
+    yeni: [aperio, invenio, convenio, malus, punio]
+    noktalar: [f4-fut]
+    cumleler:
+      - "Crās portam aperiam. = Yarın kapıyı açacağım."
+      - "Equum tuum inveniēmus. = Atını bulacağız. | Senin atını bulacağız."
+      - "Quis templum aperiet? = Tapınağı kim açacak? | Kim tapınağı açacak? {templum=acc.s}"
+      - "Sociī in agrō convenient. = Müttefikler tarlada toplanacak. | Müttefikler tarlada toplanacaklar. {sociī=nom.p; agrō=abl.s}"
+      - "Dominus servum malum pūniet. = Efendi kötü köleyi cezalandıracak. {dominus=nom.s}"
+      - "Mox viam bonam inveniētis. = Yakında iyi bir yol bulacaksınız. | Yakında iyi yolu bulacaksınız."
+      - "Crās in templō conveniēmus et poētam audiēmus. = Yarın tapınakta toplanacağız ve şairi dinleyeceğiz. {templō=abl.s}"
+      - "Malī puerī nōn dormient. = Kötü çocuklar uyumayacak. | Kötü çocuklar uyumayacaklar. {puerī=nom.p}"
+  - id: 4
+    ad: "Sonunda geldiniz!"
+    alt: "perfectum: audīvī, vēnī, aperuī"
+    yeni: [aurum, pecunia, tandem, sentio]
+    noktalar: [f4-perf]
+    cumleler:
+      - "Tandem vēnistis! = Sonunda geldiniz!"
+      - "Puella in viā pecūniam invēnit. = Kız yolda para buldu. {puella=nom.s; invēnit=perf.3s}"
+      - "Fābulam pulchram audīvimus. = Güzel bir hikâye dinledik. | Güzel bir hikâye duyduk. | Güzel hikâyeyi dinledik."
+      - "Nautae aurum in īnsulā invēnērunt. = Denizciler adada altın buldu. | Denizciler adada altın buldular. | Denizciler altını adada buldu. {nautae=nom.p; aurum=acc.s}"
+      - "Herī nōn dormīvī. = Dün uyumadım."
+      - "Servus malus portam aperuit. = Kötü köle kapıyı açtı. {servus=nom.s}"
+      - "Perīculum sēnsī, sed tacuī. = Tehlikeyi hissettim ama sustum. {perīculum=acc.s}"
+      - "Pecūniam meam tandem invēnī. = Paramı sonunda buldum. | Sonunda paramı buldum. | Benim paramı sonunda buldum."
+  - id: 5
+    ad: "Yakalıyorum, kaçıyorsun"
+    alt: "capiō, faciō, fugiō: i'li üçüncü çekim"
+    yeni: [capio, facio, fugio, subito]
+    noktalar: [f3i-praes, f3i-impf]
+    cumleler:
+      - "Quid facis? = Ne yapıyorsun?"
+      - "Servī mūrum faciunt. = Köleler bir duvar yapıyor. | Köleler duvar yapıyor. | Köleler bir duvar yapıyorlar. {servī=nom.p}"
+      - "Subitō captīvī fugiunt. = Esirler birden kaçıyor. | Birden esirler kaçıyor. | Esirler birden kaçıyorlar. {captīvī=nom.p}"
+      - "Hastās capimus et patriam dēfendimus. = Mızrakları alıyoruz ve vatanı savunuyoruz. {dēfendimus=praes.1p}"
+      - "Agricola lupum capiēbat. = Çiftçi kurdu yakalıyordu. | Çiftçi bir kurt yakalıyordu. {agricola=nom.s}"
+      - "Quid in castrīs faciēbātis? = Kampta ne yapıyordunuz?"
+      - "Gladium capis et ad mē venīs. = Bir kılıç alıyorsun ve bana geliyorsun. | Kılıcı alıyorsun ve bana geliyorsun."
+      - "Gallī ex oppidō fugiēbant. = Galyalılar şehirden kaçıyordu. | Galyalılar şehirden kaçıyorlardı. {gallī=nom.p}"
+  - id: 6
+    ad: "Ormanın içine"
+    alt: "fēcī, cēpī, fūgī; in + accusativus"
+    yeni: [iacio, salio, scutum, flamma, delphinus, armilla]
+    noktalar: [f3i-perf, f3i-fut, e-in]
+    cumleler:
+      - "Puella in aquam saluit. = Kız suyun içine atladı. | Kız suya atladı. {puella=nom.s}"
+      - "Sociī in silvam fūgērunt. = Müttefikler ormanın içine kaçtı. | Müttefikler ormanın içine kaçtılar. | Müttefikler ormana kaçtı. {sociī=nom.p}"
+      - "Quid fēcistī? = Ne yaptın?"
+      - "Dominus epistulam in flammam iaciet. = Efendi mektubu alevin içine atacak. | Efendi mektubu aleve atacak. {dominus=nom.s}"
+      - "Crās scūtum novum faciēmus. = Yarın yeni bir kalkan yapacağız. {scūtum=acc.s}"
+      - "Virī scūta cēpērunt et in oppidum cucurrērunt. = Adamlar kalkanları aldı ve şehrin içine koştu. | Adamlar kalkanları aldılar ve şehrin içine koştular. | Adamlar kalkanları aldı ve şehre koştu. {virī=nom.p; scūta=acc.p; oppidum=acc.s}"
+      - "Delphīnus ex aquā salit. = Yunus sudan atlıyor. | Yunus suyun içinden atlıyor. {delphīnus=nom.s}"
+      - "Subitō puerī flammam vīdērunt et fūgērunt. = Çocuklar birden alevi gördü ve kaçtı. | Birden çocuklar alevi gördü ve kaçtı. | Çocuklar birden alevi gördüler ve kaçtılar. {puerī=nom.p}"
+      - "Rēgīna armillam in aquam iēcit. = Kraliçe bileziği suyun içine attı. | Kraliçe bileziği suya attı. | Kraliçe bir bileziği suya attı. {rēgīna=nom.s}"
+    sorular:
+      - {n: e-in, s: "“Kurt ormanın içine kaçıyor” nasıl denir?", d: "Lupus in silvam fugit.", y: ["Lupus in silvā fugit.", "Lupus ex silvā fugit.", "Lupus sine silvā fugit.", "Lupus cum silvā fugit."], a: "Gidilen yer: *in* + accusativus, *in silvam*. *in silvā* “ormanda” demektir."}
+      - {n: e-in, s: "*Servī in hortō currunt* ne demek?", d: "Köleler bahçede koşuyor", y: ["Köleler bahçenin içine koşuyor", "Köleler bahçeden koşuyor", "Köleler bahçeye doğru koşuyor", "Köleler bahçesiz koşuyor"], a: "*hortō* ablativustur: koşunun yapıldığı yer. İçine koşsalardı *in hortum* olurdu."}
+      - {n: e-in, s: "*Nauta in aquam …* Cümleyi hangisi tamamlar?", d: "salit", y: ["dormit", "manet", "habitat", "sedet"], a: "*in aquam* bir yere gidişi anlatır, yanında hareket bildiren fiil ister: suya atlıyor."}
+  - id: 7
+    ad: "Kendi atı, onun atı"
+    alt: "suus, sua, suum ile eius"
+    yeni: [suus, dextra, sinistra, scriba, clarus, sabinus]
+    noktalar: [suus, f4-praes, f3i-praes]
+    cumleler:
+      - "Puella equum suum amat. = Kız kendi atını seviyor. | Kız atını seviyor. {puella=nom.s}"
+      - "Virī scūta sua capiunt. = Adamlar kendi kalkanlarını alıyor. | Adamlar kalkanlarını alıyor. | Adamlar kendi kalkanlarını alıyorlar. {virī=nom.p; scūta=acc.p}"
+      - "Scrība dominum suum timet. = Kâtip kendi efendisinden korkuyor. | Kâtip efendisinden korkuyor. {scrība=nom.s}"
+      - "Nauta poētam clārum audit et fābulam eius laudat. = Denizci ünlü şairi dinliyor ve onun hikâyesini övüyor. | Denizci ünlü bir şairi dinliyor ve onun hikâyesini övüyor. {nauta=nom.s; eius=gen.sm}"
+      - "Magister fīlium suum docet. = Öğretmen kendi oğluna ders veriyor. | Öğretmen oğluna ders veriyor. {magister=nom.s}"
+      - "Amīcus meus dormit; equum eius custōdiō. = Arkadaşım uyuyor; onun atını koruyorum. | Benim arkadaşım uyuyor; onun atını koruyorum. {amīcus=nom.s; eius=gen.sm}"
+      - "Captīvus dextram suam mōnstrat. = Esir kendi sağ elini gösteriyor. | Esir sağ elini gösteriyor. {captīvus=nom.s}"
+      - "Gladium dextrā teneō. = Kılıcı sağ elle tutuyorum."
+      - "Sabīnī aurum in sinistrā tenent. = Sabinler altını sol elde tutuyor. | Sabinler altını sol elinde tutuyor. | Sabinler altını sol elde tutuyorlar. {sabīnī=nom.p; aurum=acc.s}"
+    sorular:
+      - {n: suus, s: "Kraliçe köleyi çağırıyor ve **kölenin** hediyesini övüyor: *Rēgīna servum vocat et dōnum … laudat.*", d: "eius", y: ["suum", "suam", "meum", "eum"], a: "Hediye öznenin (kraliçenin) değil, başkasının: *eius*. *dōnum suum* deseydi kraliçe kendi hediyesini överdi."}
+      - {n: suus, s: "Çiftçi **kendi** tarlasını savunuyor: *Agricola agrum … dēfendit.*", d: "suum", y: ["eius", "suam", "suus", "eum"], a: "Tarla öznenin: *suus*. Eki *agrum*'a uyar, eril accusativus."}
+      - {n: suus, s: "*Puerī magistrum suum audiunt.* Kimin öğretmeni?", d: "Çocukların", y: ["Başka bir adamın", "Öğretmenin", "Konuşanın", "Dinleyenin babasının"], a: "*suus* özneye döner; özne çocuklar. Özne çoğul olsa da kelime yine *suus*'tur, tekilliği *magistrum*'dan gelir."}
+
+metin:
+  ad: Mūcius et Porsenna
+  alt: "Alevdeki el"
+  giris: >-
+    Cloelia'nın hikâyesindeki kral Porsenna Roma'yı kuşatmıştır; şehirde tahıl bitmek üzeredir. Mucius adlı genç bir Romalı, nehri geçip kralı öldürmeye karar verir.
+  cumleler:
+    - "Porsenna castra ad rīpam posuit. = Porsenna kampı kıyıya kurdu. {Porsenna=nom.s; castra=acc.p}"
+    - "Mūcius gladium suum capit et in castra eius venit. = Mucius kendi kılıcını alıyor ve onun kampının içine geliyor. | Mucius kılıcını alıyor ve onun kampına geliyor. {Mūcius=nom.s; castra=acc.p; eius=gen.sm}"
+    - "Ibi multōs virōs videt. Quis est Porsenna? Mūcius nescit. = Orada birçok adam görüyor. Porsenna kim? Mucius bilmiyor. {Porsenna=nom.s; Mūcius=nom.s}"
+    - "Subitō scrībam gladiō occīdit, sed is Porsenna nōn est! = Birden kâtibi kılıçla vurup öldürüyor ama o, Porsenna değil! {scrībam=acc.s; gladiō=abl.s; occīdit=praes.3s; is=nom.sm; Porsenna=nom.s}"
+    - "Mūcius fugit, sed virī eum capiunt. = Mucius kaçıyor ama adamlar onu yakalıyor. {Mūcius=nom.s; virī=nom.p; fugit=praes.3s}"
+    - "Porsennae dīcit: Rōmānus sum; tē nōn timeō! = Porsenna'ya diyor: “Romalıyım; senden korkmuyorum!” {Porsennae=dat.s; rōmānus=nom.s; tē=acc.s}"
+    - "Tum dextram suam in flammā tenet et tacet. = Sonra kendi sağ elini alevde tutuyor ve susuyor. | Sonra sağ elini alevde tutuyor ve susuyor."
+    - "Porsenna virum timet et eum ad Rōmānōs mittit. = Porsenna adamdan korkuyor ve onu Romalılara gönderiyor. {Porsenna=nom.s}"
+    - "Mox castra sua movet et discēdit. = Az sonra kendi kampını kaldırıyor ve ayrılıyor. | Az sonra kampını kaldırıyor ve ayrılıyor. {castra=acc.p; discēdit=praes.3s}"
+  sorular:
+    - {s: "Mucius kimi öldürüyor?", d: "Yanlışlıkla kâtibi", y: ["Porsenna'yı", "Kapıyı koruyan köleyi", "Kendi arkadaşını", "Hiç kimseyi"]}
+    - {s: "Mucius elini neden alevde tutuyor?", d: "Korkmadığını göstermek için", y: ["Kampı yakmak için", "Kılıcını çıkarmak için", "Ceza olarak zorlandığı için", "Haberleşmek için"]}
+    - {s: "Porsenna ona ne yapıyor?", d: "Romalılara geri gönderiyor", y: ["Kılıçla öldürüyor", "Kampında esir tutuyor", "Kâtip yapıyor", "Ona altın veriyor"]}
+  son: >-
+    Livius'a göre (2.12–13) Mucius, sırada üç yüz genç daha olduğunu söyleyince Porsenna barış ister. Sağ elini yitiren Mucius'a o günden sonra *Scaevola*, “solak” dendi.
+hikaye:
+  ad: Tarpēia
+  alt: "İstenen hediye"
+  giris: >-
+    Roma daha yeni kurulmuştur, komşuları Sabinlerle savaştadır. Sabinlerin başında Tatius vardır. Tarpeia ise surları koruyan komutanın kızıdır.
+  cumleler:
+    - "Sabīnī ad mūrōs Rōmānōrum veniunt. = Sabinler Romalıların surlarına geliyor. {sabīnī=nom.p; rōmānōrum=gen.p}"
+    - "Tarpēia portam custōdit et eōs spectat. = Tarpeia kapıyı koruyor ve onları seyrediyor. {Tarpēia=nom.s; eōs=acc.pm}"
+    - "Sabīnī in sinistrīs armillās pulchrās habent. = Sabinlerin sol ellerinde güzel bilezikler var. {sabīnī=nom.p; sinistrīs=abl.p}"
+    - "Puella ad Tatium currit et dīcit: Portam vōbīs aperiam. = Kız Tatius'a koşuyor ve diyor: “Kapıyı size açacağım.” {puella=nom.s; Tatium=acc.s; vōbīs=dat.p}"
+    - "Tatius rogat: Quid petis? = Tatius soruyor: “Ne istiyorsun?” {Tatius=nom.s}"
+    - "Tarpēia respondet: Dōnum ex sinistrīs vestrīs petō. = Tarpeia cevap veriyor: “Sol ellerinizden bir hediye istiyorum.” {Tarpēia=nom.s; dōnum=acc.s; sinistrīs=abl.p}"
+    - "Tatius rīdet et eī dīcit: Id tibi trādēmus. = Tatius gülüyor ve ona diyor: “Onu sana teslim edeceğiz.” {Tatius=nom.s; eī=dat.sf; id=acc.sn; tibi=dat.s}"
+    - "Tarpēia portam aperit; Sabīnī in oppidum currunt. = Tarpeia kapıyı açıyor; Sabinler şehrin içine koşuyor. | Tarpeia kapıyı açıyor; Sabinler şehre koşuyor. {Tarpēia=nom.s; sabīnī=nom.p; oppidum=acc.s}"
+    - "Tatius armillam suam in puellam iacit, tum scūtum quoque iacit. = Tatius kendi bileziğini kıza atıyor, sonra kalkanı da atıyor. {Tatius=nom.s; scūtum=acc.s}"
+    - "Nam scūta quoque in sinistrīs portant. = Çünkü kalkanları da sol ellerinde taşıyorlar. {scūta=acc.p; sinistrīs=abl.p}"
+    - "Virī undique scūta in puellam iaciunt; ea Tarpēiam necant. = Adamlar her yandan kıza kalkanlar atıyor; onlar Tarpeia'yı öldürüyor. {virī=nom.p; scūta=acc.p; ea=nom.pn}"
+    - "Tarpēia id dōnum nōn petīverat. = Tarpeia o hediyeyi istememişti. {Tarpēia=nom.s; id=acc.sn; dōnum=acc.s}"
+  sorular:
+    - {s: "Tarpeia “sol ellerinizden bir hediye” derken neyi istiyordu?", d: "Bilezikleri", y: ["Kalkanları", "Kılıçları", "Tatius'un elini", "Kapının açılmasını"]}
+    - {s: "Tatius sözünü nasıl tutmuş oluyor?", d: "Sol elde kalkan da taşındığı için", y: ["Bilezikler de kalkan biçiminde olduğu için", "Kıza bir şehir verdiği için", "Kapıyı kendisi açtığı için", "Hiçbir şey atmadığı için"]}
+    - {s: "Sabinler şehre nasıl giriyor?", d: "Tarpeia'nın açtığı kapıdan", y: ["Duvarlardan atlayarak", "Romalıların izniyle", "Romalılar uyurken kapıyı yakarak", "Köle kılığına girerek"]}
+    - {s: "Hikâye sonunda “id dōnum” hangi hediyedir?", d: "Kalkanlar", y: ["Bilezikler", "Şehir", "Kapı", "Tatius'un sözleri"]}
+  son: >-
+    Livius (1.11) hikâyenin birkaç çeşidini verir; sol eldeki bilezikler ve kalkanlar en bilinenidir. Romalılar vatana ihanet edenleri sonradan onun adını taşıyan kayalıktan, Tarpeia Kayası'ndan aşağı attı.
+okuma:
+  ad: Poēta et delphīnus
+  alt: "İkinci okuma sınavı"
+  giris: >-
+    Korinthos kentinin hükümdarı Periander'in ünlü bir şair dostu vardır. Şair İtalya'yı dolaşıp şarkılarıyla zengin olur ve bir gemiyle dönüş yoluna çıkar.
+  cumleler:
+    - "Poēta clārus ex Ītaliā in patriam suam nāvigābat. = Ünlü bir şair İtalya'dan kendi vatanına gemiyle gidiyordu. {poēta=nom.s; Ītaliā=abl.s}"
+    - "Aurum et multa dōna sēcum portābat. = Yanında altın ve birçok hediye taşıyordu. {aurum=acc.s; dōna=acc.p}"
+    - "Nautae malī aurum eius vident et poētam capiunt. = Kötü denizciler onun altınını görüyor ve şairi yakalıyor. {nautae=nom.p; aurum=acc.s; eius=gen.sm}"
+    - "Is clāmat: Pecūniam meam vōbīs trādam! = O bağırıyor: “Paramı size teslim edeceğim!” {is=nom.sm; vōbīs=dat.p}"
+    - "Nautae respondent: Aurum tuum iam habēmus; nunc tē in aquam iaciēmus. = Denizciler cevap veriyor: “Altınına artık sahibiz; şimdi seni suyun içine atacağız.” {nautae=nom.p; aurum=acc.s; tē=acc.s}"
+    - "Poēta dīcit: Nunc cantābō, tum in aquam saliam. = Şair diyor: “Şimdi şarkı söyleyeceğim, sonra suyun içine atlayacağım.” {poēta=nom.s}"
+    - "Diū cantat; nautae tacent et eum audiunt. = Uzun süre şarkı söylüyor; denizciler susuyor ve onu dinliyor. {nautae=nom.p}"
+    - "Subitō poēta in aquam salit. = Şair birden suyun içine atlıyor. {poēta=nom.s}"
+    - "Nautae rīdent et ad patriam eius nāvigant. = Denizciler gülüyor ve gemiyle onun vatanına gidiyor. {nautae=nom.p; eius=gen.sm}"
+    - "Sed delphīnus quoque poētam audīverat. = Ama yunus da şairi dinlemişti. {delphīnus=nom.s}"
+    - "Statim ad virum venit et eum ad terram portat. = Hemen adama geliyor ve onu toprağa taşıyor. {venit=praes.3s}"
+    - "Poēta Periandrō fābulam nārrat; Periander nautās exspectat. = Şair Periander'e hikâyeyi anlatıyor; Periander denizcileri bekliyor. {poēta=nom.s; Periandrō=dat.s; Periander=nom.s}"
+    - "Tandem nautae veniunt; Periander rogat: Ubi est poēta? = Sonunda denizciler geliyor; Periander soruyor: “Şair nerede?” {nautae=nom.p; Periander=nom.s; poēta=nom.s}"
+    - "Nautae respondent: In Ītaliā manet; ibi multōs amīcōs habet. = Denizciler cevap veriyor: “İtalya'da kalıyor; orada birçok arkadaşı var.” {nautae=nom.p; Ītaliā=abl.s}"
+    - "Tum poēta venit; nautae eum vident et timent. = O zaman şair geliyor; denizciler onu görüyor ve korkuyor. {poēta=nom.s; venit=praes.3s; nautae=nom.p}"
+    - "Periander nautās pūnit, poēta aurum suum capit. = Periander denizcileri cezalandırıyor, şair kendi altınını alıyor. {Periander=nom.s; poēta=nom.s; aurum=acc.s}"
+  sorular:
+    - {s: "Denizciler şaire neden saldırıyor?", d: "Altınını istedikleri için", y: ["Şarkısını beğenmedikleri için", "Periander emrettiği için", "Şair onları kandırdığı için", "Şair gemiden kaçtığı için"]}
+    - {s: "Şair parasını teslim etmeyi önerince denizciler ne diyor?", d: "Altını zaten aldıklarını", y: ["Paranın yetmediğini", "Onu serbest bırakacaklarını", "Hediyeleri geri vereceklerini", "Önce İtalya'ya döneceklerini"]}
+    - {s: "Şair suya nasıl düşüyor?", d: "Kendisi atlıyor", y: ["Denizciler atıyor", "Yunus çekiyor", "Kaçarken kayıyor", "Gemi batıyor"]}
+    - {s: "Yunus şaire neden yardım etmiş olabilir?", d: "Şarkısını dinlediği için", y: ["Periander gönderdiği için", "Denizcilerden korktuğu için", "Altını istediği için", "Şairi eskiden tanıdığı için"]}
+    - {s: "Denizciler Periander'e şairin nerede olduğunu söylüyor?", d: "İtalya'da", y: ["Suda", "Gemide", "Kendi evinde", "Bir adada"]}
+    - {s: "“Eum vident et timent” cümlesinde görülen kimdir?", d: "Şair", y: ["Periander", "Yunus", "Bir denizci", "Bir haberci"]}
+  son: >-
+    Şair Lesboslu Arion'dur. Hikâyeyi önce Herodotos anlatır (1.23–24); Gellius (16.19) onu Latinceye aktarır. Tainaron burnunda yunusa binmiş bir adam heykeli olduğunu ikisi de yazar.

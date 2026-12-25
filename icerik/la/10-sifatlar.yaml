@@ -53,19 +53,19 @@ not: |
   ! *multus* çoğulken “birçok” demektir. Latincede isim de çoğul olur, Türkçede tekil kalır: *multī servī* birçok köle.
 
 kelimeler:
-  - {k: "bonus, bona, bonum", t: s, a: [iyi], iz: bonus, ile: [puella, regina, femina, agricola, nauta, poeta, amicus, puer, vir, magister, servus, donum, equus]}
-  - {k: "magnus, magna, magnum", t: s, a: [büyük], iz: "magnum, büyük delik (forāmen magnum)", ile: [silva, insula, hasta, aqua, equus, hortus, ager, poeta, oppidum, templum, donum, periculum, lupus]}
+  - {k: "bonus, bona, bonum", t: s, a: [iyi], iz: bonus, ile: [puella, regina, femina, agricola, nauta, poeta, amicus, puer, vir, magister, servus, donum, equus, rex, dux, pater, civis, lex]}
+  - {k: "magnus, magna, magnum", t: s, a: [büyük], iz: "magnum, büyük delik (forāmen magnum)", ile: [silva, insula, hasta, aqua, equus, hortus, ager, poeta, oppidum, templum, donum, periculum, lupus, urbs, flumen, navis, mons, dux]}
   - {k: "parvus, parva, parvum", t: s, a: [küçük], iz: "parvovirüs (küçük virüs)", ile: [puella, silva, insula, sagitta, puer, equus, hortus, ager, culter, nauta, agricola, oppidum, templum, donum]}
-  - {k: "longus, longa, longum", t: s, a: [uzun], iz: "İng. long; adductor longus kası", ile: [hasta, via, epistula, fabula, sagitta, gladius, culter]}
-  - {k: "novus, nova, novum", t: s, a: [yeni], iz: "novella, İng. novel", ile: [epistula, fabula, hasta, via, gladius, hortus, magister, poeta, dominus, oppidum, templum, verbum, donum]}
-  - {k: "multus, multa, multum", t: s, a: [birçok, çok], say: true, iz: "multivitamin, multimedya", not: "çoğulda “birçok”", ile: [puella, femina, fabula, epistula, sagitta, insula, servus, equus, puer, nauta, poeta, agricola, templum, verbum, donum, periculum]}
-  - {k: "pulcher, pulchra, pulchrum", t: s, a: [güzel], iz: "İng. pulchritude", ile: [puella, regina, femina, insula, silva, fabula, equus, puer, hortus, oppidum, templum, donum]}
+  - {k: "longus, longa, longum", t: s, a: [uzun], iz: "İng. long; adductor longus kası", ile: [hasta, via, epistula, fabula, sagitta, gladius, culter, iter, flumen, nomen]}
+  - {k: "novus, nova, novum", t: s, a: [yeni], iz: "novella, İng. novel", ile: [epistula, fabula, hasta, via, gladius, hortus, magister, poeta, dominus, oppidum, templum, verbum, donum, lex, navis, nomen]}
+  - {k: "multus, multa, multum", t: s, a: [birçok, çok], say: true, iz: "multivitamin, multimedya", not: "çoğulda “birçok”", ile: [puella, femina, fabula, epistula, sagitta, insula, servus, equus, puer, nauta, poeta, agricola, templum, verbum, donum, periculum, homo, miles, navis, urbs, vulnus]}
+  - {k: "pulcher, pulchra, pulchrum", t: s, a: [güzel], iz: "İng. pulchritude", ile: [puella, regina, femina, insula, silva, fabula, equus, puer, hortus, oppidum, templum, donum, urbs, navis, vox, corpus]}
   - {k: "miser, misera, miserum", t: s, a: [zavallı, mutsuz], iz: "Les Misérables (Sefiller)", ile: [puella, femina, filia, servus, puer, vir, equus, nauta, agricola, poeta]}
   - {k: "laetus, laeta, laetum", t: s, a: [mutlu, neşeli], iz: "Laetitia adı (neşe)", ile: [puella, regina, femina, puer, vir, servus, nauta, agricola, poeta, filius]}
-  - {k: "fessus, fessa, fessum", t: s, a: [yorgun], ile: [puella, femina, servus, equus, vir, puer, nauta, agricola, magister]}
+  - {k: "fessus, fessa, fessum", t: s, a: [yorgun], ile: [puella, femina, servus, equus, vir, puer, nauta, agricola, magister, miles, homo]}
   - {k: "Rōmānus, Rōmānī", c: m, a: [Romalı], id: romanus, iz: "Romen rakamı, roman"}
   - {k: "angustus, angusta, angustum", t: s, a: [dar], iz: "angina (aynı kökten: sıkışma)", ile: [via, hortus, ager, templum, oppidum]}
-  - {k: "antīquus, antīqua, antīquum", t: s, a: [eski], iz: "antik, antika", ile: [via, fabula, epistula, hasta, insula, gladius, ludus, poeta, oppidum, templum, verbum]}
+  - {k: "antīquus, antīqua, antīquum", t: s, a: [eski], iz: "antik, antika", ile: [via, fabula, epistula, hasta, insula, gladius, ludus, poeta, oppidum, templum, verbum, urbs, lex, nomen]}
   - {k: "meus, mea, meum", t: s, a: [benim], iye: 1s, iz: "İt. mio"}
   - {k: "tuus, tua, tuum", t: s, a: [senin], iye: 2s, iz: "İt. tuo"}
   - {k: "noster, nostra, nostrum", t: s, a: [bizim], iye: 1p, iz: "Cosa Nostra (bizim iş)"}

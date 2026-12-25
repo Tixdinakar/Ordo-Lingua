@@ -8,7 +8,7 @@ import { D, P, YARIM, yarimKoy, ayar, ayarla, bugun, ogeIsle, dersBitti, gunEkle
 import { uniteyeKadar, uniteYukle } from "../kurs.js";
 import { TAHMIN } from "../cekirdek/tekrar.js";
 import { dersKur, tekrarKur, serbestKur, konuKur, kendiKur, sinavKur } from "../cekirdek/oturum.js";
-import { bicim, duz, gorunen, noktaBul, CINS } from "../cekirdek/alistirma.js";
+import { bicim, duz, gorunen, noktaBul, isaretMi, CINS } from "../cekirdek/alistirma.js";
 import { DILLER, KISI, halAd } from "../cekirdek/diller.js";
 import { denetleHedef, denetleTurkce, denetleBicim, sade, kelimeler } from "../cekirdek/metin.js";
 import { oturumPuan, gunToplam, SERI_ESIK } from "../cekirdek/puan.js";
@@ -184,7 +184,7 @@ const TUR = {
     }
     if (s.tur === "uyum") {
       const o = K.k[s.o], yt = s.yon === "yt", tam = yt ? s.soru : s.once ? `${s.x[s.d]} ${s.ad}` : `${s.ad} ${s.x[s.d]}`;
-      govde.innerHTML = `<p class="yon">${yt ? "Ne demek?" : w.s === "is" ? "Zamirin hangi biçimi uyar?" : "Sıfatın hangi biçimi uyar?"}</p><div class="sesli"><div class="met"><div class="metin yb" lang="${K.kod}">${yt ? esc(s.soru) : uyumBos(s)}</div><p class="altn">${yt ? "" : `${esc(s.soru)} (${yb(w.l, K.kod)})`}</p></div>${yt ? hop(K, s.soru) : ""}</div>`;
+      govde.innerHTML = `<p class="yon">${yt ? "Ne demek?" : isaretMi(w) ? "Zamirin hangi biçimi uyar?" : "Sıfatın hangi biçimi uyar?"}</p><div class="sesli"><div class="met"><div class="metin yb" lang="${K.kod}">${yt ? esc(s.soru) : uyumBos(s)}</div><p class="altn">${yt ? "" : `${esc(s.soru)} (${yb(w.l, K.kod)})`}</p></div>${yt ? hop(K, s.soru) : ""}</div>`;
       hopBagla(C); if (yt) kendiOku(C, s.soru);
       return siklar(C, s.x, s.d, !yt, i => ({ dogru: i === s.d, acik: `<p>${uyumAcik(K, w, o, s.e)}</p>`, notlar: hepsi(s, i === s.d ? 3 : 1), oku: yt ? "" : tam, yazilan: s.x[i], bek: s.x[s.d] }));
     }

@@ -1,0 +1,190 @@
+no: 18
+kaynak:
+  perek: "İşaret zamirleri: hic, ille"
+  familia: "8. bölüm (hic, ille)"
+
+noktalar:
+  - {id: z-hic-nom, ad: "hic, haec, hoc: bu, bunu", tur: sifat, sinif: hic, hal: [nom, acc]}
+  - {id: z-hic-obl, ad: "hic, haec, hoc: bunun, buna, bununla", tur: sifat, sinif: hic, hal: [gen, dat, abl]}
+  - {id: z-ille-nom, ad: "ille, illa, illud: şu, şunu", tur: sifat, sinif: ille, hal: [nom, acc]}
+  - {id: z-ille-obl, ad: "ille, illa, illud: şunun, şuna, şununla", tur: sifat, sinif: ille, hal: [gen, dat, abl]}
+
+not: |
+  *is* yalnız sözü geçeni gösterirdi. *hic* ile *ille* parmakla gösterir: *hic* konuşanın yakınındaki **bu**, *ille* uzaktaki **şu, o**.
+
+  > Hic mōns parvus est, ille magnus est. = Bu dağ küçük, şu büyük.
+
+  *is* gibi ikisi de hem ismin önünde sıfat gibi hem tek başına durur.
+
+  ## hic, haec, hoc
+
+  {{sifat hic s}}
+
+  {{sifat hic p}}
+
+  Birçok biçimin sonundaki **-c** eski bir “işte” ekinden kalmadır: *hunc, hanc, hoc*. Geri kalan ekler tanıdık.
+
+  ## ille, illa, illud
+
+  {{sifat ille s}}
+
+  Çoğulu düpedüz *bonus* gibi çekilir: *illī, illae, illa; illōs, illās, illa*.
+
+  Üçünün ortak yanı: tekil genetivus **-ius**, dativus **-ī** ya da **-ic**, ve cins ayırmaz: *eius, huius, illīus; eī, huic, illī*.
+
+  ! *haec* üç şey olabilir: “bu” (dişil tekil), “bunlar” ve “bunları” (nötr çoğul). *Haec fēmina* bu kadın, *haec verba* bu sözler. Yanındaki isim söyler.
+
+  ! *hīc* (uzun ī) “burada”dır, *hic* “bu”.
+
+  ## Bu ile öteki
+
+  İki kişiden ya da şeyden söz ederken *hic* sonuncuyu, *ille* öncekini gösterir. İtalyancanın “il, la” tanımlığı ve üçüncü kişi zamirleri *ille*'den gelir.
+
+  ## inter, trāns, apud
+
+  Üçü de accusativus ister: *inter montēs* dağların arasında, *trāns flūmen* nehrin ötesinde, *apud rēgem* kralın yanında.
+
+edilgen:
+  o: [divido, intellego]
+
+kelimeler:
+  - {k: "hic, haec, hoc", t: s, a: [bu], id: hicz, ile: [puer, puella, templum, mons, via, urbs, oppidum, miles, verbum, epistula, navis, nomen], iz: "ad hoc (bunun için)"}
+  - {k: "ille, illa, illud", t: s, a: [şu, o], ile: [puer, puella, templum, mons, via, urbs, oppidum, miles, verbum, navis, arbor, flumen], iz: "İt. il, la; Fr. le, la"}
+  - {k: "lingua, linguae", c: f, a: [dil], iz: "lingual; İt. lingua"}
+  - {k: "senex, senis", c: m, a: [yaşlı adam], iz: "senil, senato"}
+  - {k: "iuvenis, iuvenis", c: m, a: [genç], iz: "jüvenil diyabet"}
+  - {k: "gēns, gentis", c: f, i: true, a: [kavim], iz: "İt. gente (insanlar)"}
+  - {k: "fīnis, fīnis", c: m, i: true, a: [son, sınır], iz: "final, finiş", not: "çoğulu fīnēs çoğu zaman sınırlar, yani ülke"}
+  - {k: "animus, animī", c: m, a: [ruh], iz: "animasyon, İng. animosity"}
+  - {k: "pars, partis", c: f, i: true, a: [parça, bölüm], iz: "parti, partikül; pars petrosa"}
+  - {k: "dīvidō, dīvidere, dīvīsī, dīvīsum", a: [bölmek], iz: "divizyon, İng. divide"}
+  - {k: inter, t: e, a: [arasında], y: acc, iz: "interkostal (kaburgalar arası)", not: "accusativus ile"}
+  - {k: "ōrātiō, ōrātiōnis", c: f, a: [konuşma], iz: "İng. oration, orator"}
+  - {k: "exemplum, exemplī", c: n, a: [örnek], iz: "exemplī grātiā (e.g.): örneğin"}
+  - {k: trāns, t: e, a: [ötesinde], y: acc, iz: "transport, Transalpin", not: "accusativus ile"}
+  - {k: apud, t: e, a: [yanında], y: acc, tani: true, not: "accusativus ile; kişilerin yanında, evinde"}
+  - {k: "venter, ventris", c: m, a: [karın], iz: "ventral, ventrikül"}
+  - {k: "dēns, dentis", c: m, i: true, a: [diş], iz: "dental, dentist"}
+  - {k: "ōs, ōris", c: n, a: [ağız], cogul: false, iz: "oral, per os"}
+  - {k: "intellegō, intellegere, intellēxī, intellēctum", a: [anlamak], iz: "entelektüel, İng. intelligent"}
+  - {k: "Menēnius, Menēniī", c: m, a: [Menenius], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "Bu dil, bu genç"
+    alt: "hic, haec, hoc; hunc, hanc, hoc"
+    yeni: [hicz, lingua, senex, iuvenis]
+    noktalar: [z-hic-nom]
+    cumleler:
+      - "Hic senex clārus est. = Bu yaşlı adam ünlü. | Bu yaşlı adam ünlüdür. {senex=nom.s}"
+      - "Haec lingua facilis nōn est. = Bu dil kolay değil. | Bu dil kolay değildir. {lingua=nom.s; facilis=nom.sf}"
+      - "Hoc templum antīquum est. = Bu tapınak eski. | Bu tapınak eskidir. {templum=nom.s}"
+      - "Hunc iuvenem laudāmus. = Bu genci övüyoruz."
+      - "Hanc epistulam crās legam. = Bu mektubu yarın okuyacağım. | Yarın bu mektubu okuyacağım."
+      - "Haec verba dulcia sunt. = Bu sözler tatlı. | Bu kelimeler tatlı. {verba=nom.p}"
+      - "Hī senēs multās fābulās sciunt. = Bu yaşlı adamlar birçok hikâye biliyor. | Bu yaşlı adamlar birçok hikâye biliyorlar. | Bu yaşlı adamlar birçok hikâye bilir. {senēs=nom.p}"
+      - "Hōs mīlitēs nōn timeō. = Bu askerlerden korkmuyorum. | Bu askerlerden korkmam. {mīlitēs=acc.p}"
+      - "Linguam iuvenum nōn sciō. = Gençlerin dilini bilmiyorum. {iuvenum=gen.p}"
+  - id: 2
+    ad: "Şu dağ, şu gemi"
+    alt: "ille, illa, illud; illum, illam, illud"
+    yeni: [ille, gens, finis, animus]
+    noktalar: [z-ille-nom]
+    cumleler:
+      - "Ille mōns ingēns est. = Şu dağ kocaman. | O dağ kocaman. {mōns=nom.s; ingēns=nom.sm}"
+      - "Illam nāvem vidēs? = Şu gemiyi görüyor musun? | O gemiyi görüyor musun?"
+      - "Illa oppida ā Gallīs occupāta sunt. = Şu şehirler Galyalılar tarafından ele geçirildi. | O şehirler Galyalılar tarafından ele geçirildi. {oppida=nom.p}"
+      - "Illa gēns diū cum Rōmānīs pugnāvit. = Şu kavim uzun süre Romalılarla savaştı. | O kavim uzun süre Romalılarla savaştı. {gēns=nom.s}"
+      - "Fīnem illīus viae nōn vidēmus. = Şu yolun sonunu görmüyoruz. | O yolun sonunu görmüyoruz. {viae=gen.s; illīus=gen.sf}"
+      - "Illud scelus pūniētur. = Şu suç cezalandırılacak. | O suç cezalandırılacak. {scelus=nom.s}"
+      - "Illī iuvenēs animum fortem habent. = Şu gençlerin cesur bir ruhu var. | O gençlerin cesur bir ruhu var. {iuvenēs=nom.p}"
+      - "Fīnēs nostrōs dēfendēmus. = Sınırlarımızı savunacağız. | Bizim sınırlarımızı savunacağız. {fīnēs=acc.p}"
+      - "Animus mīlitum fortis erat. = Askerlerin ruhu cesurdu. {animus=nom.s; fortis=nom.sm}"
+  - id: 3
+    ad: "Bu koşuyor, şu uyuyor"
+    alt: "ikisi karşı karşıya; inter"
+    yeni: [pars, divido, inter]
+    noktalar: [z-hic-nom, z-ille-nom]
+    cumleler:
+      - "Hic puer currit, ille dormit. = Bu çocuk koşuyor, şu uyuyor. | Bu çocuk koşuyor, o uyuyor. {puer=nom.s; ille=nom.sm}"
+      - "Haec via longa est, illa brevis est. = Bu yol uzun, şu kısa. | Bu yol uzun, o kısa. | Bu yol uzundur, şu kısadır. {via=nom.s; longa=nom.sf; illa=nom.sf; brevis=nom.sf}"
+      - "Hoc flūmen agrōs dīvidit. = Bu nehir tarlaları bölüyor. {flūmen=nom.s; hoc=nom.sn; dīvidit=praes.3s}"
+      - "Urbs flūmine dīvīsa est. = Kent nehirle bölündü. | Kent bir nehirle bölündü. | Şehir nehirle bölündü. {flūmine=abl.s}"
+      - "Hanc partem tibi trādō, illam frātrī tuō. = Bu parçayı sana teslim ediyorum, şunu kardeşine. | Bu bölümü sana teslim ediyorum, şunu kardeşine. {tibi=dat.s; frātrī=dat.s; tuō=dat.sm; illam=acc.sf}"
+      - "Inter illōs montēs oppidum parvum est. = Şu dağların arasında küçük bir şehir var. | O dağların arasında küçük bir şehir var. | Şu dağların arasında küçük bir kasaba var. {montēs=acc.p; oppidum=nom.s; parvum=nom.sn}"
+      - "Magna pars cīvium hanc lēgem petit. = Vatandaşların büyük bir bölümü bu yasayı istiyor. {pars=nom.s; magna=nom.sf}"
+      - "Inter hās urbēs via longa est. = Bu kentlerin arasında uzun bir yol var. | Bu şehirlerin arasında uzun bir yol var. {via=nom.s; urbēs=acc.p; hās=acc.pf; longa=nom.sf}"
+      - "Labōrem cum amīcīs dīvidimus. = İşi arkadaşlarla bölüyoruz. | Emeği arkadaşlarla bölüyoruz. {dīvidimus=praes.1p}"
+      - "Illum virum timeō, hunc amō. = Şu adamdan korkuyorum, bunu seviyorum. | O adamdan korkuyorum, bunu seviyorum. {hunc=acc.sm}"
+  - id: 4
+    ad: "Bu yaşlı adama su"
+    alt: "huius, huic, hōc; illīus, illī, illō; trāns"
+    yeni: [oratio, exemplum, trans, apud]
+    noktalar: [z-hic-obl, z-ille-obl]
+    cumleler:
+      - "Nōmen huius gentis nesciō. = Bu kavmin adını bilmiyorum. {nōmen=acc.s; huius=gen.sf}"
+      - "Huic senī pecūniam trādimus. = Bu yaşlı adama para teslim ediyoruz. | Bu yaşlı adama parayı teslim ediyoruz. {huic=dat.sm; senī=dat.s}"
+      - "Illī iuvenī pecūniam trādidī. = Şu gence para teslim ettim. | O gence para teslim ettim. | Şu gence parayı teslim ettim. {iuvenī=dat.s; illī=dat.sm}"
+      - "Exemplum illīus ducis semper laudābitur. = Şu komutanın örneği her zaman övülecek. | O komutanın örneği her zaman övülecek. {exemplum=nom.s; illīus=gen.sm}"
+      - "Ōrātiōnem huius cōnsulis audīvimus. = Bu konsülün konuşmasını dinledik. | Bu konsülün konuşmasını duyduk. {huius=gen.sm}"
+      - "Trāns illud flūmen hostēs castra posuērunt. = Şu nehrin ötesinde düşmanlar kamp kurdu. | O nehrin ötesinde düşmanlar kamp kurdu. | Düşmanlar şu nehrin ötesinde kamp kurdu. {flūmen=acc.s; hostēs=nom.p; castra=acc.p; illud=acc.sn}"
+      - "Fīnēs Gallōrum trāns hunc montem sunt. = Galyalıların sınırları bu dağın ötesinde. {fīnēs=nom.p; gallōrum=gen.p}"
+      - "Cum hīs cīvibus in urbe manēbō. = Bu vatandaşlarla kentte kalacağım."
+      - "Hōc exemplō monitī sumus. = Bu örnekle uyarıldık. {exemplō=abl.s; hōc=abl.sn}"
+      - "Haec ōrātiō apud rēgem audīta est. = Bu konuşma kralın yanında dinlendi. | Bu konuşma kralın yanında duyuldu. {ōrātiō=nom.s}"
+  - id: 5
+    ad: "Karın, diş, ağız"
+    alt: "beden; okumadan önce"
+    yeni: [venter, dens, os, intellego]
+    noktalar: [z-hic-nom, z-ille-nom, z-hic-obl]
+    cumleler:
+      - "Dentēs huius equī bonī sunt. = Bu atın dişleri iyi. {dentēs=nom.p; equī=gen.s; huius=gen.sm; bonī=nom.pm}"
+      - "Venter cibum petit. = Karın yiyecek istiyor. {venter=nom.s}"
+      - "Cibus per ōs in ventrem venit. = Yiyecek ağzın içinden karnın içine geliyor. | Yiyecek ağzın içinden karna geliyor. {ōs=acc.s; venit=praes.3s}"
+      - "Medicus ōs puerī aperit. = Doktor çocuğun ağzını açıyor. {medicus=nom.s; ōs=acc.s; puerī=gen.s}"
+      - "Hic canis dentēs magnōs habet. = Bu köpeğin büyük dişleri var. {canis=nom.s; dentēs=acc.p}"
+      - "Hanc ōrātiōnem nōn intellegō. = Bu konuşmayı anlamıyorum."
+      - "Haec pars corporis semper labōrat. = Bedenin bu bölümü her zaman çalışıyor. | Bedenin bu parçası her zaman çalışıyor. {pars=nom.s; corporis=gen.s; haec=nom.sf}"
+      - "Verba illīus senis tandem intellēxī. = Şu yaşlı adamın sözlerini sonunda anladım. | O yaşlı adamın sözlerini sonunda anladım. {verba=acc.p; senis=gen.s; illīus=gen.sm}"
+
+metin:
+  ad: Venter et corpus
+  alt: "Tembel sanılan karın"
+  giris: >-
+    MÖ 494. Borç altında ezilen Roma halkı kenti bırakıp yakındaki bir dağa çekilir. Soylular, geri dönmeye razı etsin diye Menenius'u yollar; o da yalnız bir masal anlatır.
+  cumleler:
+    - "Menēnius populō hanc fābulam nārrāvit. = Menenius halka bu hikâyeyi anlattı. {Menēnius=nom.s; populō=dat.s}"
+    - "Pedēs et dentēs cotīdiē labōrābant, sed venter nōn labōrābat. = Ayaklar ve dişler her gün çalışıyordu ama karın çalışmıyordu. {pedēs=nom.p; dentēs=nom.p; venter=nom.s}"
+    - "Itaque clāmāvērunt: Nōs labōrāmus, venter sedet! Illī cibum nōn parābimus! = Bu yüzden bağırdılar: “Biz çalışıyoruz, karın oturuyor! Ona yiyecek hazırlamayacağız!” {nōs=nom.p; venter=nom.s; illī=dat.sm}"
+    - "Pedēs nōn ambulāvērunt, ōs cibum nōn cēpit, dentēs nōn labōrāvērunt. = Ayaklar yürümedi, ağız yiyecek almadı, dişler çalışmadı. {pedēs=nom.p; ōs=nom.s; dentēs=nom.p}"
+    - "Sed mox omnēs partēs corporis fessae erant. = Ama az sonra bedenin bütün bölümleri yorgundu. {partēs=nom.p; corporis=gen.s; fessae=nom.pf}"
+    - "Tandem opus ventris intellēxērunt: ille cibum omnibus partibus mittēbat. = Sonunda karnın işini anladılar: o yiyeceği bütün bölümlere gönderiyordu. {opus=acc.s; ventris=gen.s; ille=nom.sm; partibus=dat.p; omnibus=dat.pf}"
+    - "Populus hanc fābulam intellēxit et iterum in urbem vēnit. = Halk bu hikâyeyi anladı ve yeniden kente geldi. | Halk bu hikâyeyi anladı ve yeniden kentin içine geldi. {populus=nom.s; vēnit=perf.3s}"
+  sorular:
+    - {s: "Ayaklar ve dişler neden kızıyor?", d: "Karnın çalışmadığını sandıkları için", y: ["Yiyecek kötü olduğu için", "Ağız çok konuştuğu için", "Karın onlara bağırdığı için", "Kentten kovuldukları için"]}
+    - {s: "Çalışmayı bırakınca ne oluyor?", d: "Kendileri de güçsüz düşüyor", y: ["Karın çalışmaya başlıyor", "Daha mutlu oluyorlar", "Ağız tek başına besleniyor", "Beden ikiye bölünüyor"]}
+    - {s: "Karnın işi neymiş?", d: "Yiyeceği bedene dağıtmak", y: ["Ayakları yönetmek", "Yiyecek hazırlamak", "Dişleri korumak", "Hiçbir şey yapmamak"]}
+  son: >-
+    Livius (2.32) anlatır: beden kent, karın soylular demektir. Halk geri döner ama masalla yetinmez; kendi haklarını koruyacak halk tribünlüğünü de bu olaydan sonra elde eder.
+hikaye:
+  ad: Senex et Mors
+  alt: "Çağırdığın gelirse"
+  giris: >-
+    Ezop'tan bir masal.
+  cumleler:
+    - "Senex fessus ligna gravia ad urbem portābat. = Yorgun bir yaşlı adam kente ağır odunlar taşıyordu. {senex=nom.s; ligna=acc.p; gravia=acc.pn}"
+    - "Via longa erat; opus difficile erat. = Yol uzundu; iş zordu. {via=nom.s; longa=nom.sf; opus=nom.s; difficile=nom.sn}"
+    - "Tandem ligna in viā posuit et clāmāvit: Haec vīta dulcis nōn est! Mors, ubi es? = Sonunda odunları yolda bıraktı ve bağırdı: “Bu yaşam tatlı değil! Ölüm, neredesin?” {ligna=acc.p; vīta=nom.s; dulcis=nom.sf; mors=voc.s}"
+    - "Subitō Mors ad eum vēnit. = Birden Ölüm ona geldi. {mors=nom.s}"
+    - "Illa rogāvit: Cūr mē vocāvistī? Quid petis? = O sordu: “Neden beni çağırdın? Ne istiyorsun?” {illa=nom.sf; mē=acc.s}"
+    - "Senex eam timuit et respondit: Haec ligna gravia sunt; ea mēcum portābis! = Yaşlı adam ondan korktu ve cevap verdi: “Bu odunlar ağır; onları benimle taşıyacaksın!” {senex=nom.s; respondit=perf.3s; ligna=nom.p; ea=acc.pn}"
+    - "Mors rīsit et discessit. = Ölüm güldü ve ayrıldı. {mors=nom.s}"
+    - "Senex ligna iterum cēpit et ad urbem ambulāvit. = Yaşlı adam odunları yeniden aldı ve kente yürüdü. {senex=nom.s; ligna=acc.p}"
+    - "Vīta gravis est, sed hominēs eam amant. = Yaşam ağır ama insanlar onu seviyor. {vīta=nom.s; gravis=nom.sf; hominēs=nom.p; eam=acc.sf}"
+  sorular:
+    - {s: "Yaşlı adam odunları neden bırakıyor?", d: "Yorulduğu için", y: ["Kente vardığı için", "Ölüm istediği için", "Onları sattığı için", "Yolu yitirdiği için"]}
+    - {s: "*Illa rogāvit*: soran kim?", d: "Ölüm", y: ["Yaşlı adam", "Yoldan geçen bir kadın", "Yaşam", "Kentteki bir asker"]}
+    - {s: "Yaşlı adam Ölüm'den ne istiyor?", d: "Odunları taşımasını", y: ["Kendisini götürmesini", "Daha uzun yaşam", "Yeni bir iş", "Yiyecek"]}
+    - {s: "Neden asıl isteğini söylemiyor olabilir?", d: "Ölümden korktuğu için", y: ["Unuttuğu için", "Ölüm onu duymadığı için", "Kente geç kaldığı için", "Odunları sevdiği için"]}
+  son: >-
+    Ezop'a bağlanan masal iki bin yıldan uzun süredir anlatılıyor; La Fontaine de yazdı. Sonu hep aynıdır: insan ne kadar yakınsa da yaşamı bırakmak istemez.

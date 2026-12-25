@@ -1,0 +1,207 @@
+no: 17
+kaynak:
+  perek: "Üçüncü Çekim Sıfatlar"
+  familia: "19. bölüm (omnis, fortis), 22 (ingēns, fēlīx)"
+
+noktalar:
+  - {id: s3-nom, ad: "Üçüncü çekim sıfatlar, nominativus", tur: sifat, sinif: "3", hal: [nom]}
+  - {id: s3-acc, ad: "Üçüncü çekim sıfatlar, accusativus", tur: sifat, sinif: "3", hal: [acc]}
+  - {id: s3-obl, ad: "Üçüncü çekim sıfatlar, genetivus, dativus, ablativus", tur: sifat, sinif: "3", hal: [gen, dat, abl]}
+
+not: |
+  *bonus* gibi olmayan sıfatların hepsi üçüncü çekimdendir ve *rēx, hostis* gibi çekilir. Eril ile dişilin biçimleri ortaktır.
+
+  {{sifat fortis s}}
+
+  {{sifat fortis p}}
+
+  ## İsimlerden farkı: ī
+
+  Tekil ablativus *-e* değil **-ī** ile biter; genetivus çoğulu **-ium**, nötr çoğulu **-ia**'dır:
+
+  | İsim | Sıfat |
+  | *cum mīlit[e]* askerle | *cum mīlite fort[ī]* cesur askerle |
+  | *mīlit[um]* askerlerin | *mīlitum fort[ium]* cesur askerlerin |
+  | *corpor[a]* bedenler | *corpora grav[ia]* ağır bedenler |
+
+  ## Sözlükte üç tür
+
+  | Yalın hâl | Örnek |
+  | iki ayrı: eril-dişil, nötr | *fortis, forte* |
+  | tek: üçü birden | *ingēns*, genetivusu *ingentis* |
+  | üç ayrı | *celer, celeris, celere* |
+
+  Tek biçimlilerde sözlük, gövde görünsün diye genetivusu verir: *fēlīx, fēlīcis*.
+
+  ## Ekler kafiyeli olmak zorunda değil
+
+  Sıfat ismin cinsini, sayısını, hâlini alır; çekimini almaz. *puella trīstis*, *dominus fēlīx*, *hastam gravem* doğrudur.
+
+  > Vir fortis puellam trīstem videt. = Cesur adam üzgün kızı görüyor.
+
+  ## omnis: her, bütün
+
+  Tekilde “her”, çoğulda “bütün”: *omne oppidum* her şehir, *omnia oppida* bütün şehirler.
+
+  ## suprā
+
+  “Üstünde” demektir, accusativus ister: *suprā portam*.
+
+kelimeler:
+  - {k: "omnis, omne", t: s, a: [bütün, her], iz: "omnibüs (herkes için), omnivor (hepçil)", ile: [urbs, oppidum, miles, civis, puella, servus, epistula, verbum, navis, nomen]}
+  - {k: "fortis, forte", t: s, a: [cesur], iz: "forte (güçlü); vitamin adlarındaki “fort”", ile: [miles, vir, puella, dux, civis, femina, rex, homo]}
+  - {k: "gravis, grave", t: s, a: [ağır], iz: "gravite; myasthenia gravis", ile: [hasta, scutum, lapis, gladius, vulnus, labor, bellum, corpus]}
+  - {k: "vīta, vītae", c: f, a: [yaşam], iz: "vitamin, in vitro değil in vivo; İt. vita"}
+  - {k: "tempus, temporis", c: n, a: [zaman], iz: "tempo; İng. temporary"}
+  - {k: "brevis, breve", t: s, a: [kısa], iz: "tıpta adductor brevis; brifing", ile: [via, epistula, fabula, iter, vita, hasta, bellum, nomen]}
+  - {k: "trīstis, trīste", t: s, a: [üzgün], iz: "İt. triste", ile: [puella, mater, rex, puer, miles, femina, servus]}
+  - {k: "fēlīx, fēlīcis", t: s, a: [şanslı], iz: "Felix adı; İt. felice", ile: [dux, rex, homo, puer, regina, urbs, miles]}
+  - {k: "ars, artis", c: f, i: true, a: [sanat], iz: "İng. art", not: "hekimlik de bir ars'tır"}
+  - {k: "ingēns, ingentis", t: s, a: [kocaman], ile: [arbor, equus, mons, navis, gladius, urbs, corpus, flumen]}
+  - {k: "dulcis, dulce", t: s, a: [tatlı], iz: "dulcolax; İt. dolce", ile: [aqua, vox, vita, cibus, verbum, fabula]}
+  - {k: "amor, amōris", c: m, a: [sevgi], iz: "amō'dan; İt. amore"}
+  - {k: "somnus, somnī", c: m, a: [uyku], iz: "insomnia (uykusuzluk)"}
+  - {k: "facilis, facile", t: s, a: [kolay], iz: "faciō'dan: yapılabilir; fasilite", ile: [via, iter, labor, opus, verbum]}
+  - {k: "nōbilis, nōbile", t: s, a: [soylu], iz: "nobility", ile: [femina, vir, rex, uxor, regina, dux]}
+  - {k: "vēritās, vēritātis", c: f, a: [gerçek], iz: "İt. verità; İng. verify"}
+  - {k: "uxor, uxōris", c: f, a: [eş], iz: "İng. uxorious (eşine düşkün)", not: "kadın eş, karı"}
+  - {k: "difficilis, difficile", t: s, a: [zor], tani: true, iz: "Clostridioides difficile", ile: [via, iter, opus, labor]}
+  - {k: "opus, operis", c: n, a: [eser, iş], iz: "opus (müzikte eser), operasyon"}
+  - {k: "celer, celeris, celere", t: s, a: [hızlı], iz: "akselerasyon", ile: [equus, navis, nuntius, puer, canis]}
+  - {k: "cor, cordis", c: n, a: [yürek], iz: "kordial; cor pulmonale", cogul: false}
+  - {k: "mēns, mentis", c: f, i: true, a: [akıl], tani: true, iz: "mental, demans"}
+  - {k: "gemma, gemmae", c: f, a: [mücevher], tani: true, iz: "İng. gem"}
+  - {k: "saeta, saetae", c: f, a: [kıl], tani: true}
+  - {k: "amīca, amīcae", c: f, a: [arkadaş], tani: true, not: "amīcus'un dişili"}
+  - {k: suprā, t: e, a: [üstünde], y: acc, iz: "suprarenal (böbreküstü)", not: "accusativus ile"}
+  - {k: "Dāmoclēs, Dāmoclis", c: m, a: [Damocles], ozel: true, cogul: false}
+  - {k: "Cornēlia, Cornēliae", c: f, a: [Cornelia], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "Cesur asker"
+    alt: "fortis, forte; fortēs, fortia"
+    yeni: [omnis, fortis, gravis, vita, tempus]
+    noktalar: [s3-nom]
+    cumleler:
+      - "Mīles fortis urbem dēfendit. = Cesur asker kenti savunuyor. | Cesur asker şehri savunuyor. {mīles=nom.s; dēfendit=praes.3s}"
+      - "Omnēs mīlitēs fortēs sunt. = Bütün askerler cesur. | Bütün askerler cesurdur. {mīlitēs=nom.p}"
+      - "Lapis gravis est. = Taş ağır. {lapis=nom.s}"
+      - "Omne oppidum mūrum habet. = Her şehrin bir suru var. | Her kasabanın bir suru var. {oppidum=nom.s}"
+      - "Omnēs hominēs vītam amant. = Bütün insanlar yaşamı seviyor. | Bütün insanlar yaşamı sever. | Bütün insanlar yaşamı seviyorlar. {hominēs=nom.p}"
+      - "Tempora gravia erant. = Zamanlar ağırdı. {tempora=nom.p}"
+      - "Cōnsul vir fortis erat. = Konsül cesur bir adamdı. {cōnsul=nom.s; vir=nom.s}"
+      - "Vulnera mīlitum gravia sunt. = Askerlerin yaraları ağır. {vulnera=nom.p}"
+  - id: 2
+    ad: "Sanat uzun, yaşam kısa"
+    alt: "fortem, forte; fortēs, fortia"
+    yeni: [brevis, tristis, felix, ars]
+    noktalar: [s3-acc, s3-nom]
+    cumleler:
+      - "Ars longa est, vīta brevis est. = Sanat uzun, yaşam kısa. | Sanat uzundur, yaşam kısadır. {ars=nom.s; longa=nom.sf; vīta=nom.s; brevis=nom.sf}"
+      - "Omnēs epistulās lēgimus. = Bütün mektupları okuduk."
+      - "Fābulam brevem nārrāvit. = Kısa bir hikâye anlattı. | Kısa hikâyeyi anlattı."
+      - "Ducem fēlīcem habēmus. = Şanslı bir komutanımız var."
+      - "Puella trīstis mātrem exspectat. = Üzgün kız annesini bekliyor. | Üzgün kız anneyi bekliyor. {puella=nom.s}"
+      - "Cūr trīstis es? = Neden üzgünsün? | Niçin üzgünsün?"
+      - "Omnia verba tua audīvī. = Bütün sözlerini duydum. | Bütün sözlerini dinledim. | Senin bütün sözlerini duydum. {verba=acc.p; tua=acc.pn; omnia=acc.pn}"
+      - "Medicus artem suam amat. = Doktor kendi sanatını seviyor. | Doktor sanatını seviyor. {medicus=nom.s}"
+  - id: 3
+    ad: "Kocaman bir kentte"
+    alt: "-ī, -ium, -ibus"
+    yeni: [ingens, dulcis, amor, somnus, facilis]
+    noktalar: [s3-obl]
+    cumleler:
+      - "In urbe ingentī habitāmus. = Kocaman bir kentte yaşıyoruz. | Kocaman kentte yaşıyoruz. | Kocaman bir şehirde yaşıyoruz."
+      - "Cum omnibus amīcīs vēnit. = Bütün arkadaşlarıyla geldi. | Bütün arkadaşlarla geldi. {vēnit=perf.3s}"
+      - "Hostem hastā gravī vulnerāvit. = Düşmanı ağır bir mızrakla yaraladı. | Düşmanı ağır mızrakla yaraladı."
+      - "Nōmina omnium cīvium sciō. = Bütün vatandaşların adlarını biliyorum. {nōmina=acc.p}"
+      - "Virtūtem mīlitum fortium laudāmus. = Cesur askerlerin cesaretini övüyoruz. | Cesur askerlerin erdemini övüyoruz."
+      - "Amor mātris dulcis est. = Annenin sevgisi tatlı. {amor=nom.s; mātris=gen.s; dulcis=nom.sm}"
+      - "Via per montem facilis nōn erat. = Dağın içinden yol kolay değildi. | Dağ boyunca yol kolay değildi. {via=nom.s}"
+      - "Dē amōre multī poētae scrīpsērunt. = Birçok şair sevgi hakkında yazdı. | Sevgi hakkında birçok şair yazdı. {multī=nom.pm; poētae=nom.p}"
+      - "Puerī trīstēs somnum petunt. = Üzgün çocuklar uyku istiyor. | Üzgün çocuklar uyku istiyorlar. {puerī=nom.p}"
+      - "Ā servīs fēlīcibus cibus dulcis portātur. = Tatlı yiyecek şanslı köleler tarafından taşınıyor. {cibus=nom.s}"
+  - id: 4
+    ad: "Soylu eş"
+    alt: "bütün hâller"
+    yeni: [nobilis, veritas, uxor, difficilis, opus]
+    noktalar: [s3-nom, s3-acc, s3-obl]
+    cumleler:
+      - "Uxor ducis nōbilis erat. = Komutanın eşi soyluydu. {uxor=nom.s; ducis=gen.s; nōbilis=nom.sf}"
+      - "Vēritātem omnibus cīvibus dīcam. = Gerçeği bütün vatandaşlara söyleyeceğim. {cīvibus=dat.p; omnibus=dat.pm; dīcam=fut.1s}"
+      - "Opus magnum et difficile est. = İş büyük ve zor. | Eser büyük ve zor. {opus=nom.s; magnum=nom.sn; difficile=nom.sn}"
+      - "Opera poētae clārī legimus. = Ünlü şairin eserlerini okuyoruz. | Ünlü bir şairin eserlerini okuyoruz. {opera=acc.p; poētae=gen.s; clārī=gen.sm; legimus=praes.1p}"
+      - "Rēx cum uxōre trīstī sedet. = Kral üzgün eşiyle oturuyor. | Kral üzgün eşle oturuyor."
+      - "Contrā hostem ingentem pugnāvērunt. = Kocaman bir düşmana karşı savaştılar. | Kocaman düşmana karşı savaştılar."
+      - "Vēritās gravis est, sed eam audiēs. = Gerçek ağır ama onu dinleyeceksin. | Gerçek ağır ama onu duyacaksın. {vēritās=nom.s; eam=acc.sf}"
+  - id: 5
+    ad: "Hızlı atlar"
+    alt: "celer, celeris, celere"
+    yeni: [celer, cor, mens]
+    noktalar: [s3-nom, s3-acc, s3-obl]
+    cumleler:
+      - "Equus celer est. = At hızlı. | At hızlıdır."
+      - "Nāvis celeris ad īnsulam vēnit. = Hızlı gemi adaya geldi. | Hızlı bir gemi adaya geldi. {nāvis=nom.s; vēnit=perf.3s}"
+      - "Nūntium celerem ad ducem mīsimus. = Komutana hızlı bir haberci gönderdik. | Hızlı bir haberciyi komutana gönderdik. | Hızlı haberciyi komutana gönderdik."
+      - "Cor mātris trīste erat. = Annenin yüreği üzgündü. {cor=nom.s; mātris=gen.s; trīste=nom.sn}"
+      - "Equīs celeribus fūgērunt. = Hızlı atlarla kaçtılar. {equīs=abl.p}"
+      - "Mēns hominis celeris est. = İnsanın aklı hızlı. {mēns=nom.s; celeris=nom.sf}"
+      - "Canēs celerēs lupum cēpērunt. = Hızlı köpekler kurdu yakaladı. | Hızlı köpekler kurdu yakaladılar. {canēs=nom.p}"
+      - "Fēmina fortis rēgnum corde et mente regit. = Cesur kadın krallığı yürekle ve akılla yönetiyor. {fēmina=nom.s; rēgnum=acc.s}"
+  - id: 6
+    ad: "Mücevher ve kılıç"
+    alt: "suprā; okumadan önce"
+    yeni: [gemma, saeta, supra, amica]
+    noktalar: [s3-nom, s3-acc, s3-obl]
+    cumleler:
+      - "Gemmae rēgīnae ingentēs sunt. = Kraliçenin mücevherleri kocaman. {gemmae=nom.p; rēgīnae=gen.s}"
+      - "Gladius suprā portam est. = Kılıç kapının üstünde. | Kapının üstünde bir kılıç var. {gladius=nom.s}"
+      - "Fēmina nōbilis gemmās omnēs trādidit. = Soylu kadın bütün mücevherleri teslim etti. {fēmina=nom.s}"
+      - "Saeta equī brevis nōn est. = Atın kılı kısa değil. {saeta=nom.s; equī=gen.s; brevis=nom.sf}"
+      - "Suprā sepulcrum lapidem ingentem vidēmus. = Mezarın üstünde kocaman bir taş görüyoruz. {sepulcrum=acc.s}"
+      - "Tempus breve est, opus longum est. = Zaman kısa, iş uzun. | Zaman kısadır, iş uzundur. {tempus=nom.s; breve=nom.sn; opus=nom.s; longum=nom.sn}"
+      - "Post somnum brevem iter facile erat. = Kısa uykudan sonra yolculuk kolaydı. | Kısa bir uykudan sonra yolculuk kolaydı. {iter=nom.s; facile=nom.sn}"
+
+metin:
+  ad: Gladius Dāmoclis
+  alt: "Şanslı mı sandın?"
+  giris: >-
+    Dionysius, Sicilya'nın en güçlü kentinin acımasız hükümdarıdır; Damocles ise onun çevresindeki dalkavuklardan.
+  cumleler:
+    - "Dāmoclēs Dionȳsium semper laudābat: Rēx fēlīx es, vīta tua dulcis est! = Damocles Dionysius'u her zaman övüyordu: “Şanslı bir kralsın, yaşamın tatlı!” {Dāmoclēs=nom.s; rēx=nom.s; vīta=nom.s; tua=nom.sf; dulcis=nom.sf}"
+    - "Tandem Dionȳsius respondit: Hodiē vītam meam habēbis. = Sonunda Dionysius cevap verdi: “Bugün yaşamıma sahip olacaksın.” {Dionȳsius=nom.s; respondit=perf.3s}"
+    - "Dāmoclēs laetus sedēbat; cibus dulcis ā multīs servīs portābātur. = Mutlu Damocles oturuyordu; tatlı yiyecek birçok köle tarafından taşınıyordu. {Dāmoclēs=nom.s; cibus=nom.s}"
+    - "Subitō suprā caput suum gladium ingentem vīdit. = Birden kendi başının üstünde kocaman bir kılıç gördü. {caput=acc.s; suum=acc.sn; ingentem=acc.sm}"
+    - "Gladius gravis saetā equī tenēbātur. = Ağır kılıç bir atın kılıyla tutuluyordu. {gladius=nom.s; equī=gen.s}"
+    - "Tum Dāmoclēs cibum dulcem nōn vidēbat, servōs nōn audiēbat; mortem timēbat. = O zaman Damocles tatlı yiyeceği görmüyordu, köleleri duymuyordu; ölümden korkuyordu. {Dāmoclēs=nom.s}"
+    - "Tandem clāmāvit: Vīta rēgis gravis est! Statim discēdam! = Sonunda bağırdı: “Kralın yaşamı ağır! Hemen ayrılacağım!” {vīta=nom.s; rēgis=gen.s; gravis=nom.sf}"
+    - "Rēx rīsit et dīxit: Nunc vītam meam cognōvistī. = Kral güldü ve dedi: “Şimdi yaşamımı öğrendin.” {rēx=nom.s}"
+  sorular:
+    - {s: "Damocles kralın yaşamını önce nasıl buluyor?", d: "Tatlı ve şanslı", y: ["Ağır ve zor", "Kısa ve üzgün", "Korkulu", "Soylu ama yoksul"]}
+    - {s: "Kılıç neyle tutuluyor?", d: "Bir at kılıyla", y: ["Ağır bir taşla", "Bir kölenin eliyle", "Tahta bir köprüyle", "Kralın eliyle"]}
+    - {s: "Damocles neden ayrılmak istiyor?", d: "Kral gibi yaşamak korkutucu olduğu için", y: ["Yiyecekler tatsız olduğu için", "Kral onu kovduğu için", "Mücevherler çalındığı için", "Köleler çalışmadığı için"]}
+  son: >-
+    Cicero anlatır (Tusculanae disputationes 5.61–62): üstünde hep bir korku asılı duran insan için hiçbir şey mutluluk sayılmaz. “Damokles'in kılıcı” deyimi buradan gelir.
+hikaye:
+  ad: Gemmae Cornēliae
+  alt: "Annenin mücevherleri"
+  giris: >-
+    Cornelia, Hannibal'i yenen Scipio Africanus'un kızıdır. Dul kaldıktan sonra kendini çocuklarının eğitimine verir.
+  cumleler:
+    - "Cornēlia fēmina nōbilis erat et fīliōs fortēs habēbat. = Cornelia soylu bir kadındı ve cesur oğulları vardı. {Cornēlia=nom.s; fēmina=nom.s}"
+    - "Eōs cotīdiē ad lūdum mittēbat et fābulās eīs nārrābat. = Onları her gün okula gönderiyordu ve onlara hikâyeler anlatıyordu. {eōs=acc.pm; fābulās=acc.p; eīs=dat.pm}"
+    - "Amīca fēlīx ad eam vēnit; multās gemmās sēcum portābat. = Şanslı bir arkadaş ona geldi; yanında birçok mücevher taşıyordu. {amīca=nom.s; fēlīx=nom.sf; vēnit=perf.3s}"
+    - "Cornēliae omnēs gemmās suās mōnstrāvit et rogāvit: Ubi sunt gemmae tuae? = Cornelia'ya kendi bütün mücevherlerini gösterdi ve sordu: “Mücevherlerin nerede?” {gemmās=acc.p; Cornēliae=dat.s; gemmae=nom.p; tuae=nom.pf}"
+    - "Cornēlia nōn statim respondit; fīliōs suōs exspectābat. = Cornelia hemen cevap vermedi; kendi oğullarını bekliyordu. {Cornēlia=nom.s; respondit=perf.3s}"
+    - "Mox puerī ex lūdō vēnērunt et ad mātrem cucurrērunt. = Az sonra çocuklar okuldan geldi ve anneye koştu. {puerī=nom.p}"
+    - "Cornēlia eōs tenuit et dīxit: Fīliī meī gemmae meae sunt! = Cornelia onları tuttu ve dedi: “Oğullarım benim mücevherlerim!” {Cornēlia=nom.s; fīliī=nom.p; meī=nom.pm; gemmae=nom.p; meae=nom.pf}"
+    - "Amīca gemmās suās spectāvit et tacuit. = Arkadaş kendi mücevherlerini seyretti ve sustu. {amīca=nom.s}"
+    - "Posteā fīliī Cornēliae virī clārī erant; nōmina eōrum omnēs Rōmānī sciēbant. = Sonradan Cornelia'nın oğulları ünlü adamlardı; onların adlarını bütün Romalılar biliyordu. {fīliī=nom.p; Cornēliae=gen.s; virī=nom.p; clārī=nom.pm; nōmina=acc.p; eōrum=gen.pm; rōmānī=nom.p}"
+  sorular:
+    - {s: "Arkadaşı Cornelia'ya ne gösteriyor?", d: "Mücevherlerini", y: ["Oğullarını", "Yeni evini", "Bir mektup", "Kılıcını"]}
+    - {s: "Cornelia soruya neden hemen cevap vermiyor?", d: "Oğullarının gelmesini beklediği için", y: ["Mücevherleri kaybolduğu için", "Soruyu duymadığı için", "Arkadaşına kızdığı için", "Kocasından korktuğu için"]}
+    - {s: "*Gemmae meae* derken kimi gösteriyor?", d: "Oğullarını", y: ["Arkadaşını", "Kölelerini", "Bilezikleri", "Romalıları"]}
+    - {s: "Sonunda çocuklara ne oluyor?", d: "Ünlü adamlar oluyorlar", y: ["Mücevher satıyorlar", "Okulu bırakıyorlar", "Annelerini terk ediyorlar", "Kral oluyorlar"]}
+  son: >-
+    Valerius Maximus'un anlattığı bir hikâyedir (4.4). Oğulları Tiberius ve Gaius Gracchus halka toprak dağıtmak için yasa çıkaran iki tribündür; ikisi de bu yüzden öldürüldü.

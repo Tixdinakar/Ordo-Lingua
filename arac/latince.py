@@ -44,7 +44,7 @@ def fiil_sinifi(l, inf):
 
 
 def fiil(l, inf, perf=None, sup=None):
-    """Düzenli fiil. Döner: {sinif, praes:[6], impf:[6], ... , e.praes:[6] (edilgen) ..., inf, emir:[2]}"""
+    """Düzenli fiil. Döner: {sinif, praes:[6], impf:[6], ... , epraes:[6] (edilgen) ..., inf, emir:[2]}"""
     s = fiil_sinifi(l, inf)
     f = {"sinif": s}
     if s in "12":
@@ -54,28 +54,28 @@ def fiil(l, inf, perf=None, sup=None):
         f["praes"] = [(g[:-1] if s == "1" else kg) + "|ō", g + "|s", kg + "|t", g + "|mus", g + "|tis", kg + "|nt"]
         f["impf"] = [g + "|" + e for e in ("ba|m", "bā|s", "ba|t", "bā|mus", "bā|tis", "ba|nt")]
         f["fut"] = [g + "|" + e for e in ("b|ō", "bi|s", "bi|t", "bi|mus", "bi|tis", "bu|nt")]
-        f["e.praes"] = [(g[:-1] if s == "1" else kg) + "|or", g + "|ris", g + "|tur", g + "|mur", g + "|minī", kg + "|ntur"]
-        f["e.impf"] = [g + "|" + e for e in ("ba|r", "bā|ris", "bā|tur", "bā|mur", "bā|minī", "ba|ntur")]
-        f["e.fut"] = [g + "|" + e for e in ("b|or", "be|ris", "bi|tur", "bi|mur", "bi|minī", "bu|ntur")]
+        f["epraes"] = [(g[:-1] if s == "1" else kg) + "|or", g + "|ris", g + "|tur", g + "|mur", g + "|minī", kg + "|ntur"]
+        f["eimpf"] = [g + "|" + e for e in ("ba|r", "bā|ris", "bā|tur", "bā|mur", "bā|minī", "ba|ntur")]
+        f["efut"] = [g + "|" + e for e in ("b|or", "be|ris", "bi|tur", "bi|mur", "bi|minī", "bu|ntur")]
         f["emir"] = [g, g + "|te"]
-        f["e.inf"] = g + "|rī"
+        f["einf"] = g + "|rī"
         f["inf"] = g + "|re"
     else:
         g = inf[:-3]                       # reg, cap, aud
         if s == "4":
             u, k = g + "ī", g + "i"        # audī, audi
             f["praes"] = [k + "|ō", u + "|s", k + "|t", u + "|mus", u + "|tis", k + "|unt"]
-            f["e.praes"] = [k + "|or", u + "|ris", u + "|tur", u + "|mur", u + "|minī", k + "|untur"]
-            f["emir"], f["inf"], f["e.inf"] = [u, u + "|te"], u + "|re", u + "|rī"
+            f["epraes"] = [k + "|or", u + "|ris", u + "|tur", u + "|mur", u + "|minī", k + "|untur"]
+            f["emir"], f["inf"], f["einf"] = [u, u + "|te"], u + "|re", u + "|rī"
         else:
             k = g + "i" if s == "3i" else g
             f["praes"] = [k + "|ō", g + "|is", g + "|it", g + "|imus", g + "|itis", k + "|unt"]
-            f["e.praes"] = [k + "|or", g + "|eris", g + "|itur", g + "|imur", g + "|iminī", k + "|untur"]
-            f["emir"], f["inf"], f["e.inf"] = [g + "e", g + "|ite"], g + "|ere", g + "|ī"
+            f["epraes"] = [k + "|or", g + "|eris", g + "|itur", g + "|imur", g + "|iminī", k + "|untur"]
+            f["emir"], f["inf"], f["einf"] = [g + "e", g + "|ite"], g + "|ere", g + "|ī"
         f["impf"] = [k + "ē|" + e for e in ("ba|m", "bā|s", "ba|t", "bā|mus", "bā|tis", "ba|nt")]
         f["fut"] = [k + "|" + e for e in ("a|m", "ē|s", "e|t", "ē|mus", "ē|tis", "e|nt")]
-        f["e.impf"] = [k + "ē|" + e for e in ("ba|r", "bā|ris", "bā|tur", "bā|mur", "bā|minī", "ba|ntur")]
-        f["e.fut"] = [k + "|" + e for e in ("a|r", "ē|ris", "ē|tur", "ē|mur", "ē|minī", "e|ntur")]
+        f["eimpf"] = [k + "ē|" + e for e in ("ba|r", "bā|ris", "bā|tur", "bā|mur", "bā|minī", "ba|ntur")]
+        f["efut"] = [k + "|" + e for e in ("a|r", "ē|ris", "ē|tur", "ē|mur", "ē|minī", "e|ntur")]
     if perf:
         f.update(_perfectum(perf))
     return f
@@ -89,6 +89,18 @@ def _perfectum(perf):
         "futp": [p + "|" + e for e in ("er|ō", "eri|s", "eri|t", "eri|mus", "eri|tis", "eri|nt")],
         "p.inf": p + "|isse",
     }
+
+
+def ortac(sup):
+    """captum -> captus est'in ilk parçası, yalın hâlleri: {sm: capt|us, pm: capt|ī, sf, pf, sn, pn}"""
+    g = sup[:-2]
+    return {"sm": g + "|us", "pm": g + "|ī", "sf": g + "|a", "pf": g + "|ae", "sn": g + "|um", "pn": g + "|a"}
+
+
+def edilgen_bitmis(sup):
+    """captus sum, captus eram, captus erō (erkek için; dişisi capta, nötrü captum)"""
+    o, s = ortac(sup), sum_()
+    return {ad: [duz(o["sm" if i < 3 else "pm"]) + " " + duz(b) for i, b in enumerate(s[z])] for ad, z in (("eperf", "praes"), ("eplup", "impf"), ("efutp", "fut"))}
 
 
 def sum_():
@@ -124,6 +136,12 @@ ISARET = {
     "is": {"sm": ["is", "eius", "eī", "eum", "eō"], "pm": ["eī", "eōrum", "eīs", "eōs", "eīs"],
            "sf": ["ea", "eius", "eī", "eam", "eā"], "pf": ["eae", "eārum", "eīs", "eās", "eīs"],
            "sn": ["id", "eius", "eī", "id", "eō"], "pn": ["ea", "eōrum", "eīs", "ea", "eīs"]},
+    "hic": {"sm": ["hic", "huius", "huic", "hunc", "hōc"], "pm": ["hī", "hōrum", "hīs", "hōs", "hīs"],
+            "sf": ["haec", "huius", "huic", "hanc", "hāc"], "pf": ["hae", "hārum", "hīs", "hās", "hīs"],
+            "sn": ["hoc", "huius", "huic", "hoc", "hōc"], "pn": ["haec", "hōrum", "hīs", "haec", "hīs"]},
+    "ille": {"sm": ["ille", "illīus", "illī", "illum", "illō"], "pm": ["illī", "illōrum", "illīs", "illōs", "illīs"],
+             "sf": ["illa", "illīus", "illī", "illam", "illā"], "pf": ["illae", "illārum", "illīs", "illās", "illīs"],
+             "sn": ["illud", "illīus", "illī", "illud", "illō"], "pn": ["illa", "illōrum", "illīs", "illa", "illīs"]},
 }
 
 
@@ -141,7 +159,8 @@ def isim(nom, gen, cins, i_govde=False, cogul=True):
         return f
     if gen.endswith("ae"):
         g, f["sinif"] = gen[:-2], "1"
-        f["s"] = [g + "|a", g + "|ae", g + "|ae", g + "|am", g + "|ā", g + "|a"]
+        yal, ses = (g + "|ās", g + "|ā") if nom.endswith("ās") else (g + "|a", g + "|a")      # Midās, Midae: Yunan adı
+        f["s"] = [yal, g + "|ae", g + "|ae", g + "|am", g + "|ā", ses]
         f["p"] = [g + "|ae", g + "|ārum", g + "|īs", g + "|ās", g + "|īs", g + "|ae"]
     elif gen.endswith(("ēī", "eī")) and nom.endswith("ēs"):
         g, f["sinif"] = gen[:-2], "5"
@@ -186,7 +205,8 @@ def isim(nom, gen, cins, i_govde=False, cogul=True):
 
 def sifat(m, f_, n=None):
     """bonus, bona, bonum / pulcher, pulchra, pulchrum / fortis, forte / fēlīx, fēlīcis (gen)."""
-    if n:                                   # 1. ve 2. çekim
+    er3 = n and n.endswith("e")             # celer, celeris, celere: yalnız eril yalın hâli ayrı
+    if n and not er3:                       # 1. ve 2. çekim
         g = f_[:-1]
         er = isim(m, g + "ī", "m")
         if m.endswith("ius"):
@@ -194,11 +214,13 @@ def sifat(m, f_, n=None):
         if m == "meus":
             er["s"][5] = "mī"                # mī amīce (Allen & Greenough § 110.a, not)
         di, no = isim(g + "a", g + "ae", "f"), isim(n, g + "ī", "n")
-        if m in ("tuus", "vester"):          # “senin”e seslenilmez; sözlükler de vermez
+        if m in ("tuus", "vester", "suus"):  # “senin”e seslenilmez; sözlükler de vermez
             for x in (er, di, no):
                 x["s"][5] = x["p"][5] = ""
         return {"sinif": "12", "m": er, "f": di, "n": no}
-    if f_.endswith("e"):                    # fortis, forte
+    if er3:
+        g, nm, nn = f_[:-2], m, n
+    elif f_.endswith("e"):                  # fortis, forte
         g = f_[:-1]
         nm, nn = m, f_
     else:                                   # fēlīx, fēlīcis
@@ -208,6 +230,10 @@ def sifat(m, f_, n=None):
          "p": [g + "|ēs", g + "|ium", g + "|ibus", g + "|ēs", g + "|ibus", g + "|ēs"]}
     n_ = {"s": [nn, g + "|is", g + "|ī", nn, g + "|ī", nn],
           "p": [g + "|ia", g + "|ium", g + "|ibus", g + "|ia", g + "|ibus", g + "|ia"]}
+    if er3:
+        er = {"s": [nm, *e["s"][1:5], nm], "p": e["p"]}
+        di = {"s": [g + "|is", g + "|is", *e["s"][2:5], g + "|is"], "p": e["p"]}
+        return {"sinif": "3", "m": er, "f": di, "n": n_}
     return {"sinif": "3", "m": e, "f": e, "n": n_}
 
 
@@ -256,8 +282,8 @@ def _sina():
         "fut": "amābō amābis amābit amābimus amābitis amābunt", "perf": "amāvī amāvistī amāvit amāvimus amāvistis amāvērunt",
         "plup": "amāveram amāverās amāverat amāverāmus amāverātis amāverant",
         "futp": "amāverō amāveris amāverit amāverimus amāveritis amāverint",
-        "e.praes": "amor amāris amātur amāmur amāminī amantur", "e.impf": "amābar amābāris amābātur amābāmur amābāminī amābantur",
-        "e.fut": "amābor amāberis amābitur amābimur amābiminī amābuntur",
+        "epraes": "amor amāris amātur amāmur amāminī amantur", "eimpf": "amābar amābāris amābātur amābāmur amābāminī amābantur",
+        "efut": "amābor amāberis amābitur amābimur amābiminī amābuntur",
     }
     for k, v in bek.items():
         assert D(amo[k]) == v, (k, D(amo[k]))
@@ -265,12 +291,12 @@ def _sina():
     assert D(m["praes"]) == "moneō monēs monet monēmus monētis monent" and D(m["fut"]) == "monēbō monēbis monēbit monēbimus monēbitis monēbunt"
     r = fiil("regō", "regere", "rēxī", "rēctum")
     assert D(r["praes"]) == "regō regis regit regimus regitis regunt" and D(r["impf"]) == "regēbam regēbās regēbat regēbāmus regēbātis regēbant"
-    assert D(r["fut"]) == "regam regēs reget regēmus regētis regent" and D(r["e.praes"]) == "regor regeris regitur regimur regiminī reguntur"
+    assert D(r["fut"]) == "regam regēs reget regēmus regētis regent" and D(r["epraes"]) == "regor regeris regitur regimur regiminī reguntur"
     c = fiil("capiō", "capere", "cēpī", "captum")
     assert D(c["praes"]) == "capiō capis capit capimus capitis capiunt" and D(c["fut"]) == "capiam capiēs capiet capiēmus capiētis capient"
     a = fiil("audiō", "audīre", "audīvī", "audītum")
     assert D(a["praes"]) == "audiō audīs audit audīmus audītis audiunt" and D(a["impf"]) == "audiēbam audiēbās audiēbat audiēbāmus audiēbātis audiēbant"
-    assert D(a["e.praes"]) == "audior audīris audītur audīmur audīminī audiuntur"
+    assert D(a["epraes"]) == "audior audīris audītur audīmur audīminī audiuntur"
     s = sum_()
     assert D(s["fut"]) == "erō eris erit erimus eritis erunt" and D(s["perf"]) == "fuī fuistī fuit fuimus fuistis fuērunt"
     p = isim("puella", "puellae", "f")
@@ -286,6 +312,8 @@ def _sina():
     assert D(isim("manus", "manūs", "f")["p"]) == "manūs manuum manibus manūs manibus manūs"
     assert D(isim("diēs", "diēī", "m")["s"]) == "diēs diēī diēī diem diē diēs"
     assert D(sifat("fortis", "forte")["m"]["s"]) == "fortis fortis fortī fortem fortī fortis"
+    assert D(sifat("celer", "celeris", "celere")["m"]["s"]) == "celer celeris celerī celerem celerī celer" and D(sifat("celer", "celeris", "celere")["f"]["s"]) == "celeris celeris celerī celerem celerī celeris"
+    assert D(sifat("ingēns", "ingentis")["n"]["s"]) == "ingēns ingentis ingentī ingēns ingentī ingēns" and D(sifat("omnis", "omne")["n"]["p"]) == "omnia omnium omnibus omnia omnibus omnia"
     assert D(sifat("pulcher", "pulchra", "pulchrum")["f"]["s"]) == "pulchra pulchrae pulchrae pulchram pulchrā pulchra"
     assert duz(sifat("meus", "mea", "meum")["m"]["s"][5]) == "mī" and D(sifat("miser", "misera", "miserum")["m"]["p"]) == "miserī miserōrum miserīs miserōs miserīs miserī"
     assert dizin("s", sifat_duz(sifat("bonus", "bona", "bonum")))["bonam"] == ["acc.sf"]

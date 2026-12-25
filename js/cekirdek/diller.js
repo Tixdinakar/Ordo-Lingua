@@ -12,6 +12,9 @@ export const DILLER = {
     zaman: {
       praes: ["praesens", "şimdiki zaman"], impf: ["imperfectum", "geçmişte süren"], fut: ["futurum", "gelecek zaman"],
       perf: ["perfectum", "bitmiş geçmiş"], plup: ["plusquamperfectum", "daha önce bitmiş"], futp: ["futurum perfectum", "gelecekte bitmiş"],
+      epraes: ["edilgen praesens", "edilgen, şimdiki zaman"], eimpf: ["edilgen imperfectum", "edilgen, geçmişte süren"], efut: ["edilgen futurum", "edilgen, gelecek zaman"],
+      eperf: ["edilgen perfectum", "edilgen, bitmiş geçmiş"], eplup: ["edilgen plusquamperfectum", "edilgen, daha önce bitmiş"], efutp: ["edilgen futurum perfectum", "edilgen, gelecekte bitmiş"],
+      epp: ["ortaç", "captus est’in ilk parçası"],
     },
     haller: ["nom", "gen", "dat", "acc", "abl", "voc"],
     hal: { nom: ["nominativus", "yalın"], gen: ["genetivus", "-in"], dat: ["dativus", "-e"], acc: ["accusativus", "-i"], abl: ["ablativus", "ile, -den, -de"], voc: ["vocativus", "seslenme"] },
@@ -31,6 +34,7 @@ const SAYI = { s: "tekil", p: "çoğul" };
 /** 'praes.3p' -> "onlar, praesens" · 'acc.p' -> "accusativus, çoğul" */
 export function etiketAd(dil, e) {
   const D = DILLER[dil], [a, b] = e.split(".");
+  if (a === "epp") return `ortaç, ${SAYI[b[0]]}`;
   if (D.zaman && D.zaman[a]) return `${KISI[b]}, ${D.zaman[a][0]}`;
   if (D.hal && D.hal[a]) return `${D.hal[a][0]}, ${SAYI[b[0]]}`;
   return "";

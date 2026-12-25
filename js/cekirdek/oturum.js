@@ -53,7 +53,7 @@ function noktaSoru(K, nid, ws, r, tur, sahis) {
 /** o: {no: kaçıncı kez (0 ilk), r, ses, klavye} */
 export function dersKur(K, id, o) {
   const d = K.d[id], r = o.r, q = [];
-  if (d.soru || d.vurgu) {
+  if ((d.soru || d.vurgu) && !d.c.length) {
     const S = r.al(d.soru || [], d.vurgu ? 4 : 10).map(s => A.hazirSoru(s, r)), V = r.al(d.vurgu || [], S.length ? 10 : 12).map(A.vurguSor);
     if (!V.length) return S;
     return [...S.splice(0, 1), ...V.slice(0, 4), ...S.splice(0, 1), ...V.slice(4, 8), ...S, ...V.slice(8)];
@@ -69,11 +69,13 @@ export function dersKur(K, id, o) {
   // gramer ve cümleler iç içe, kolaydan zora. Hedef okumak: Latinceden Türkçeye olan sorular çoğunlukta. Dinleyip dizme yalnız serbest alıştırmada
   const nk = r.karistir(d.n), nok = i => nk.length ? nk[i % nk.length] : null, G = (i, tur) => { const n = nok(i); const s = n && noktaSoru(K, n, kelime, r, tur, d.sahis); if (s) q.push(s); };
   const sec = ilk ? S.slice(0, 7) : r.al(S, 6), T = ilk ? ["yt", "bosluk", "ty", "yt", "bosluk", "yt", "yaz"] : ["yt", "bosluk", "yaz", "yt", "ty", "yt"];
+  const HS = r.karistir(d.soru || []);
   G(0, "tablo");
   sec.forEach((c, i) => {
     q.push(cumleSoru(K, c, T[i], r, cumle, o, d.n));
     if (i === 2 || i === 4) { const b = bulSoru(K, S.filter(x => x !== c), r, d.n); if (b && !q.some(s => s.t === "bul" && s.c === b.c && s.f === b.f)) q.push(b); }
     if (i === 1) G(1, "yt"); if (i === 3) G(2, "ty"); if (i === sec.length - 1) G(3, "yaz");
+    if (d.soru && (i === 1 || i === 4)) q.push(A.hazirSoru(HS[i === 1 ? 0 : 1 % HS.length], r));      // cümleli derste hazır soru: suus mu eius mu
   });
   return q;
 }
@@ -161,7 +163,7 @@ export function konuKur(K, og, biten, secim, o) {
 /** Ünite sınavı: ipucu ve anında sonuç yok, sonunda değerlendirilir. */
 export function sinavKur(K, no, o) {
   const u = K.u[no], r = o.r, D = u.ders.map(d => K.d[d.id]), S = D.flatMap(d => d.soru || []), V = D.flatMap(d => d.vurgu || []);
-  if (S.length) return r.karistir([...r.al(S, 10).map(s => A.hazirSoru(s, r)), ...r.al(V, 5).map(A.vurguSor)]);
+  if (S.length && !D.some(d => d.c.length)) return r.karistir([...r.al(S, 10).map(s => A.hazirSoru(s, r)), ...r.al(V, 5).map(A.vurguSor)]);
   const son = u.ders[u.ders.length - 1].id;
   zamanKur(K, K.sira.slice(0, K.sira.indexOf(son) + 1));
   const { kelime, cumle } = kapsam(K, son), yeni = D.flatMap(d => d.yeni).map(x => K.k[x]), havuz = uniteKelime(K, no);
@@ -171,5 +173,6 @@ export function sinavKur(K, no, o) {
   const C = r.al(kendi, 8);
   ["bosluk", "bosluk", "ty", "ty", "yt", "yt", "yaz", "yaz"].forEach((t, i) => C[i] && q.push(cumleSoru(K, C[i], t, r, cumle, { ...o, ses: false }, N)));
   if (no >= 5) for (let i = 0; i < 2; i++) { const b = bulSoru(K, kendi, r, i ? null : N); if (b && !q.some(s => s && s.t === "bul" && s.c === b.c)) q.push(b); }
+  r.al(S, 2).forEach(s => q.push(A.hazirSoru(s, r)));
   return r.karistir(q.filter(Boolean));
 }

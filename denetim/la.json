@@ -36,6 +36,93 @@ null,
 ],
 "y": "Fābulās puellīs nārrābō."
 },
+"007e5bf0": {
+"kal": [
+[
+"relinquō",
+"acc",
+155
+],
+[
+"relinquō",
+"ante+acc",
+325
+]
+],
+"oy": [
+2,
+null,
+3,
+2
+],
+"y": "Pontem ante noctem relinquēmus."
+},
+"00abe4f7": {
+"kal": [
+[
+"doceō",
+"acc",
+109
+]
+],
+"oy": [
+1,
+3,
+3,
+3
+],
+"y": "Magister fīlium suum docet."
+},
+"014bcb46": {
+"kal": [
+[
+"conveniō",
+"in+abl",
+12872
+]
+],
+"oy": [
+3,
+null,
+3,
+3
+],
+"y": "Sociī in agrō convenient."
+},
+"019325ae": {
+"kal": [
+[
+"portō",
+"abl",
+9
+],
+[
+"portō",
+"ad+acc",
+7164
+],
+[
+"inveniō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+0,
+1,
+null,
+3,
+2,
+3,
+null,
+null,
+2,
+1,
+3
+],
+"y": "Sed puerī aquā ad rīpam portātī sunt; ibi ā lupā inventī sunt."
+},
 "01d9903f": {
 "kal": [
 [
@@ -86,6 +173,26 @@ null,
 ],
 "y": "Servus dominum gladiō vulnerāvit."
 },
+"026c073b": {
+"kal": [
+[
+"petō",
+"acc",
+206
+]
+],
+"oy": [
+1,
+2,
+2,
+3,
+null,
+null,
+2,
+3
+],
+"y": "Midās rēx clārus erat et semper aurum petēbat."
+},
 "0305f406": {
 "kal": [
 [
@@ -109,6 +216,38 @@ null,
 2
 ],
 "y": "Mox rogāveris."
+},
+"033b34f3": {
+"kal": [
+[
+"fugiō",
+"sine+abl",
+430
+]
+],
+"oy": [
+null,
+3,
+2,
+3
+],
+"y": "Sine duce legiō fugiet."
+},
+"034e4128": {
+"kal": [
+[
+"veniō",
+"cum+abl",
+1243
+]
+],
+"oy": [
+null,
+2,
+2,
+0
+],
+"y": "Cum omnibus amīcīs vēnit."
 },
 "0363eb6e": {
 "kal": [],
@@ -143,6 +282,75 @@ null,
 ],
 "y": "Brennus eī gladium mōnstrat et dīcit: Nōs vīcimus, vōs miserī estis."
 },
+"04930301": {
+"kal": [
+[
+"terreō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+1,
+null,
+2,
+2
+],
+"y": "Puerī ā cane terrentur."
+},
+"050fe6d5": {
+"kal": [
+[
+"custōdiō",
+"acc",
+43
+]
+],
+"oy": [
+null,
+3,
+3
+],
+"y": "Quis portam custōdiēbat?"
+},
+"0603c2bd": {
+"kal": [
+[
+"iaciō",
+"acc",
+8
+],
+[
+"iaciō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+2
+],
+"y": "Dominus epistulam in flammam iaciet."
+},
+"063c758b": {
+"kal": [
+[
+"mūtō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+null,
+3,
+3
+],
+"y": "Aqua in aurum mūtātur."
+},
 "06666bb9": {
 "kal": [
 [
@@ -158,6 +366,56 @@ null,
 3
 ],
 "y": "Gallī oppidum Rōmānōrum occupāvērunt."
+},
+"069ebd54": {
+"kal": [],
+"oy": [
+null,
+3,
+3
+],
+"y": "Quid petunt? Nescīmus."
+},
+"06ab7d15": {
+"kal": [
+[
+"timeō",
+"acc",
+113
+],
+[
+"mittō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+2,
+2,
+3,
+null,
+3,
+null,
+3,
+3
+],
+"y": "Porsenna virum timet et eum ad Rōmānōs mittit."
+},
+"06e78f31": {
+"kal": [
+[
+"dūcō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+null,
+null,
+3,
+2
+],
+"y": "Crās ad cōnsulem dūcēris."
 },
 "07504c86": {
 "kal": [
@@ -190,6 +448,66 @@ null,
 1
 ],
 "y": "Gallī praedam portant; eam occupābimus."
+},
+"079bb22a": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+],
+[
+"ambulō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+3,
+1,
+null,
+2,
+null,
+null,
+3,
+3
+],
+"y": "Senex ligna iterum cēpit et ad urbem ambulāvit."
+},
+"07a2ba1c": {
+"kal": [
+[
+"inveniō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+3,
+3,
+0,
+3
+],
+"y": "Ā patre meō inventa sum."
+},
+"08042883": {
+"kal": [
+[
+"audiō",
+"apud+acc",
+264
+]
+],
+"oy": [
+2,
+2,
+null,
+3,
+2,
+3
+],
+"y": "Haec ōrātiō apud rēgem audīta est."
 },
 "08087f42": {
 "kal": [],
@@ -241,6 +559,30 @@ null,
 ],
 "y": "Nautae in viā ambulant et puellam vident."
 },
+"08e1b83a": {
+"kal": [],
+"oy": [
+2,
+2,
+3
+],
+"y": "Templum aedificātum est."
+},
+"0960a631": {
+"kal": [
+[
+"aperiō",
+"acc",
+67
+]
+],
+"oy": [
+null,
+1,
+2
+],
+"y": "Quis templum aperiet?"
+},
 "096ecf5b": {
 "kal": [
 [
@@ -270,6 +612,23 @@ null,
 1
 ],
 "y": "Camillus clāmat: Dōna nōn trādēmus; patriam armīs līberābimus!"
+},
+"097886a2": {
+"kal": [
+[
+"claudō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+2,
+null,
+3,
+1,
+3
+],
+"y": "Templum ā sacerdōtibus clausum erat."
 },
 "0a162abb": {
 "kal": [
@@ -309,6 +668,24 @@ null,
 ],
 "y": "Horātius respondet: In silvā erat, sed nunc ibi nōn est."
 },
+"0a629eda": {
+"kal": [
+[
+"laudō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+null,
+3,
+0,
+null,
+1
+],
+"y": "Anteā ab amīcīs laudābāris, nunc relinqueris."
+},
 "0ab046a2": {
 "kal": [],
 "oy": [
@@ -317,6 +694,68 @@ null,
 3
 ],
 "y": "Virī nautae sunt."
+},
+"0ad082f2": {
+"kal": [
+[
+"sum",
+"ante+acc",
+325
+]
+],
+"oy": [
+null,
+3,
+3,
+2,
+3
+],
+"y": "Ante templum multī ānserēs sunt."
+},
+"0aecfc58": {
+"kal": [
+[
+"laudō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+1,
+null,
+3,
+null,
+1
+],
+"y": "Ānserēs ā populō semper laudābuntur."
+},
+"0b18bc8d": {
+"kal": [
+[
+"mōnstrō",
+"dat",
+10
+],
+[
+"mōnstrō",
+"acc",
+10
+]
+],
+"oy": [
+0,
+1,
+3,
+3,
+3,
+null,
+3,
+null,
+3,
+1,
+1
+],
+"y": "Cornēliae omnēs gemmās suās mōnstrāvit et rogāvit: Ubi sunt gemmae tuae?"
 },
 "0b2ba200": {
 "kal": [],
@@ -352,6 +791,55 @@ null,
 ],
 "y": "Puella cantat."
 },
+"0c573baf": {
+"kal": [],
+"oy": [
+3,
+3,
+null,
+3
+],
+"y": "Mors rīsit et discessit."
+},
+"0c623e54": {
+"kal": [
+[
+"trādō",
+"acc",
+196
+],
+[
+"trādō",
+"dat",
+131
+]
+],
+"oy": [
+3,
+3,
+3,
+3,
+3,
+2
+],
+"y": "Is clāmat: Pecūniam meam vōbīs trādam!"
+},
+"0cb8207d": {
+"kal": [
+[
+"custōdiō",
+"in+abl",
+12872
+]
+],
+"oy": [
+2,
+null,
+3,
+2
+],
+"y": "Ignis in templō custōdiēbātur."
+},
 "0cc4b7a4": {
 "kal": [],
 "oy": [
@@ -360,6 +848,23 @@ null,
 ],
 "y": "Herī labōrābās."
 },
+"0d3532c1": {
+"kal": [
+[
+"saliō",
+"in+acc",
+5157
+]
+],
+"oy": [
+null,
+2,
+null,
+3,
+3
+],
+"y": "Subitō poēta in aquam salit."
+},
 "0d37f826": {
 "kal": [],
 "oy": [
@@ -367,6 +872,28 @@ null,
 3
 ],
 "y": "Iam volāvit."
+},
+"0d4c4b25": {
+"kal": [
+[
+"videō",
+"supra+acc",
+139
+],
+[
+"videō",
+"acc",
+1164
+]
+],
+"oy": [
+null,
+3,
+3,
+3,
+1
+],
+"y": "Suprā sepulcrum lapidem ingentem vidēmus."
 },
 "0d5ce6a4": {
 "kal": [],
@@ -379,6 +906,23 @@ null,
 3
 ],
 "y": "Proelium longum erat; Gallī undique currēbant."
+},
+"0d7f1def": {
+"kal": [
+[
+"petō",
+"acc",
+206
+]
+],
+"oy": [
+2,
+2,
+2,
+null,
+2
+],
+"y": "Tarpēia id dōnum nōn petīverat."
 },
 "0d8cf262": {
 "kal": [],
@@ -505,6 +1049,22 @@ null,
 ],
 "y": "Hastam habēs, sed nōn pugnās."
 },
+"0f9332d3": {
+"kal": [
+[
+"veniō",
+"ex+abl",
+3846
+]
+],
+"oy": [
+2,
+null,
+2,
+3
+],
+"y": "Sōl ex marī venit."
+},
 "0fa626e5": {
 "kal": [
 [
@@ -519,6 +1079,60 @@ null,
 1
 ],
 "y": "Eōs captīvōs trādēmus."
+},
+"0fcb9b9e": {
+"kal": [
+[
+"habeō",
+"acc",
+4047
+]
+],
+"oy": [
+1,
+0,
+3,
+3
+],
+"y": "Omne oppidum mūrum habet."
+},
+"10b61e3e": {
+"kal": [
+[
+"veniō",
+"ex+abl",
+3846
+],
+[
+"spectō",
+"acc",
+16
+]
+],
+"oy": [
+0,
+2,
+null,
+3,
+3,
+null,
+3,
+3
+],
+"y": "Trōiānī laetī ex urbe vēnērunt et equum spectāvērunt."
+},
+"11218b0a": {
+"kal": [],
+"oy": [
+null,
+3,
+3,
+3,
+null,
+3,
+3
+],
+"y": "Diū cantat; nautae tacent et eum audiunt."
 },
 "11b0f153": {
 "kal": [
@@ -551,6 +1165,33 @@ null,
 ],
 "y": "Rēgīna hastā pugnat."
 },
+"11d613a1": {
+"kal": [
+[
+"sum",
+"supra+acc",
+139
+]
+],
+"oy": [
+2,
+null,
+3,
+3
+],
+"y": "Gladius suprā portam est."
+},
+"11f75579": {
+"kal": [],
+"oy": [
+null,
+3,
+null,
+3,
+0
+],
+"y": "Subitō Mors ad eum vēnit."
+},
 "12065a5d": {
 "kal": [],
 "oy": [
@@ -559,6 +1200,34 @@ null,
 3
 ],
 "y": "Servī nōbīscum pugnant."
+},
+"1243688d": {
+"kal": [],
+"oy": [
+2,
+3,
+1,
+3,
+2,
+null,
+3
+],
+"y": "Pīrātae dormiunt; Caesar eōs capit et necat."
+},
+"12cafd9c": {
+"kal": [
+[
+"sciō",
+"acc",
+226
+]
+],
+"oy": [
+1,
+3,
+2
+],
+"y": "Nōmina mīlitum sciō."
 },
 "12fabf73": {
 "kal": [],
@@ -588,6 +1257,23 @@ null,
 ],
 "y": "Cassandra cum rēgīnā habitat."
 },
+"13df1c0c": {
+"kal": [
+[
+"habitō",
+"cum+abl",
+1243
+]
+],
+"oy": [
+1,
+null,
+null,
+2,
+3
+],
+"y": "Frātrēs diū cum pāstōribus habitāvērunt."
+},
 "145a74b2": {
 "kal": [
 [
@@ -603,6 +1289,29 @@ null,
 3
 ],
 "y": "Serve, gladium nōn habēs."
+},
+"1487fa70": {
+"kal": [
+[
+"maneō",
+"cum+abl",
+1243
+],
+[
+"maneō",
+"in+abl",
+12872
+]
+],
+"oy": [
+null,
+1,
+2,
+null,
+3,
+3
+],
+"y": "Cum hīs cīvibus in urbe manēbō."
 },
 "15143db3": {
 "kal": [
@@ -627,6 +1336,23 @@ null,
 ],
 "y": "Pugnat."
 },
+"158dd664": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+]
+],
+"oy": [
+3,
+3,
+3,
+null,
+3
+],
+"y": "Vōcem leōnis audīvistī et fūgistī."
+},
 "15946b1b": {
 "kal": [
 [
@@ -642,6 +1368,42 @@ null,
 3
 ],
 "y": "Nūntius epistulam longam legit."
+},
+"15c24dfa": {
+"kal": [
+[
+"trādō",
+"dat",
+131
+],
+[
+"trādō",
+"acc",
+196
+]
+],
+"oy": [
+3,
+2,
+2,
+2
+],
+"y": "Dux mīlitibus aurum trādit."
+},
+"15cb91e2": {
+"kal": [
+[
+"nārrō",
+"acc",
+20
+]
+],
+"oy": [
+3,
+3,
+3
+],
+"y": "Fābulam brevem nārrāvit."
 },
 "163f2484": {
 "kal": [],
@@ -662,6 +1424,21 @@ null,
 2
 ],
 "y": "Nōn saltās."
+},
+"1723f581": {
+"kal": [
+[
+"līberō",
+"post+acc",
+492
+]
+],
+"oy": [
+null,
+3,
+1
+],
+"y": "Post bellum līberābimur."
 },
 "17563b56": {
 "kal": [],
@@ -689,6 +1466,32 @@ null,
 1
 ],
 "y": "Varius rogat: Lupum nōn timēbās?"
+},
+"17bae2fa": {
+"kal": [
+[
+"aedificō",
+"acc",
+37
+],
+[
+"videō",
+"acc",
+1164
+]
+],
+"oy": [
+3,
+2,
+3,
+0,
+3,
+2,
+3,
+null,
+3
+],
+"y": "Rōmulus mūrum aedificābat; Remus mūrum parvum vīdit et rīsit."
 },
 "189e7d53": {
 "kal": [],
@@ -729,6 +1532,33 @@ null,
 3
 ],
 "y": "Nunc ambulant."
+},
+"1985f158": {
+"kal": [
+[
+"iaciō",
+"acc",
+8
+],
+[
+"iaciō",
+"in+acc",
+5157
+]
+],
+"oy": [
+2,
+null,
+3,
+1,
+null,
+1,
+3,
+null,
+2,
+3
+],
+"y": "Hastam in equum iēcit, sed verba eius nōn audīta sunt."
 },
 "199300dd": {
 "kal": [
@@ -811,6 +1641,66 @@ null,
 2
 ],
 "y": "Agricola fīliae hastam parat."
+},
+"1b211910": {
+"kal": [
+[
+"dēfendō",
+"acc",
+123
+]
+],
+"oy": [
+1,
+3,
+3,
+3
+],
+"y": "Cīvēs urbem suam dēfendunt."
+},
+"1b5dd0ff": {
+"kal": [
+[
+"dormiō",
+"in+abl",
+12872
+]
+],
+"oy": [
+2,
+null,
+3,
+2
+],
+"y": "Leō in monte dormit."
+},
+"1b732b03": {
+"kal": [
+[
+"scrībō",
+"acc",
+521
+],
+[
+"legō",
+"dat",
+12
+]
+],
+"oy": [
+null,
+3,
+2,
+null,
+3,
+0,
+3,
+null,
+0,
+null,
+3
+],
+"y": "Ibi fābulās scrībit et eās pīrātīs legit, sed eī nōn audiunt."
 },
 "1b8e74d2": {
 "kal": [
@@ -895,6 +1785,21 @@ null,
 ],
 "y": "Fēmina hastam portat."
 },
+"1ca87faa": {
+"kal": [
+[
+"nesciō",
+"acc",
+34
+]
+],
+"oy": [
+2,
+1,
+3
+],
+"y": "Nōmen tuum nesciō."
+},
 "1cb5bea3": {
 "kal": [
 [
@@ -917,6 +1822,38 @@ null,
 ],
 "y": "Portās clauserant et oppidum dēfendēbant."
 },
+"1cc9bbd8": {
+"kal": [
+[
+"timeō",
+"acc",
+113
+]
+],
+"oy": [
+2,
+2,
+2,
+3,
+1
+],
+"y": "Illum virum timeō, hunc amō."
+},
+"1cd75785": {
+"kal": [
+[
+"legō",
+"acc",
+62
+]
+],
+"oy": [
+3,
+3,
+1
+],
+"y": "Omnēs epistulās lēgimus."
+},
 "1cf5be90": {
 "kal": [
 [
@@ -936,6 +1873,30 @@ null,
 1
 ],
 "y": "Tibi dōnum parō."
+},
+"1cff2d0c": {
+"kal": [
+[
+"timeō",
+"acc",
+113
+]
+],
+"oy": [
+3,
+null,
+2
+],
+"y": "Mortem nōn timēmus."
+},
+"1d22ee29": {
+"kal": [],
+"oy": [
+3,
+3,
+3
+],
+"y": "Māter puerōrum cantat."
 },
 "1d4e7767": {
 "kal": [
@@ -959,6 +1920,22 @@ null,
 ],
 "y": "Rōmānī in silvā castra pōnēbant."
 },
+"1d9684d8": {
+"kal": [
+[
+"petō",
+"acc",
+206
+]
+],
+"oy": [
+1,
+3,
+3,
+3
+],
+"y": "Cīvēs lēgem novam petunt."
+},
 "1dc14c94": {
 "kal": [
 [
@@ -972,6 +1949,23 @@ null,
 2
 ],
 "y": "Nautam videō."
+},
+"1e87bf47": {
+"kal": [
+[
+"capiō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+3,
+null,
+3,
+1,
+3
+],
+"y": "Dux ab hostibus captus est."
 },
 "1eb1db32": {
 "kal": [
@@ -987,6 +1981,32 @@ null,
 1
 ],
 "y": "Magistrōs puerōrum laudābimus."
+},
+"1ef9fd20": {
+"kal": [],
+"oy": [
+1,
+1,
+null,
+2
+],
+"y": "Malī puerī nōn dormient."
+},
+"1f1949db": {
+"kal": [
+[
+"teneō",
+"in+abl",
+12872
+]
+],
+"oy": [
+0,
+null,
+3,
+2
+],
+"y": "Obsidēs in castrīs tenēbantur."
 },
 "1fa62c09": {
 "kal": [
@@ -1019,6 +2039,58 @@ null,
 ],
 "y": "Verba dominī servum vulnerant."
 },
+"2065f9f9": {
+"kal": [
+[
+"saliō",
+"in+acc",
+5157
+]
+],
+"oy": [
+2,
+3,
+null,
+3,
+null,
+null,
+3,
+0
+],
+"y": "Poēta dīcit: Nunc cantābō, tum in aquam saliam."
+},
+"20d134a1": {
+"kal": [
+[
+"regō",
+"abl",
+21
+]
+],
+"oy": [
+3,
+null,
+3
+],
+"y": "Timōre nōn regimur."
+},
+"20e24b0e": {
+"kal": [
+[
+"pellō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+2,
+null,
+3,
+3,
+2
+],
+"y": "Hostēs ā cōpiīs nostrīs pellēbantur."
+},
 "20fed2bd": {
 "kal": [
 [
@@ -1042,6 +2114,21 @@ null,
 3
 ],
 "y": "Saepe in viā ambulat et fābulās nārrat."
+},
+"218726db": {
+"kal": [
+[
+"laudō",
+"acc",
+42
+]
+],
+"oy": [
+3,
+3,
+3
+],
+"y": "Hunc iuvenem laudāmus."
 },
 "2187f9b9": {
 "kal": [
@@ -1068,6 +2155,27 @@ null,
 ],
 "y": "Crās cantābō."
 },
+"21c0f1df": {
+"kal": [
+[
+"occupō",
+"abl",
+5
+]
+],
+"oy": [
+3,
+null,
+3,
+3,
+null,
+null,
+1,
+3,
+3
+],
+"y": "Urbs diū dēfēnsa erat, sed tandem dolō occupāta est."
+},
 "21c11e53": {
 "kal": [],
 "oy": [
@@ -1075,6 +2183,31 @@ null,
 2
 ],
 "y": "Anteā cantāveram."
+},
+"223ec460": {
+"kal": [
+[
+"saliō",
+"in+acc",
+5157
+],
+[
+"līberō",
+"abl",
+16
+]
+],
+"oy": [
+1,
+null,
+3,
+2,
+3,
+2,
+0,
+3
+],
+"y": "Midās in aquam salit; corpus eius aquā līberātur."
 },
 "22645292": {
 "kal": [],
@@ -1101,6 +2234,22 @@ null,
 ],
 "y": "Fēminae nautās nōn timent."
 },
+"234ec3d3": {
+"kal": [
+[
+"nesciō",
+"acc",
+34
+]
+],
+"oy": [
+0,
+2,
+2,
+3
+],
+"y": "Nōmen huius gentis nesciō."
+},
 "235fb792": {
 "kal": [
 [
@@ -1124,6 +2273,22 @@ null,
 1
 ],
 "y": "Amīcī nōn estis."
+},
+"24403497": {
+"kal": [
+[
+"saliō",
+"in+acc",
+5157
+]
+],
+"oy": [
+2,
+null,
+3,
+3
+],
+"y": "Puer in flūmen salit."
 },
 "24574678": {
 "kal": [
@@ -1172,6 +2337,23 @@ null,
 ],
 "y": "Pugnāvit, sed nōn vulnerāvit."
 },
+"2523ca94": {
+"kal": [
+[
+"dēleō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+3,
+null,
+3,
+3,
+3
+],
+"y": "Pontēs ā Gallīs dēlētī sunt."
+},
 "2579afba": {
 "kal": [
 [
@@ -1186,6 +2368,22 @@ null,
 2
 ],
 "y": "Agricolam nōn vocāvistis."
+},
+"26728996": {
+"kal": [
+[
+"exspectō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+3,
+2,
+1
+],
+"y": "Ab amīcīs meīs exspector."
 },
 "26a99076": {
 "kal": [],
@@ -1224,6 +2422,28 @@ null,
 ],
 "y": "Bellum longum erat, virī fessī erant."
 },
+"27384dfe": {
+"kal": [
+[
+"teneō",
+"acc",
+1029
+],
+[
+"teneō",
+"in+abl",
+12872
+]
+],
+"oy": [
+0,
+2,
+null,
+3,
+3
+],
+"y": "Sabīnī aurum in sinistrā tenent."
+},
 "27391523": {
 "kal": [],
 "oy": [
@@ -1234,6 +2454,24 @@ null,
 1
 ],
 "y": "Herī tacēbātis, hodiē nōn tacētis."
+},
+"27434a4a": {
+"kal": [
+[
+"pugnō",
+"cum+abl",
+1243
+]
+],
+"oy": [
+3,
+3,
+null,
+null,
+1,
+3
+],
+"y": "Illa gēns diū cum Rōmānīs pugnāvit."
 },
 "27e731fe": {
 "kal": [
@@ -1252,6 +2490,35 @@ null,
 ],
 "y": "Crās in templō dōna erunt."
 },
+"27fd3b97": {
+"kal": [
+[
+"nārrō",
+"dat",
+18
+],
+[
+"nārrō",
+"acc",
+20
+],
+[
+"exspectō",
+"acc",
+128
+]
+],
+"oy": [
+2,
+0,
+3,
+3,
+2,
+2,
+3
+],
+"y": "Poēta Periandrō fābulam nārrat; Periander nautās exspectat."
+},
 "2814d35e": {
 "kal": [
 [
@@ -1265,6 +2532,16 @@ null,
 1
 ],
 "y": "Nautam vīdimus."
+},
+"2835895c": {
+"kal": [],
+"oy": [
+3,
+3,
+1,
+3
+],
+"y": "Uxor ducis nōbilis erat."
 },
 "2885b8a8": {
 "kal": [],
@@ -1317,6 +2594,22 @@ null,
 ],
 "y": "Mox cantāverint."
 },
+"295c20c5": {
+"kal": [
+[
+"teneō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+0,
+null,
+3,
+3
+],
+"y": "Captīvī ab hostibus tenentur."
+},
 "2982d027": {
 "kal": [],
 "oy": [
@@ -1329,6 +2622,38 @@ null,
 ],
 "y": "Via longa est, virī fessī sunt."
 },
+"29e452ed": {
+"kal": [
+[
+"trahō",
+"acc",
+79
+],
+[
+"trahō",
+"ex+abl",
+3846
+],
+[
+"maneō",
+"cum+abl",
+1243
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+3,
+3,
+2,
+null,
+3,
+3
+],
+"y": "Androclus spīnam ex pede trahit; leō laetus cum homine manet."
+},
 "29f4e0aa": {
 "kal": [],
 "oy": [
@@ -1337,6 +2662,97 @@ null,
 3
 ],
 "y": "Domine, servī labōrant."
+},
+"2a1446f6": {
+"kal": [],
+"oy": [
+null,
+null,
+2,
+3
+],
+"y": "Cūr nōn vocātus es?"
+},
+"2a6eab09": {
+"kal": [
+[
+"dīvidō",
+"acc",
+34
+],
+[
+"dīvidō",
+"cum+abl",
+1243
+]
+],
+"oy": [
+3,
+null,
+3,
+2
+],
+"y": "Labōrem cum amīcīs dīvidimus."
+},
+"2a7b494e": {
+"kal": [
+[
+"vocō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+2,
+2,
+1
+],
+"y": "Ā mātre tuā vocāris."
+},
+"2abe4d12": {
+"kal": [
+[
+"habeō",
+"acc",
+4047
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+3,
+2,
+2
+],
+"y": "Deus rīdet et dīcit: Id dōnum habēbis."
+},
+"2ad1778c": {
+"kal": [],
+"oy": [
+3,
+3,
+3
+],
+"y": "Labor tuus laudābitur."
+},
+"2ad5f30e": {
+"kal": [
+[
+"faciō",
+"acc",
+2094
+]
+],
+"oy": [
+null,
+2,
+2,
+2
+],
+"y": "Crās scūtum novum faciēmus."
 },
 "2aec6309": {
 "kal": [
@@ -1359,6 +2775,28 @@ null,
 ],
 "y": "Dominus sibi dōna parat."
 },
+"2b204d78": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+],
+[
+"dēfendō",
+"acc",
+123
+]
+],
+"oy": [
+2,
+3,
+null,
+3,
+3
+],
+"y": "Hastās capimus et patriam dēfendimus."
+},
 "2b51079a": {
 "kal": [
 [
@@ -1373,6 +2811,23 @@ null,
 ],
 "y": "Tē exspectō."
 },
+"2c4192a4": {
+"kal": [
+[
+"mittō",
+"contra+acc",
+258
+]
+],
+"oy": [
+1,
+3,
+null,
+3,
+3
+],
+"y": "Cīvēs eum contrā leōnem mittunt."
+},
 "2c4575d7": {
 "kal": [],
 "oy": [
@@ -1385,6 +2840,22 @@ null,
 ],
 "y": "Nunc Rōmānī laetī rogant: Nōbīscum manēbis?"
 },
+"2c81f3f9": {
+"kal": [
+[
+"fugiō",
+"in+acc",
+5157
+]
+],
+"oy": [
+2,
+null,
+3,
+3
+],
+"y": "Sociī in silvam fūgērunt."
+},
 "2ca201b9": {
 "kal": [],
 "oy": [
@@ -1392,6 +2863,39 @@ null,
 3
 ],
 "y": "Hīc sum."
+},
+"2cdef30b": {
+"kal": [
+[
+"habeō",
+"acc",
+4047
+],
+[
+"iaciō",
+"acc",
+8
+],
+[
+"iaciō",
+"in+acc",
+5157
+]
+],
+"oy": [
+2,
+3,
+2,
+0,
+null,
+3,
+null,
+3,
+null,
+3,
+2
+],
+"y": "Nautae respondent: Aurum tuum iam habēmus; nunc tē in aquam iaciēmus."
 },
 "2cf7015b": {
 "kal": [
@@ -1408,6 +2912,27 @@ null,
 3
 ],
 "y": "Nauta amīcōs nōn habet."
+},
+"2d801ce8": {
+"kal": [
+[
+"dūcō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+3,
+3,
+null,
+2,
+null,
+3,
+3,
+3
+],
+"y": "Mūrus frāctus est et equus in urbem ductus est."
 },
 "2d8d5734": {
 "kal": [
@@ -1431,6 +2956,45 @@ null,
 ],
 "y": "Camillus cum virīs oppidum spectat."
 },
+"2e06366d": {
+"kal": [
+[
+"vulnerō",
+"abl",
+3
+]
+],
+"oy": [
+1,
+0,
+3
+],
+"y": "Mīles hastā vulnerātur."
+},
+"2e423d7f": {
+"kal": [
+[
+"relinquō",
+"acc",
+155
+],
+[
+"discēdō",
+"abl",
+5
+]
+],
+"oy": [
+null,
+1,
+2,
+3,
+null,
+2,
+2
+],
+"y": "Tum Graecī castra relīquērunt et nāvibus discessērunt."
+},
 "2f28333b": {
 "kal": [],
 "oy": [
@@ -1449,6 +3013,63 @@ null,
 1
 ],
 "y": "Herī portābam, hodiē nōn portō."
+},
+"3056c8b0": {
+"kal": [
+[
+"dīvidō",
+"abl",
+18
+]
+],
+"oy": [
+2,
+3,
+2,
+3
+],
+"y": "Urbs flūmine dīvīsa est."
+},
+"305c2329": {
+"kal": [],
+"oy": [
+3,
+3,
+3
+],
+"y": "Urbs antīqua est."
+},
+"30a12c26": {
+"kal": [
+[
+"terreō",
+"abl",
+10
+]
+],
+"oy": [
+1,
+3,
+3,
+0
+],
+"y": "Canis clāmōre puerōrum terrētur."
+},
+"30b20cdd": {
+"kal": [
+[
+"dūcō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+null,
+2,
+3,
+1
+],
+"y": "Ad castra imperātōris dūceris."
 },
 "30b8f0e0": {
 "kal": [
@@ -1484,6 +3105,29 @@ null,
 3
 ],
 "y": "Herī nōn superāvit, crās superābit."
+},
+"31768c22": {
+"kal": [
+[
+"petō",
+"acc",
+206
+],
+[
+"petō",
+"acc",
+206
+]
+],
+"oy": [
+3,
+1,
+2,
+null,
+3,
+2
+],
+"y": "Rēx laetus cibum et aquam petit."
 },
 "317cdc51": {
 "kal": [
@@ -1605,6 +3249,23 @@ null,
 ],
 "y": "Lēgātus fessus est; eī aquam portāmus."
 },
+"326e793b": {
+"kal": [
+[
+"condō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+2,
+null,
+3,
+2,
+3
+],
+"y": "Oppidum ā nautīs conditum est."
+},
 "32aa554e": {
 "kal": [
 [
@@ -1642,6 +3303,29 @@ null,
 ],
 "y": "Fīliam meam ad magistrum dūcō."
 },
+"330c4645": {
+"kal": [
+[
+"dūcō",
+"ante+acc",
+325
+],
+[
+"dūcō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+null,
+3,
+null,
+3,
+2,
+1
+],
+"y": "Ante noctem ad flūmen ductī erāmus."
+},
 "3319812e": {
 "kal": [],
 "oy": [
@@ -1649,6 +3333,42 @@ null,
 3
 ],
 "y": "Saepe cantābant."
+},
+"334aba43": {
+"kal": [
+[
+"mittō",
+"contra+acc",
+258
+]
+],
+"oy": [
+3,
+null,
+3,
+2
+],
+"y": "Cōpiae contrā Gallōs mittēbantur."
+},
+"33d3cad1": {
+"kal": [
+[
+"trādō",
+"dat",
+131
+]
+],
+"oy": [
+0,
+2,
+null,
+0,
+3,
+2,
+3,
+1
+],
+"y": "Tatius rīdet et eī dīcit: Id tibi trādēmus."
 },
 "33fb53a8": {
 "kal": [
@@ -1677,6 +3397,43 @@ null,
 ],
 "y": "Virī fessī ad agrum ambulant et clāmant: Patria tē exspectat!"
 },
+"33ffde9b": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+]
+],
+"oy": [
+null,
+0,
+null,
+1
+],
+"y": "Cūr nūntium nōn audiēbātis?"
+},
+"35033824": {
+"kal": [
+[
+"frangō",
+"abl",
+13
+],
+[
+"frangō",
+"acc",
+20
+]
+],
+"oy": [
+1,
+2,
+3,
+3
+],
+"y": "Puerī lapide portam frēgērunt."
+},
 "359d9e1e": {
 "kal": [],
 "oy": [
@@ -1697,6 +3454,74 @@ null,
 1
 ],
 "y": "Saepe rogābātis, nunc nōn rogātis."
+},
+"35e5538a": {
+"kal": [
+[
+"teneō",
+"acc",
+1029
+],
+[
+"teneō",
+"abl",
+48
+],
+[
+"mūtō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+3,
+0,
+3,
+1,
+null,
+null,
+3,
+2
+],
+"y": "Rēx arborem dextrā tenet; ea statim in aurum mūtātur."
+},
+"36070f5a": {
+"kal": [],
+"oy": [
+1,
+null,
+3,
+null,
+3,
+null,
+0,
+null,
+3
+],
+"y": "Pedēs et dentēs cotīdiē labōrābant, sed venter nōn labōrābat."
+},
+"360754a1": {
+"kal": [
+[
+"mittō",
+"acc",
+502
+],
+[
+"mittō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+1,
+0,
+null,
+3,
+1
+],
+"y": "Nūntium celerem ad ducem mīsimus."
 },
 "364c38e0": {
 "kal": [],
@@ -1727,6 +3552,62 @@ null,
 3
 ],
 "y": "Virī in oppidō gladiōs parant."
+},
+"370917c6": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+]
+],
+"oy": [
+0,
+2,
+1
+],
+"y": "Arma hostium cēpimus."
+},
+"37332408": {
+"kal": [
+[
+"laudō",
+"acc",
+42
+]
+],
+"oy": [
+1,
+1,
+null,
+3,
+3,
+3,
+3,
+3,
+3,
+2,
+3
+],
+"y": "Dāmoclēs Dionȳsium semper laudābat: Rēx fēlīx es, vīta tua dulcis est!"
+},
+"376cc336": {
+"kal": [
+[
+"custōdiō",
+"acc",
+43
+]
+],
+"oy": [
+3,
+3,
+3,
+3,
+3,
+1
+],
+"y": "Amīcus meus dormit; equum eius custōdiō."
 },
 "37c89893": {
 "kal": [],
@@ -1763,6 +3644,21 @@ null,
 ],
 "y": "Vōs in templō exspectābimus."
 },
+"387f8d28": {
+"kal": [
+[
+"moneō",
+"abl",
+4
+]
+],
+"oy": [
+3,
+2,
+1
+],
+"y": "Clāmōre ānserum monēmur."
+},
 "38e3d427": {
 "kal": [
 [
@@ -1777,6 +3673,23 @@ null,
 3
 ],
 "y": "Amīcī equōs spectant."
+},
+"39041109": {
+"kal": [
+[
+"condō",
+"abl",
+9
+]
+],
+"oy": [
+1,
+3,
+1,
+3,
+3
+],
+"y": "Rōma sanguine frātris condita est."
 },
 "393d4fa3": {
 "kal": [],
@@ -1804,6 +3717,52 @@ null,
 3
 ],
 "y": "Populus fugam Gallōrum spectat et rīdet."
+},
+"398ecbeb": {
+"kal": [
+[
+"occupō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+1,
+1,
+null,
+3,
+3,
+3
+],
+"y": "Illa oppida ā Gallīs occupāta sunt."
+},
+"3a62e317": {
+"kal": [
+[
+"laudō",
+"acc",
+42
+]
+],
+"oy": [
+2,
+3,
+1,
+3
+],
+"y": "Virtūtem mīlitum fortium laudāmus."
+},
+"3adc989f": {
+"kal": [],
+"oy": [
+3,
+3,
+null,
+2,
+null,
+2
+],
+"y": "Pīrātae eum nōn timent et rīdent."
 },
 "3b3212ec": {
 "kal": [
@@ -1873,6 +3832,28 @@ null,
 ],
 "y": "Fēminae cantant et saltant; Cassandra nōn cantat."
 },
+"3bf41c17": {
+"kal": [
+[
+"vincō",
+"abl",
+33
+],
+[
+"vincō",
+"abl",
+33
+]
+],
+"oy": [
+3,
+null,
+3,
+3,
+0
+],
+"y": "Labōre et armīs hostēs vincentur."
+},
 "3bf69434": {
 "kal": [
 [
@@ -1906,6 +3887,31 @@ null,
 ],
 "y": "Patriam nostram amāmus."
 },
+"3c924582": {
+"kal": [
+[
+"teneō",
+"ab+abl",
+6985
+],
+[
+"dēfendō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+3,
+null,
+3,
+3,
+2,
+null,
+3,
+3
+],
+"y": "Urbs ā Gallīs tenētur; Capitōlium ā Rōmānīs dēfenditur."
+},
 "3cc9f250": {
 "kal": [
 [
@@ -1923,6 +3929,33 @@ null,
 3
 ],
 "y": "Vir puerum monuit, sed puer rīsit."
+},
+"3cd9a04e": {
+"kal": [],
+"oy": [
+3,
+3,
+3,
+3,
+1,
+3
+],
+"y": "Ars longa est, vīta brevis est."
+},
+"3cdbdbc2": {
+"kal": [
+[
+"habeō",
+"acc",
+4047
+]
+],
+"oy": [
+3,
+0,
+3
+],
+"y": "Rēgem bonum habēmus."
 },
 "3d2fa816": {
 "kal": [],
@@ -1943,6 +3976,22 @@ null,
 ],
 "y": "Nunc nōn pugnātis, sed ambulātis."
 },
+"3d5f48ff": {
+"kal": [
+[
+"pugnō",
+"cum+abl",
+1243
+]
+],
+"oy": [
+3,
+null,
+3,
+3
+],
+"y": "Legiō cum hostibus pugnat."
+},
 "3e0e7a20": {
 "kal": [],
 "oy": [
@@ -1952,6 +4001,49 @@ null,
 1
 ],
 "y": "Puella ambulat; eam spectō."
+},
+"3e3f3071": {
+"kal": [],
+"oy": [
+2,
+2,
+2,
+3
+],
+"y": "Hoc templum antīquum est."
+},
+"3e55fc2d": {
+"kal": [
+[
+"mittō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+3,
+null,
+2,
+3
+],
+"y": "Cibus ad nāvēs mittitur."
+},
+"3e6ab595": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+]
+],
+"oy": [
+2,
+1,
+3,
+2,
+3
+],
+"y": "Puellae magistrum audiunt, puerī dormiunt."
 },
 "3e9ebe49": {
 "kal": [
@@ -1976,6 +4068,56 @@ null,
 ],
 "y": "Mox multōs captīvōs ad Rōmānōs mittit."
 },
+"3eaa7557": {
+"kal": [
+[
+"sum",
+"in+abl",
+12872
+]
+],
+"oy": [
+2,
+2,
+null,
+3,
+3
+],
+"y": "Corpora hostium in flūmine sunt."
+},
+"3f0ebba0": {
+"kal": [],
+"oy": [
+1,
+1,
+2
+],
+"y": "Illud scelus pūniētur."
+},
+"3f1a104f": {
+"kal": [
+[
+"dīcō",
+"dat",
+990
+],
+[
+"timeō",
+"acc",
+113
+]
+],
+"oy": [
+1,
+3,
+3,
+3,
+3,
+null,
+3
+],
+"y": "Porsennae dīcit: Rōmānus sum; tē nōn timeō!"
+},
 "3f2375a9": {
 "kal": [
 [
@@ -1996,6 +4138,21 @@ null,
 3
 ],
 "y": "Servus amīcō gladium mōnstrat."
+},
+"3f56cc8c": {
+"kal": [
+[
+"inveniō",
+"acc",
+213
+]
+],
+"oy": [
+2,
+2,
+2
+],
+"y": "Equum tuum inveniēmus."
 },
 "3fe0bf2e": {
 "kal": [
@@ -2018,6 +4175,54 @@ null,
 3
 ],
 "y": "Nautae cultrōs et arma portābant."
+},
+"3ffb6c23": {
+"kal": [],
+"oy": [
+2,
+2,
+2,
+3
+],
+"y": "Multa oppida occupāta sunt."
+},
+"4031dade": {
+"kal": [
+[
+"pūniō",
+"acc",
+15
+]
+],
+"oy": [
+3,
+1,
+0,
+2
+],
+"y": "Dominus servum malum pūniet."
+},
+"40b2cb10": {
+"kal": [
+[
+"exspectō",
+"ante+acc",
+325
+],
+[
+"exspectō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+3,
+null,
+3,
+1
+],
+"y": "Ante templum ab amīcō exspectāberis."
 },
 "40fbe583": {
 "kal": [],
@@ -2117,6 +4322,22 @@ null,
 ],
 "y": "Lupus equum necāvit."
 },
+"4361f91f": {
+"kal": [
+[
+"sciō",
+"acc",
+226
+]
+],
+"oy": [
+1,
+1,
+3,
+2
+],
+"y": "Nōmina omnium cīvium sciō."
+},
 "43ce0adf": {
 "kal": [],
 "oy": [
@@ -2126,6 +4347,23 @@ null,
 1
 ],
 "y": "Nōn vocāvistis, sed rogāvistis."
+},
+"43dca767": {
+"kal": [
+[
+"parō",
+"acc",
+81
+]
+],
+"oy": [
+null,
+1,
+0,
+null,
+0
+],
+"y": "Iterum dolum parātis; nōn audiēminī."
 },
 "4417711c": {
 "kal": [],
@@ -2139,6 +4377,15 @@ null,
 2
 ],
 "y": "Sociī nostrī bonī sunt; eōs nōn relinquēmus."
+},
+"442c0756": {
+"kal": [],
+"oy": [
+null,
+1,
+3
+],
+"y": "Quid nūntius dīcit?"
 },
 "448e5179": {
 "kal": [
@@ -2226,6 +4473,21 @@ null,
 ],
 "y": "Puellae parvae saltant."
 },
+"46021898": {
+"kal": [
+[
+"ambulō",
+"per+acc",
+6550
+]
+],
+"oy": [
+null,
+2,
+3
+],
+"y": "Per silvam ambulāmus."
+},
 "460c6d70": {
 "kal": [
 [
@@ -2241,6 +4503,26 @@ null,
 1
 ],
 "y": "Id verbum nōn amō."
+},
+"461b4d33": {
+"kal": [
+[
+"habeō",
+"acc",
+4047
+]
+],
+"oy": [
+1,
+3,
+3,
+3,
+null,
+3,
+1,
+3
+],
+"y": "Cornēlia fēmina nōbilis erat et fīliōs fortēs habēbat."
 },
 "464f467e": {
 "kal": [
@@ -2281,6 +4563,50 @@ null,
 ],
 "y": "Magister puerōs docet."
 },
+"46c946d1": {
+"kal": [
+[
+"veniō",
+"ad+acc",
+7164
+],
+[
+"audiō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+1,
+null,
+3,
+2,
+3,
+null,
+null,
+3,
+null,
+2
+],
+"y": "Gallī ad mūrum Capitōliī veniunt, sed ā canibus nōn audiuntur."
+},
+"47103578": {
+"kal": [
+[
+"maneō",
+"in+abl",
+12872
+]
+],
+"oy": [
+2,
+3,
+null,
+2,
+3
+],
+"y": "Mīlitēs rēgis in castrīs manent."
+},
 "47755424": {
 "kal": [
 [
@@ -2301,6 +4627,32 @@ null,
 3
 ],
 "y": "Puella amīcō epistulam mittit."
+},
+"4799916b": {
+"kal": [
+[
+"pugnō",
+"contra+acc",
+258
+]
+],
+"oy": [
+null,
+2,
+1
+],
+"y": "Contrā hostēs pugnābimus."
+},
+"482645c1": {
+"kal": [],
+"oy": [
+2,
+3,
+2,
+3,
+3
+],
+"y": "Hominēs currunt, dux eōs vocat."
 },
 "4851cd39": {
 "kal": [
@@ -2371,6 +4723,40 @@ null,
 ],
 "y": "Anteā agricolam timēbās, nunc laudās."
 },
+"4a388e0a": {
+"kal": [
+[
+"dūcō",
+"in+acc",
+5157
+]
+],
+"oy": [
+null,
+null,
+3,
+3,
+3
+],
+"y": "Posteā in urbem ductī sumus."
+},
+"4abd96c7": {
+"kal": [
+[
+"veniō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+3,
+2,
+null,
+3,
+3
+],
+"y": "Amīcī nostrī ad oppidum veniunt."
+},
 "4b7e4366": {
 "kal": [
 [
@@ -2428,6 +4814,24 @@ null,
 ],
 "y": "Nunc nōn cantant, sed crās cantābunt."
 },
+"4c78b190": {
+"kal": [
+[
+"sum",
+"trans+acc",
+37
+]
+],
+"oy": [
+2,
+3,
+null,
+3,
+3,
+3
+],
+"y": "Fīnēs Gallōrum trāns hunc montem sunt."
+},
 "4c80a1b1": {
 "kal": [
 [
@@ -2450,6 +4854,22 @@ null,
 2
 ],
 "y": "Fīliōs vestrōs ad bellum nōn dūcam."
+},
+"4cad0446": {
+"kal": [
+[
+"intellegō",
+"acc",
+468
+]
+],
+"oy": [
+3,
+3,
+null,
+3
+],
+"y": "Hanc ōrātiōnem nōn intellegō."
 },
 "4cfa644c": {
 "kal": [
@@ -2481,6 +4901,36 @@ null,
 ],
 "y": "Rēgīnam semper timēbunt."
 },
+"4e0c58d6": {
+"kal": [
+[
+"necō",
+"in+abl",
+12872
+],
+[
+"dēleō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+3,
+null,
+3,
+3,
+3,
+2,
+2,
+3,
+3,
+null,
+3,
+1,
+3
+],
+"y": "Rēx in templō necātus est, fēminae captae sunt, urbs ā Graecīs dēlēta est."
+},
 "4e4d2be3": {
 "kal": [],
 "oy": [
@@ -2507,6 +4957,21 @@ null,
 3
 ],
 "y": "Pontius tacet et Hērennium spectat."
+},
+"4eb6088b": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+]
+],
+"oy": [
+3,
+3,
+2
+],
+"y": "Fābulam pulchram audīvimus."
 },
 "4efd30fc": {
 "kal": [
@@ -2598,6 +5063,48 @@ null,
 ],
 "y": "Poēta respondet: Gladium nōn habēbam, sed cantābam."
 },
+"502ffbf2": {
+"kal": [
+[
+"amō",
+"acc",
+142
+]
+],
+"oy": [
+3,
+3,
+3,
+3
+],
+"y": "Medicus artem suam amat."
+},
+"50aa7818": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+],
+[
+"veniō",
+"in+acc",
+5157
+]
+],
+"oy": [
+2,
+2,
+2,
+2,
+null,
+null,
+2,
+3,
+3
+],
+"y": "Mūcius gladium suum capit et in castra eius venit."
+},
 "50f78f48": {
 "kal": [
 [
@@ -2619,6 +5126,96 @@ null,
 3
 ],
 "y": "Puella sē in aquā spectat."
+},
+"510d0e2b": {
+"kal": [
+[
+"mittō",
+"ad+acc",
+7164
+],
+[
+"nārrō",
+"acc",
+20
+]
+],
+"oy": [
+3,
+null,
+null,
+2,
+3,
+null,
+3,
+2,
+3
+],
+"y": "Eōs cotīdiē ad lūdum mittēbat et fābulās eīs nārrābat."
+},
+"519cb217": {
+"kal": [
+[
+"nārrō",
+"dat",
+18
+],
+[
+"nārrō",
+"acc",
+20
+]
+],
+"oy": [
+2,
+3,
+3,
+3,
+3
+],
+"y": "Menēnius populō hanc fābulam nārrāvit."
+},
+"51bc1f18": {
+"kal": [
+[
+"veniō",
+"ex+abl",
+3846
+],
+[
+"currō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+null,
+1,
+null,
+3,
+3,
+null,
+null,
+3,
+2
+],
+"y": "Mox puerī ex lūdō vēnērunt et ad mātrem cucurrērunt."
+},
+"52614ab2": {
+"kal": [
+[
+"timeō",
+"acc",
+113
+]
+],
+"oy": [
+3,
+0,
+null,
+3
+],
+"y": "Dux hostēs nōn timet."
 },
 "52835433": {
 "kal": [],
@@ -2684,6 +5281,23 @@ null,
 ],
 "y": "Cum servīs vestrīs labōrō."
 },
+"534c6d1b": {
+"kal": [
+[
+"inveniō",
+"in+abl",
+12872
+]
+],
+"oy": [
+3,
+null,
+3,
+2,
+3
+],
+"y": "Sanguis in lapide inventus erat."
+},
 "53540c88": {
 "kal": [
 [
@@ -2708,6 +5322,37 @@ null,
 2
 ],
 "y": "Ego tē nōn timeō, sed tū mē timēs."
+},
+"53761b3c": {
+"kal": [
+[
+"inveniō",
+"acc",
+213
+]
+],
+"oy": [
+3,
+3,
+null,
+2
+],
+"y": "Pecūniam meam tandem invēnī."
+},
+"5402bdb2": {
+"kal": [
+[
+"videō",
+"acc",
+1164
+]
+],
+"oy": [
+3,
+3,
+3
+],
+"y": "Illam nāvem vidēs?"
 },
 "546023e8": {
 "kal": [
@@ -2735,6 +5380,41 @@ null,
 3
 ],
 "y": "Dominus meus bonus est."
+},
+"554e100e": {
+"kal": [],
+"oy": [
+3,
+3,
+2,
+3
+],
+"y": "Dolus hostium inventus erat."
+},
+"55759bb8": {
+"kal": [
+[
+"nāvigō",
+"ex+abl",
+3846
+],
+[
+"nāvigō",
+"in+acc",
+5157
+]
+],
+"oy": [
+2,
+3,
+null,
+1,
+null,
+3,
+3,
+3
+],
+"y": "Poēta clārus ex Ītaliā in patriam suam nāvigābat."
 },
 "55782a16": {
 "kal": [],
@@ -2895,6 +5575,27 @@ null,
 ],
 "y": "In viā angustā ambulāmus."
 },
+"5946c361": {
+"kal": [
+[
+"videō",
+"acc",
+1164
+],
+[
+"videō",
+"in+abl",
+12872
+]
+],
+"oy": [
+3,
+null,
+3,
+2
+],
+"y": "Sōlem in aquā vidēmus."
+},
 "59993da7": {
 "kal": [
 [
@@ -2909,6 +5610,16 @@ null,
 3
 ],
 "y": "Rēgīna puellam vocat."
+},
+"59b92335": {
+"kal": [],
+"oy": [
+3,
+3,
+3,
+3
+],
+"y": "Hic senex clārus est."
 },
 "5a7b46dc": {
 "kal": [
@@ -2941,6 +5652,31 @@ null,
 3
 ],
 "y": "Dominus equōs habet."
+},
+"5b436e02": {
+"kal": [
+[
+"veniō",
+"cum+abl",
+1243
+],
+[
+"līberō",
+"acc",
+29
+]
+],
+"oy": [
+null,
+2,
+null,
+3,
+3,
+3,
+2,
+1
+],
+"y": "Tandem amīcī cum pecūniā veniunt; pīrātae Caesarem līberant."
 },
 "5bae26a0": {
 "kal": [],
@@ -2998,6 +5734,31 @@ null,
 ],
 "y": "Viam mōnstrāvērunt, et nautae nāvigāvērunt."
 },
+"5c2f7e3d": {
+"kal": [],
+"oy": [
+1,
+3,
+0,
+3
+],
+"y": "Mūrī urbium magnī erant."
+},
+"5c92b3e5": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+]
+],
+"oy": [
+2,
+3,
+3
+],
+"y": "Pīrātae nāvem capiunt."
+},
 "5c98527b": {
 "kal": [],
 "oy": [
@@ -3023,6 +5784,38 @@ null,
 ],
 "y": "Hortōs dominōrum spectābāmus."
 },
+"5d494450": {
+"kal": [
+[
+"laudō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+3,
+null,
+2,
+3
+],
+"y": "Cōnsul ā cīvibus laudātur."
+},
+"5dce2654": {
+"kal": [
+[
+"legō",
+"acc",
+62
+]
+],
+"oy": [
+3,
+3,
+null,
+0
+],
+"y": "Hanc epistulam crās legam."
+},
 "5e24b50d": {
 "kal": [
 [
@@ -3041,6 +5834,22 @@ null,
 ],
 "y": "Horātius in perīculō est; poēta cantat."
 },
+"5e2c8275": {
+"kal": [
+[
+"moneō",
+"abl",
+4
+]
+],
+"oy": [
+1,
+3,
+2,
+3
+],
+"y": "Lacrimīs mātris monitī sumus."
+},
 "5ed93c7a": {
 "kal": [
 [
@@ -3056,6 +5865,22 @@ null,
 3
 ],
 "y": "Mox ad Camillum ambulant."
+},
+"5eec8cdc": {
+"kal": [
+[
+"dīvidō",
+"acc",
+34
+]
+],
+"oy": [
+1,
+1,
+3,
+2
+],
+"y": "Hoc flūmen agrōs dīvidit."
 },
 "5f288284": {
 "kal": [
@@ -3162,6 +5987,27 @@ null,
 ],
 "y": "Virī in agrō labōrant."
 },
+"60584509": {
+"kal": [
+[
+"pūniō",
+"acc",
+15
+]
+],
+"oy": [
+null,
+2,
+3,
+2,
+2,
+2,
+null,
+3,
+0
+],
+"y": "Tum Caesar clāmat: Hominēs malī estis; mox vōs pūniam!"
+},
 "6061bd02": {
 "kal": [
 [
@@ -3191,6 +6037,33 @@ null,
 3
 ],
 "y": "Nauta bonus nāvigat."
+},
+"609909a5": {
+"kal": [],
+"oy": [
+2,
+1,
+3,
+3,
+3,
+3
+],
+"y": "Tempus breve est, opus longum est."
+},
+"609bdbb9": {
+"kal": [
+[
+"laudō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+3,
+2
+],
+"y": "Ab imperātōre laudāminī."
 },
 "625a0819": {
 "kal": [
@@ -3222,6 +6095,15 @@ null,
 ],
 "y": "Crās nautās vidēbimus."
 },
+"63173bfb": {
+"kal": [],
+"oy": [
+2,
+3,
+3
+],
+"y": "Flūmen magnum est."
+},
 "640080cd": {
 "kal": [
 [
@@ -3238,6 +6120,112 @@ null,
 ],
 "y": "Equus in silvā manet."
 },
+"6447cf08": {
+"kal": [
+[
+"capiō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+3,
+3
+],
+"y": "Ab hostibus capimur!"
+},
+"647ae73f": {
+"kal": [
+[
+"portō",
+"acc",
+42
+],
+[
+"portō",
+"acc",
+42
+]
+],
+"oy": [
+1,
+null,
+1,
+1,
+null,
+3
+],
+"y": "Aurum et multa dōna sēcum portābat."
+},
+"64b00717": {
+"kal": [],
+"oy": [
+null,
+3,
+2,
+2,
+0,
+3,
+null,
+2
+],
+"y": "Tandem clāmāvit: Vīta rēgis gravis est! Statim discēdam!"
+},
+"64d693a5": {
+"kal": [
+[
+"sum",
+"in+abl",
+12872
+]
+],
+"oy": [
+3,
+2,
+null,
+3,
+3
+],
+"y": "Urbs nostra in monte est."
+},
+"64dd0fb0": {
+"kal": [
+[
+"nārrō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+1,
+null,
+3,
+3
+],
+"y": "Fābula ā magistrō nārrātur."
+},
+"651b12d7": {
+"kal": [
+[
+"trādō",
+"dat",
+131
+],
+[
+"trādō",
+"acc",
+196
+]
+],
+"oy": [
+2,
+2,
+3,
+2
+],
+"y": "Huic senī pecūniam trādimus."
+},
 "6535c05d": {
 "kal": [],
 "oy": [
@@ -3248,6 +6236,37 @@ null,
 ],
 "y": "Ea terra pulchra est."
 },
+"65502ce2": {
+"kal": [
+[
+"pugnō",
+"contra+acc",
+258
+]
+],
+"oy": [
+3,
+null,
+3,
+3
+],
+"y": "Mīlitēs contrā leōnem pugnant."
+},
+"65646f17": {
+"kal": [
+[
+"vocō",
+"acc",
+274
+]
+],
+"oy": [
+2,
+1,
+3
+],
+"y": "Rēx mīlitēs vocat."
+},
 "6589b966": {
 "kal": [],
 "oy": [
@@ -3256,6 +6275,44 @@ null,
 3
 ],
 "y": "Saltāvērunt et cantāvērunt."
+},
+"6645bb5a": {
+"kal": [
+[
+"exspectō",
+"acc",
+128
+]
+],
+"oy": [
+null,
+3,
+3,
+null,
+3,
+2,
+3,
+3,
+3,
+3
+],
+"y": "Ibi leō magnus ad eum venit; homō miser mortem exspectat."
+},
+"664ee82e": {
+"kal": [
+[
+"condō",
+"acc",
+16
+]
+],
+"oy": [
+1,
+3,
+2,
+2
+],
+"y": "Graecī multās urbēs condidērunt."
 },
 "66cf3f89": {
 "kal": [
@@ -3278,6 +6335,63 @@ null,
 ],
 "y": "Puerīs verba nova dīcis."
 },
+"670e66f0": {
+"kal": [
+[
+"exspectō",
+"acc",
+128
+]
+],
+"oy": [
+2,
+1,
+3,
+3
+],
+"y": "Puella trīstis mātrem exspectat."
+},
+"675eff83": {
+"kal": [
+[
+"dūcō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+0,
+null,
+3,
+3,
+3
+],
+"y": "Captīvī ad rēgem ductī sunt."
+},
+"67750762": {
+"kal": [
+[
+"portō",
+"acc",
+42
+],
+[
+"portō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+3,
+3,
+1,
+1,
+null,
+3,
+3
+],
+"y": "Senex fessus ligna gravia ad urbem portābat."
+},
 "67761188": {
 "kal": [
 [
@@ -3294,6 +6408,36 @@ null,
 3
 ],
 "y": "Dōnum amīcī in hortō mānsit."
+},
+"6795bd17": {
+"kal": [
+[
+"videō",
+"acc",
+1164
+],
+[
+"videō",
+"in+abl",
+12872
+],
+[
+"pellō",
+"abl",
+19
+]
+],
+"oy": [
+1,
+null,
+3,
+2,
+null,
+3,
+1,
+3
+],
+"y": "Gallum in mūrō videt et eum scūtō pellit."
 },
 "679c67fd": {
 "kal": [
@@ -3394,6 +6538,85 @@ null,
 ],
 "y": "Cassandra fēminās vocat: Crās hastae et sagittae volābunt."
 },
+"67db0196": {
+"kal": [
+[
+"faciō",
+"ex+abl",
+3846
+]
+],
+"oy": [
+3,
+null,
+3,
+3,
+3
+],
+"y": "Equus ex lignō factus est."
+},
+"67e99318": {
+"kal": [],
+"oy": [
+2,
+2,
+null,
+3,
+3
+],
+"y": "Opus magnum et difficile est."
+},
+"686c0e5b": {
+"kal": [
+[
+"sedeō",
+"cum+abl",
+1243
+]
+],
+"oy": [
+3,
+null,
+3,
+0,
+2
+],
+"y": "Rēx cum uxōre trīstī sedet."
+},
+"687fa12d": {
+"kal": [
+[
+"regō",
+"post+acc",
+492
+],
+[
+"regō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+3,
+3,
+null,
+3,
+1
+],
+"y": "Post mortem rēgis ā cōnsulibus regēminī."
+},
+"6885d288": {
+"kal": [],
+"oy": [
+3,
+3,
+2,
+3,
+3
+],
+"y": "Nox est; mīlitēs fessī dormiunt."
+},
 "68c25d26": {
 "kal": [],
 "oy": [
@@ -3403,6 +6626,23 @@ null,
 3
 ],
 "y": "Herī labōrābat, crās ambulābit."
+},
+"68d046c4": {
+"kal": [
+[
+"trādō",
+"acc",
+196
+]
+],
+"oy": [
+3,
+3,
+2,
+2,
+3
+],
+"y": "Fēmina nōbilis gemmās omnēs trādidit."
 },
 "6921eba4": {
 "kal": [
@@ -3450,6 +6690,27 @@ null,
 ],
 "y": "Rōmānī in viā angustā ambulant."
 },
+"6a6c4f41": {
+"kal": [
+[
+"videō",
+"acc",
+1164
+],
+[
+"videō",
+"in+abl",
+12872
+]
+],
+"oy": [
+3,
+null,
+2,
+2
+],
+"y": "Hominem in silvā videō."
+},
 "6a98c328": {
 "kal": [
 [
@@ -3475,6 +6736,68 @@ null,
 3
 ],
 "y": "Tum Moerus clāmat: Hīc sum! Mē necābis, amīcum līberābis."
+},
+"6b2c76da": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+],
+[
+"claudō",
+"acc",
+19
+]
+],
+"oy": [
+2,
+1,
+3,
+2,
+null,
+3,
+2
+],
+"y": "Pater vōcēs hominum audit et portam claudit."
+},
+"6b54cb38": {
+"kal": [
+[
+"tegō",
+"abl",
+30
+]
+],
+"oy": [
+1,
+3,
+2,
+3
+],
+"y": "Circulī sanguine tēctī sunt."
+},
+"6c6859c5": {
+"kal": [
+[
+"portō",
+"acc",
+42
+],
+[
+"portō",
+"in+abl",
+12872
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+3
+],
+"y": "Servus aquam in capite portat."
 },
 "6cb26238": {
 "kal": [
@@ -3524,6 +6847,30 @@ null,
 ],
 "y": "Vir perīculum nōn timet."
 },
+"6d0e354a": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+],
+[
+"currō",
+"in+acc",
+5157
+]
+],
+"oy": [
+0,
+2,
+2,
+null,
+null,
+3,
+2
+],
+"y": "Virī scūta cēpērunt et in oppidum cucurrērunt."
+},
 "6d75a63c": {
 "kal": [
 [
@@ -3548,6 +6895,56 @@ null,
 3
 ],
 "y": "Dominus et servus amīcī fuērunt."
+},
+"6ddc2894": {
+"kal": [
+[
+"videō",
+"acc",
+1164
+],
+[
+"audiō",
+"acc",
+348
+],
+[
+"timeō",
+"acc",
+113
+]
+],
+"oy": [
+null,
+1,
+3,
+1,
+null,
+3,
+3,
+null,
+3,
+3,
+3
+],
+"y": "Tum Dāmoclēs cibum dulcem nōn vidēbat, servōs nōn audiēbat; mortem timēbat."
+},
+"6dec760b": {
+"kal": [
+[
+"habeō",
+"acc",
+4047
+]
+],
+"oy": [
+3,
+0,
+0,
+3,
+3
+],
+"y": "Hic canis dentēs magnōs habet."
 },
 "6e471523": {
 "kal": [
@@ -3610,6 +7007,40 @@ null,
 ],
 "y": "Nunc puerī cum magistrō ad oppidum ambulant et rīdent."
 },
+"6fd57709": {
+"kal": [
+[
+"fugiō",
+"ex+abl",
+3846
+],
+[
+"veniō",
+"in+acc",
+5157
+]
+],
+"oy": [
+null,
+null,
+3,
+2,
+null,
+null,
+2,
+2
+],
+"y": "Tandem ex urbe fugit et in montēs venit."
+},
+"7024f773": {
+"kal": [],
+"oy": [
+2,
+2,
+3
+],
+"y": "Tempora gravia erant."
+},
 "705f088b": {
 "kal": [],
 "oy": [
@@ -3619,6 +7050,23 @@ null,
 2
 ],
 "y": "Crās nāvigābimus, hodiē manēmus."
+},
+"708a47bc": {
+"kal": [
+[
+"aedificō",
+"ante+acc",
+325
+]
+],
+"oy": [
+null,
+3,
+3,
+2,
+3
+],
+"y": "Ante noctem pōns aedificātus erit."
 },
 "709f3e9e": {
 "kal": [],
@@ -3658,6 +7106,44 @@ null,
 ],
 "y": "Rēgīna sagittās habuit, sed nōn pugnāvit."
 },
+"72231a95": {
+"kal": [
+[
+"habeō",
+"acc",
+4047
+],
+[
+"habeō",
+"in+abl",
+12872
+]
+],
+"oy": [
+1,
+3,
+null,
+3,
+3
+],
+"y": "Trōiānī circulōs in scūtīs habent."
+},
+"72319a7e": {
+"kal": [
+[
+"amō",
+"acc",
+142
+]
+],
+"oy": [
+2,
+2,
+3,
+3
+],
+"y": "Omnēs hominēs vītam amant."
+},
 "724d2ad8": {
 "kal": [
 [
@@ -3680,6 +7166,24 @@ null,
 ],
 "y": "Puella hastam et sagittās portat."
 },
+"724f2719": {
+"kal": [
+[
+"videō",
+"acc",
+1164
+]
+],
+"oy": [
+null,
+2,
+3,
+3,
+null,
+3
+],
+"y": "Subitō puerī flammam vīdērunt et fūgērunt."
+},
 "72797098": {
 "kal": [
 [
@@ -3699,6 +7203,32 @@ null,
 3
 ],
 "y": "Horātius respondet: In viā eram, nunc hīc sum."
+},
+"72ecadef": {
+"kal": [
+[
+"occīdō",
+"acc",
+64
+],
+[
+"occīdō",
+"abl",
+8
+]
+],
+"oy": [
+null,
+0,
+3,
+1,
+null,
+3,
+3,
+null,
+3
+],
+"y": "Subitō scrībam gladiō occīdit, sed is Porsenna nōn est!"
 },
 "731224c3": {
 "kal": [],
@@ -3725,6 +7255,22 @@ null,
 1
 ],
 "y": "Cūr amīcīs tuīs nōn scrībēbās?"
+},
+"73b13bb0": {
+"kal": [
+[
+"legō",
+"acc",
+62
+]
+],
+"oy": [
+0,
+2,
+0,
+2
+],
+"y": "Opera poētae clārī legimus."
 },
 "73d6b2d4": {
 "kal": [
@@ -3782,6 +7328,22 @@ null,
 ],
 "y": "Servī dominum timent."
 },
+"74818b01": {
+"kal": [
+[
+"scrībō",
+"de+abl",
+3045
+]
+],
+"oy": [
+null,
+3,
+3,
+1
+],
+"y": "Dē itinere meō scrībō."
+},
 "748f8598": {
 "kal": [
 [
@@ -3796,6 +7358,42 @@ null,
 3
 ],
 "y": "Agricola agrōs habet."
+},
+"74c4c4ab": {
+"kal": [],
+"oy": [
+3,
+3,
+3,
+3,
+3,
+3
+],
+"y": "Via longa erat; opus difficile erat."
+},
+"74fba308": {
+"kal": [],
+"oy": [
+null,
+3
+],
+"y": "Quid facis?"
+},
+"752e151f": {
+"kal": [
+[
+"mōnstrō",
+"acc",
+10
+]
+],
+"oy": [
+3,
+3,
+3,
+3
+],
+"y": "Captīvus dextram suam mōnstrat."
 },
 "7559b49f": {
 "kal": [
@@ -3815,6 +7413,65 @@ null,
 3
 ],
 "y": "Mox in patriā sunt; Rōmānī laetī sunt."
+},
+"756c4534": {
+"kal": [],
+"oy": [
+2,
+2,
+null,
+0,
+3,
+3
+],
+"y": "Mūcius fugit, sed virī eum capiunt."
+},
+"75b7a28c": {
+"kal": [
+[
+"conveniō",
+"in+abl",
+12872
+],
+[
+"audiō",
+"acc",
+348
+]
+],
+"oy": [
+null,
+null,
+3,
+1,
+null,
+3,
+2
+],
+"y": "Crās in templō conveniēmus et poētam audiēmus."
+},
+"75dd8e59": {
+"kal": [
+[
+"sum",
+"cum+abl",
+1243
+],
+[
+"sum",
+"in+abl",
+12872
+]
+],
+"oy": [
+1,
+null,
+2,
+null,
+1,
+3
+],
+"y": "Caesar cum amīcīs in nāve est."
 },
 "765a3ffa": {
 "kal": [],
@@ -3858,6 +7515,21 @@ null,
 ],
 "y": "Rēgīna mē vocāvit."
 },
+"76aac878": {
+"kal": [
+[
+"habeō",
+"acc",
+4047
+]
+],
+"oy": [
+3,
+2,
+3
+],
+"y": "Ducem fēlīcem habēmus."
+},
 "76e2dfa4": {
 "kal": [
 [
@@ -3892,6 +7564,57 @@ null,
 ],
 "y": "Mox ad castra currēs."
 },
+"776f0ab7": {
+"kal": [
+[
+"cognōscō",
+"acc",
+717
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+null,
+3,
+3,
+3
+],
+"y": "Rēx rīsit et dīxit: Nunc vītam meam cognōvistī."
+},
+"779bf25e": {
+"kal": [
+[
+"mittō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+1,
+null,
+3,
+2,
+3
+],
+"y": "Epistula ad patrem missa est."
+},
+"77bd0b37": {
+"kal": [],
+"oy": [
+null,
+2,
+3,
+3,
+3,
+3,
+null,
+2
+],
+"y": "Tum poēta venit; nautae eum vident et timent."
+},
 "77bf952e": {
 "kal": [],
 "oy": [
@@ -3899,6 +7622,61 @@ null,
 2
 ],
 "y": "Ubi erās?"
+},
+"77c673f8": {
+"kal": [
+[
+"iaciō",
+"in+acc",
+5157
+]
+],
+"oy": [
+2,
+null,
+3,
+2,
+3
+],
+"y": "Arma in flūmen iacta sunt."
+},
+"77e1dfb2": {
+"kal": [
+[
+"trādō",
+"dat",
+131
+],
+[
+"trādō",
+"acc",
+196
+]
+],
+"oy": [
+0,
+1,
+3,
+3
+],
+"y": "Illī iuvenī pecūniam trādidī."
+},
+"780a1aa2": {
+"kal": [
+[
+"dēleō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+3,
+null,
+3,
+1,
+3
+],
+"y": "Urbs ā Graecīs dēlēta est."
 },
 "7878c2d5": {
 "kal": [
@@ -3915,6 +7693,29 @@ null,
 3
 ],
 "y": "Puer equum sēcum habet."
+},
+"78dc7efa": {
+"kal": [
+[
+"dūcō",
+"ab+abl",
+6985
+],
+[
+"dūcō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+1,
+null,
+3,
+null,
+3,
+2
+],
+"y": "Ānserēs ā puerō ad flūmen dūcuntur."
 },
 "78e00921": {
 "kal": [],
@@ -3947,6 +7748,28 @@ null,
 3
 ],
 "y": "Virī in rīpā sedent et puellās spectant."
+},
+"7950dcab": {
+"kal": [
+[
+"pugnō",
+"contra+acc",
+258
+]
+],
+"oy": [
+1,
+null,
+null,
+3,
+2,
+null,
+3,
+null,
+3,
+3
+],
+"y": "Graecī diū contrā Trōiānōs pugnāverant, sed urbs nōn occupāta erat."
 },
 "79f07781": {
 "kal": [
@@ -4024,6 +7847,75 @@ null,
 ],
 "y": "Sed oculōs Mariī videt et timet."
 },
+"7ac6ac60": {
+"kal": [
+[
+"moneō",
+"abl",
+4
+],
+[
+"currō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+2,
+3,
+2,
+3,
+null,
+null,
+3,
+3
+],
+"y": "Mānlius clāmōre ānserum monētur et ad mūrum currit."
+},
+"7b30ae98": {
+"kal": [
+[
+"portō",
+"acc",
+42
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+0,
+3,
+3,
+null,
+3
+],
+"y": "Amīca fēlīx ad eam vēnit; multās gemmās sēcum portābat."
+},
+"7b4c88f1": {
+"kal": [
+[
+"pōnō",
+"trans+acc",
+37
+],
+[
+"pōnō",
+"acc",
+566
+]
+],
+"oy": [
+null,
+3,
+3,
+2,
+1,
+2
+],
+"y": "Trāns illud flūmen hostēs castra posuērunt."
+},
 "7b62bd39": {
 "kal": [],
 "oy": [
@@ -4082,6 +7974,15 @@ null,
 ],
 "y": "Puellae saltant, cantant, rīdent."
 },
+"7c81523c": {
+"kal": [],
+"oy": [
+2,
+2,
+3
+],
+"y": "Mīlitēs fessī sunt."
+},
 "7cc93c5f": {
 "kal": [
 [
@@ -4130,6 +8031,40 @@ null,
 3
 ],
 "y": "Poenī castra relīquērunt."
+},
+"7cd3193e": {
+"kal": [
+[
+"veniō",
+"ex+abl",
+3846
+]
+],
+"oy": [
+0,
+null,
+3,
+3
+],
+"y": "Servī ex agrō veniēbant."
+},
+"7dae2c91": {
+"kal": [
+[
+"custōdiō",
+"acc",
+43
+]
+],
+"oy": [
+3,
+3,
+2,
+null,
+3,
+3
+],
+"y": "Tarpēia portam custōdit et eōs spectat."
 },
 "7dc3a661": {
 "kal": [
@@ -4193,6 +8128,54 @@ null,
 ],
 "y": "Nautae bonō respondeō."
 },
+"7e4a1b79": {
+"kal": [
+[
+"veniō",
+"ad+acc",
+7164
+],
+[
+"portō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+null,
+null,
+3,
+3,
+null,
+3,
+null,
+3,
+3
+],
+"y": "Statim ad virum venit et eum ad terram portat."
+},
+"7ef70d44": {
+"kal": [
+[
+"faciō",
+"acc",
+2094
+],
+[
+"faciō",
+"in+abl",
+12872
+]
+],
+"oy": [
+3,
+1,
+null,
+2,
+2
+],
+"y": "Puer circulum in terrā facit."
+},
 "7f0a80c9": {
 "kal": [],
 "oy": [
@@ -4216,6 +8199,15 @@ null,
 ],
 "y": "Fēmina sagittās parāvit."
 },
+"7f9b38e4": {
+"kal": [],
+"oy": [
+null,
+1,
+3
+],
+"y": "Subitō captīvī fugiunt."
+},
 "7fa063ff": {
 "kal": [
 [
@@ -4233,6 +8225,24 @@ null,
 2
 ],
 "y": "Virī Dionȳsiī Moerum vident et tenent."
+},
+"7fe2f353": {
+"kal": [
+[
+"sum",
+"post+acc",
+492
+]
+],
+"oy": [
+null,
+3,
+1,
+0,
+0,
+3
+],
+"y": "Post somnum brevem iter facile erat."
 },
 "7ffd6faa": {
 "kal": [
@@ -4277,6 +8287,23 @@ null,
 ],
 "y": "Magister puellās vocat; eae ad eum currunt."
 },
+"8019e72d": {
+"kal": [
+[
+"necō",
+"abl",
+3
+]
+],
+"oy": [
+1,
+3,
+3,
+0,
+1
+],
+"y": "Midās clāmat: Aurō meō necor!"
+},
 "8042a01a": {
 "kal": [],
 "oy": [
@@ -4286,6 +8313,59 @@ null,
 3
 ],
 "y": "Nōn pugnābat, sed saltābat."
+},
+"80447a65": {
+"kal": [
+[
+"aperiō",
+"acc",
+67
+]
+],
+"oy": [
+null,
+3,
+1
+],
+"y": "Crās portam aperiam."
+},
+"80600c5a": {
+"kal": [
+[
+"currō",
+"in+acc",
+5157
+]
+],
+"oy": [
+2,
+3,
+3,
+1,
+null,
+3,
+2
+],
+"y": "Portae apertae sunt; mīlitēs in viās cucurrērunt."
+},
+"8080ace6": {
+"kal": [
+[
+"nāvigō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+2,
+2,
+null,
+null,
+3,
+3,
+3
+],
+"y": "Nautae rīdent et ad patriam eius nāvigant."
 },
 "80dd75e7": {
 "kal": [
@@ -4345,6 +8425,29 @@ null,
 3
 ],
 "y": "Crās nauta nāvigābit, sed Nausicaam semper laudābit."
+},
+"8364d500": {
+"kal": [
+[
+"habeō",
+"in+abl",
+12872
+],
+[
+"habeō",
+"acc",
+4047
+]
+],
+"oy": [
+0,
+null,
+3,
+2,
+3,
+3
+],
+"y": "Sabīnī in sinistrīs armillās pulchrās habent."
 },
 "83811e83": {
 "kal": [],
@@ -4419,6 +8522,20 @@ null,
 ],
 "y": "Rōmānī armīs vincunt, venēnō nōn vincunt."
 },
+"841acaea": {
+"kal": [],
+"oy": [
+null,
+3,
+3,
+3,
+3,
+null,
+3,
+2
+],
+"y": "Tandem nautae veniunt; Periander rogat: Ubi est poēta?"
+},
 "846954cf": {
 "kal": [
 [
@@ -4453,6 +8570,16 @@ null,
 2
 ],
 "y": "Saepe ambulābam et cantābam."
+},
+"8631858d": {
+"kal": [],
+"oy": [
+3,
+2,
+2,
+3
+],
+"y": "Ille mōns ingēns est."
 },
 "8633138f": {
 "kal": [
@@ -4500,6 +8627,43 @@ null,
 ],
 "y": "Hodiē populus lēgātōs ad eum mittit; eī multa dōna portant."
 },
+"86d179a5": {
+"kal": [
+[
+"timeō",
+"acc",
+113
+]
+],
+"oy": [
+2,
+3,
+null,
+3
+],
+"y": "Lupa pāstōrem nōn timet."
+},
+"86eb33d3": {
+"kal": [],
+"oy": [
+3,
+2,
+3,
+null,
+3
+],
+"y": "Haec lingua facilis nōn est."
+},
+"872da078": {
+"kal": [],
+"oy": [
+1,
+2,
+1,
+3
+],
+"y": "Omnēs mīlitēs fortēs sunt."
+},
 "87470967": {
 "kal": [
 [
@@ -4530,6 +8694,33 @@ null,
 3
 ],
 "y": "Equum amīcī laudās."
+},
+"87eb5b22": {
+"kal": [
+[
+"trahō",
+"acc",
+79
+],
+[
+"trahō",
+"ex+abl",
+3846
+]
+],
+"oy": [
+3,
+3,
+3,
+null,
+3,
+3,
+0,
+null,
+1,
+3
+],
+"y": "Androclus respondet: Spīnam ex pede eius trāxī; nunc frātrēs sumus."
 },
 "8802a1e3": {
 "kal": [
@@ -4595,6 +8786,38 @@ null,
 ],
 "y": "Lupōs in silvā nōn necābimus."
 },
+"88ed6a9a": {
+"kal": [
+[
+"discēdō",
+"ex+abl",
+3846
+]
+],
+"oy": [
+1,
+null,
+3,
+3
+],
+"y": "Legiōnēs ex urbe discēdunt."
+},
+"898aa1c2": {
+"kal": [
+[
+"fugiō",
+"per+acc",
+6550
+]
+],
+"oy": [
+2,
+null,
+3,
+3
+],
+"y": "Hostēs per agrōs fugiunt."
+},
 "8a8ab6b0": {
 "kal": [
 [
@@ -4613,6 +8836,62 @@ null,
 ],
 "y": "Sed Rēgulus dīcit: Captīvōs nōn mittētis."
 },
+"8aa967a2": {
+"kal": [
+[
+"intellegō",
+"acc",
+468
+],
+[
+"mittō",
+"acc",
+502
+],
+[
+"mittō",
+"dat",
+59
+]
+],
+"oy": [
+null,
+0,
+1,
+3,
+3,
+3,
+1,
+2,
+3
+],
+"y": "Tandem opus ventris intellēxērunt: ille cibum omnibus partibus mittēbat."
+},
+"8b50d2a3": {
+"kal": [
+[
+"pellō",
+"abl",
+19
+],
+[
+"pellō",
+"abl",
+19
+]
+],
+"oy": [
+null,
+3,
+3,
+1,
+3,
+null,
+2,
+2
+],
+"y": "Tum mīlitēs conveniunt; Gallī gladiīs et hastīs pelluntur."
+},
 "8b552882": {
 "kal": [],
 "oy": [
@@ -4620,6 +8899,47 @@ null,
 2
 ],
 "y": "Nautae tacuērunt."
+},
+"8b5ee6ff": {
+"kal": [
+[
+"veniō",
+"ad+acc",
+7164
+],
+[
+"parō",
+"acc",
+81
+],
+[
+"parō",
+"acc",
+81
+],
+[
+"nāvigō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+3,
+null,
+null,
+3,
+2,
+null,
+2,
+null,
+2,
+2,
+null,
+null,
+3,
+3
+],
+"y": "Is statim ad urbem venit; ibi nāvēs et mīlitēs parat et ad īnsulam nāvigat."
 },
 "8ba28eae": {
 "kal": [],
@@ -4629,6 +8949,53 @@ null,
 ],
 "y": "Herī pugnāvimus."
 },
+"8bb8c948": {
+"kal": [
+[
+"iaciō",
+"acc",
+8
+],
+[
+"iaciō",
+"in+acc",
+5157
+],
+[
+"necō",
+"acc",
+6
+]
+],
+"oy": [
+1,
+null,
+0,
+null,
+3,
+3,
+0,
+3,
+3
+],
+"y": "Virī undique scūta in puellam iaciunt; ea Tarpēiam necant."
+},
+"8bfeca68": {
+"kal": [
+[
+"moneō",
+"abl",
+4
+]
+],
+"oy": [
+1,
+3,
+1,
+3
+],
+"y": "Hōc exemplō monitī sumus."
+},
 "8c26f141": {
 "kal": [],
 "oy": [
@@ -4636,6 +9003,31 @@ null,
 3
 ],
 "y": "Mēcum ambulābis?"
+},
+"8c4c9f67": {
+"kal": [
+[
+"audiō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+3,
+null,
+0
+],
+"y": "Ab imperātōre nōn audiēbāmur."
+},
+"8ce04755": {
+"kal": [],
+"oy": [
+3,
+2,
+3
+],
+"y": "Captīvus līberātus est."
 },
 "8d294558": {
 "kal": [
@@ -4674,6 +9066,31 @@ null,
 ],
 "y": "Nūntiōs ad castra mittēbāmus."
 },
+"8e5454c8": {
+"kal": [
+[
+"nesciō",
+"acc",
+34
+],
+[
+"occīdō",
+"abl",
+8
+]
+],
+"oy": [
+1,
+1,
+2,
+3,
+null,
+3,
+3,
+2
+],
+"y": "Mīles nōmen eius nesciēbat; statim eum gladiō occīdit."
+},
 "8eb2666d": {
 "kal": [
 [
@@ -4688,6 +9105,19 @@ null,
 1
 ],
 "y": "Hastam longam portō."
+},
+"8f25ebe5": {
+"kal": [],
+"oy": [
+3,
+3,
+3,
+null,
+3,
+null,
+1
+],
+"y": "Bacchus eum vocat et rogat: Quid petis?"
 },
 "8fdfb0c4": {
 "kal": [
@@ -4713,6 +9143,28 @@ null,
 2
 ],
 "y": "Amīcī Rēgulum tenent et rogant: Cūr nōs relinquis?"
+},
+"909a4895": {
+"kal": [
+[
+"līberō",
+"acc",
+29
+],
+[
+"līberō",
+"acc",
+29
+]
+],
+"oy": [
+0,
+2,
+null,
+3,
+1
+],
+"y": "Cīvēs servum et leōnem līberant."
 },
 "90d739c2": {
 "kal": [
@@ -4767,6 +9219,35 @@ null,
 ],
 "y": "Curius in hortō sedet; eōs videt et tacet."
 },
+"91918c9a": {
+"kal": [
+[
+"maneō",
+"in+abl",
+12872
+]
+],
+"oy": [
+2,
+null,
+3,
+3,
+null,
+null,
+null,
+3
+],
+"y": "Aurum in flūmine manet; nunc quoque ibi invenītur."
+},
+"921e9ee2": {
+"kal": [],
+"oy": [
+1,
+2,
+3
+],
+"y": "Iter longum erat."
+},
 "923f656e": {
 "kal": [],
 "oy": [
@@ -4806,6 +9287,41 @@ null,
 ],
 "y": "In īnsulā numquam fuī."
 },
+"92a46d32": {
+"kal": [],
+"oy": [
+2,
+3,
+2,
+null,
+2,
+0,
+2,
+3,
+3,
+2,
+null,
+3
+],
+"y": "Senex eam timuit et respondit: Haec ligna gravia sunt; ea mēcum portābis!"
+},
+"92de3499": {
+"kal": [
+[
+"audiō",
+"in+abl",
+12872
+]
+],
+"oy": [
+3,
+2,
+null,
+3,
+3
+],
+"y": "Clāmor cīvium in viīs audītur."
+},
 "92f09097": {
 "kal": [],
 "oy": [
@@ -4814,6 +9330,21 @@ null,
 2
 ],
 "y": "Pugnātis et vocātis."
+},
+"93008efb": {
+"kal": [
+[
+"petō",
+"acc",
+206
+]
+],
+"oy": [
+1,
+3,
+2
+],
+"y": "Venter cibum petit."
 },
 "93403797": {
 "kal": [
@@ -4831,6 +9362,17 @@ null,
 3
 ],
 "y": "Marius clāmat: Serve, Marium necābis?"
+},
+"9375ba11": {
+"kal": [],
+"oy": [
+1,
+1,
+null,
+2,
+3
+],
+"y": "Verba mea nōn audīta sunt."
 },
 "93ff70c4": {
 "kal": [
@@ -4855,6 +9397,22 @@ null,
 3
 ],
 "y": "Nunc fēminae Cassandram laudant: Fābulam anteā nārrāvistī!"
+},
+"9448c042": {
+"kal": [
+[
+"aperiō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+3,
+null,
+3,
+2
+],
+"y": "Portae ā servīs aperiuntur."
 },
 "945e9400": {
 "kal": [
@@ -4914,6 +9472,22 @@ null,
 2
 ],
 "y": "Epistulās tuās exspectābam."
+},
+"94942cc0": {
+"kal": [],
+"oy": [
+0,
+3,
+2,
+null,
+3,
+2,
+1,
+0,
+0,
+3
+],
+"y": "Cornēlia eōs tenuit et dīxit: Fīliī meī gemmae meae sunt!"
 },
 "94b91095": {
 "kal": [],
@@ -4976,6 +9550,23 @@ null,
 3
 ],
 "y": "Amīcī rogant: Ubi est lupus?"
+},
+"95f70230": {
+"kal": [
+[
+"habeō",
+"acc",
+4047
+]
+],
+"oy": [
+3,
+1,
+3,
+2,
+3
+],
+"y": "Illī iuvenēs animum fortem habent."
 },
 "9603aaf4": {
 "kal": [],
@@ -5050,6 +9641,21 @@ null,
 2
 ],
 "y": "Proelium longum erat, sed Gallī discessērunt."
+},
+"96d2c7a8": {
+"kal": [
+[
+"faciō",
+"acc",
+2094
+]
+],
+"oy": [
+1,
+3,
+3
+],
+"y": "Servī mūrum faciunt."
 },
 "97421d44": {
 "kal": [],
@@ -5180,6 +9786,22 @@ null,
 ],
 "y": "Nauta hastam tenuit."
 },
+"99786919": {
+"kal": [
+[
+"videō",
+"acc",
+1164
+]
+],
+"oy": [
+3,
+2,
+2,
+3
+],
+"y": "Medicus vulnera hominis videt."
+},
 "999a72b4": {
 "kal": [
 [
@@ -5193,6 +9815,29 @@ null,
 3
 ],
 "y": "Puellam monuī."
+},
+"999e5568": {
+"kal": [
+[
+"portō",
+"acc",
+42
+],
+[
+"portō",
+"in+abl",
+12872
+]
+],
+"oy": [
+null,
+0,
+null,
+null,
+3,
+3
+],
+"y": "Nam scūta quoque in sinistrīs portant."
 },
 "99a0a9b8": {
 "kal": [],
@@ -5226,6 +9871,18 @@ null,
 ],
 "y": "Nunc Marium in oppidō tenent."
 },
+"99e0e49f": {
+"kal": [],
+"oy": [
+3,
+1,
+3,
+null,
+3,
+1
+],
+"y": "Vēritās gravis est, sed eam audiēs."
+},
 "99f5dd7b": {
 "kal": [],
 "oy": [
@@ -5255,6 +9912,14 @@ null,
 1
 ],
 "y": "Medicum petīverāmus, sed servum mīserās."
+},
+"9a89aff5": {
+"kal": [],
+"oy": [
+null,
+3
+],
+"y": "Quid fēcistī?"
 },
 "9aaa9650": {
 "kal": [],
@@ -5293,6 +9958,22 @@ null,
 3
 ],
 "y": "Camillus gladiō nōn pugnāvit: virōs verbīs superāvit."
+},
+"9b0f497d": {
+"kal": [
+[
+"fugiō",
+"ex+abl",
+3846
+]
+],
+"oy": [
+1,
+null,
+3,
+3
+],
+"y": "Gallī ex oppidō fugiēbant."
 },
 "9b1bec97": {
 "kal": [
@@ -5341,6 +10022,17 @@ null,
 ],
 "y": "Dominus servīs nōn respondet."
 },
+"9bc637b3": {
+"kal": [],
+"oy": [
+2,
+3,
+3,
+null,
+3
+],
+"y": "Exemplum illīus ducis semper laudābitur."
+},
 "9c140549": {
 "kal": [
 [
@@ -5356,6 +10048,31 @@ null,
 ],
 "y": "Puella rēgīnam amat."
 },
+"9c8f9278": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+],
+[
+"laudō",
+"acc",
+42
+]
+],
+"oy": [
+0,
+3,
+1,
+2,
+null,
+3,
+3,
+3
+],
+"y": "Nauta poētam clārum audit et fābulam eius laudat."
+},
 "9c9c735b": {
 "kal": [
 [
@@ -5370,6 +10087,110 @@ null,
 3
 ],
 "y": "Dominus servum vocat."
+},
+"9cc31a46": {
+"kal": [],
+"oy": [
+null,
+1
+],
+"y": "Quid scīs?"
+},
+"9cc7fd59": {
+"kal": [],
+"oy": [
+3,
+3,
+3
+],
+"y": "Equus celer est."
+},
+"9d506e96": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+]
+],
+"oy": [
+2,
+1,
+3
+],
+"y": "Agricola lupum capiēbat."
+},
+"9d606c19": {
+"kal": [],
+"oy": [
+2,
+3,
+3,
+3,
+3,
+1,
+3
+],
+"y": "Haec via longa est, illa brevis est."
+},
+"9d610a90": {
+"kal": [],
+"oy": [
+1,
+2,
+0,
+null,
+3
+],
+"y": "Saeta equī brevis nōn est."
+},
+"9df52a8a": {
+"kal": [
+[
+"dormiō",
+"in+abl",
+12872
+]
+],
+"oy": [
+2,
+null,
+3,
+2
+],
+"y": "Puer in hortō dormit."
+},
+"9e0296b8": {
+"kal": [
+[
+"capiō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+3,
+null,
+2,
+3
+],
+"y": "Lupus ab agricolā capitur."
+},
+"9e18b8c9": {
+"kal": [
+[
+"amō",
+"acc",
+142
+]
+],
+"oy": [
+2,
+3,
+3,
+3
+],
+"y": "Puella equum suum amat."
 },
 "9e787a51": {
 "kal": [
@@ -5466,6 +10287,50 @@ null,
 ],
 "y": "Dōna eōrum nōn petīvit; itaque fāma eius semper manēbit."
 },
+"9f6f069b": {
+"kal": [
+[
+"sciō",
+"acc",
+226
+]
+],
+"oy": [
+2,
+3,
+1
+],
+"y": "Cōnsilium rēgīnae sciēbāmus."
+},
+"9fa1f08e": {
+"kal": [],
+"oy": [
+3,
+3,
+3,
+null,
+3
+],
+"y": "Haec pars corporis semper labōrat."
+},
+"9fbeb7c3": {
+"kal": [
+[
+"dēleō",
+"acc",
+11
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+3,
+1
+],
+"y": "Archimēdēs dīxit: Cūr circulōs meōs dēlēs?"
+},
 "9fcf1904": {
 "kal": [],
 "oy": [
@@ -5475,6 +10340,37 @@ null,
 3
 ],
 "y": "Mī amīce, ubi es?"
+},
+"9fe2e42f": {
+"kal": [
+[
+"portō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+1,
+2,
+3,
+3,
+0,
+null,
+3,
+3,
+2
+],
+"y": "Dāmoclēs laetus sedēbat; cibus dulcis ā multīs servīs portābātur."
+},
+"a032fb2c": {
+"kal": [],
+"oy": [
+1,
+1,
+1,
+3
+],
+"y": "Haec verba dulcia sunt."
 },
 "a049d270": {
 "kal": [],
@@ -5549,6 +10445,27 @@ null,
 ],
 "y": "Sagittae volant; Camilla superat."
 },
+"a1a5bd10": {
+"kal": [
+[
+"videō",
+"acc",
+1164
+]
+],
+"oy": [
+null,
+3,
+3,
+3,
+null,
+3,
+3,
+2,
+3
+],
+"y": "Ibi multōs virōs videt. Quis est Porsenna? Mūcius nescit."
+},
 "a23423fa": {
 "kal": [],
 "oy": [
@@ -5576,6 +10493,43 @@ null,
 3
 ],
 "y": "Curius in agrō parvō habitat."
+},
+"a2c9bf8f": {
+"kal": [
+[
+"timeō",
+"acc",
+113
+]
+],
+"oy": [
+3,
+3,
+null,
+3
+],
+"y": "Hōs mīlitēs nōn timeō."
+},
+"a3533a61": {
+"kal": [
+[
+"portō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+null,
+3,
+3,
+2,
+null,
+null,
+3,
+2,
+3
+],
+"y": "Posteā pāstor eōs vīdit et ad agrum suum portāvit."
 },
 "a39dc810": {
 "kal": [
@@ -5642,6 +10596,28 @@ null,
 ],
 "y": "Dionȳsius amīcum rogat: Ubi est Moerus? Tē nōn amat."
 },
+"a42f4137": {
+"kal": [
+[
+"videō",
+"acc",
+1164
+],
+[
+"videō",
+"in+abl",
+12872
+]
+],
+"oy": [
+1,
+1,
+null,
+2,
+1
+],
+"y": "Nāvem rēgis in īnsulā vīdimus."
+},
 "a438c937": {
 "kal": [],
 "oy": [
@@ -5666,6 +10642,22 @@ null,
 2
 ],
 "y": "Populus Camillum diū laudābit."
+},
+"a46be56f": {
+"kal": [
+[
+"saliō",
+"ex+abl",
+3846
+]
+],
+"oy": [
+3,
+null,
+3,
+3
+],
+"y": "Delphīnus ex aquā salit."
 },
 "a493192d": {
 "kal": [
@@ -5697,6 +10689,38 @@ null,
 3
 ],
 "y": "Mox in patriā est; Rōmānīs dīcit: Poenī captīvōs petunt."
+},
+"a4b79b4f": {
+"kal": [
+[
+"custōdiō",
+"acc",
+43
+]
+],
+"oy": [
+2,
+2,
+3,
+3
+],
+"y": "Lēgēs bonae urbem custōdiunt."
+},
+"a4cbb287": {
+"kal": [
+[
+"inveniō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+null,
+3,
+0
+],
+"y": "Mox ab hostibus inveniēmur."
 },
 "a4e44116": {
 "kal": [
@@ -5775,6 +10799,17 @@ null,
 ],
 "y": "Rēgīna clāmat; nautae nōn manent."
 },
+"a5b9edb0": {
+"kal": [],
+"oy": [
+2,
+2,
+null,
+2,
+3
+],
+"y": "Scelus rēgis nōn pūnītum est."
+},
 "a5c8de64": {
 "kal": [
 [
@@ -5789,6 +10824,76 @@ null,
 3
 ],
 "y": "Templum novum spectāmus."
+},
+"a5fee4ee": {
+"kal": [
+[
+"iaciō",
+"acc",
+8
+],
+[
+"iaciō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+2
+],
+"y": "Rēgīna armillam in aquam iēcit."
+},
+"a6c4fcec": {
+"kal": [
+[
+"inveniō",
+"in+abl",
+12872
+],
+[
+"inveniō",
+"acc",
+213
+]
+],
+"oy": [
+3,
+null,
+2,
+3,
+1
+],
+"y": "Puella in viā pecūniam invēnit."
+},
+"a74822c8": {
+"kal": [
+[
+"mittō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+2,
+null,
+1,
+1,
+3
+],
+"y": "Mīlitēs ad castra missī erant."
+},
+"a75f5119": {
+"kal": [],
+"oy": [
+null,
+null,
+3
+],
+"y": "Herī nōn dormīvī."
 },
 "a7b58def": {
 "kal": [
@@ -5806,6 +10911,75 @@ null,
 3
 ],
 "y": "Cincinnātus in agrō parvō labōrat."
+},
+"a7dd03da": {
+"kal": [
+[
+"dēfendō",
+"sine+abl",
+430
+],
+[
+"dēfendō",
+"acc",
+123
+]
+],
+"oy": [
+null,
+3,
+3,
+null,
+1
+],
+"y": "Sine virtūte urbem nōn dēfendētis."
+},
+"a7eff825": {
+"kal": [
+[
+"dēfendō",
+"acc",
+123
+],
+[
+"dēfendō",
+"acc",
+123
+],
+[
+"dēfendō",
+"abl",
+12
+]
+],
+"oy": [
+1,
+0,
+null,
+0,
+1,
+3
+],
+"y": "Mīles caput et corpus scūtō dēfendit."
+},
+"a82dd89e": {
+"kal": [
+[
+"habeō",
+"acc",
+4047
+]
+],
+"oy": [
+null,
+3,
+2,
+null,
+3,
+3,
+2
+],
+"y": "Tandem Dionȳsius respondit: Hodiē vītam meam habēbis."
 },
 "a8373cf0": {
 "kal": [
@@ -5856,6 +11030,123 @@ null,
 ],
 "y": "Gallī lēgātum tenent; statim eum līberābimus."
 },
+"a88ac61b": {
+"kal": [
+[
+"petō",
+"acc",
+206
+],
+[
+"mūtō",
+"abl",
+4
+],
+[
+"mūtō",
+"acc",
+46
+],
+[
+"mūtō",
+"in+acc",
+5157
+]
+],
+"oy": [
+1,
+3,
+3,
+2,
+0,
+2,
+3,
+null,
+3,
+3
+],
+"y": "Midās respondet: Aurum petō; dextrā meā terram in aurum mūtābō!"
+},
+"a8ad0bfb": {
+"kal": [
+[
+"portō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+1,
+null,
+3,
+3
+],
+"y": "Frūmentum ā servīs portātur."
+},
+"a92232f4": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+]
+],
+"oy": [
+null,
+2,
+null,
+3,
+2
+],
+"y": "Sed delphīnus quoque poētam audīverat."
+},
+"a94bc62e": {
+"kal": [
+[
+"sum",
+"per+acc",
+6550
+]
+],
+"oy": [
+2,
+null,
+3,
+1,
+null,
+3
+],
+"y": "Via per montem facilis nōn erat."
+},
+"a9710e0b": {
+"kal": [
+[
+"sentiō",
+"acc",
+73
+]
+],
+"oy": [
+2,
+1,
+null,
+3
+],
+"y": "Perīculum sēnsī, sed tacuī."
+},
+"a98efc29": {
+"kal": [],
+"oy": [
+null,
+1,
+1,
+2,
+3,
+3,
+3
+],
+"y": "Ab eīs Gallī audiuntur; magnus clāmor est."
+},
 "aa6624ab": {
 "kal": [
 [
@@ -5871,6 +11162,21 @@ null,
 1
 ],
 "y": "Nausicaa nautam rogat: Timēs?"
+},
+"ab58dc15": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+]
+],
+"oy": [
+0,
+3,
+1
+],
+"y": "Verba rēgīnae audiō."
 },
 "ab7810d7": {
 "kal": [],
@@ -5916,6 +11222,30 @@ null,
 ],
 "y": "Puerī, ad agrum ambulābimus."
 },
+"acc7bf49": {
+"kal": [
+[
+"petō",
+"acc",
+206
+],
+[
+"petō",
+"ex+abl",
+3846
+]
+],
+"oy": [
+2,
+3,
+2,
+null,
+3,
+0,
+2
+],
+"y": "Tarpēia respondet: Dōnum ex sinistrīs vestrīs petō."
+},
 "adb073f5": {
 "kal": [
 [
@@ -5953,6 +11283,70 @@ null,
 ],
 "y": "Crās portam claudam."
 },
+"adcdcd5d": {
+"kal": [
+[
+"aedificō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+3,
+null,
+2,
+2,
+3
+],
+"y": "Posteā pōns ā cōnsule aedificātus est."
+},
+"add1d44f": {
+"kal": [
+[
+"veniō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+0,
+0,
+null,
+3,
+1
+],
+"y": "Nāvis celeris ad īnsulam vēnit."
+},
+"ae3ebd41": {
+"kal": [
+[
+"regō",
+"acc",
+85
+],
+[
+"regō",
+"abl",
+21
+],
+[
+"regō",
+"abl",
+21
+]
+],
+"oy": [
+1,
+1,
+2,
+3,
+null,
+3,
+3
+],
+"y": "Fēmina fortis rēgnum corde et mente regit."
+},
 "ae47fcfd": {
 "kal": [],
 "oy": [
@@ -5961,6 +11355,22 @@ null,
 3
 ],
 "y": "Templum magnum est."
+},
+"ae6760f9": {
+"kal": [
+[
+"habitō",
+"in+abl",
+12872
+]
+],
+"oy": [
+null,
+2,
+2,
+3
+],
+"y": "In urbe ingentī habitāmus."
 },
 "aec881a4": {
 "kal": [
@@ -6000,6 +11410,79 @@ null,
 ],
 "y": "Cum puellīs saltāmus."
 },
+"aee906c4": {
+"kal": [
+[
+"pugnō",
+"abl",
+11
+],
+[
+"pugnō",
+"abl",
+11
+]
+],
+"oy": [
+1,
+null,
+0,
+3
+],
+"y": "Gladiō aut hastā pugnābis."
+},
+"af0970ba": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+],
+[
+"aedificō",
+"acc",
+37
+]
+],
+"oy": [
+3,
+3,
+3,
+3,
+null,
+null,
+2,
+1,
+0,
+3
+],
+"y": "Mārcellus mortem eius audīvit et posteā eī sepulcrum pulchrum aedificāvit."
+},
+"af8c0cb9": {
+"kal": [],
+"oy": [
+1,
+0,
+3,
+3
+],
+"y": "Gemmae rēgīnae ingentēs sunt."
+},
+"afbcbb23": {
+"kal": [
+[
+"petō",
+"acc",
+206
+]
+],
+"oy": [
+3,
+3,
+3
+],
+"y": "Mīlitēs pācem petunt."
+},
 "b02f6054": {
 "kal": [
 [
@@ -6031,6 +11514,22 @@ null,
 ],
 "y": "Magister puerōs vocat et cum puerīs in agrīs ambulat."
 },
+"b07ee3c6": {
+"kal": [
+[
+"laudō",
+"acc",
+42
+]
+],
+"oy": [
+1,
+3,
+3,
+3
+],
+"y": "Cīvēs virtūtem ducis laudant."
+},
 "b0a9fa6f": {
 "kal": [],
 "oy": [
@@ -6041,6 +11540,26 @@ null,
 ],
 "y": "Ea praemia magna sunt."
 },
+"b0b2eb43": {
+"kal": [
+[
+"nārrō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+1,
+0,
+null,
+2,
+1,
+3,
+3
+],
+"y": "Posteā ea fābula ā multīs poētīs nārrāta est."
+},
 "b0f67fe7": {
 "kal": [],
 "oy": [
@@ -6048,6 +11567,21 @@ null,
 2
 ],
 "y": "Cūr currēbās?"
+},
+"b15e0cde": {
+"kal": [
+[
+"oppugnō",
+"acc",
+8
+]
+],
+"oy": [
+2,
+1,
+3
+],
+"y": "Hostēs oppidum oppugnant."
 },
 "b1f40016": {
 "kal": [
@@ -6069,6 +11603,29 @@ null,
 3
 ],
 "y": "Puer cultrō sē vulnerāvit."
+},
+"b22ce9fc": {
+"kal": [
+[
+"sciō",
+"acc",
+226
+]
+],
+"oy": [
+null,
+2,
+3,
+0,
+0,
+3,
+2,
+2,
+3,
+2,
+3
+],
+"y": "Posteā fīliī Cornēliae virī clārī erant; nōmina eōrum omnēs Rōmānī sciēbant."
 },
 "b2812d29": {
 "kal": [
@@ -6123,6 +11680,31 @@ null,
 ],
 "y": "Puerī perīculum vident et tacent."
 },
+"b2f00876": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+],
+[
+"petō",
+"acc",
+206
+]
+],
+"oy": [
+null,
+3,
+2,
+3,
+null,
+3,
+3,
+3
+],
+"y": "Subitō pīrātae nāvem capiunt et magnam pecūniam petunt."
+},
 "b3216ff0": {
 "kal": [],
 "oy": [
@@ -6173,6 +11755,60 @@ null,
 ],
 "y": "Tum respondet: Vōs līberābō, nam amīcī estis. Amīcōs nōn habeō."
 },
+"b3c18115": {
+"kal": [
+[
+"sum",
+"in+abl",
+12872
+]
+],
+"oy": [
+1,
+null,
+2,
+3
+],
+"y": "Nāvēs in marī erant."
+},
+"b3f0317d": {
+"kal": [
+[
+"scrībō",
+"dat",
+56
+],
+[
+"scrībō",
+"acc",
+521
+]
+],
+"oy": [
+2,
+2,
+2,
+1
+],
+"y": "Patrī meō epistulam scrībō."
+},
+"b430a0df": {
+"kal": [
+[
+"scrībō",
+"de+abl",
+3045
+]
+],
+"oy": [
+null,
+3,
+2,
+2,
+2
+],
+"y": "Dē amōre multī poētae scrīpsērunt."
+},
 "b43be959": {
 "kal": [],
 "oy": [
@@ -6182,6 +11818,19 @@ null,
 3
 ],
 "y": "Is puer cotīdiē labōrat."
+},
+"b43f9623": {
+"kal": [],
+"oy": [
+3,
+1,
+3,
+null,
+1,
+3,
+3
+],
+"y": "Vīta gravis est, sed hominēs eam amant."
 },
 "b4645736": {
 "kal": [
@@ -6197,6 +11846,25 @@ null,
 3
 ],
 "y": "Rēgīna puellās videt."
+},
+"b4a35599": {
+"kal": [
+[
+"condō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+3,
+2,
+null,
+3,
+2,
+3
+],
+"y": "Tandem urbs nova ā frātribus condita est."
 },
 "b511ee36": {
 "kal": [
@@ -6241,6 +11909,24 @@ null,
 ],
 "y": "Nōn cantābō, nōn saltābō, sed Trōiam semper amābō."
 },
+"b57f018d": {
+"kal": [
+[
+"moveō",
+"acc",
+340
+]
+],
+"oy": [
+null,
+2,
+2,
+2,
+null,
+3
+],
+"y": "Mox castra sua movet et discēdit."
+},
 "b5d1a8fb": {
 "kal": [
 [
@@ -6256,6 +11942,23 @@ null,
 3
 ],
 "y": "Fēmina cum fīliā cantat."
+},
+"b613aecc": {
+"kal": [
+[
+"veniō",
+"in+acc",
+5157
+]
+],
+"oy": [
+2,
+null,
+null,
+3,
+0
+],
+"y": "Turba etiam in templum vēnit."
 },
 "b61ddf66": {
 "kal": [],
@@ -6276,6 +11979,36 @@ null,
 ],
 "y": "Crās iam pugnāveritis."
 },
+"b697d858": {
+"kal": [],
+"oy": [
+null,
+null,
+3,
+3,
+3,
+1,
+3
+],
+"y": "Sed mox omnēs partēs corporis fessae erant."
+},
+"b6dfedf3": {
+"kal": [
+[
+"inveniō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+1,
+null,
+3,
+1,
+3
+],
+"y": "Equī ā pāstōre inventī sunt."
+},
 "b6eeaf87": {
 "kal": [],
 "oy": [
@@ -6285,6 +12018,22 @@ null,
 ],
 "y": "Servī nōn sumus."
 },
+"b7a0500b": {
+"kal": [
+[
+"tegō",
+"abl",
+30
+]
+],
+"oy": [
+3,
+3,
+3,
+3
+],
+"y": "Gladius sanguine tēctus erat."
+},
 "b7a43b3c": {
 "kal": [],
 "oy": [
@@ -6293,6 +12042,28 @@ null,
 0
 ],
 "y": "Anteā nōn labōrāverās."
+},
+"b7cccd1b": {
+"kal": [
+[
+"trādō",
+"dat",
+131
+],
+[
+"trādō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+2,
+1,
+null,
+3,
+2
+],
+"y": "Dōna deō ā rēge trāduntur."
 },
 "b7f7a7c9": {
 "kal": [
@@ -6310,6 +12081,22 @@ null,
 3
 ],
 "y": "Mox Marius ad amīcōs nāvigat."
+},
+"b84d4f4e": {
+"kal": [
+[
+"pugnō",
+"contra+acc",
+258
+]
+],
+"oy": [
+null,
+3,
+2,
+3
+],
+"y": "Contrā hostem ingentem pugnāvērunt."
 },
 "b85060c7": {
 "kal": [],
@@ -6338,6 +12125,24 @@ null,
 ],
 "y": "Puerī magistrō respondent."
 },
+"b8e1a08e": {
+"kal": [
+[
+"sum",
+"inter+acc",
+1010
+]
+],
+"oy": [
+null,
+3,
+2,
+3,
+3,
+3
+],
+"y": "Inter hās urbēs via longa est."
+},
 "b8e66a3e": {
 "kal": [
 [
@@ -6357,6 +12162,24 @@ null,
 1
 ],
 "y": "Fīlius meus in īnsulā est; eī saepe scrībō."
+},
+"b9154d67": {
+"kal": [
+[
+"dormiō",
+"in+abl",
+12872
+]
+],
+"oy": [
+1,
+null,
+2,
+3,
+2,
+3
+],
+"y": "Puerī in silvā dormiēbant, lupus veniēbat."
 },
 "b91845f8": {
 "kal": [
@@ -6387,6 +12210,22 @@ null,
 3
 ],
 "y": "Magister mihi respondet."
+},
+"b94f9e17": {
+"kal": [
+[
+"relinquō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+3,
+3,
+3
+],
+"y": "Ab amīcīs relictus sum."
 },
 "b9a41fd9": {
 "kal": [],
@@ -6424,6 +12263,21 @@ null,
 0
 ],
 "y": "Iam spectāverit."
+},
+"ba503211": {
+"kal": [
+[
+"vincō",
+"abl",
+33
+]
+],
+"oy": [
+3,
+3,
+3
+],
+"y": "Dolō victī sumus."
 },
 "baa278e9": {
 "kal": [
@@ -6475,6 +12329,43 @@ null,
 0
 ],
 "y": "Arma in templō pōnēbātis."
+},
+"bbdff1ad": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+],
+[
+"dūcō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+null,
+null,
+1,
+2,
+3,
+null,
+null,
+3,
+3
+],
+"y": "Sed mox mīlitēs servum capiunt et ad urbem dūcunt."
+},
+"bc6f6e66": {
+"kal": [],
+"oy": [
+3,
+2,
+3,
+3,
+3
+],
+"y": "Hic puer currit, ille dormit."
 },
 "bc76c596": {
 "kal": [],
@@ -6538,6 +12429,21 @@ null,
 ],
 "y": "Agricola hastam tenēbat et clāmābat."
 },
+"bee2664c": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+]
+],
+"oy": [
+1,
+3,
+3
+],
+"y": "Mīles ducem audit."
+},
 "bfb466f4": {
 "kal": [
 [
@@ -6599,6 +12505,65 @@ null,
 ],
 "y": "Tum lupum videt."
 },
+"c0c0f30a": {
+"kal": [],
+"oy": [
+3,
+3,
+0,
+3
+],
+"y": "Amor mātris dulcis est."
+},
+"c0c321de": {
+"kal": [
+[
+"aperiō",
+"acc",
+67
+]
+],
+"oy": [
+3,
+1,
+2,
+3
+],
+"y": "Medicus ōs puerī aperit."
+},
+"c0d3e7b1": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+]
+],
+"oy": [
+0,
+2,
+2,
+3
+],
+"y": "Virī scūta sua capiunt."
+},
+"c1539d6d": {
+"kal": [
+[
+"sciō",
+"acc",
+226
+]
+],
+"oy": [
+2,
+1,
+3,
+3,
+3
+],
+"y": "Hī senēs multās fābulās sciunt."
+},
 "c1691b8e": {
 "kal": [
 [
@@ -6630,6 +12595,23 @@ null,
 ],
 "y": "Perīcula nōn vidēbātis."
 },
+"c238dffb": {
+"kal": [
+[
+"claudō",
+"acc",
+19
+]
+],
+"oy": [
+3,
+3,
+1,
+2,
+3
+],
+"y": "Nox venit; cīvēs portās claudunt."
+},
 "c273b6c5": {
 "kal": [],
 "oy": [
@@ -6638,6 +12620,32 @@ null,
 1
 ],
 "y": "Crās nōn labōrābimus."
+},
+"c2d86e42": {
+"kal": [
+[
+"sum",
+"in+abl",
+12872
+]
+],
+"oy": [
+1,
+null,
+3,
+3,
+3
+],
+"y": "Spīna in pede puerī est."
+},
+"c34c8ba1": {
+"kal": [],
+"oy": [
+null,
+null,
+1
+],
+"y": "Cūr nōn dormīs?"
 },
 "c3536aae": {
 "kal": [],
@@ -6648,6 +12656,60 @@ null,
 3
 ],
 "y": "Vergilius poēta magnus erat."
+},
+"c3a0f524": {
+"kal": [
+[
+"veniō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+0,
+null,
+3,
+3
+],
+"y": "Nāvēs ad īnsulam veniunt."
+},
+"c3ca740e": {
+"kal": [],
+"oy": [
+3,
+3,
+3,
+2,
+3,
+3
+],
+"y": "Pāx bona est, bellum malum est."
+},
+"c3d5efa4": {
+"kal": [
+[
+"maneō",
+"in+abl",
+12872
+],
+[
+"habeō",
+"acc",
+4047
+]
+],
+"oy": [
+2,
+3,
+null,
+0,
+3,
+null,
+3,
+3,
+3
+],
+"y": "Nautae respondent: In Ītaliā manet; ibi multōs amīcōs habet."
 },
 "c40aa6df": {
 "kal": [],
@@ -6661,6 +12723,50 @@ null,
 2
 ],
 "y": "Verba magistrī pulchra sunt; ea semper laudō."
+},
+"c51a65ea": {
+"kal": [
+[
+"nesciō",
+"acc",
+34
+]
+],
+"oy": [
+3,
+2
+],
+"y": "Viam nesciēbam."
+},
+"c5265988": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+],
+[
+"faciō",
+"in+abl",
+12872
+],
+[
+"faciō",
+"acc",
+2094
+]
+],
+"oy": [
+1,
+3,
+null,
+3,
+null,
+2,
+3,
+3
+],
+"y": "Archimēdēs clāmōrem nōn audīvit: in terrā circulōs faciēbat."
 },
 "c532052a": {
 "kal": [
@@ -6692,6 +12798,53 @@ null,
 ],
 "y": "Cantāmus."
 },
+"c598204b": {
+"kal": [
+[
+"regō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+3,
+null,
+3,
+3
+],
+"y": "Urbs ā rēge regitur."
+},
+"c5b7043c": {
+"kal": [
+[
+"pōnō",
+"acc",
+566
+],
+[
+"pōnō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+1,
+2,
+null,
+3,
+3
+],
+"y": "Porsenna castra ad rīpam posuit."
+},
+"c5d2f096": {
+"kal": [],
+"oy": [
+2,
+2,
+3
+],
+"y": "Portae frāctae sunt."
+},
 "c63983b4": {
 "kal": [],
 "oy": [
@@ -6720,6 +12873,23 @@ null,
 ],
 "y": "Epistulam scrīpsī et mīsī."
 },
+"c7113fa2": {
+"kal": [
+[
+"pugnō",
+"contra+acc",
+258
+]
+],
+"oy": [
+null,
+3,
+3,
+null,
+3
+],
+"y": "Contrā mortem medicus quoque pugnat."
+},
 "c73ab69d": {
 "kal": [
 [
@@ -6744,6 +12914,48 @@ null,
 2
 ],
 "y": "Tum quoque poēta erās."
+},
+"c7ea9630": {
+"kal": [
+[
+"custōdiō",
+"acc",
+43
+]
+],
+"oy": [
+3,
+2,
+1
+],
+"y": "Mūrōs oppidī custōdītis."
+},
+"c7ee5984": {
+"kal": [
+[
+"aperiō",
+"ab+abl",
+6985
+],
+[
+"aperiō",
+"acc",
+67
+]
+],
+"oy": [
+null,
+3,
+null,
+3,
+1,
+3,
+0,
+2,
+2,
+2
+],
+"y": "Tum equus ā mīlitibus apertus est; eī portās urbis aperuērunt."
 },
 "c7ef10a7": {
 "kal": [],
@@ -6807,6 +13019,26 @@ null,
 ],
 "y": "Puellae sagittās portābant."
 },
+"c98169db": {
+"kal": [
+[
+"pellō",
+"acc",
+14
+],
+[
+"pellō",
+"abl",
+19
+]
+],
+"oy": [
+3,
+2,
+3
+],
+"y": "Timōrem virtūte pellimus."
+},
 "cae92dab": {
 "kal": [],
 "oy": [
@@ -6814,6 +13046,23 @@ null,
 1
 ],
 "y": "Semper labōrās."
+},
+"caeddb8b": {
+"kal": [
+[
+"necō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+null,
+3,
+2,
+3
+],
+"y": "Statim ā frātre necātus est."
 },
 "cafce012": {
 "kal": [],
@@ -6823,6 +13072,25 @@ null,
 2
 ],
 "y": "Amīce, semper rogās."
+},
+"cb018d3b": {
+"kal": [],
+"oy": [
+2,
+0,
+3
+],
+"y": "Frātrēs meī dormiunt."
+},
+"cb2c0e08": {
+"kal": [],
+"oy": [
+0,
+3,
+null,
+1
+],
+"y": "Tatius rogat: Quid petis?"
 },
 "cb55ea2f": {
 "kal": [
@@ -6859,6 +13127,25 @@ null,
 ],
 "y": "Timēmus, nam in silvā perīcula sunt."
 },
+"cbc2e954": {
+"kal": [
+[
+"exspectō",
+"acc",
+128
+]
+],
+"oy": [
+1,
+null,
+null,
+2,
+3,
+3,
+3
+],
+"y": "Cornēlia nōn statim respondit; fīliōs suōs exspectābat."
+},
 "cc7696d3": {
 "kal": [
 [
@@ -6891,6 +13178,46 @@ null,
 ],
 "y": "Semper cantat, sed nōn labōrat."
 },
+"cd39629b": {
+"kal": [
+[
+"mūniō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+3,
+null,
+3,
+3
+],
+"y": "Pōns ā mīlitibus mūnītur."
+},
+"cd647587": {
+"kal": [
+[
+"trādō",
+"acc",
+196
+],
+[
+"trādō",
+"dat",
+131
+]
+],
+"oy": [
+3,
+3,
+3,
+3,
+3,
+3,
+3
+],
+"y": "Hanc partem tibi trādō, illam frātrī tuō."
+},
 "cd744f71": {
 "kal": [],
 "oy": [
@@ -6901,6 +13228,63 @@ null,
 1
 ],
 "y": "Anteā laudāverātis, nunc nōn laudātis."
+},
+"cd9d3bb7": {
+"kal": [
+[
+"terreō",
+"acc",
+16
+],
+[
+"terreō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+1,
+2,
+0,
+null,
+null,
+3,
+1
+],
+"y": "Canis ānserem terret, sed ā puerō terrētur."
+},
+"ce26020b": {
+"kal": [
+[
+"inveniō",
+"acc",
+213
+]
+],
+"oy": [
+null,
+3,
+3,
+1
+],
+"y": "Mox viam bonam inveniētis."
+},
+"ce4e061c": {
+"kal": [
+[
+"custōdiō",
+"acc",
+43
+]
+],
+"oy": [
+3,
+null,
+0,
+3,
+3
+],
+"y": "Arborēs et mūrī templum custōdiunt."
 },
 "ce7def77": {
 "kal": [
@@ -6926,6 +13310,23 @@ null,
 3
 ],
 "y": "Cloelia puellās vocat: Via nostra in aquā est!"
+},
+"ceab1fde": {
+"kal": [
+[
+"veniō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+0,
+null,
+3,
+3,
+3
+],
+"y": "Sabīnī ad mūrōs Rōmānōrum veniunt."
 },
 "ceff9109": {
 "kal": [
@@ -7009,6 +13410,64 @@ null,
 ],
 "y": "Virī Marium vident et clāmant."
 },
+"cf5a5fb5": {
+"kal": [
+[
+"trahō",
+"acc",
+79
+],
+[
+"trahō",
+"ex+abl",
+3846
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+3,
+1
+],
+"y": "Medicus spīnam ex pede puerī trahit."
+},
+"cf7e7f4f": {
+"kal": [],
+"oy": [
+null,
+2
+],
+"y": "Tandem vēnistis!"
+},
+"cf8334fb": {
+"kal": [
+[
+"mōnstrō",
+"acc",
+10
+],
+[
+"sum",
+"in+abl",
+12872
+]
+],
+"oy": [
+null,
+2,
+2,
+2,
+3,
+3,
+null,
+3,
+1,
+3
+],
+"y": "Sed leō eī pedem suum mōnstrat: in pede spīna est."
+},
 "cf854e47": {
 "kal": [],
 "oy": [
@@ -7036,6 +13495,27 @@ null,
 3
 ],
 "y": "Crās Cincinnātus in agrō parvō labōrābit."
+},
+"cfe3b2aa": {
+"kal": [
+[
+"dīcō",
+"acc",
+1095
+],
+[
+"dīcō",
+"dat",
+990
+]
+],
+"oy": [
+3,
+2,
+2,
+2
+],
+"y": "Vēritātem omnibus cīvibus dīcam."
 },
 "d05a0b7c": {
 "kal": [],
@@ -7082,6 +13562,21 @@ null,
 ],
 "y": "Lēgātī cum dōnīs statim discēdunt."
 },
+"d1735a45": {
+"kal": [
+[
+"fugiō",
+"abl",
+12
+]
+],
+"oy": [
+3,
+2,
+3
+],
+"y": "Equīs celeribus fūgērunt."
+},
 "d17c19ad": {
 "kal": [],
 "oy": [
@@ -7091,6 +13586,23 @@ null,
 3
 ],
 "y": "Magister quoque poēta erat."
+},
+"d18b7080": {
+"kal": [
+[
+"moneō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+2,
+null,
+3,
+2,
+3
+],
+"y": "Sacerdōs ā deō monitus erat."
 },
 "d1d91fec": {
 "kal": [],
@@ -7112,6 +13624,25 @@ null,
 2
 ],
 "y": "Nōs servī sumus, vōs dominī estis."
+},
+"d2aca39a": {
+"kal": [
+[
+"vocō",
+"acc",
+274
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+3,
+null,
+1
+],
+"y": "Illa rogāvit: Cūr mē vocāvistī? Quid petis?"
 },
 "d2b22dc6": {
 "kal": [
@@ -7168,6 +13699,97 @@ null,
 ],
 "y": "Magister verba longa dīcēbat, puerī tacēbant."
 },
+"d35590c9": {
+"kal": [
+[
+"scrībō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+2,
+null,
+2,
+3
+],
+"y": "Epistula ā scrībā scrībitur."
+},
+"d3706068": {
+"kal": [
+[
+"dēfendō",
+"acc",
+123
+]
+],
+"oy": [
+2,
+3,
+2
+],
+"y": "Fīnēs nostrōs dēfendēmus."
+},
+"d379570c": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+],
+[
+"veniō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+2,
+0,
+null,
+null,
+3,
+2
+],
+"y": "Gladium capis et ad mē venīs."
+},
+"d3b5ca75": {
+"kal": [],
+"oy": [
+3,
+null,
+3,
+3
+],
+"y": "Urbs iam occupāta erat."
+},
+"d3bb889f": {
+"kal": [],
+"oy": [
+3,
+2,
+2,
+3
+],
+"y": "Cōnsul vir fortis erat."
+},
+"d40b3695": {
+"kal": [
+[
+"sum",
+"ante+acc",
+325
+]
+],
+"oy": [
+2,
+2,
+null,
+3,
+3
+],
+"y": "Magna arbor ante templum est."
+},
 "d418f2b9": {
 "kal": [
 [
@@ -7183,6 +13805,54 @@ null,
 ],
 "y": "Puella epistulam habet."
 },
+"d44dd8ce": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+]
+],
+"oy": [
+1,
+1,
+0,
+2
+],
+"y": "Omnia verba tua audīvī."
+},
+"d4510135": {
+"kal": [
+[
+"iaciō",
+"acc",
+8
+],
+[
+"iaciō",
+"in+acc",
+5157
+],
+[
+"iaciō",
+"acc",
+8
+]
+],
+"oy": [
+1,
+3,
+3,
+null,
+3,
+2,
+null,
+2,
+null,
+3
+],
+"y": "Tatius armillam suam in puellam iacit, tum scūtum quoque iacit."
+},
 "d49b9bc0": {
 "kal": [
 [
@@ -7197,6 +13867,30 @@ null,
 3
 ],
 "y": "Puella aquam portat."
+},
+"d4c54f32": {
+"kal": [
+[
+"pūniō",
+"acc",
+15
+],
+[
+"capiō",
+"acc",
+203
+]
+],
+"oy": [
+2,
+1,
+2,
+0,
+3,
+2,
+2
+],
+"y": "Periander nautās pūnit, poēta aurum suum capit."
 },
 "d4e99e07": {
 "kal": [
@@ -7227,6 +13921,73 @@ null,
 ],
 "y": "Tum Hērennius respondet: Rōmānōs necābis et patria tua in perīculō nōn erit."
 },
+"d507aaa5": {
+"kal": [
+[
+"teneō",
+"acc",
+1029
+],
+[
+"teneō",
+"in+abl",
+12872
+]
+],
+"oy": [
+null,
+3,
+3,
+null,
+2,
+3,
+null,
+3
+],
+"y": "Tum dextram suam in flammā tenet et tacet."
+},
+"d54aed1f": {
+"kal": [
+[
+"intellegō",
+"acc",
+468
+]
+],
+"oy": [
+0,
+3,
+3,
+null,
+2
+],
+"y": "Verba illīus senis tandem intellēxī."
+},
+"d5afb8a9": {
+"kal": [],
+"oy": [
+1,
+1,
+3
+],
+"y": "Lapis gravis est."
+},
+"d68a391c": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+]
+],
+"oy": [
+0,
+1,
+3,
+2
+],
+"y": "Canēs celerēs lupum cēpērunt."
+},
 "d6935c4d": {
 "kal": [
 [
@@ -7242,6 +14003,22 @@ null,
 3
 ],
 "y": "In oppidō nōn habitāmus."
+},
+"d7199586": {
+"kal": [
+[
+"faciō",
+"in+abl",
+12872
+]
+],
+"oy": [
+null,
+null,
+3,
+1
+],
+"y": "Quid in castrīs faciēbātis?"
 },
 "d7893468": {
 "kal": [
@@ -7261,6 +14038,40 @@ null,
 ],
 "y": "In oppidō antīquō templum pulchrum est."
 },
+"d7e2b963": {
+"kal": [
+[
+"videō",
+"supra+acc",
+139
+],
+[
+"videō",
+"acc",
+1164
+]
+],
+"oy": [
+null,
+null,
+2,
+1,
+3,
+3,
+3
+],
+"y": "Subitō suprā caput suum gladium ingentem vīdit."
+},
+"d7f4aac3": {
+"kal": [],
+"oy": [
+3,
+3,
+0,
+3
+],
+"y": "Mēns hominis celeris est."
+},
 "d861e923": {
 "kal": [],
 "oy": [
@@ -7270,6 +14081,21 @@ null,
 0
 ],
 "y": "Vocāverāmus, sed nōn rogāverāmus."
+},
+"d8bf1dc4": {
+"kal": [
+[
+"videō",
+"acc",
+1164
+]
+],
+"oy": [
+2,
+3,
+1
+],
+"y": "Lacrimās puellae vīdimus."
 },
 "d8cd6f80": {
 "kal": [
@@ -7310,6 +14136,58 @@ null,
 2
 ],
 "y": "Mox Camillus cum multīs sociīs ad Gallōs currit."
+},
+"d8ec55fd": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+]
+],
+"oy": [
+3,
+3,
+1
+],
+"y": "Vōcem mātris audiō."
+},
+"d8fcd5d2": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+]
+],
+"oy": [
+3,
+2,
+2,
+2
+],
+"y": "Ōrātiōnem huius cōnsulis audīvimus."
+},
+"d93e24d5": {
+"kal": [
+[
+"audiō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+0,
+null,
+3,
+0,
+3,
+null,
+null,
+2,
+3
+],
+"y": "Poēta ā turbā audītus est, sed nōn laudātus est."
 },
 "d9584fc3": {
 "kal": [],
@@ -7444,6 +14322,35 @@ null,
 ],
 "y": "Hērennius respondet: Rōmānōs līberābis et multōs amīcōs habēbis."
 },
+"db11e4b8": {
+"kal": [
+[
+"mittō",
+"dat",
+59
+],
+[
+"mittō",
+"acc",
+502
+]
+],
+"oy": [
+2,
+3,
+null,
+3,
+3,
+3,
+3,
+3,
+1,
+2,
+3,
+1
+],
+"y": "Caesar rīdet et dīcit: Vir magnus sum; amīcī meī vōbīs aurum mittent."
+},
 "db161b05": {
 "kal": [
 [
@@ -7459,6 +14366,26 @@ null,
 3
 ],
 "y": "Rōmānī Rēgulum semper laudābunt."
+},
+"db1af040": {
+"kal": [
+[
+"mūtō",
+"in+acc",
+5157
+]
+],
+"oy": [
+null,
+3,
+null,
+3,
+2,
+1,
+null,
+3
+],
+"y": "Sed cibus in aurum mūtātur; aqua quoque mūtātur."
 },
 "db825925": {
 "kal": [],
@@ -7484,6 +14411,16 @@ null,
 2
 ],
 "y": "Dominus epistulam leget, sed nōn respondēbit."
+},
+"db981dde": {
+"kal": [],
+"oy": [
+3,
+3,
+2,
+3
+],
+"y": "Animus mīlitum fortis erat."
 },
 "db999dc8": {
 "kal": [
@@ -7566,6 +14503,36 @@ null,
 ],
 "y": "Populus sociōs vocat; eī statim respondent."
 },
+"dc1c2a23": {
+"kal": [
+[
+"currō",
+"in+acc",
+5157
+]
+],
+"oy": [
+1,
+3,
+null,
+2,
+null,
+3,
+null,
+3,
+3
+],
+"y": "Nāvēs Graecōrum iterum vēnerant; undique cōpiae in viās currēbant."
+},
+"dc2e920f": {
+"kal": [],
+"oy": [
+null,
+1,
+2
+],
+"y": "Iterum missī estis."
+},
 "dc900350": {
 "kal": [
 [
@@ -7602,6 +14569,28 @@ null,
 3
 ],
 "y": "Equum novum habeō."
+},
+"dcc525b0": {
+"kal": [
+[
+"veniō",
+"ex+abl",
+3846
+],
+[
+"veniō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+null,
+2,
+null,
+3,
+2
+],
+"y": "Ex agrīs ad mūrum venīmus."
 },
 "dd0eb25e": {
 "kal": [
@@ -7647,6 +14636,22 @@ null,
 ],
 "y": "Virī sē laudant."
 },
+"de3af6b2": {
+"kal": [
+[
+"dēfendō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+3,
+null,
+2,
+1
+],
+"y": "Urbs ā cīvibus dēfendētur."
+},
 "dea08baf": {
 "kal": [],
 "oy": [
@@ -7659,6 +14664,38 @@ null,
 ],
 "y": "Pyrrhus dīcit: Fābricius vir bonus est."
 },
+"df6c10c2": {
+"kal": [
+[
+"pōnō",
+"acc",
+566
+],
+[
+"pōnō",
+"in+abl",
+12872
+]
+],
+"oy": [
+null,
+2,
+null,
+2,
+3,
+null,
+3,
+0,
+2,
+2,
+null,
+3,
+0,
+null,
+3
+],
+"y": "Tandem ligna in viā posuit et clāmāvit: Haec vīta dulcis nōn est! Mors, ubi es?"
+},
 "df7b9f1f": {
 "kal": [],
 "oy": [
@@ -7668,6 +14705,73 @@ null,
 3
 ],
 "y": "Cantant, sed nōn saltant."
+},
+"e0014c73": {
+"kal": [
+[
+"inveniō",
+"in+abl",
+12872
+]
+],
+"oy": [
+0,
+null,
+3,
+1,
+3
+],
+"y": "Lapidēs in sepulcrō inventī erant."
+},
+"e07b157b": {
+"kal": [
+[
+"iaciō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+null,
+0,
+null,
+3,
+2,
+3
+],
+"y": "Rōmulus et Remus in flūmen iactī sunt."
+},
+"e0a7862d": {
+"kal": [],
+"oy": [
+null,
+2,
+null,
+3,
+1,
+null,
+2,
+null,
+3
+],
+"y": "Subitō mīles ad eum vēnit et rogāvit: Quis es?"
+},
+"e0bbda51": {
+"kal": [
+[
+"dēfendō",
+"acc",
+123
+]
+],
+"oy": [
+1,
+2,
+3,
+2
+],
+"y": "Mīles fortis urbem dēfendit."
 },
 "e0c1eb3a": {
 "kal": [
@@ -7716,6 +14820,29 @@ null,
 ],
 "y": "Tum Fābricius epistulam scrībit et medicum ad Pyrrhum mittit."
 },
+"e13a3909": {
+"kal": [
+[
+"veniō",
+"per+acc",
+6550
+],
+[
+"veniō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+null,
+3,
+null,
+3,
+2
+],
+"y": "Cibus per ōs in ventrem venit."
+},
 "e1bce9d7": {
 "kal": [],
 "oy": [
@@ -7724,6 +14851,40 @@ null,
 3
 ],
 "y": "Rōmānī laetī erant."
+},
+"e1db327f": {
+"kal": [
+[
+"necō",
+"acc",
+6
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+3,
+null,
+3
+],
+"y": "Populus rogat: Cūr leō hominem nōn necat?"
+},
+"e28a6e5d": {
+"kal": [
+[
+"audiō",
+"acc",
+348
+]
+],
+"oy": [
+1,
+3,
+2
+],
+"y": "Vōcēs cīvium audīmus."
 },
 "e2fd1f34": {
 "kal": [],
@@ -7769,6 +14930,39 @@ null,
 3
 ],
 "y": "Rōmānī miserī sine armīs ambulant et tacent."
+},
+"e34bbb43": {
+"kal": [
+[
+"teneō",
+"abl",
+48
+]
+],
+"oy": [
+3,
+1,
+0,
+2,
+2
+],
+"y": "Gladius gravis saetā equī tenēbātur."
+},
+"e3a888b2": {
+"kal": [
+[
+"habeō",
+"acc",
+4047
+]
+],
+"oy": [
+3,
+1,
+0,
+3
+],
+"y": "Androclus dominum malum habēbat."
 },
 "e408ffc0": {
 "kal": [
@@ -7859,6 +15053,26 @@ null,
 ],
 "y": "Rēgīna epistulam longam exspectat."
 },
+"e593cdde": {
+"kal": [
+[
+"teneō",
+"acc",
+1029
+],
+[
+"teneō",
+"abl",
+48
+]
+],
+"oy": [
+2,
+0,
+2
+],
+"y": "Gladium dextrā teneō."
+},
 "e5d69276": {
 "kal": [
 [
@@ -7875,6 +15089,23 @@ null,
 ],
 "y": "Fīlī, magistrō nōn respondistī."
 },
+"e5e7b474": {
+"kal": [
+[
+"tegō",
+"abl",
+30
+]
+],
+"oy": [
+3,
+2,
+1,
+2,
+3
+],
+"y": "Corpus rēgis scūtō tēctum est."
+},
 "e5fdf1ad": {
 "kal": [],
 "oy": [
@@ -7884,6 +15115,35 @@ null,
 3
 ],
 "y": "Via antīqua angusta est."
+},
+"e61dc785": {
+"kal": [
+[
+"currō",
+"ad+acc",
+7164
+],
+[
+"sedeō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+2,
+null,
+3,
+2,
+null,
+3,
+3,
+null,
+null,
+3,
+3,
+2
+],
+"y": "Leō ad hominem currit, sed eum cognōscit et ad pedēs eius sedet."
 },
 "e65dd063": {
 "kal": [
@@ -7980,6 +15240,15 @@ null,
 ],
 "y": "Cūr amīcum relīquistī?"
 },
+"e755237d": {
+"kal": [],
+"oy": [
+null,
+0,
+3
+],
+"y": "Cūr trīstis es?"
+},
 "e7839b3b": {
 "kal": [
 [
@@ -8018,6 +15287,23 @@ null,
 ],
 "y": "Porsenna Rōmānōs monet: Cloeliam exspectō!"
 },
+"e8140cc3": {
+"kal": [
+[
+"portō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+1,
+null,
+3,
+2,
+3
+],
+"y": "Lapidēs ad mūrum portātī sunt."
+},
 "e817e738": {
 "kal": [
 [
@@ -8034,6 +15320,29 @@ null,
 3
 ],
 "y": "In hortō lupī nōn sunt."
+},
+"e843995d": {
+"kal": [
+[
+"faciō",
+"ex+abl",
+3846
+]
+],
+"oy": [
+null,
+3,
+3,
+null,
+3,
+3,
+3,
+null,
+3,
+3,
+3
+],
+"y": "Tandem magnus equus ex lignō factus est; in eō mīlitēs erant."
 },
 "e844bdb1": {
 "kal": [],
@@ -8060,6 +15369,32 @@ null,
 2
 ],
 "y": "Nunc Diāna sagittam parat."
+},
+"e8f2a155": {
+"kal": [
+[
+"intellegō",
+"acc",
+468
+],
+[
+"veniō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+3,
+3,
+3,
+null,
+null,
+null,
+3,
+2
+],
+"y": "Populus hanc fābulam intellēxit et iterum in urbem vēnit."
 },
 "e9633786": {
 "kal": [
@@ -8100,6 +15435,28 @@ null,
 1
 ],
 "y": "Camillus puerōs videt et respondet: Dōnum nōn amō."
+},
+"e97ea4ba": {
+"kal": [
+[
+"inveniō",
+"acc",
+213
+],
+[
+"inveniō",
+"in+abl",
+12872
+]
+],
+"oy": [
+3,
+2,
+null,
+2,
+2
+],
+"y": "Nautae aurum in īnsulā invēnērunt."
 },
 "e9bf848f": {
 "kal": [
@@ -8260,6 +15617,44 @@ null,
 ],
 "y": "Cincinnātus respondet: Ego agricola sum, sed patriam amō."
 },
+"ec688edc": {
+"kal": [
+[
+"interficiō",
+"abl",
+8
+]
+],
+"oy": [
+3,
+3,
+2,
+2
+],
+"y": "Multī mīlitēs igne interficiuntur."
+},
+"eca1c833": {
+"kal": [
+[
+"mūtō",
+"acc",
+46
+],
+[
+"mūtō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+3
+],
+"y": "Deus hominem in arborem mūtat."
+},
 "ecd8f25b": {
 "kal": [
 [
@@ -8355,6 +15750,53 @@ null,
 ],
 "y": "Camilla in silvā habitat."
 },
+"ef336c70": {
+"kal": [
+[
+"līberō",
+"ante+acc",
+325
+]
+],
+"oy": [
+null,
+3,
+1,
+2,
+3
+],
+"y": "Ante noctem captīvī līberātī erunt."
+},
+"ef674681": {
+"kal": [
+[
+"iaciō",
+"acc",
+8
+],
+[
+"iaciō",
+"in+acc",
+5157
+]
+],
+"oy": [
+null,
+3,
+3,
+3,
+null,
+3,
+2,
+2,
+null,
+3,
+1,
+null,
+1
+],
+"y": "Tandem deus eum audit et respondet: Corpus tuum in flūmen iaciēs et līberāberis."
+},
 "ef698e0b": {
 "kal": [],
 "oy": [
@@ -8377,6 +15819,75 @@ null,
 ],
 "y": "Puer, lupum videō!"
 },
+"ef816a13": {
+"kal": [],
+"oy": [
+null,
+3,
+2,
+3
+],
+"y": "Etiam rēx victus est."
+},
+"f07dfdc3": {
+"kal": [
+[
+"petō",
+"acc",
+206
+]
+],
+"oy": [
+3,
+3,
+2,
+3,
+3,
+2
+],
+"y": "Magna pars cīvium hanc lēgem petit."
+},
+"f1527496": {
+"kal": [
+[
+"videō",
+"acc",
+1164
+],
+[
+"capiō",
+"acc",
+203
+]
+],
+"oy": [
+2,
+1,
+2,
+3,
+2,
+null,
+3,
+3
+],
+"y": "Nautae malī aurum eius vident et poētam capiunt."
+},
+"f16a51a0": {
+"kal": [
+[
+"legō",
+"de+abl",
+3045
+]
+],
+"oy": [
+null,
+3,
+2,
+2
+],
+"y": "Dē virtūte mīlitum legimus."
+},
 "f2cb88fc": {
 "kal": [
 [
@@ -8392,6 +15903,23 @@ null,
 3
 ],
 "y": "Fīliī agricolae agrum amant."
+},
+"f2d56241": {
+"kal": [
+[
+"videō",
+"acc",
+1164
+]
+],
+"oy": [
+3,
+2,
+3,
+null,
+2
+],
+"y": "Fīnem illīus viae nōn vidēmus."
 },
 "f38e99c2": {
 "kal": [
@@ -8455,6 +15983,28 @@ null,
 ],
 "y": "Rēgulus respondet: Poenī mē exspectant."
 },
+"f3f81f1c": {
+"kal": [
+[
+"parō",
+"acc",
+81
+]
+],
+"oy": [
+null,
+3,
+1,
+3,
+0,
+3,
+1,
+3,
+null,
+1
+],
+"y": "Itaque clāmāvērunt: Nōs labōrāmus, venter sedet! Illī cibum nōn parābimus!"
+},
 "f429223c": {
 "kal": [],
 "oy": [
@@ -8482,6 +16032,22 @@ null,
 3
 ],
 "y": "Medicus Pyrrhī ad castra Rōmānōrum currit."
+},
+"f4804fab": {
+"kal": [
+[
+"timeō",
+"acc",
+113
+]
+],
+"oy": [
+2,
+2,
+3,
+3
+],
+"y": "Scrība dominum suum timet."
 },
 "f4b5e85e": {
 "kal": [
@@ -8550,6 +16116,26 @@ null,
 ],
 "y": "Virī clāmant, sagittae volant, sed puellae nōn manent."
 },
+"f53bfc61": {
+"kal": [
+[
+"nesciō",
+"acc",
+34
+]
+],
+"oy": [
+1,
+1,
+3,
+null,
+0,
+null,
+null,
+3
+],
+"y": "Nōmen mīlitis nescīmus, sed Archimēdēs etiam nunc laudātur."
+},
 "f54bc7f1": {
 "kal": [
 [
@@ -8599,6 +16185,22 @@ null,
 ],
 "y": "Fēmina misera in viā sedet."
 },
+"f6216466": {
+"kal": [
+[
+"saliō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+null,
+3,
+2
+],
+"y": "Puella in aquam saluit."
+},
 "f6340e85": {
 "kal": [
 [
@@ -8613,6 +16215,22 @@ null,
 0
 ],
 "y": "Fābulam tuam lēgimus."
+},
+"f6346ca2": {
+"kal": [
+[
+"sciō",
+"acc",
+226
+]
+],
+"oy": [
+3,
+1,
+null,
+3
+],
+"y": "Linguam iuvenum nōn sciō."
 },
 "f640f877": {
 "kal": [
@@ -8638,6 +16256,33 @@ null,
 ],
 "y": "Spartacus amīcōs vocat: Dominus nōs nōn amat."
 },
+"f650c734": {
+"kal": [],
+"oy": [
+null,
+2,
+3,
+2,
+3,
+2,
+3,
+3,
+null,
+2
+],
+"y": "Sed sacerdōs clāmāvit: Dōnum Graecōrum malum est; eōs semper timeō!"
+},
+"f682c34d": {
+"kal": [],
+"oy": [
+2,
+3,
+2,
+3,
+3
+],
+"y": "Nox erat; Trōiānī fessī dormiēbant."
+},
 "f6a88ee1": {
 "kal": [],
 "oy": [
@@ -8650,6 +16295,114 @@ null,
 1
 ],
 "y": "Amīcus Moerī respondet: Dionȳsī, ego tēcum manēbō."
+},
+"f6addf93": {
+"kal": [
+[
+"aperiō",
+"acc",
+67
+],
+[
+"currō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+3,
+3,
+0,
+null,
+3,
+3
+],
+"y": "Tarpēia portam aperit; Sabīnī in oppidum currunt."
+},
+"f727a477": {
+"kal": [
+[
+"mittō",
+"acc",
+502
+],
+[
+"mittō",
+"ad+acc",
+7164
+],
+[
+"maneō",
+"cum+abl",
+1243
+],
+[
+"maneō",
+"in+abl",
+12872
+]
+],
+"oy": [
+2,
+null,
+3,
+2,
+null,
+null,
+3,
+null,
+3,
+3
+],
+"y": "Amīcōs ad urbem mittit et cum pīrātīs in īnsulā manet."
+},
+"f74313a4": {
+"kal": [
+[
+"currō",
+"ad+acc",
+7164
+],
+[
+"aperiō",
+"acc",
+67
+],
+[
+"aperiō",
+"dat",
+19
+]
+],
+"oy": [
+1,
+null,
+3,
+3,
+null,
+3,
+3,
+3,
+1
+],
+"y": "Puella ad Tatium currit et dīcit: Portam vōbīs aperiam."
+},
+"f7c4349b": {
+"kal": [
+[
+"aperiō",
+"acc",
+67
+]
+],
+"oy": [
+3,
+3,
+3,
+2
+],
+"y": "Servus malus portam aperuit."
 },
 "f7c8ef3e": {
 "kal": [
@@ -8672,6 +16425,55 @@ null,
 2
 ],
 "y": "Servus gladium habet: Marium necābit."
+},
+"f7d5fdc9": {
+"kal": [
+[
+"habitō",
+"cum+abl",
+1243
+],
+[
+"habitō",
+"in+abl",
+12872
+]
+],
+"oy": [
+null,
+2,
+3,
+null,
+3,
+0
+],
+"y": "Cum mātre meā in urbe habitō."
+},
+"f84b0e31": {
+"kal": [
+[
+"vocō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+3,
+null,
+3,
+3
+],
+"y": "Puella ā mātre vocātur."
+},
+"f88ef015": {
+"kal": [],
+"oy": [
+3,
+3,
+0,
+3
+],
+"y": "Cor mātris trīste erat."
 },
 "f8c0fd1b": {
 "kal": [
@@ -8697,6 +16499,43 @@ null,
 ],
 "y": "Fābriciō dīcit: Pyrrhus venēnum bibet, vōs vincētis."
 },
+"f8c63391": {
+"kal": [
+[
+"custōdiō",
+"acc",
+43
+]
+],
+"oy": [
+0,
+3,
+3
+],
+"y": "Virī portam custōdiunt."
+},
+"f8e209b9": {
+"kal": [
+[
+"capiō",
+"acc",
+203
+]
+],
+"oy": [
+0,
+null,
+3,
+1,
+2,
+null,
+3,
+3,
+null,
+3
+],
+"y": "Pedēs nōn ambulāvērunt, ōs cibum nōn cēpit, dentēs nōn labōrāvērunt."
+},
 "f9a6c9ff": {
 "kal": [
 [
@@ -8713,6 +16552,42 @@ null,
 ],
 "y": "Anteā nautam nōn vīderat."
 },
+"f9c94848": {
+"kal": [
+[
+"ambulō",
+"cum+abl",
+1243
+],
+[
+"ambulō",
+"per+acc",
+6550
+]
+],
+"oy": [
+null,
+3,
+null,
+3,
+null,
+3,
+3,
+3
+],
+"y": "Nunc Androclus cum leōne per viās urbis ambulat."
+},
+"f9d28b82": {
+"kal": [],
+"oy": [
+3,
+3,
+2,
+3,
+3
+],
+"y": "Dentēs huius equī bonī sunt."
+},
 "f9db15b2": {
 "kal": [],
 "oy": [
@@ -8722,6 +16597,34 @@ null,
 3
 ],
 "y": "Arma nostra nova sunt."
+},
+"fa0042a1": {
+"kal": [],
+"oy": [
+2,
+2,
+1,
+3
+],
+"y": "Sepulcrum rēgis apertum erat."
+},
+"fa38f647": {
+"kal": [
+[
+"portō",
+"ab+abl",
+6985
+]
+],
+"oy": [
+null,
+1,
+1,
+3,
+0,
+3
+],
+"y": "Ā servīs fēlīcibus cibus dulcis portātur."
 },
 "fa4641ec": {
 "kal": [
@@ -8809,6 +16712,16 @@ null,
 ],
 "y": "Nautae fessī in rīpā sedent."
 },
+"fc13439c": {
+"kal": [],
+"oy": [
+2,
+2,
+3,
+3
+],
+"y": "Vulnera mīlitum gravia sunt."
+},
 "fd392551": {
 "kal": [
 [
@@ -8823,6 +16736,24 @@ null,
 3
 ],
 "y": "Multa perīcula vīdistī."
+},
+"fd72dca4": {
+"kal": [
+[
+"sum",
+"inter+acc",
+1010
+]
+],
+"oy": [
+null,
+3,
+1,
+3,
+3,
+3
+],
+"y": "Inter illōs montēs oppidum parvum est."
 },
 "fd809e1a": {
 "kal": [],
@@ -8850,6 +16781,15 @@ null,
 ],
 "y": "Agricolae in viā ambulant."
 },
+"fd919750": {
+"kal": [],
+"oy": [
+null,
+null,
+3
+],
+"y": "Cūr nōn audīmur?"
+},
 "fdd04304": {
 "kal": [],
 "oy": [
@@ -8867,6 +16807,40 @@ null,
 ],
 "y": "Cantāvī."
 },
+"fe3966ba": {
+"kal": [
+[
+"trādō",
+"ante+acc",
+325
+]
+],
+"oy": [
+0,
+null,
+3,
+0
+],
+"y": "Captīvī ante noctem trādentur."
+},
+"fe8e84fb": {
+"kal": [
+[
+"portō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+null,
+3,
+null,
+3,
+2
+],
+"y": "Cibus aut aqua in oppidum portābātur."
+},
 "fed61d86": {
 "kal": [],
 "oy": [
@@ -8875,6 +16849,27 @@ null,
 3
 ],
 "y": "Oculī puellae rīdent."
+},
+"ff04074a": {
+"kal": [
+[
+"vulnerō",
+"acc",
+4
+],
+[
+"vulnerō",
+"abl",
+3
+]
+],
+"oy": [
+2,
+0,
+0,
+3
+],
+"y": "Hostem hastā gravī vulnerāvit."
 },
 "ff1b6fad": {
 "kal": [
@@ -8894,6 +16889,24 @@ null,
 ],
 "y": "Sociī signa mōvērunt; cum eīs discēdēmus."
 },
+"ff33c73f": {
+"kal": [
+[
+"spectō",
+"acc",
+16
+]
+],
+"oy": [
+2,
+3,
+3,
+3,
+null,
+2
+],
+"y": "Amīca gemmās suās spectāvit et tacuit."
+},
 "ffdd0cc1": {
 "kal": [
 [
@@ -8911,9 +16924,33 @@ null,
 3
 ],
 "y": "Rōmānī īnsulās occupāvērunt; eās diū tenuērunt."
+},
+"fff9f86b": {
+"kal": [
+[
+"petō",
+"acc",
+206
+]
+],
+"oy": [
+1,
+2,
+1,
+3
+],
+"y": "Puerī trīstēs somnum petunt."
 }
 },
 "kelime": {
+"ab": {
+"anlam": 2,
+"collatinus": 0,
+"elle": "Lewis & Short: “ăb, ā, abs, prep. with abl. … by”; ab “the only one used before all vowels and h”, p, b, f, v, m önünde “almost never”. İşi yapan ab ile: Allen & Greenough § 405. Collatinus ā, ăb, abs'ı tek maddede verir.",
+"lewis": "ăb",
+"metin": 22444,
+"z": "5713e565"
+},
 "ad": {
 "anlam": 1,
 "collatinus": 1,
@@ -8921,6 +16958,13 @@ null,
 "lewis": "ad",
 "metin": 58850,
 "z": "efc1613a"
+},
+"aedifico": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "aedĭfĭco",
+"metin": 20,
+"z": "fdd7fcb9"
 },
 "africa": {
 "collatinus": 12,
@@ -8952,6 +16996,13 @@ null,
 "metin": 30,
 "z": "8b572efe"
 },
+"amica": {
+"collatinus": 12,
+"elle": "Lewis & Short, amicus maddesinin içinde: “ămīca, ae, f. In bon. part., a female friend (very rare)”. Collatinus amīca.",
+"lewis": "ămīca",
+"metin": 528,
+"z": "19e2ae42"
+},
 "amicus": {
 "anlam": 2,
 "collatinus": 12,
@@ -8962,11 +17013,24 @@ null,
 },
 "amo": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "familia": "5.21",
 "lewis": "ămo",
-"metin": 335,
-"z": "e83a0740"
+"metin": 918,
+"z": "3c13b6a4"
+},
+"amor": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "ămor",
+"metin": 918,
+"z": "29f513f6"
+},
+"androclus": {
+"collatinus": 12,
+"elle": "Az geçen ad. Lewis & Short, Androcles maddesi: “Andrō^cles, is, or -clus, i, m., … the well-known slave who cured the foot of a lion”. Gellius 5.14: Androclus.",
+"metin": 5,
+"z": "713379cd"
 },
 "angustus": {
 "anlam": 1,
@@ -8975,6 +17039,27 @@ null,
 "lewis": "angustus",
 "metin": 113,
 "z": "fe92323c"
+},
+"animus": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "ănĭmus",
+"metin": 3063,
+"z": "f7de3a2d"
+},
+"anser": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "anser",
+"metin": 27,
+"z": "1c39dcb8"
+},
+"ante": {
+"anlam": 2,
+"collatinus": 2,
+"lewis": "antĕ",
+"metin": 8680,
+"z": "6876daae"
 },
 "antea": {
 "anlam": 1,
@@ -8992,6 +17077,20 @@ null,
 "metin": 217,
 "z": "c8619265"
 },
+"aperio": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "ăpĕrĭo",
+"metin": 143,
+"z": "6208d45c"
+},
+"apud": {
+"anlam": 1,
+"collatinus": 2,
+"lewis": "ăpŭd",
+"metin": 6180,
+"z": "167ddb4d"
+},
 "aqua": {
 "anlam": 1,
 "collatinus": 12,
@@ -9000,6 +17099,19 @@ null,
 "metin": 2214,
 "z": "62d51760"
 },
+"arbor": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "arbor",
+"metin": 259,
+"z": "7f97f96a"
+},
+"archimedes": {
+"collatinus": 6,
+"lewis": "Archĭmēdes",
+"metin": 16,
+"z": "136f1819"
+},
 "arma": {
 "anlam": 1,
 "collatinus": 6,
@@ -9007,6 +17119,47 @@ null,
 "lewis": "arma",
 "metin": 3220,
 "z": "55e724cd"
+},
+"armilla": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "armilla",
+"metin": 18,
+"z": "9766bf5b"
+},
+"ars": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "ars",
+"metin": 938,
+"z": "f0deb1d4"
+},
+"audio": {
+"anlam": 2,
+"collatinus": 60,
+"lewis": "audĭo",
+"metin": 318,
+"z": "ccdbe48c"
+},
+"aurum": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "aurum",
+"metin": 806,
+"z": "303287a8"
+},
+"aut": {
+"anlam": 1,
+"collatinus": 1,
+"lewis": "aut-",
+"metin": 26997,
+"z": "60ea972e"
+},
+"bacchus": {
+"collatinus": 12,
+"lewis": "Bacchus",
+"metin": 76,
+"z": "d2a7f196"
 },
 "bellum": {
 "anlam": 1,
@@ -9017,10 +17170,10 @@ null,
 },
 "bibo": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 54,
 "lewis": "bĭbo",
 "metin": 145,
-"z": "100f85db"
+"z": "45083eb0"
 },
 "bonus": {
 "anlam": 1,
@@ -9036,6 +17189,19 @@ null,
 "metin": 7,
 "z": "9550b2fb"
 },
+"brevis": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "brĕvis",
+"metin": 562,
+"z": "a38e1d61"
+},
+"caesar": {
+"collatinus": 12,
+"lewis": "Caesar",
+"metin": 1973,
+"z": "8ab13928"
+},
 "camilla": {
 "collatinus": 12,
 "lewis": "camilla",
@@ -9048,6 +17214,13 @@ null,
 "metin": 149,
 "z": "cad0e6c3"
 },
+"canis": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "cănis",
+"metin": 317,
+"z": "f43e0220"
+},
 "canto": {
 "anlam": 1,
 "collatinus": 36,
@@ -9056,12 +17229,32 @@ null,
 "metin": 35,
 "z": "f0a2ba05"
 },
+"capio": {
+"anlam": 2,
+"collatinus": 60,
+"lewis": "căpĭo",
+"metin": 707,
+"z": "f519f8b2"
+},
+"capitolium": {
+"collatinus": 12,
+"lewis": "Căpĭtōlĭum",
+"metin": 368,
+"z": "3252434b"
+},
 "captivus": {
 "anlam": 1,
 "collatinus": 12,
 "lewis": "captīvus",
 "metin": 222,
 "z": "ca1eabaa"
+},
+"caput": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "căpŭt",
+"metin": 2379,
+"z": "265d7726"
 },
 "cassandra": {
 "collatinus": 12,
@@ -9076,11 +17269,39 @@ null,
 "metin": 4251,
 "z": "efc8a430"
 },
+"celer": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "cĕler",
+"metin": 164,
+"z": "b013bdec"
+},
+"cibus": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "cĭbus",
+"metin": 662,
+"z": "553fcffa"
+},
 "cincinnatus": {
 "collatinus": 12,
 "lewis": "cincinnātus",
 "metin": 36,
 "z": "ab27bb5e"
+},
+"circulus": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "circŭlus",
+"metin": 54,
+"z": "34cd80ab"
+},
+"civis": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "cīvis",
+"metin": 956,
+"z": "359b208a"
 },
 "clamo": {
 "anlam": 1,
@@ -9090,12 +17311,26 @@ null,
 "metin": 79,
 "z": "86642715"
 },
-"claudo": {
+"clamor": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "clāmor",
+"metin": 633,
+"z": "a5942e88"
+},
+"clarus": {
 "anlam": 1,
 "collatinus": 36,
+"lewis": "clārus",
+"metin": 325,
+"z": "a3190d9a"
+},
+"claudo": {
+"anlam": 1,
+"collatinus": 60,
 "lewis": "claudo",
 "metin": 69,
-"z": "d71b7d23"
+"z": "881bc22b"
 },
 "cloelia": {
 "collatinus": 12,
@@ -9104,11 +17339,18 @@ null,
 "z": "bbde2488"
 },
 "cognosco": {
-"anlam": 1,
+"anlam": 2,
 "collatinus": 36,
 "lewis": "co-gnosco",
 "metin": 188,
-"z": "e246cecb"
+"z": "721deb2b"
+},
+"condo": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "con-do",
+"metin": 207,
+"z": "47158e72"
 },
 "consilium": {
 "anlam": 2,
@@ -9116,6 +17358,54 @@ null,
 "lewis": "consĭlĭum",
 "metin": 1662,
 "z": "ff88b82a"
+},
+"consul": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "consul",
+"metin": 2859,
+"z": "ed89d24d"
+},
+"contra": {
+"anlam": 1,
+"collatinus": 2,
+"lewis": "contrā",
+"metin": 4664,
+"z": "75f1d9bd"
+},
+"convenio": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "con-vĕnĭo",
+"metin": 659,
+"z": "44fc52bb"
+},
+"copiae": {
+"anlam": 1,
+"collatinus": 6,
+"lewis": "cōpĭa",
+"metin": 927,
+"z": "5d6a1ccf"
+},
+"cor": {
+"anlam": 1,
+"collatinus": 6,
+"lewis": "cor",
+"metin": 367,
+"z": "85b03309"
+},
+"cornelia": {
+"collatinus": 12,
+"elle": "Lewis & Short, Cornelius maddesinin içinde: “Cornēlĭus, a, subst., a designation of a Roman gens … most distinguished Roman men and women (… the Gracchi and their mother …)”. Collatinus Cornēlia.",
+"metin": 74,
+"z": "9b131dfe"
+},
+"corpus": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "corpus",
+"metin": 2532,
+"z": "06069a86"
 },
 "cotidie": {
 "anlam": 1,
@@ -9168,12 +17458,67 @@ null,
 "metin": 72,
 "z": "2d22608d"
 },
+"custodio": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "custōdĭo",
+"metin": 219,
+"z": "f6d8a16e"
+},
+"damocles": {
+"collatinus": 6,
+"lewis": "Dāmō^cles",
+"metin": 6,
+"z": "f2d2fe8d"
+},
+"de": {
+"anlam": 2,
+"collatinus": 1,
+"lewis": "dē",
+"metin": 28416,
+"z": "e24d9f4f"
+},
 "defendo": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "lewis": "dē-fendo",
 "metin": 185,
-"z": "eb80d8b1"
+"z": "4b885cf4"
+},
+"deleo": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "dēlĕo",
+"metin": 49,
+"z": "682d7c02"
+},
+"delphinus": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "delphīnus",
+"metin": 29,
+"z": "ac7050ba"
+},
+"dens": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "dens",
+"metin": 276,
+"z": "6997d34b"
+},
+"deus": {
+"anlam": 1,
+"collatinus": 5,
+"lewis": "dĕus",
+"metin": 2452,
+"z": "2c7369eb"
+},
+"dextra": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "dextra",
+"metin": 827,
+"z": "b98d73d0"
 },
 "diana": {
 "collatinus": 12,
@@ -9183,10 +17528,17 @@ null,
 },
 "dico": {
 "anlam": 2,
-"collatinus": 36,
+"collatinus": 60,
 "lewis": "dīco",
 "metin": 2403,
-"z": "7fb18aff"
+"z": "2e111b49"
+},
+"difficilis": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "dif-fĭcĭlis",
+"metin": 374,
+"z": "5a3814a6"
 },
 "dionysius": {
 "collatinus": 12,
@@ -9208,6 +17560,13 @@ null,
 "metin": 2158,
 "z": "f9723ac9"
 },
+"divido": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "dī-vĭdo",
+"metin": 173,
+"z": "1dca7f67"
+},
 "doceo": {
 "anlam": 2,
 "collatinus": 36,
@@ -9215,6 +17574,13 @@ null,
 "lewis": "dŏcĕo",
 "metin": 312,
 "z": "4a081b76"
+},
+"dolus": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "dŏlus",
+"metin": 174,
+"z": "1ed2de4c"
 },
 "dominus": {
 "anlam": 1,
@@ -9232,12 +17598,33 @@ null,
 "metin": 436,
 "z": "eb3672e8"
 },
-"duco": {
+"dormio": {
 "anlam": 1,
 "collatinus": 36,
+"lewis": "dormĭo",
+"metin": 33,
+"z": "171c2e83"
+},
+"duco": {
+"anlam": 1,
+"collatinus": 60,
 "lewis": "dūco",
 "metin": 906,
-"z": "829cfce9"
+"z": "546d1b23"
+},
+"dulcis": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "dulcis",
+"metin": 236,
+"z": "00d9681c"
+},
+"dux": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "dux",
+"metin": 906,
+"z": "32eac37c"
 },
 "ego": {
 "anlam": 1,
@@ -9272,6 +17659,13 @@ null,
 "metin": 189417,
 "z": "5eed192e"
 },
+"etiam": {
+"anlam": 2,
+"collatinus": 3,
+"lewis": "ĕtĭam",
+"metin": 21326,
+"z": "58308d8a"
+},
 "ex": {
 "anlam": 1,
 "collatinus": 1,
@@ -9279,13 +17673,20 @@ null,
 "metin": 32871,
 "z": "14b4f92b"
 },
+"exemplum": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "exemplum",
+"metin": 744,
+"z": "b2cf9a43"
+},
 "exspecto": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "familia": "7.2",
 "lewis": "ex-specto",
 "metin": 146,
-"z": "f6292222"
+"z": "64c8b49d"
 },
 "fabricius": {
 "collatinus": 12,
@@ -9301,12 +17702,33 @@ null,
 "metin": 199,
 "z": "7f972ffd"
 },
+"facilis": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "făcĭlis",
+"metin": 2038,
+"z": "6a4de35c"
+},
+"facio": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "făcĭo",
+"metin": 2450,
+"z": "bbbf8feb"
+},
 "fama": {
 "anlam": 2,
 "collatinus": 12,
 "lewis": "fāma",
 "metin": 1744,
 "z": "581f5904"
+},
+"felix": {
+"anlam": 1,
+"collatinus": 33,
+"lewis": "fēlix",
+"metin": 529,
+"z": "f9894575"
 },
 "femina": {
 "anlam": 1,
@@ -9339,6 +17761,48 @@ null,
 "metin": 1595,
 "z": "0051f604"
 },
+"finis": {
+"anlam": 2,
+"collatinus": 12,
+"lewis": "fīnis",
+"metin": 966,
+"z": "161fcc74"
+},
+"flamma": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "flamma",
+"metin": 357,
+"z": "88310e7f"
+},
+"flumen": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "flūmen",
+"metin": 771,
+"z": "41ace39f"
+},
+"fortis": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "fortis",
+"metin": 2223,
+"z": "b19d047c"
+},
+"frango": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "frango",
+"metin": 93,
+"z": "30b46164"
+},
+"frater": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "frāter",
+"metin": 848,
+"z": "44bf95b5"
+},
 "frumentum": {
 "anlam": 1,
 "collatinus": 12,
@@ -9353,12 +17817,33 @@ null,
 "metin": 1109,
 "z": "1675b338"
 },
+"fugio": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "fŭgĭo",
+"metin": 500,
+"z": "097be901"
+},
 "gallus": {
 "collatinus": 12,
 "elle": "Lewis & Short, Gallus 2: “Gallus, i, m., a Gaul”. Betik aynı yazılan başka maddeye (horoz) bakıyor.",
 "lewis": "Gallus",
 "metin": 443,
 "z": "2c804650"
+},
+"gemma": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "gemma",
+"metin": 117,
+"z": "95cc066a"
+},
+"gens": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "gens",
+"metin": 829,
+"z": "f31b60d5"
 },
 "gladius": {
 "anlam": 1,
@@ -9367,6 +17852,20 @@ null,
 "lewis": "glădĭus",
 "metin": 286,
 "z": "585feb6d"
+},
+"graecus": {
+"collatinus": 12,
+"elle": "Lewis & Short yalnız gönderme yapar (Graecus, i, v. Graeci, I.); Graeci: “the Grecians, Greeks”. Collatinus Graecus.",
+"lewis": "Graecus",
+"metin": 1151,
+"z": "9b5c64a8"
+},
+"gravis": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "grăvis",
+"metin": 777,
+"z": "f15efc5a"
 },
 "habeo": {
 "anlam": 1,
@@ -9414,6 +17913,12 @@ null,
 "metin": 7547,
 "z": "29a13cf7"
 },
+"hicz": {
+"collatinus": 30,
+"elle": "Uzunluk: hic ile hoc'un ünlüsü kısadır, hece sonundaki çift c yüzünden uzundur: Allen & Greenough § 146, not 1: “The vowel in hīc, hōc, was originally short, and perhaps this quantity was always retained”; aynı yerde gen. hûius (uzun hece, kısa ünlü). huic tek hecedir, ui çift sesli. Collatinus ile Lewis & Short heceyi uzun gösterir.",
+"metin": 19659,
+"z": "277813bd"
+},
 "hodie": {
 "anlam": 1,
 "collatinus": 1,
@@ -9421,6 +17926,13 @@ null,
 "lewis": "hŏdĭē",
 "metin": 1012,
 "z": "2403a8c2"
+},
+"homo": {
+"anlam": 2,
+"collatinus": 12,
+"lewis": "hŏmo",
+"metin": 3484,
+"z": "7a4bfe59"
 },
 "horatius": {
 "collatinus": 12,
@@ -9435,6 +17947,20 @@ null,
 "lewis": "hortus",
 "metin": 118,
 "z": "79954f7b"
+},
+"hostis": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "hostis",
+"metin": 3198,
+"z": "0807d077"
+},
+"iacio": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "jăcĭo",
+"metin": 63,
+"z": "e7b27d4e"
 },
 "iam": {
 "anlam": 2,
@@ -9452,6 +17978,27 @@ null,
 "metin": 3920,
 "z": "8ae40abb"
 },
+"ignis": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "ignis",
+"metin": 730,
+"z": "297939b9"
+},
+"ille": {
+"anlam": 2,
+"collatinus": 30,
+"lewis": "ille",
+"metin": 8155,
+"z": "3cc00c06"
+},
+"imperator": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "impĕrātor",
+"metin": 776,
+"z": "80b17326"
+},
 "imperium": {
 "anlam": 1,
 "collatinus": 12,
@@ -9467,6 +18014,13 @@ null,
 "metin": 136810,
 "z": "77aa5da1"
 },
+"ingens": {
+"anlam": 1,
+"collatinus": 33,
+"lewis": "ingens",
+"metin": 1010,
+"z": "c51a44f8"
+},
 "insula": {
 "anlam": 1,
 "collatinus": 12,
@@ -9475,6 +18029,34 @@ null,
 "metin": 513,
 "z": "c45f9fce"
 },
+"intellego": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "intellĕgo",
+"metin": 318,
+"z": "8da33557"
+},
+"inter": {
+"anlam": 1,
+"collatinus": 1,
+"lewis": "inter",
+"metin": 10789,
+"z": "1568e146"
+},
+"interficio": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "interfĭcĭo",
+"metin": 72,
+"z": "22c05b91"
+},
+"invenio": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "in-vĕnĭo",
+"metin": 445,
+"z": "6e095f79"
+},
 "is": {
 "anlam": 2,
 "collatinus": 27,
@@ -9482,12 +18064,46 @@ null,
 "metin": 16464,
 "z": "847ee6a0"
 },
+"italia": {
+"collatinus": 12,
+"lewis": "Ītălĭa",
+"metin": 1103,
+"z": "8a81166f"
+},
 "itaque": {
 "anlam": 1,
 "collatinus": 1,
 "lewis": "ĭtă-que",
 "metin": 5656,
 "z": "c490761d"
+},
+"iter": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "ĭter",
+"metin": 1607,
+"z": "9c24dee2"
+},
+"iterum": {
+"anlam": 1,
+"collatinus": 1,
+"lewis": "ĭtĕrum",
+"metin": 1252,
+"z": "bd40c62d"
+},
+"iuvenis": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "jŭvĕnis",
+"metin": 541,
+"z": "13962dab"
+},
+"labor": {
+"anlam": 2,
+"collatinus": 12,
+"lewis": "lăbor",
+"metin": 608,
+"z": "fe820321"
 },
 "laboro": {
 "anlam": 1,
@@ -9497,6 +18113,13 @@ null,
 "metin": 132,
 "z": "47573093"
 },
+"lacrima": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "lā^crĭma",
+"metin": 497,
+"z": "79f32d1b"
+},
 "laetus": {
 "anlam": 2,
 "collatinus": 36,
@@ -9504,13 +18127,20 @@ null,
 "metin": 441,
 "z": "69734e9a"
 },
+"lapis": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "lăpis",
+"metin": 200,
+"z": "3cbc059c"
+},
 "laudo": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "familia": "17.42",
 "lewis": "laudo",
-"metin": 114,
-"z": "ec83d5ec"
+"metin": 117,
+"z": "c02dbcc1"
 },
 "legatus": {
 "anlam": 1,
@@ -9519,20 +18149,55 @@ null,
 "metin": 1444,
 "z": "fa862d66"
 },
+"legio": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "lĕgĭo",
+"metin": 1427,
+"z": "195203c5"
+},
 "lego": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "lewis": "lĕgo",
 "metin": 1025,
-"z": "9a359f3d"
+"z": "721d74b1"
+},
+"leo": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "lĕo",
+"metin": 126,
+"z": "873beccf"
+},
+"lex": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "lex",
+"metin": 1431,
+"z": "3171d859"
 },
 "libero": {
 "anlam": 2,
-"collatinus": 36,
+"collatinus": 60,
 "familia": "30.118",
 "lewis": "lībĕro",
 "metin": 217,
-"z": "8190d738"
+"z": "b3d4664e"
+},
+"lignum": {
+"anlam": 2,
+"collatinus": 12,
+"lewis": "lignum",
+"metin": 158,
+"z": "a20224f8"
+},
+"lingua": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "lingua",
+"metin": 698,
+"z": "b4793119"
 },
 "longus": {
 "anlam": 1,
@@ -9549,6 +18214,13 @@ null,
 "lewis": "lūdus",
 "metin": 398,
 "z": "c70f8a4e"
+},
+"lupa": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "lŭpa",
+"metin": 35,
+"z": "7a74227c"
 },
 "lupus": {
 "anlam": 1,
@@ -9574,6 +18246,13 @@ null,
 "metin": 3187,
 "z": "5770521f"
 },
+"malus": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "mălus",
+"metin": 1479,
+"z": "f1e5aeff"
+},
 "maneo": {
 "anlam": 1,
 "collatinus": 36,
@@ -9582,11 +18261,38 @@ null,
 "metin": 371,
 "z": "c2d93d8a"
 },
+"manlius": {
+"collatinus": 12,
+"elle": "Lewis & Short: “Manlĭus, a, name of a Roman gens. … M. Manlius Capitolinus, who saved the Capitol in the Gallic war”: erkek adı. Collatinus Mānlius, m.",
+"lewis": "Manlĭus",
+"metin": 367,
+"z": "1000cb56"
+},
+"marcellus": {
+"collatinus": 12,
+"lewis": "Marcellus",
+"metin": 471,
+"z": "d7e22ef9"
+},
+"mare": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "măre",
+"metin": 1441,
+"z": "f66aadfb"
+},
 "marius": {
 "collatinus": 12,
 "lewis": "Mărĭus",
 "metin": 1205,
 "z": "68343669"
+},
+"mater": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "māter",
+"metin": 877,
+"z": "e915e25c"
 },
 "mecum": {
 "anlam": 1,
@@ -9603,6 +18309,19 @@ null,
 "metin": 258,
 "z": "67a874af"
 },
+"menenius": {
+"collatinus": 12,
+"lewis": "Mĕnēnĭus",
+"metin": 28,
+"z": "167b756b"
+},
+"mens": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "mens",
+"metin": 765,
+"z": "e0e37b19"
+},
 "meus": {
 "anlam": 1,
 "collatinus": 35,
@@ -9610,6 +18329,19 @@ null,
 "lewis": "mĕus",
 "metin": 3326,
 "z": "c93c43f7"
+},
+"midas": {
+"collatinus": 12,
+"lewis": "Mĭdas",
+"metin": 19,
+"z": "8f95955d"
+},
+"miles": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "mīlĕs",
+"metin": 2387,
+"z": "8a520768"
 },
 "miser": {
 "anlam": 2,
@@ -9621,10 +18353,10 @@ null,
 },
 "mitto": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "lewis": "mitto",
 "metin": 938,
-"z": "99690e9f"
+"z": "4225be66"
 },
 "moerus": {
 "collatinus": 12,
@@ -9635,11 +18367,18 @@ null,
 },
 "moneo": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "familia": "22.61",
 "lewis": "mŏnĕo",
 "metin": 120,
-"z": "a55cccec"
+"z": "252aef64"
+},
+"mons": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "mons",
+"metin": 498,
+"z": "53e5abc6"
 },
 "monstro": {
 "anlam": 1,
@@ -9649,12 +18388,19 @@ null,
 "metin": 73,
 "z": "a21e9ac0"
 },
+"mors": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "mors",
+"metin": 1513,
+"z": "684c0b28"
+},
 "moveo": {
 "anlam": 2,
-"collatinus": 36,
+"collatinus": 60,
 "lewis": "mŏvĕo",
 "metin": 451,
-"z": "dc54d936"
+"z": "80e3d6ee"
 },
 "mox": {
 "anlam": 1,
@@ -9664,12 +18410,41 @@ null,
 "metin": 1923,
 "z": "e6969ba8"
 },
+"mucius": {
+"collatinus": 12,
+"elle": "Lewis & Short: “Mūcĭus, a, the name of a Roman gens … C. Mucius Scaevola, who attempted to assassinate Porsena”: erkek adı. Collatinus Mūcius.",
+"lewis": "Mūcĭus",
+"metin": 93,
+"z": "0ea6c663"
+},
 "multus": {
 "anlam": 2,
 "collatinus": 36,
 "lewis": "multus",
 "metin": 3803,
 "z": "7b95ce66"
+},
+"munio": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "mūnĭo",
+"metin": 23,
+"z": "afae360b"
+},
+"murus": {
+"anlam": 2,
+"collatinus": 12,
+"lewis": "mūrus",
+"metin": 582,
+"z": "2e0d6d26"
+},
+"muto": {
+"anlam": 2,
+"collatinus": 60,
+"elle": "Lewis & Short, mūto 1: “āvi, ātum … 1, v. a. and n. … to change”. Betik aynı yazılan başka maddenin 2'sini okuyor. Collatinus birinci çekim.",
+"lewis": "mūto",
+"metin": 136,
+"z": "f75fda70"
 },
 "nam": {
 "anlam": 1,
@@ -9681,11 +18456,11 @@ null,
 },
 "narro": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "familia": "21.56",
 "lewis": "narro",
 "metin": 92,
-"z": "1e17b6ce"
+"z": "96fb7282"
 },
 "nausicaa": {
 "collatinus": 12,
@@ -9710,13 +18485,34 @@ null,
 "metin": 55,
 "z": "fdc348db"
 },
+"navis": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "nāvis",
+"metin": 1292,
+"z": "ea852537"
+},
 "neco": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "familia": "25.50",
 "lewis": "nĕco",
 "metin": 67,
-"z": "52ca2bfd"
+"z": "317fbc01"
+},
+"nescio": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "ne-scĭo",
+"metin": 1132,
+"z": "bc42c16f"
+},
+"nobilis": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "nōbĭlis",
+"metin": 361,
+"z": "28431912"
 },
 "nobiscum": {
 "collatinus": 1,
@@ -9725,6 +18521,13 @@ null,
 "lewis": "nōbiscum",
 "metin": 293,
 "z": "d0e14a02"
+},
+"nomen": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "nōmen",
+"metin": 3284,
+"z": "670e9133"
 },
 "non": {
 "anlam": 1,
@@ -9758,6 +18561,13 @@ null,
 "metin": 1221,
 "z": "7c8e0c0d"
 },
+"nox": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "nox",
+"metin": 1583,
+"z": "69069cf9"
+},
 "numquam": {
 "anlam": 2,
 "collatinus": 1,
@@ -9782,6 +18592,14 @@ null,
 "metin": 295,
 "z": "6429d061"
 },
+"obses": {
+"anlam": 1,
+"collatinus": 12,
+"elle": "Son hecenin uzunluğu: Allen & Greenough § 604.i, istisna 2: obsĕs (-ĭdis), e kısa. Collatinus uzun veriyor.",
+"lewis": "obses",
+"metin": 285,
+"z": "b9518151"
+},
 "occido": {
 "anlam": 1,
 "collatinus": 36,
@@ -9791,10 +18609,10 @@ null,
 },
 "occupo": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "lewis": "occŭpo",
 "metin": 202,
-"z": "027d2774"
+"z": "63ec7b84"
 },
 "oculus": {
 "anlam": 1,
@@ -9803,6 +18621,13 @@ null,
 "lewis": "ŏcŭlus",
 "metin": 1441,
 "z": "83d9f55d"
+},
+"omnis": {
+"anlam": 2,
+"collatinus": 36,
+"lewis": "omnĭs",
+"metin": 9133,
+"z": "9267bb9b"
 },
 "oppidum": {
 "anlam": 2,
@@ -9819,13 +18644,41 @@ null,
 "metin": 34,
 "z": "c6d13cfb"
 },
+"opus": {
+"anlam": 2,
+"collatinus": 12,
+"lewis": "ŏpus",
+"metin": 2785,
+"z": "ef4204f2"
+},
+"oratio": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "ōrātĭo",
+"metin": 1027,
+"z": "d7b5a02f"
+},
+"os": {
+"anlam": 1,
+"collatinus": 6,
+"lewis": "-os",
+"metin": 1471,
+"z": "5d8a9cfb"
+},
 "paro": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "familia": "30.67",
 "lewis": "păro",
 "metin": 254,
-"z": "e72c1d6c"
+"z": "1ebb1a83"
+},
+"pars": {
+"anlam": 2,
+"collatinus": 12,
+"lewis": "pars",
+"metin": 4322,
+"z": "a502e1cd"
 },
 "parvus": {
 "anlam": 1,
@@ -9833,6 +18686,20 @@ null,
 "lewis": "parvus",
 "metin": 667,
 "z": "27145227"
+},
+"pastor": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "pastor",
+"metin": 141,
+"z": "2d0f26bc"
+},
+"pater": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "păter",
+"metin": 2583,
+"z": "d5ba737c"
 },
 "patria": {
 "anlam": 2,
@@ -9842,6 +18709,41 @@ null,
 "metin": 886,
 "z": "ef4c0559"
 },
+"pax": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "pax",
+"metin": 1121,
+"z": "12d17e35"
+},
+"pecunia": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "pĕcūnĭa",
+"metin": 1021,
+"z": "17911145"
+},
+"pello": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "pello",
+"metin": 69,
+"z": "422b07e2"
+},
+"per": {
+"anlam": 2,
+"collatinus": 1,
+"lewis": "per",
+"metin": 20725,
+"z": "0efd7a8d"
+},
+"periander": {
+"collatinus": 12,
+"elle": "Az geçen ad (Gellius 16.19). Lewis & Short: “Pĕrĭander, dri, m., a king of Corinth”.",
+"lewis": "Pĕrĭander",
+"metin": 3,
+"z": "88ccf019"
+},
 "periculum": {
 "anlam": 1,
 "collatinus": 12,
@@ -9850,12 +18752,26 @@ null,
 "metin": 989,
 "z": "aa340ff9"
 },
+"pes": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "pēs",
+"metin": 1111,
+"z": "f8ec220e"
+},
 "peto": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "lewis": "pĕto",
 "metin": 731,
-"z": "a079af12"
+"z": "539e32c6"
+},
+"pirata": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "pīrāta",
+"metin": 51,
+"z": "2b63acbe"
 },
 "poenus": {
 "collatinus": 12,
@@ -9874,10 +18790,17 @@ null,
 },
 "pono": {
 "anlam": 3,
-"collatinus": 36,
+"collatinus": 60,
 "lewis": "pōno",
 "metin": 556,
-"z": "751b81b4"
+"z": "c16307c8"
+},
+"pons": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "pons",
+"metin": 209,
+"z": "9c2dafb9"
 },
 "pontius": {
 "collatinus": 12,
@@ -9908,11 +18831,25 @@ null,
 },
 "porto": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "familia": "6.22",
 "lewis": "-porto",
 "metin": 537,
-"z": "110225b4"
+"z": "6583e00c"
+},
+"post": {
+"anlam": 1,
+"collatinus": 1,
+"lewis": "post",
+"metin": 6696,
+"z": "61000852"
+},
+"postea": {
+"anlam": 1,
+"collatinus": 1,
+"lewis": "postĕā",
+"metin": 2348,
+"z": "67b55830"
 },
 "praeda": {
 "anlam": 1,
@@ -9967,11 +18904,32 @@ null,
 "metin": 121,
 "z": "393cad9a"
 },
+"punio": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "pūnĭo",
+"metin": 16,
+"z": "d2ae2830"
+},
 "pyrrhus": {
 "collatinus": 12,
 "lewis": "Pyrrhus",
 "metin": 72,
 "z": "deeae78b"
+},
+"quid": {
+"anlam": 1,
+"collatinus": 2,
+"lewis": "quid",
+"metin": 21306,
+"z": "54f61a60"
+},
+"quis": {
+"anlam": 1,
+"collatinus": 1,
+"lewis": "-quis",
+"metin": 6344,
+"z": "6482f637"
 },
 "quoque": {
 "anlam": 2,
@@ -9995,6 +18953,13 @@ null,
 "metin": 1095,
 "z": "f735443f"
 },
+"rego": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "rĕgo",
+"metin": 1541,
+"z": "e020afc5"
+},
 "regulus": {
 "collatinus": 12,
 "lewis": "rēgŭlus",
@@ -10003,10 +18968,16 @@ null,
 },
 "relinquo": {
 "anlam": 2,
-"collatinus": 36,
+"collatinus": 60,
 "lewis": "rĕ-linquo",
 "metin": 550,
-"z": "0875930a"
+"z": "f131454d"
+},
+"remus": {
+"collatinus": 12,
+"lewis": "Rĕmus",
+"metin": 157,
+"z": "b020c534"
 },
 "respondeo": {
 "anlam": 1,
@@ -10015,6 +18986,13 @@ null,
 "lewis": "rē-spondĕo",
 "metin": 550,
 "z": "a3983c09"
+},
+"rex": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "rex",
+"metin": 2004,
+"z": "48356a95"
 },
 "rideo": {
 "anlam": 1,
@@ -10040,12 +19018,37 @@ null,
 "metin": 481,
 "z": "1cabfe65"
 },
+"roma": {
+"collatinus": 12,
+"lewis": "Rōma",
+"metin": 2148,
+"z": "0284cc56"
+},
 "romanus": {
 "collatinus": 12,
 "elle": "Lewis & Short'ta Rōma maddesinin içinde, ayrı madde değil. Collatinus Rōmānus, Familia Romana 1.41 Rōmānus -a -um.",
 "familia": "1.41",
 "metin": 3618,
 "z": "8a999ed8"
+},
+"romulus": {
+"collatinus": 12,
+"lewis": "Rōmŭlus",
+"metin": 185,
+"z": "dfdee811"
+},
+"sabinus": {
+"collatinus": 12,
+"elle": "Lewis & Short çoğuluyla verir: “Săbīni, ōrum, m., the Sabines, an ancient Italian people”. Collatinus Sabīnus.",
+"metin": 142,
+"z": "09e6077d"
+},
+"sacerdos": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "săcerdos",
+"metin": 284,
+"z": "59addeb4"
 },
 "saepe": {
 "anlam": 1,
@@ -10055,6 +19058,13 @@ null,
 "metin": 4011,
 "z": "c39d0d05"
 },
+"saeta": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "saeta",
+"metin": 26,
+"z": "548227de"
+},
 "sagitta": {
 "anlam": 1,
 "collatinus": 12,
@@ -10063,6 +19073,13 @@ null,
 "metin": 120,
 "z": "23a36814"
 },
+"salio": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "sălĭo",
+"metin": 221,
+"z": "0f83fff9"
+},
 "salto": {
 "anlam": 1,
 "collatinus": 36,
@@ -10070,12 +19087,47 @@ null,
 "metin": 9,
 "z": "04e2177e"
 },
-"scribo": {
+"sanguis": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "sanguis",
+"metin": 1443,
+"z": "8ac8c431"
+},
+"scelus": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "scĕlus",
+"metin": 634,
+"z": "5d77cf3c"
+},
+"scio": {
 "anlam": 1,
 "collatinus": 36,
+"lewis": "scĭo",
+"metin": 1052,
+"z": "230e1fef"
+},
+"scriba": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "scrība",
+"metin": 430,
+"z": "7846efab"
+},
+"scribo": {
+"anlam": 1,
+"collatinus": 60,
 "lewis": "scrībo",
 "metin": 575,
-"z": "9c03db1d"
+"z": "ef741c7e"
+},
+"scutum": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "scūtum",
+"metin": 143,
+"z": "5efd1ea8"
 },
 "se": {
 "anlam": 1,
@@ -10118,6 +19170,27 @@ null,
 "metin": 4315,
 "z": "be4d3492"
 },
+"senex": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "sĕnex",
+"metin": 544,
+"z": "2193007f"
+},
+"sentio": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "sentĭo",
+"metin": 373,
+"z": "ca091dee"
+},
+"sepulcrum": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "sĕpulcrum",
+"metin": 87,
+"z": "6bbbb235"
+},
 "servus": {
 "anlam": 1,
 "collatinus": 12,
@@ -10149,12 +19222,33 @@ null,
 "metin": 8081,
 "z": "35ae767b"
 },
+"sinistra": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "sĭnistra",
+"metin": 302,
+"z": "48b66c6c"
+},
 "socius": {
 "anlam": 1,
 "collatinus": 11,
 "lewis": "sŏcĭus",
 "metin": 759,
 "z": "ea929894"
+},
+"sol": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "sōl",
+"metin": 3276,
+"z": "beeaafab"
+},
+"somnus": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "somnus",
+"metin": 460,
+"z": "82dc29c8"
 },
 "spartacus": {
 "collatinus": 12,
@@ -10170,12 +19264,26 @@ null,
 "metin": 208,
 "z": "323537d8"
 },
+"spina": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "spīna",
+"metin": 110,
+"z": "e0b29a0d"
+},
 "statim": {
 "anlam": 1,
 "collatinus": 1,
 "lewis": "stătim",
 "metin": 1585,
 "z": "3fe0400c"
+},
+"subito": {
+"collatinus": 2,
+"elle": "Lewis & Short başlıkta gönderme yapar (sŭbĭtō, v. subeo); subeo maddesinin sonunda: “sŭbĭtō, suddenly, unexpectedly”. Collatinus subitō.",
+"lewis": "sŭbĭtō",
+"metin": 1053,
+"z": "6b661b4a"
 },
 "sum": {
 "anlam": 1,
@@ -10187,10 +19295,24 @@ null,
 },
 "supero": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "lewis": "sŭpĕro",
 "metin": 82,
-"z": "bc49ece6"
+"z": "2fb7411d"
+},
+"supra": {
+"anlam": 1,
+"collatinus": 1,
+"lewis": "sū^prā",
+"metin": 2104,
+"z": "195abaf8"
+},
+"suus": {
+"anlam": 1,
+"collatinus": 30,
+"lewis": "sŭus",
+"metin": 5061,
+"z": "409a42e0"
 },
 "taceo": {
 "anlam": 1,
@@ -10200,6 +19322,26 @@ null,
 "metin": 99,
 "z": "0dcf1ba2"
 },
+"tandem": {
+"anlam": 1,
+"collatinus": 1,
+"lewis": "tandem",
+"metin": 1794,
+"z": "d53f0491"
+},
+"tarpeia": {
+"collatinus": 12,
+"elle": "Lewis & Short, Tarpeius maddesinin içinde: “Tarpēia, ae, f., a Roman maiden, who treacherously opened the citadel to the Sabines”. Collatinus Tarpēia.",
+"lewis": "Tarpēia",
+"metin": 33,
+"z": "748a5ffa"
+},
+"tatius": {
+"collatinus": 12,
+"lewis": "Tătĭus",
+"metin": 26,
+"z": "bdc666d5"
+},
 "tecum": {
 "anlam": 1,
 "collatinus": 1,
@@ -10207,6 +19349,13 @@ null,
 "lewis": "tēcum",
 "metin": 921,
 "z": "0c25e2ad"
+},
+"tego": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "tĕgo",
+"metin": 105,
+"z": "0af97720"
 },
 "templum": {
 "anlam": 1,
@@ -10216,13 +19365,20 @@ null,
 "metin": 559,
 "z": "875cb536"
 },
+"tempus": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "tempus",
+"metin": 3833,
+"z": "ace9fd8d"
+},
 "teneo": {
 "anlam": 2,
-"collatinus": 36,
+"collatinus": 60,
 "familia": "7.6",
 "lewis": "tĕnĕo",
 "metin": 607,
-"z": "87a7a12c"
+"z": "1e9fd81c"
 },
 "terra": {
 "anlam": 2,
@@ -10230,6 +19386,13 @@ null,
 "lewis": "terra",
 "metin": 2258,
 "z": "9e38ab03"
+},
+"terreo": {
+"anlam": 1,
+"collatinus": 60,
+"lewis": "terrĕo",
+"metin": 77,
+"z": "fccf141e"
 },
 "timeo": {
 "anlam": 1,
@@ -10239,12 +19402,40 @@ null,
 "metin": 247,
 "z": "cae1ebb7"
 },
+"timor": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "tĭmor",
+"metin": 434,
+"z": "ae09831e"
+},
 "trado": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "lewis": "trādo",
 "metin": 417,
-"z": "8ab2282a"
+"z": "edb302dc"
+},
+"traho": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "trăho",
+"metin": 253,
+"z": "492ecee6"
+},
+"trans": {
+"anlam": 1,
+"collatinus": 1,
+"lewis": "trans",
+"metin": 385,
+"z": "2d1e1d06"
+},
+"tristis": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "tristis",
+"metin": 367,
+"z": "90f456d4"
 },
 "troia": {
 "collatinus": 12,
@@ -10252,6 +19443,13 @@ null,
 "lewis": "Trōĭa",
 "metin": 145,
 "z": "0d1206fe"
+},
+"troianus": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "Trōjānus",
+"metin": 24,
+"z": "155ee284"
 },
 "tu": {
 "anlam": 1,
@@ -10268,6 +19466,13 @@ null,
 "lewis": "tum",
 "metin": 10573,
 "z": "c677ac7a"
+},
+"turba": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "turba",
+"metin": 1125,
+"z": "fa7bee7e"
 },
 "tuus": {
 "anlam": 1,
@@ -10291,6 +19496,20 @@ null,
 "metin": 1289,
 "z": "e7a57fcf"
 },
+"urbs": {
+"anlam": 2,
+"collatinus": 12,
+"lewis": "urbs",
+"metin": 3529,
+"z": "9df083f9"
+},
+"uxor": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "uxor",
+"metin": 695,
+"z": "b0e9d038"
+},
 "varius": {
 "collatinus": 12,
 "elle": "Lewis & Short: Vărĭus, şair L. Varius, erkek adı. Collatinus yalnız varius sıfatını tanıyor; ad olarak seslenmesi -ī (Horātī, Marī gibi).",
@@ -10304,6 +19523,20 @@ null,
 "lewis": "vĕnēnum",
 "metin": 338,
 "z": "13c2aa90"
+},
+"venio": {
+"anlam": 1,
+"collatinus": 36,
+"lewis": "vĕnĭo",
+"metin": 2525,
+"z": "37453c7e"
+},
+"venter": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "venter",
+"metin": 233,
+"z": "d177ec49"
 },
 "verbum": {
 "anlam": 2,
@@ -10319,6 +19552,13 @@ null,
 "lewis": "Vergĭlĭus",
 "metin": 123,
 "z": "daea58bf"
+},
+"veritas": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "vērĭtas",
+"metin": 301,
+"z": "4f4caa03"
 },
 "vester": {
 "anlam": 1,
@@ -10345,10 +19585,10 @@ null,
 },
 "vinco": {
 "anlam": 2,
-"collatinus": 36,
+"collatinus": 60,
 "lewis": "vinco",
 "metin": 397,
-"z": "384b0895"
+"z": "6e98d0eb"
 },
 "vir": {
 "anlam": 2,
@@ -10357,6 +19597,20 @@ null,
 "lewis": "vĭr",
 "metin": 1639,
 "z": "602d3782"
+},
+"virtus": {
+"anlam": 2,
+"collatinus": 12,
+"lewis": "virtūs",
+"metin": 1366,
+"z": "9f7009b5"
+},
+"vita": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "vīta",
+"metin": 2079,
+"z": "7fcc7402"
 },
 "vobiscum": {
 "collatinus": 1,
@@ -10367,11 +19621,11 @@ null,
 },
 "voco": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "familia": "3.16",
 "lewis": "vŏco",
 "metin": 1657,
-"z": "890d89e1"
+"z": "24914676"
 },
 "volo": {
 "anlam": 1,
@@ -10389,35 +19643,55 @@ null,
 "metin": 4417,
 "z": "9a61ffac"
 },
+"vox": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "vox",
+"metin": 1077,
+"z": "f05c2e48"
+},
 "vulnero": {
 "anlam": 1,
-"collatinus": 36,
+"collatinus": 60,
 "familia": "33.137",
 "lewis": "vulnĕro",
 "metin": 36,
-"z": "7a5516f2"
+"z": "d26e4e48"
+},
+"vulnus": {
+"anlam": 1,
+"collatinus": 12,
+"lewis": "vulnus",
+"metin": 608,
+"z": "0b41e08e"
 }
 },
 "ozet": {
-"bicim": 3627,
-"ceviri": 821,
-"cumle": 570,
-"kelime": 198,
+"bicim": 7796,
+"ceviri": 1523,
+"cumle": 1020,
+"kelime": 377,
 "sorun": 0
 },
 "yazi": {
-"kurs": "dcc44ea5",
+"kurs": "ac361f72",
 "la01": "7bfd9baf",
-"la02": "a8f47172",
-"la03": "7ea3870b",
-"la04": "54f4742c",
-"la05": "edd97062",
-"la06": "0f489977",
-"la07": "6f7c3c66",
-"la08": "e5ced6d8",
-"la09": "ab3143a7",
-"la10": "a7537017",
-"la11": "b0e83a2e",
-"la12": "46921599"
+"la02": "1838bb28",
+"la03": "2391141e",
+"la04": "223117d9",
+"la05": "a441b821",
+"la06": "54e67452",
+"la07": "331748d9",
+"la08": "c82ba4b4",
+"la09": "6ef64a06",
+"la10": "6644ed70",
+"la11": "b4e7e767",
+"la12": "46921599",
+"la13": "f8bbc68d",
+"la14": "e0b54480",
+"la15": "e4ecc99a",
+"la16": "6c3db197",
+"la17": "ec48fac6",
+"la18": "7c3ad428"
 }
 }

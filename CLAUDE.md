@@ -53,7 +53,7 @@ PW=<playwright/index.js> CHROME=/usr/bin/google-chrome node arac/dene.mjs [foto 
 `dene.mjs` uygulamayı gerçek tarayıcıda baştan sona kullanır (~5 dk): bütün dersler ve sınavlar, yanlış cevaplar, okuma, tekrar, geri tuşu, internetsiz, iki cihaz senkronu (taklit gist ve taklit claude.ai), ses, beş ekran boyutu, koyu tema. Sonda "sorun yok" yazmalı. Yeni soru türü eklersen `cevapla()`ya da ekle.
 
 ## Ünite yazmak
-Bir ünite = bir gramer konusu; sıra `kurs.yaml`'da (XII'den sonra Perek'ten ayrılır, neden: Yol haritası). Önce o konuda ne öğretileceğini, sonra kelimeleri, sonra cümleleri yaz. Örnek kalıp: `icerik/la/05-birinci-cekim-isimler.yaml`.
+Yolun kalan durakları (Itinerarium Antonini 117–118): Speluncae 350, Brundisium 369. Bir ünite = bir gramer konusu; sıra `kurs.yaml`'da (XII'den sonra Perek'ten ayrılır, neden: Yol haritası). Önce o konuda ne öğretileceğini, sonra kelimeleri, sonra cümleleri yaz. Örnek kalıp: `icerik/la/05-birinci-cekim-isimler.yaml`.
 
 ```yaml
 no: 6
@@ -66,7 +66,7 @@ not: |                            # ünite notu, küçük markdown: ## başlık 
 kelimeler:
   - {k: "moneō, monēre, monuī, monitum", a: [uyarmak], iz: "tanıdık kelime"}
   - {k: "dominus, dominī", c: m, a: [efendi]}     # c: m|f|n; ty: çekilecek Türkçe taban; ozel: true (öğretilmeyen özel ad); tek: true yalnız çoğulu olan ama Türkçesi tekil (castra, kamp)
-  - {k: "bonus, bona, bonum", t: s, a: [iyi], ile: [puella, poeta, donum]}   # sıfat (sınıf 12, -er'liler 12r); ile: yanına yakışan isimler, uydurma soruları yalnız bunlarla
+  - {k: "bonus, bona, bonum", t: s, a: [iyi], ile: [puella, poeta, donum]}   # sıfat (sınıf 12, -er'liler 12r; fortis, forte · ingēns, ingentis · celer, celeris, celere: sınıf 3); ile: yanına yakışan isimler, uydurma soruları yalnız bunlarla
   - {k: "meus, mea, meum", t: s, a: [benim], iye: 1s}   # sahiplik: Türkçede ek isme biner (atım) · multus'ta say: true (Türkçede isim tekil kalır)
   - {k: in, t: e, a: [...], y: abl}               # t: z zarf, b bağlaç, e edat (y: istediği hâl), s sıfat
   - {k: "timeō, ...", a: [korkmak], yh: abl}      # yh: Latincedeki -i hâli Türkçede hangisi (abl: ormandan korkuyor, dat: kızlara ders veriyor)
@@ -92,7 +92,16 @@ Hazır soru (okunuş gibi, cümleden üretilemeyen): `sorular: [{n: nokta, s: so
 
 **Sıfatlar.** Etiketi `acc.sf` (hâl, sayı, cins); biçimleri isim gibi tek kat: `f: {sm, pm, sf, pf, sn, pn}`. Nokta `tur: sifat, sinif: "12" | "12r"`. Hangi isme bağlı olduğunu derleyici bulur (`baglar`), cümlede `s: [[sıfat, isim | -1, yüklem mi]]` diye durur; yanındaki sıfat ismin belirsizliğini de giderir, etiketi yine isme yaz. Sıfatla ismi bir öbektir: önde de arkada da olur, edat ve et öbeğin iki ucuna da gelebilir (`metin.js` › `obekler`). *Laetus sum* için *laeta* da kabul edilir (`ya`). Soruları: `uyumSor` (poētae ___ : bonī), `sifatTablo`. Yalnız kursta öğretilen: çoğul multus, atfedilen ve yüklem sıfat; isimleşmiş sıfat (*bonī* iyiler) yok.
 
-**İşaret zamirleri** (*is, ea, id*; sınıf `is`). Yanında uyduğu isim varsa sıfattır (*eum virum*, `s`), yoksa zamir: `yerini()` önceki isimlerden cinsi ve sayısı uyan tek ismi bulur, cümlede `z: [[zamir, isim]]` diye durur. Ders cümlesinde zamirin ismi aynı cümlede ve tek olmalı (derleyici uyarır): “onu” tek başına üç türlü çevrilebilir. Türkçesi `turkce.isaret` (edata göre onda, onunla, onsuz). hic ve ille gelince aynı tablolara eklenir. suus XIII'te.
+**İşaret zamirleri** (*is, ea, id*; sınıf `is`). Yanında uyduğu isim varsa sıfattır (*eum virum*, `s`), yoksa zamir: `yerini()` önceki isimlerden cinsi ve sayısı uyan tek ismi bulur, cümlede `z: [[zamir, isim]]` diye durur. Ders cümlesinde zamirin ismi aynı cümlede ve tek olmalı (derleyici uyarır): “onu” tek başına üç türlü çevrilebilir. Türkçesi `turkce.isaret` (edata göre onda, onunla, onsuz). hic (bu) ile ille (şu; “o” da olur) aynı tablolarda; hic'in kimliği `hicz`, çünkü `hic` hīc zarfının.
+
+**Edatlar.** Türkçesi ek ya da ayrı kelime olabilir: `turkce.EDAT` (in + acc: “ormanın içine” ya da “ormana”; contrā: “-e karşı”). Yeni edat önce oraya, sonra `dogrula.SERBEST`e yazılır; iki hâl alan edatta `y: "abl|acc"`. *ab* için `k: "ab, ā"`: ünlü ve h önünde ab, m p b f v önünde ā (derleyici tutar).
+
+**suus** (XIII): `iye: 3s`; çevirinin ilkinde “kendi” yazılır (kendi atını), eius “onun”. Aynı cümlede özneye dönüyorsa eius yazma.
+
+**Edilgen** (XV, XVI). Hangi fiilin edilgeni sorulur, ünite dosyasındaki `edilgen` listesinde: `hep`, `o` (yalnız üçüncü kişi: mektup yazılır), `bitmis` (faciō: factus est var, *facitur* yok). Etiketler `epraes, eimpf, efut`; Türkçesi `turkce.edilgen` (düzensizler orada). İşi yapan kişi `ab` ile, araç yalın ablativusla: kişi sayılan kelimeler `dogrula.KISI` kümesinde, yeni insan/hayvan ismi oraya eklenir. saldırmak, korkmak gibi Türkçesi -i almayan fiillerle edilgen cümle kurma; *vidērī* “görünmek”tir.
+Bitmiş edilgen iki kelimedir: ortacın etiketi `epp.sf`, yanındaki sum kendi etiketini taşır; `kur.ortaclar()` ikisini bağlar, karşılık ikisine birden yazılır. Gramer noktası bütün çekimlerde ortak: `sinif: hep, zaman: eperf | eplup | efutp`. Ortaç yalnız böyle kullanılır; sıfat gibi (*urbs capta*) ve ablativus absolutus 3. aşamada.
+
+**Cümleli derste hazır soru:** `sorular` cümlelerin yanında da yazılabilir (suus mu eius mu, ab'li mi ab'siz mi); derste iki tanesi araya girer.
 
 **Çözümleme soruları** (`cozumle`, soru türü `bul`; V. üniteden sonra): cümlede özneye, nesneye, sıfatın ismine, zamirin yerini tuttuğu isme dokunma. Cümlelerden kendiliğinden çıkar; her derste en çok iki, sınavda iki, tekrarda ara sıra.
 
@@ -130,8 +139,9 @@ Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` 
 | Özgünlük | Familia Romana'da aynı cümle geçmiyor (fr.txt varsa) |
 
 - Tutmayan nokta önce **içerik hatası** sayılır. Denetim yanılıyorsa denetim düzeltilir; kaynaklar birbirini tutmuyorsa `la-elle.yaml`a gerekçe kaynağıyla yazılır. Gerekçesiz istisna yok; gerekçeyi yazmadan kaynağı aç (26 Ara'da Curius'a “Lewis & Short: Cūrĭus” diye yanlış gerekçe yazılmıştı, kör denetim yakaladı: sözlükte Cŭrĭus). Uzunluk farkı ancak gerekçe uzunluktan söz ediyorsa örtülür.
-- `sina`: 26 Ara'da bilerek konan 5667 hatadan 5642'si yakalandı (zamirler dahil); kaçanların çoğu işlev kelimelerinin anlamı (et, in, ad), gerisi iki türlü de okunabilen cümleler. Yeni bir kural ya da kelime türü eklenince yeniden çalıştır.
+- `sina`: XVI. üniteden sonra bilerek konan 9488 hatadan 9433'ü yakalandı; kaçanların çoğu işlev kelimelerinin anlamı (et, in, ad), gerisi iki türlü de okunabilen cümleler. Yeni bir kural ya da kelime türü eklenince yeniden çalıştır.
 - `-v` üç çözümleyicinin tanımadığı biçimleri ve antik metinlerde yan yana hiç geçmeyen fiil–tümleçleri de yazar; ikisi hata değil, gözle bakılacak yerdir.
+- Kör denetimde sık çıkan (yazarken bak): rīpa ırmak kıyısıdır (deniz: lītus) · kılıçla öldürmek occīdere, necāre değil · gemiyle yalın ablativus (nāvibus) · pōnere in + ablativus ister · konuşanın ve zamirin kim olduğu belli olsun.
 - Ölçemediği: cümlenin doğallığı, kural anlatımı, hikâyelerin olguları. Kuralı gramerden, olguyu antik metinden (kaynak klasöründe `metin.json`), kelimenin kullanımını sözlükten elle doğrula (ör. necāre silahsız öldürmektir, “gladiō necāre” yazma).
 - 24 Ara'da bulunanlar: herī (heri yazılmıştı), seyrediyor (seyretiyor üretiliyordu), Familia Romana'yla aynı çıkan bir cümle. Gramerle karşılaştırınca fazla kestirme çıkan kurallar: ünsüz I yalnız kelime başında (*fīlia*'da ünlü), her ünlü çifti çift sesli değil, *in* accusativus da alır, vocativus yalnız tekilde ayrılır, evet–hayır sorusunda asıl yol -ne. Kural yazarken "her zaman, bütün, hep" dediğin yere bir daha bak.
 - Okunuş kuralları Allen'ın Vox Latina'sıyla karşılaştırılır (24 Ara'da gn yanlıştı: g genizden n'dir, *mañ·nus*; İtalyancadaki ny değil, ses motoruna `ngh` yazılır). Tek biçimlik gerekçeli istisna `la-elle.yaml` › `bicim` (meus'un seslenmesi mī).
@@ -190,8 +200,8 @@ Soruda bayrak → "Nesine bakılsın?" (cevabım neden yanlış, açıklamayı a
 - [x] 25 Ara 2026, 1. aşama (GPT ile tartışılıp Buğra'nın onayladığı yol haritası): V–X'a yardımsız hikâye, X'da ilk okuma sınavı (Cloelia), İlerleme'de okuma başarısı, eşleştirme kalktı, dinleme derslerden çıktı, antik metinlerin baskısı yazıldı, kör denetim (76 cümlede 1 hata, 15 garip dedi; çoğu düzeltildi)
 - [x] 26 Ara 2026: XI. ünite (üçüncü çekim fiiller; okuma Pyrrhus et Fābricius, hikâye Rēgulus; durak Beneventum); kör denetimden geçti
 - [x] 26 Ara 2026: GPT ile üçüncü turdan sonra Buğra'nın onayladıkları: çözümleme soruları, yalnız tanınacak kelimeler (ünite başına ~20 + ~10); XII. ünite (is, ea, id; okuma Brennus, hikâye Curius; durak Equus Tuticus)
-- [ ] XIII'e bir ders: suus / eius ayrımı; X–XII. üniteler dışındakilere istenirse tanınacak kelime
-- [ ] 2. aşama, XI–XX: üçüncü çekim fiiller (bitti) · is, ea, id (bitti) · dördüncü çekim fiiller · üçüncü çekim isimler · edilgen (praesens, imperfectum, futurum; dört çekim) · edilgen perfectum · üçüncü çekim sıfatlar · hic, ille · quī, quae, quod · dördüncü ve beşinci çekim isimler. Her ünitede yaklaşık 20 yeni kelime ve bir hikâye. Neden bu sıra: De bello Gallico'nun çözümlenmiş 1446 cümlesinin yaklaşık %58'inde is/hic/ille türü zamir, %57'sinde edilgen biçim, %44'ünde quī var; eski planda zamirlerin ünitesi yoktu
+- [x] 26 Ara 2026: XIII–XVIII (Buğra: “gidebildiğin yere kadar git”): dördüncü çekim, capiō türü, in + acc, suus/eius (Mucius; Tarpeia; okuma sınavı Arion) · üçüncü çekim isimler (Caesar ve korsanlar; Androclus) · edilgen (kazlar; Midas) · bitmiş edilgen (Romulus; Archimedes; okuma sınavı Troya atı) · üçüncü çekim sıfatlar (Damocles; Cornelia) · hic, ille (karın ile beden; yaşlı adam ile Ölüm). Altısı da kör denetimden geçti; düzeltilen cümleler ikinci kez kör denetime girmedi
+- [ ] 2. aşama, XI–XX: XI–XVIII bitti · sırada quī, quae, quod (derleyici ve Türkçe denetimi önce ilgi cümlesini öğrenmeli: “koşan çocuk”, “gördüğüm kız”; cümlecik sırası, zamirin cinsi önceki isimden, hâli kendi cümleciğinden) · dördüncü ve beşinci çekim isimler. Her ünitede yaklaşık 20 yeni kelime ve bir hikâye. Neden bu sıra: De bello Gallico'nun çözümlenmiş 1446 cümlesinin yaklaşık %58'inde is/hic/ille türü zamir, %57'sinde edilgen biçim, %44'ünde quī var; eski planda zamirlerin ünitesi yoktu
 - [ ] 3. aşama, Caesar: XX'den sonra 1.1; infinitivus ve AcI, karşılaştırma, deponens, ablativus absolutus, subjunctivus (üç ünite: ut/ne, cum ve dolaylı soru, koşul). Bölümler parçalanmadan baştan sona okunur
 - [ ] 4. aşama, Horatius: birkaç Phaedrus masalı, Sermōnēs 1.5'in kelimeleri, sonra şiir, kelime desteğiyle (klasik metinlerde %80 kapsama ~1300, %95 ~4300 madde: Keeline ve Kirby 2023). Buğra günde 30 dakika ayırıyor, tarih hedefi yok
 - [ ] Buğra kullandıkça: bildirimlere göre çeviri seçenekleri, ders uzunluğu, günlük hedef

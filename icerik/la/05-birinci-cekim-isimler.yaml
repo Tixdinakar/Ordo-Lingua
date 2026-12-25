@@ -59,7 +59,7 @@ kelimeler:
   - {k: "nārrō, nārrāre, nārrāvī, nārrātum", a: [anlatmak], iz: "İng. narrate"}
   - {k: "silva, silvae", c: f, a: [orman], iz: "Transilvanya (ormanın ötesi)"}
   - {k: "via, viae", c: f, a: [yol], iz: "Via Appia"}
-  - {k: in, t: e, a: ["-de, içinde"], y: abl, not: "ablativus ile"}
+  - {k: in, t: e, a: ["-de, içinde"], y: "abl|acc", not: "ablativus ile"}
   - {k: cum, t: e, a: [ile], y: abl, not: "ablativus ile"}
   - {k: "habitō, habitāre, habitāvī, habitātum", a: [yaşamak], iz: "habitat, İt. abitare"}
   - {k: "parō, parāre, parāvī, parātum", a: [hazırlamak], iz: "İng. prepare"}
