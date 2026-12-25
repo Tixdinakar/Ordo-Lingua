@@ -4,7 +4,7 @@ import { karma } from "./rasgele.js";
 import { sadelestir } from "./tekrar.js";
 
 export const bosProfil = () => ({ v: 1, ayar: {}, gun: {}, rap: {}, dil: {} });
-export const dilBolumu = (P, kod) => { const D = (P.dil[kod] ||= { og: {}, ders: {}, sifir: 0 }); D.kel ||= {}; return D; };
+export const dilBolumu = (P, kod) => { const D = (P.dil[kod] ||= { og: {}, ders: {}, sifir: 0 }); D.kel ||= {}; D.oku ||= {}; return D; };
 
 const yeni = (a, b, uste = (x, y) => JSON.stringify(x) > JSON.stringify(y)) =>
   !a ? b : !b ? a : (a.at || 0) !== (b.at || 0) ? ((a.at || 0) > (b.at || 0) ? a : b) : uste(a, b) ? a : b;
@@ -13,6 +13,7 @@ const herBiri = (a = {}, b = {}, f) => {
   for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const x = f(a[k], b[k], k); if (x !== undefined) o[k] = x; }
   return o;
 };
+const yerBir = (p, q) => { const siz = x => x && (({ m, ...y }) => y)(x), y = yeni(siz(p), siz(q)), m = Math.max((p && p.m) || 0, (q && q.m) || 0); return y && (m ? { ...y, m } : y); };
 const enCok = (a, b) => !a ? b : !b ? a : herBiri(a, b, (x, y) => Math.max(x || 0, y || 0));
 
 export function birlestir(a, b) {
@@ -28,6 +29,7 @@ export function birlestir(a, b) {
       ders: herBiri(x && x.ders, y && y.ders, (p, q) => yeni(kal(p), kal(q))),
       kel: herBiri(x && x.kel, y && y.kel, (p, q) => p && q && !p.sil !== !q.sil ? (p.sil ? p : q) : yeni(p, q)),      // kendi kelimeleri {l, a, n, ilk, at} | {sil, at}: silinen geri gelmez, sıfırlama dokunmaz
     };
+    D.oku = herBiri(x && x.oku, y && y.oku, (p, q) => yerBir(kal(p), kal(q)));       // uzun metinde kalınan yer {b bölüm, c cümle, m biten bölüm, at}: yerin yenisi, m'nin büyüğü
     for (const id in D.kel) if (D.kel[id].sil) delete D.og["w:" + id];
     return D;
   });
@@ -42,7 +44,7 @@ const ac = a => { const [s, d, t, n, l, v, at, g, o] = a, k = { s, d, t, n, l, v
 export function parcala(P, bugun) {
   const p = { genel: { v: P.v, ayar: P.ayar, gun: P.gun, rap: P.rap } };
   for (const [kod, D] of Object.entries(P.dil)) {
-    p[kod] = { sifir: D.sifir || 0, ders: D.ders, kel: D.kel || {} };
+    p[kod] = { sifir: D.sifir || 0, ders: D.ders, kel: D.kel || {}, ...(D.oku && Object.keys(D.oku).length ? { oku: D.oku } : {}) };
     for (let i = 0; i < KOVA; i++) p[`${kod}-${i}`] = { og: {} };
     for (const a of Object.keys(D.og).sort()) p[`${kod}-${karma(a) % KOVA}`].og[a] = kisalt(sadelestir(D.og[a], bugun));
   }
@@ -54,7 +56,7 @@ export function topla(p) {
   for (const [ad, x] of Object.entries(p)) {
     const m = ad.match(/^([a-z]{2})(?:-(\d+))?$/); if (!m) continue;
     const D = dilBolumu(P, m[1]);
-    if (m[2] === undefined) { D.sifir = x.sifir || 0; D.ders = x.ders || {}; D.kel = x.kel || {}; }
+    if (m[2] === undefined) { D.sifir = x.sifir || 0; D.ders = x.ders || {}; D.kel = x.kel || {}; D.oku = x.oku || {}; }
     else for (const [a, k] of Object.entries(x.og || {})) D.og[a] = ac(k);
   }
   return P;

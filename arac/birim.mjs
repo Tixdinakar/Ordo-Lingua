@@ -52,6 +52,7 @@ const rp = t => {
   if (r() < .5) p.ayar.hedef = { v: r.tam(5) * 10, at: 1000 + r.tam(50) };
   if (r() < .3) D.sifir = 1000 + r.tam(30);
   for (let i = 0; i < 4; i++) if (r() < .6) { const at = 1000 + r.tam(50), sil = r() < .3; D.kel["kendi-" + i] = sil ? { sil: 1, at, ilk: 5 } : { l: "l" + r.tam(9), a: "a", n: "", ilk: 5, at }; if (!sil) D.og["w:kendi-" + i] = T.isle(null, 100, 2, 1040 + r.tam(20)); }
+  for (let i = 0; i < 2; i++) if (r() < .6) D.oku["o" + i] = { b: 1 + r.tam(3), c: 1 + r.tam(4), ...(r() < .5 ? { m: 1 + r.tam(3) } : {}), at: 1000 + r.tam(8) };
   return p;
 };
 const sirali = x => JSON.stringify(x, (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort()) : v);
@@ -183,6 +184,7 @@ dene("bütün dersler, sınavlar ve tekrarlar kurulur; her soru çözülebilir",
   console.log(`    ders uzunluğu ${enAz}–${enCok} soru`);
   for (let t = 0; t < 40; t++) for (const u of K.acik) { const q = O.sinavKur(K, u.no, { r: rasgele(t + u.id) }); q.forEach(s => bak(s, `sınav ${u.no}`)); assert.ok(q.length >= 13, `sınav ${u.no}: ${q.length}`); }
   const biten = Object.fromEntries(K.sira.map(x => [x, 1]));
+  { const og = Object.fromEntries(Object.values(K.k).filter(w => !w.oz).map((w, i) => ["w:" + w.id, { s: 1 + i, d: 5, t: 60, n: 2, l: 0, v: 70 }])), q = O.tekrarKur(K, og, biten, 100, { r: rasgele("kisa"), en: 10, kolay: true, klavye: true }); assert.equal(q.length, 10); assert.ok(q.every(s => s.t !== "yaz" && s.yon !== "ty"), "kısa dönüşte yazma sorusu: " + q.map(s => s.t + s.yon)); }
   for (let t = 0; t < 60; t++) {
     const r = rasgele(t), og = {};
     for (const a of [...Object.values(K.k).filter(w => !w.oz).map(w => "w:" + w.id), ...K.nokta.map(x => "g:" + x.id)]) if (r() < .5) og[a] = { s: 1 + r() * 80, d: 5, t: 90, n: 2, l: r.tam(3), v: 95 + r.tam(10) };

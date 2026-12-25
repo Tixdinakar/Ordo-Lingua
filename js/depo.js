@@ -2,6 +2,7 @@
 // yalnız "dil" veritabanına ve "dil." ile başlayan anahtarlara dokunulur.
 import { bosProfil, dilBolumu, birlestir } from "./cekirdek/profil.js";
 import { gunNo, isle } from "./cekirdek/tekrar.js";
+import { sinavda, gunToplam } from "./cekirdek/puan.js";
 
 let db = null, yol = "bellek";
 const bellek = {};
@@ -84,9 +85,20 @@ export const vadesiGelen = kod => { const b = bugun(); return Object.values(D(ko
 /** Öğe notları: {"w:canto": 3, "g:f1-praes": 1} */
 export function ogeIsle(notlar) { const o = D().og, b = bugun(); for (const [a, n] of Object.entries(notlar)) o[a] = isle(o[a], b, n); kaydet(); }
 export function dersBitti(id, basari) { const d = D().ders, e = d[id]; d[id] = { n: (e ? e.n : 0) + 1, b: Math.max(e ? e.b : 0, basari), at: Date.now() }; kaydet(true); }
+/** Uzun metinde kalınan yer: bölüm ve cümle. */
+export function yerKoy(id, b, c, m = 0) { const o = D().oku, e = o[id] || {}, m2 = Math.max(e.m || 0, m); if (e.b === b && e.c === c && (e.m || 0) === m2) return; o[id] = { b, c, ...(m2 ? { m: m2 } : {}), at: Date.now() }; kaydet(); }
+/** Birkaç gün ara verilmiş mi? Birikenlerin sayısı ve bozulan seri o gün öne çıkmaz, kısa ve kolay bir tekrarla dönülür. */
+export const ARA = 3;
+export function donus() {
+  const b = bugun(); if (gunToplam(P, b).x > 0 || sinavda(P, b) || !vadesiGelen()) return false;
+  const son = Math.max(0, ...Object.keys(P.gun).map(Number).filter(g => g < b && gunToplam(P, g).x > 0));
+  return son > 0 && b - son > ARA;
+}
+/** Sayı bu kadar birikince yazılmaz: iş bir günde bitmez, sayı yalnız ürkütür. */
+export const YIGIN = 45;
 export function gunEkle(s) { const g = ((P.gun[bugun()] ||= {})[CIHAZ] ||= { x: 0, s: 0, d: 0, y: 0, o: 0 }); for (const k in s) g[k] = Math.round(((g[k] || 0) + s[k]) * 10) / 10; kaydet(); }
 export function raporla(r) { const id = Date.now().toString(36) + CIHAZ; P.rap[id] = { ...r, at: Date.now() }; kaydet(); return id; }
-export function sifirla(kod) { const d = D(kod); d.sifir = Date.now(); d.og = {}; d.ders = {}; for (const [id] of kendiler(kod)) d.og["w:" + id] = yeniKel(d.sifir + 1); kaydet(true); }
+export function sifirla(kod) { const d = D(kod); d.sifir = Date.now(); d.og = {}; d.ders = {}; d.oku = {}; for (const [id] of kendiler(kod)) d.og["w:" + id] = yeniKel(d.sifir + 1); kaydet(true); }
 
 // kendi kelimeleri: kurs kelimeleriyle aynı tekrar listesinde, kimlikleri "kendi-…"
 const yeniKel = at => ({ ...isle(null, bugun(), 2, at), v: bugun() });                    // eklendiği gün bir kez sorulur

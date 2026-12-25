@@ -1,7 +1,7 @@
 // Yol: Roma yolu gibi döşenen ders sırası. Her biten adım kendi taşlarını yerine oturtur; ünite sınavı bir mil taşıdır.
 import { $, $$, esc, ikon, pencere, roma, azHareket, tarihYaz, den, ye } from "../yardim.js";
 import { G, adimlar, siradaki, bitti, uniteBitti, adimBul, oncekiDurak } from "../durum.js";
-import { P, D, YARIM, ayar, ayarla, bugun, vadesiGelen } from "../depo.js";
+import { P, D, YARIM, ayar, ayarla, bugun, vadesiGelen, donus, YIGIN } from "../depo.js";
 import { gunToplam, seri, sinavda } from "../cekirdek/puan.js";
 import { gunTarih } from "../cekirdek/tekrar.js";
 import { dose, bordur } from "../tas.js";
@@ -18,16 +18,16 @@ const halka = (x, h) => { const c = 2 * Math.PI * 12, o = Math.min(1, x / h); re
 const milTasi = mil => { const m = roma(mil); return `<svg viewBox="0 0 74 112" aria-hidden="true"><path class="golge" d="M58 104V36c0-6 6-9 10-4v72z"/><path class="sutun" d="M13 98V34a24 24 0 0 1 48 0v64z"/><path class="sutun" d="M7 97h60v12H7z"/><path class="bant" d="M13 78h48v9H13z"/><text x="37" y="38" style="font-size:12px">M·P</text><text x="37" y="60"${m.length > 4 ? ' textLength="40" lengthAdjust="spacingAndGlyphs"' : ""}>${m}</text></svg>`; };
 
 export function yolEkrani(kap) {
-  const K = G.K, sir = siradaki(), g = gunToplam(P, bugun()), h = ayar("hedef"), vad = vadesiGelen(), sm = sinavda(P, bugun());
+  const K = G.K, sir = siradaki(), g = gunToplam(P, bugun()), h = ayar("hedef"), vad = vadesiGelen(), sm = sinavda(P, bugun()), dn = donus(), sr = seri(P, bugun());
   const simdiU = sir ? sir.u : null;
   kap.innerHTML = `<div class="yolsay"><div>
     <header class="bas">
       <div class="ust">
         <button type="button" class="dil" data-dil aria-haspopup="dialog">${esc(K.ad)}${ikon("asagi")}</button>
-        <button type="button" data-ben aria-label="Seri ${seri(P, bugun())} gün">${ikon("alev")}${seri(P, bugun())}</button>
+        ${dn && !sr ? "" : `<button type="button" data-ben aria-label="Seri ${sr} gün">${ikon("alev")}${sr}</button>`}
         <button type="button" data-ben aria-label="Bugün ${g.x} puan, hedef ${h}">${halka(g.x, h)}${g.x}</button>
       </div>
-      ${bastaNe(sir, vad, sm)}
+      ${dn ? donusNe(sir) : bastaNe(sir, vad, sm)}
     </header>
     <div class="yolkap">${K.bolum.map((b, i) => bolumHTML(b, i, sir)).join("")}</div>
   </div><aside class="yan">${yanHTML(simdiU, g, h)}</aside></div>`;
@@ -35,6 +35,7 @@ export function yolEkrani(kap) {
   $("[data-dil]", kap).onclick = dilSec;
   const bas = $("[data-basla]", kap); if (bas) bas.onclick = () => adimaGit(sir);
   $$("[data-tekrar]", kap).forEach(b => b.onclick = () => git("ders", { tur: "tekrar" }));
+  $$("[data-kisa]", kap).forEach(b => b.onclick = () => git("ders", { tur: "tekrar", kisa: true }));
   const sk = $("[data-sinavkapat]", kap); if (sk) sk.onclick = () => { const b = bugun(); ayarla("sinavlar", ayar("sinavlar").map(([a, z]) => b >= a && b <= z ? [a, b - 1] : [a, z]).filter(([a, z]) => z >= a)); yeniden(); };
   $$("[data-adim]", kap).forEach(b => b.onclick = () => adimSec(adimBul(b.dataset.adim), sir));
   const e = kap.parentElement;
@@ -60,13 +61,16 @@ export function yolEkrani(kap) {
 }
 
 const yarim = a => a && YARIM && YARIM.id === a.id && YARIM.h === a.u.h;
+/** Aradan sonra: tek düğme, sayı yok. Bugün bir oturum bitince ekran eski hâline döner. */
+const donusNe = sir => `<h1>Kaldığın yer duruyor</h1><p>Önce üç dakikalık kolay bir tekrar, sonra yol sürer.</p>
+    <div class="sira"><button type="button" class="d sari" data-kisa>Kısa tekrar</button></div>${sir ? `<p style="margin-top:10px"><button type="button" class="ln" data-basla>Doğrudan derse geç</button></p>` : ""}`;
 function bastaNe(sir, vad, sm) {
   if (sm) {
     const son = ayar("sinavlar").find(([a, z]) => bugun() >= a && bugun() <= z)[1];
     return `<h1>Sınav modu açık</h1><p>${tarihYaz(gunTarih(son))} akşamına kadar seri sayılmaz, bozulmaz da. Vaktin olursa kısa bir tekrar yeter.</p>
-      <div class="sira">${vad ? `<button type="button" class="d sari" data-tekrar>Kısa tekrar</button>` : ""}<button type="button" class="d ikinci" data-sinavkapat>Sınav modunu bitir</button></div>`;
+      <div class="sira">${vad ? `<button type="button" class="d sari" data-kisa>Kısa tekrar</button>` : ""}<button type="button" class="d ikinci" data-sinavkapat>Sınav modunu bitir</button></div>`;
   }
-  const tek = (sinif, yazi) => `<button type="button" class="d ${sinif}" data-tekrar>${yazi} <span class="say">${vad}</span></button>`;
+  const tek = (sinif, yazi) => `<button type="button" class="d ${sinif}" data-tekrar>${yazi}${vad > YIGIN ? "" : ` <span class="say">${vad}</span>`}</button>`;
   if (!sir) return `<h1>Hazır üniteler bitti</h1><p>Yeni ünite gelene kadar tekrarlarını sürdür.</p>${vad ? tek("sari", "Tekrar et") : ""}`;
   return `<h1>${esc(sir.tur === "not" || sir.tur === "sinav" ? sir.u.ad : sir.ad)}</h1><p>${esc(sir.tur === "not" ? `${roma(sir.u.no)}. ünite, önce kısa not` : sir.tur === "sinav" ? `${roma(sir.u.no)}. ünitenin sınavı` : `${roma(sir.u.no)}. ünite, ${sir.u.ad.toLocaleLowerCase("tr")}`)}</p>
     <div class="sira"><button type="button" class="d sari" data-basla>${yarim(sir) ? `Devam et, ${YARIM.kalan} soru kaldı` : esc(sir.cta)}</button>${vad ? tek("ikinci", "Tekrar et") : ""}</div>`;

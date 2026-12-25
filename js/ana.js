@@ -1,7 +1,7 @@
 // Açılış, sekme çubuğu, ekranlar arası geçiş.
 import { $, $$, esc, ikon, bildir, titresimAyarla } from "./yardim.js";
 import * as Yon from "./yon.js";
-import { basla, ayar, vadesiGelen, tazele as depodanTazele } from "./depo.js";
+import { basla, ayar, vadesiGelen, tazele as depodanTazele, donus, YIGIN } from "./depo.js";
 import { dizin, kursYukle, uniteYukle, onbellege } from "./kurs.js";
 import { G } from "./durum.js";
 import { sesBaslat } from "./ses.js";
@@ -10,22 +10,22 @@ import { senkronBaslat } from "./senkron.js";
 import { yolEkrani } from "./ekran/yol.js";
 import { dersEkrani } from "./ekran/ders.js";
 import { notEkrani } from "./ekran/not.js";
-import { okumaEkrani, metinEkrani } from "./ekran/okuma.js";
+import { okumaEkrani, metinEkrani, uzunEkrani } from "./ekran/okuma.js";
 import { tekrarEkrani } from "./ekran/tekrar.js";
 import { sozlukEkrani } from "./ekran/sozluk.js";
 import { benEkrani, ayarlarEkrani } from "./ekran/ben.js";
 import { dilDegisince } from "./ekran/dil.js";
 
-const EKRAN = { yol: yolEkrani, tekrar: tekrarEkrani, okuma: okumaEkrani, sozluk: sozlukEkrani, ben: benEkrani, ders: dersEkrani, not: notEkrani, metin: metinEkrani, ayarlar: ayarlarEkrani };
+const EKRAN = { yol: yolEkrani, tekrar: tekrarEkrani, okuma: okumaEkrani, sozluk: sozlukEkrani, ben: benEkrani, ders: dersEkrani, not: notEkrani, metin: metinEkrani, uzun: uzunEkrani, ayarlar: ayarlarEkrani };
 const SEKME = [["yol", "Yol", "yol"], ["tekrar", "Tekrar", "tekrar"], ["okuma", "Okuma", "kitap"], ["sozluk", "Sözlük", "sozluk"], ["ben", "İlerleme", "mozaik"]];
 const uyg = $("#uyg"), ekran = $("#ekran"), cubuk = $("#sekme");
 globalThis.DIL = { G };                                   // denemeler (arac/dene.mjs) ve hata ayıklama için
 
 let aktif = null, birak = null;
 function sekmeler() {
-  const k = Yon.kok(), v = vadesiGelen();
+  const k = Yon.kok(), v = vadesiGelen(), sade = v > YIGIN || donus();
   if (!cubuk.firstChild) { cubuk.innerHTML = `<span class="marka">Ordo Lingua</span>` + SEKME.map(([a, ad, i]) => `<button type="button" data-s="${a}">${ikon(i)}<span>${ad}</span></button>`).join(""); $$("button", cubuk).forEach(b => b.onclick = () => Yon.sekme(b.dataset.s)); }
-  $$("button", cubuk).forEach(b => { b.dataset.s === k ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); if (b.dataset.s === "tekrar") { const s = $(".say", b); if (s) s.remove(); if (v) b.insertAdjacentHTML("beforeend", `<span class="say">${v > 99 ? "99+" : v}</span>`); } });
+  $$("button", cubuk).forEach(b => { b.dataset.s === k ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); if (b.dataset.s === "tekrar") { const s = $(".say", b); if (s) s.remove(); if (v) b.insertAdjacentHTML("beforeend", sade ? `<span class="say nokta" aria-label="Bekleyen tekrar var"></span>` : `<span class="say">${v}</span>`); } });
 }
 function ciz(yon) {
   const s = Yon.simdi();

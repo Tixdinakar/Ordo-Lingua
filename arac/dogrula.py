@@ -53,7 +53,7 @@ ciplak = lambda s: sade(re.sub(r"[\u0300-\u036f]", "", unicodedata.normalize("NF
 def unluler(s):
     """Sözlük yazımındaki ünlüler: (harf, 1 uzun | 0 kısa | None belirsiz ya da işaretsiz)."""
     o = []
-    for c in nfc(s.lower()).replace("j", "i").replace("ў", "y\u0306"):
+    for c in nfc(s.lower()).replace("j", "i").replace("ў", "y\u0306").replace("qu", "q").replace("qŭ", "q"):      # qu'daki u ünlü değil
         d = unicodedata.normalize("NFD", c)
         if d[0] in "aeiouy":
             o.append([d[0], 1 if "\u0304" in d and "\u0306" not in d else 0 if "\u0306" in d and "\u0304" not in d else None])

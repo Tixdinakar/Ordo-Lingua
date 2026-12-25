@@ -73,6 +73,7 @@ export function dersKur(K, id, o) {
 export function tekrarKur(K, og, biten, bugun, o) {
   const r = o.r, en = o.en || 15, H = ogrenilen(K, biten), var_ = a => a.startsWith("w:") ? K.k[a.slice(2)] : K.n[a.slice(2)];
   const L = Object.entries(og).filter(([a, k]) => k.v <= bugun && var_(a)).sort((a, b) => hatirlama(bugun - a[1].t, a[1].s) - hatirlama(bugun - b[1].t, b[1].s));
+  if (o.kolay) L.reverse();                                      // aradan sonra: en iyi hatırlananlardan, yalnız tanıma sorusu
   return ogelerden(K, H, L, r, en, o);
 }
 function ogelerden(K, H, L, r, en, o) {
@@ -82,7 +83,7 @@ function ogelerden(K, H, L, r, en, o) {
   for (const [a, k] of L) {
     if (q.length >= en) break;
     if (!bekler.has(a)) continue;
-    const g = guc(k), id = a.slice(2);
+    const g = o.kolay ? 1 : guc(k), id = a.slice(2);
     let s = null;
     if (a[0] === "g") {
       const n = K.n[id];

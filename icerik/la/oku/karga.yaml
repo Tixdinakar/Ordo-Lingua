@@ -1,0 +1,25 @@
+# Uzun metin. Latincesi antik metin (kamu malı), çevirisi bu uygulama için yapıldı. ud: çözümlenmiş metindeki cümle numaraları. " / " dize sonu.
+id: karga
+sira: 1
+ad: Vulpēs et corvus
+tr: Karga ile tilki
+yazar: Phaedrus
+yer: "Fābulae 1.13"
+alt: "La Fontaine'in anlattığı masalın Latincesi"
+giris: >-
+  Phaedrus, Augustus'un azatlısıydı; Aisopos'un hayvan masallarını MS 1. yüzyılda Latince dizelere çevirdi. Dize olduğu için sözcüklerin sırası düzyazıdan daha serbest.
+kaynak: {ud: UD_Latin-Perseus, on: "phi0975.phi001.perseus-lat1.tb.xml@", lisans: "CC BY-NC-SA 2.5"}
+duzelt:
+  "102:Quantum:1": {z: {}, neden: "Quantum decōris: ne kadar zarafet; decōris parçası olduğu bütünü söyleyen genetivus, uyum aranmaz"}
+asil: {celeriter: celeriter}
+bolumler:
+  - no: 1
+    ad: "Peynir"
+    cumleler:
+      - {ud: [99], la: "Quī sē laudārī gaudet verbīs subdolīs, / Ferē dat poenās turpī paenitentiā.", tr: "Sinsi sözlerle övülmeye sevinen kişi, genellikle bunun cezasını utanç verici bir pişmanlıkla öder."}
+      - {ud: [100], la: "Cum dē fenestrā corvus raptum cāseum / Comēsse vellet, celsā residēns arbore, / Vulpēs hunc vīdit, deinde sīc coepit loquī:", tr: "Karga pencereden kaptığı peyniri yüksek bir ağaca konmuş, yemek isterken tilki onu gördü, sonra şöyle konuşmaya başladı:"}
+      - {ud: [101], la: "Ō quī tuārum, corve, pennārum est nitor!", tr: "“Ey karga, tüylerinin o ne parlaklığı!"}
+      - {ud: [102], la: "Quantum decōris corpore et vultū geris!", tr: "Gövdende ve yüzünde ne kadar zarafet taşıyorsun!"}
+      - {ud: [103], la: "Sī vōcem habērēs, nūlla prior āles foret.", tr: "Sesin de olsaydı, hiçbir kuş senden üstün olmazdı.”"}
+      - {ud: [104], ser: [os], la: "At ille stultus, dum vult vōcem ostendere, / Ēmīsit ōre cāseum, quem celeriter / Dolōsa vulpēs avidīs rapuit dentibus.", tr: "Ama o aptal, sesini göstermek isterken ağzından peyniri düşürdü; onu da kurnaz tilki açgözlü dişleriyle çabucak kaptı."}
+      - {ud: [105], la: "Tunc dēmum ingemuit corvī dēceptus stupor.", tr: "Ancak o zaman inledi karganın aldatılmış aptallığı."}

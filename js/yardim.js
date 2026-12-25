@@ -22,6 +22,7 @@ const S = {
   ses: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
   sessiz: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/>',
   kapat: '<path d="M6 6l12 12M18 6 6 18"/>', geri: '<path d="m14.5 5-7 7 7 7"/>', ileri: '<path d="m9.5 5 7 7-7 7"/>', asagi: '<path d="m6 9.5 6 6 6-6"/>',
+  arti: '<path d="M12 5v14M5 12h14"/>',
   onay: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', sinav: '<path d="M7 21V9a5 5 0 0 1 10 0v12M4.5 21h15M10.5 10h3M10.5 13.5h3"/>',
   not: '<path d="M6 3.5h9l4 4v13H6zM15 3.5v4h4M9 12h7M9 16h5"/>', oyna: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
   alev: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.3 2-4.3.30 1.6 1 2.3 1.8 2.6C11.5 9 10.5 6 12 3z"/>',

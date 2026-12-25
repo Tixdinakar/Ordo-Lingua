@@ -64,6 +64,11 @@ def ozet(b):
     return hashlib.sha1(b if isinstance(b, bytes) else b.encode()).hexdigest()[:8]
 
 
+def oku_parmak(p):
+    """Uzun metin, sözlüğü ya da gerekçeleri değişince denetim yenilenir (oku.py)."""
+    return ozet("".join(x.read_text() for x in (p, p.parent / "sozluk.tsv", p.parent / "elle.yml")))
+
+
 def ozet_kelime(w):
     """Denetimden geçen kelimenin parmak izi: biri değişirse yeniden denetlenmesi gerekir (denetim/la.json)."""
     return ozet(json.dumps([w["l"], w.get("k"), w["a"], w.get("c"), w.get("f"), *(x for x in (w.get("iy"), w.get("sy")) if x)], ensure_ascii=False))
@@ -600,6 +605,17 @@ def kurs(kod):
                 x["cevik"] = u["cevik"]
             bb["unite"].append(x)
         out["bolum"].append(bb)
+    out["oku"] = []                                          # uzun metinler: oku.py denetleyip yazar
+    for p in sorted((kl / "oku").glob("*.yaml")):
+        y = p.with_suffix(".json")
+        o = json.loads(y.read_text()) if y.exists() else {}
+        if o.get("z") != oku_parmak(p):
+            UYARI.append(f"{p.name}: denetlenmemiş, uygulamaya girmedi. Sırada: arac/oku.py")
+            continue
+        m, j = o["m"], json.dumps(o["m"], ensure_ascii=False, separators=(",", ":"))
+        dosyalar[f"{kod}/o-{m['id']}.json"] = j
+        out["oku"].append({**{a: m[a] for a in ("id", "ad", "tr", "yazar", "yer", "alt")}, "sira": o["sira"], "h": ozet(j), "b": [[b["no"], b["ad"], len(b["c"])] for b in m["bolum"]]})
+    out["oku"].sort(key=lambda x: x["sira"])
     eksik = set(unite_d) - {u["no"] for b in k["bolumler"] for u in b["uniteler"]}
     if eksik:
         hata("kurs.yaml", f"ünite iskelette yok: {sorted(eksik)}")

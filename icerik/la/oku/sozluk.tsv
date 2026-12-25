@@ -1,0 +1,326 @@
+# Uzun metinlerin sözlüğü. Alanlar: kimlik (lemma, gerekirse /TÜR) · madde başı · tür (f fiil, m/f/n isim cinsi için im if in, s sıfat, z öteki) · Türkçe (; ile) · Lewis & Short'ta aranan İngilizcesi (aynı sırayla; altıncı alan: tanımın durduğu madde; | seçenek; § maddenin bütününde)
+# Kursta öğretilen kelimeler buraya yazılmaz; kurstaki anlamı yetmiyorsa yazılır ve burası geçerli olur. arac/oku.py denetler.
+absum	absum, abesse	f	uzak olmak; bulunmamak	distant|remote|away from; absent
+acceptus	acceptus, accepta	s	sevilen	§acceptable|§agreeable|§welcome	accipio
+ad	ad	z	-e, -e doğru; aşağı yukarı	to|toward; §about|§near to
+adduco	addūcō, addūcere	f	götürmek; yönlendirmek	lead|bring; induce|persuade|prompt
+aedificium	aedificium, aedificiī	in	yapı, bina	building
+adficio|afficio	adficiō, adficere	f	etkilemek	influence|§affect	afficio
+alius	alius, alia	s	başka, öteki	other|another
+alter	alter, altera	s	öbürü, ikincisi	other|second
+altus	altus, alta	s	yüksek; derin	high; deep
+amicitia	amīcitia, amīcitiae	if	dostluk	friendship
+animus	animus, animī	im	ruh; zihin	soul|spirit; mind
+annus	annus, annī	im	yıl	year
+ante	ante	z	önce	before
+appello	appellō, appellāre	f	adlandırmak, demek	name|call
+apud	apud	z	-in yanında, arasında	among|with|near
+arbitror	arbitror, arbitrārī	f	sanmak, düşünmek	believe|think|be of an opinion
+adscisco|ascisco	adscīscō, adscīscere	f	yanına almak, katmak	receive|admit|associate	ascisco
+atque	atque	z	ve	and
+auctoritas	auctōritās, auctōritātis	if	saygınlık, ağırlık	influence|authority|weight|dignity
+aut	aut	z	ya da; ya … ya	or; either
+autem	autem	z	ise, ama	but|on the other hand|however
+bello	bellō, bellāre	f	savaşmak	war
+bellum	bellum, bellī	in	savaş	war
+biennium	biennium, bienniī	in	iki yıl	two years
+carrus	carrus, carrī	im	araba	wagon
+causa	causa, causae	if	sebep; dava	cause|reason; §lawsuit|§judicial process
+centum	centum	z	yüz (100)	hundred
+cibarium	cibāria, cibāriōrum	in	erzak, yiyecek	food|provisions|victuals
+civitas	cīvitās, cīvitātis	if	devlet, topluluk; şehir	state|commonwealth; city
+cliens	cliēns, clientis	im	yanaşma, bağımlı adam	client|adherent|retainer|dependent
+coemo	coemō, coemere	f	satın alıp toplamak	purchase|buy up
+cogo	cōgō, cōgere	f	toplamak; zorlamak	collect|assemble|bring together; force|compel
+comburo	combūrō, combūrere	f	yakmak	burn
+commeo	commeō, commeāre	f	gidip gelmek	go and come|go to and fro
+comparo	comparō, comparāre	f	hazırlamak; sağlamak	prepare; procure|get|acquire|obtain
+conatum	cōnāta, cōnātōrum	in	girişim	attempt|undertaking|effort|§undertaking
+concilio	conciliō, conciliāre	f	kazandırmak, sağlamak	procure|gain|acquire|obtain
+conduco	condūcō, condūcere	f	bir araya getirmek	bring together|assemble|collect
+conficio	cōnficiō, cōnficere	f	tamamlamak	accomplish|complete|finish
+confirmo	cōnfirmō, cōnfirmāre	f	sağlamlaştırmak; kesin olarak söylemek	strengthen|establish|confirm; affirm|assert
+coniuratio	coniūrātiō, coniūrātiōnis	if	gizli birlik, suikast	conspiracy|union
+conor	cōnor, cōnārī	f	denemek, kalkışmak	attempt|try|undertake
+conscio	cōnscīscō, cōnscīscere	f	(kendi canına) kıymak	§kill one's self|§suicide|§to inflict
+consilium	cōnsilium, cōnsiliī	in	plan, karar	plan|purpose|resolution
+constituo	cōnstituō, cōnstituere	f	karar vermek; belirlemek	§determine|§resolve; fix|appoint|establish
+consul	cōnsul, cōnsulis	im	konsül	consul
+contendo	contendō, contendere	f	çarpışmak; çabalamak	fight|contend; strive|exert
+continenter	continenter	z	aralıksız, sürekli	§uninterrupted|§without interruption|§continuous	contineo
+contineo	contineō, continēre	f	çevrelemek, içinde tutmak	bound|limit|enclose|keep|surround|hold
+copia	cōpia, cōpiae	if	bolluk; çoğul: birlikler, varlık	abundance|plenty|supply; troops|forces
+cotidianus|cottidianus	cotīdiānus, cotīdiāna	s	her günkü	every day|daily	cottidianus
+cremo	cremō, cremāre	f	yakmak	burn
+cultus	cultus, cultūs	im	yaşam biçimi, incelik	culture|refinement|civilization|style
+cum/SCONJ	cum	z	-ince, -diği zaman; -diği için	§when; §since
+cupiditas	cupiditās, cupiditātis	if	tutku, hırs	desire|longing|passion
+cupidus	cupidus, cupida	s	istekli, düşkün	desirous|eager|longing|fond
+damno	damnō, damnāre	f	mahkûm etmek	condemn
+de	dē	z	-den; üzerine	from; §concerning|§about
+decem	decem	z	on	ten
+deligo	dēligō, dēligere	f	seçmek	choose|select
+dico	dīcō, dīcere	f	söylemek	say
+dictio	dictiō, dictiōnis	if	söyleme (causae dictiō: savunma)	§pleading|saying|speaking
+dies	diēs, diēī	im	gün	day
+differo	differō, differre	f	farklı olmak	differ|different
+divido	dīvidō, dīvidere	f	bölmek; ayırmak	divide; separate
+do	dō, dare	f	vermek	give
+dolor	dolor, dolōris	im	acı, üzüntü	pain
+domus	domus, domūs	if	ev, yurt	house|home
+dubius	dubius, dubia	s	kuşkulu	doubtful|dubious|uncertain
+ducenti	ducentī, ducentae	s	iki yüz (200)	two hundred
+duco	dūcō, dūcere	f	yönetmek, götürmek; saymak	lead|conduct; §consider|§reckon
+duodecim	duodecim	z	on iki	twelve
+effemino	effēminō, effēmināre	f	gevşetmek, yumuşatmak	enervate|effeminate|make womanish
+effero	efferō, efferre	f	dışarı taşımak, götürmek	bring|carry|take
+enuntio	ēnūntiō, ēnūntiāre	f	açığa vurmak	divulge|disclose|reveal
+eodem	eōdem	z	aynı yere	same place
+eripio	ēripiō, ēripere	f	çekip almak, kurtarmak	snatch|tear|rescue|deliver|free
+et	et	z	ve; hem … hem	and; §both
+ex	ex	z	-den, -den dışarı	from|out of
+exsequor	exsequor, exsequī	f	peşine düşmek; uygulamak, yerine getirmek	follow|pursue; execute|perform|carry out
+exeo	exeō, exīre	f	çıkmak	go out|go forth
+exercitus	exercitus, exercitūs	im	ordu	army
+exuro	exūrō, exūrere	f	yakıp bitirmek	burn
+facile	facile	z	kolayca	easily
+facio	faciō, facere	f	yapmak; kurmak	make|do; §make|§form
+familia	familia, familiae	if	ev halkı (köleler, hizmetliler)	household|slaves|§household
+fere	ferē	z	hemen hemen; genellikle	almost|nearly; §generally|§usually|§commonly
+fides	fidēs, fideī	if	güven, söz	trust|faith|promise|confidence
+filia	fīlia, fīliae	if	kız (evlat)	daughter
+finis	fīnis, fīnis	im	sınır; çoğul: topraklar	boundary|limit|border; territory|land|country
+finitimus|finitimi	fīnitimus, fīnitima	s	komşu	neighboring|bordering|adjoining
+fio	fīō, fierī	f	olmak, meydana gelmek	§become|§to be made|§happen	facio
+firmus	firmus, firma	s	sağlam, güçlü	firm|strong
+flumen	flūmen, flūminis	in	ırmak	river|stream
+fortis	fortis, forte	s	yiğit, güçlü	brave|strong
+fortitudo	fortitūdō, fortitūdinis	if	yiğitlik	courage|bravery|fortitude
+frater	frāter, frātris	im	erkek kardeş	brother
+frumentum	frūmentum, frūmentī	in	tahıl, buğday	corn|grain
+gero	gerō, gerere	f	(savaş) sürdürmek; taşımak	§carry on|§wage; bear|carry
+gloria	glōria, glōriae	if	ün, şan	glory|fame|renown
+hic	hic, haec	z	bu; o	§this; §he
+homo	homō, hominis	im	insan, adam, kişi	human being|man|person
+humanitas	hūmānitās, hūmānitātis	if	uygarlık, incelik	refinement|civilization|culture
+iam	iam	z	artık	§now|§already
+idem	īdem, eadem	z	aynı	same
+ignis	ignis, ignis	im	ateş	fire
+ille	ille, illa	z	o; şu ünlü	§that; §well-known
+imperium	imperium, imperiī	in	egemenlik, buyurma gücü	dominion|supreme power|command|authority
+importo	importō, importāre	f	içeri getirmek	bring|import|introduce
+in	in	z	-de, içinde; -e, içine	in; into
+incendo	incendō, incendere	f	ateşe vermek	set fire|kindle|burn
+incito	incitō, incitāre	f	kışkırtmak, harekete geçirmek	rouse|stimulate|excite|urge|incite
+incolo	incolō, incolere	f	oturmak, yaşamak	dwell|inhabit
+indicium	indicium, indiciī	in	ihbar	information|discovery|disclosure
+induco	indūcō, indūcere	f	sürüklemek, itmek	lead|bring|induce|move|persuade
+infero	īnferō, īnferre	f	(savaş) açmak; içeri taşımak	§make war|§war; bring|carry
+institutum	īnstitūtum, īnstitūtī	in	gelenek, kurum	custom|practice|institution|usage
+inter	inter	z	arasında	between|among
+ipse	ipse, ipsa	z	kendisi	self|himself|§himself
+is	is, ea	z	o; bu	§he; §this
+item	item	z	aynı şekilde	likewise|also|in like manner
+iter	iter, itineris	in	yolculuk; yol	journey; way|road|path
+iubeo	iubeō, iubēre	f	buyurmak	order|command|bid
+iudicium	iūdicium, iūdiciī	in	mahkeme, yargılama	trial|judgment|court
+iumentum	iūmentum, iūmentī	in	yük hayvanı	beast of burden|beast
+iuro	iūrō, iūrāre	f	yemin etmek (iūs iūrandum: yemin)	swear
+ius	iūs, iūris	in	hak, hukuk	right|law|justice
+lacus	lacus, lacūs	im	göl	lake
+late	lātē	z	geniş bir alanda	widely|broadly|far and wide
+latitudo	lātitūdō, lātitūdinis	if	genişlik, en	breadth|width
+latus	lātus, lāta	s	geniş	broad|wide
+legatio	lēgātiō, lēgātiōnis	if	elçilik	embassy
+lex	lēx, lēgis	if	yasa	law
+lingua	lingua, linguae	if	dil	tongue|language
+locus	locus, locī	im	yer	place
+longe	longē	z	uzak; açık farkla	far|distant|long; §by far|§greatly|§much	longus
+longitudo	longitūdō, longitūdinis	if	uzunluk	length
+magis	magis	z	daha çok; maximē: en çok	§more; §most|§maxime	magnus
+magistratus	magistrātus, magistrātūs	im	devlet görevlisi	magistrate
+matrimonium	mātrimōnium, mātrimōniī	in	evlilik	marriage|wedlock|matrimony
+mensis	mēnsis, mēnsis	im	ay (takvim)	month
+mercator	mercātor, mercātōris	im	tüccar	trader|merchant
+mille	mīlle, mīlia	z	bin (1000)	thousand
+molitus	molitus, molita	s	öğütülmüş	§to grind	molo
+mons	mōns, montis	im	dağ	mountain
+morior	morior, morī	f	ölmek	die
+mors	mors, mortis	if	ölüm	death
+mos	mōs, mōris	im	gelenek	custom|usage|habit
+multitudo	multitūdō, multitūdinis	if	kalabalık, çokluk	multitude|great number|crowd
+multus	multus, multa	s	çok; plūrimum: en çok	much|many; §plurimum
+natura	nātūra, nātūrae	if	doğa, yapı	nature
+ne/SCONJ	nē	z	-mesin diye	§that not|§lest
+neque	neque	z	ve … değil	and not|also not|nor|§and not
+nihilominus	nihilō minus	z	yine de	§none the less|§no less|§nevertheless|§notwithstanding	nihil
+nobilis	nōbilis, nōbile	s	soylu; ünlü	noble|high-born; famous|celebrated|renowned
+nobilitas	nōbilitās, nōbilitātis	if	soylular sınıfı	nobility|§nobles
+numerus	numerus, numerī	im	sayı	number
+ob	ob	z	-den ötürü	on account of|for|because of
+obaeratus	obaerātus, obaerātī	im	borçlu	debtor|debt
+obtineo	obtineō, obtinēre	f	elinde tutmak; elde etmek	hold|possess|keep|maintain; obtain|acquire|gain
+occupo	occupō, occupāre	f	ele geçirmek	seize|take possession|occupy
+octoginta	octōgintā	z	seksen	eighty
+omnis	omnis, omne	s	bütün, her	all|every
+oportet	oportet, oportēre	f	gerekmek	necessary|proper|must|ought|§it is necessary
+oppugno	oppugnō, oppugnāre	f	saldırmak, kuşatmak	attack|assault|besiege|storm
+oratio	ōrātiō, ōrātiōnis	if	konuşma, söz	speech|discourse|language
+paratus	parātus, parāta	s	hazır	§ready|§prepared	paro
+pars	pars, partis	if	parça, bölüm; yan	part|portion; side|direction
+parum|minus	minus	z	daha az; minimē: en az	§less; §least	parvus
+passus	passus, passūs	im	adım (mīlle passūs: bir Roma mili)	step|pace
+pateo	pateō, patēre	f	uzanmak; açık olmak	extend|stretch; open
+pater	pater, patris	im	baba	father
+pax	pāx, pācis	if	barış	peace
+per	per	z	aracılığıyla; boyunca	§by means of; through
+perfacilis	perfacilis, perfacile	s	çok kolay	very easy
+perficio	perficiō, perficere	f	başarmak, sonuna vardırmak	accomplish|complete|finish|perform
+permoveo	permoveō, permovēre	f	derinden etkilemek	move deeply|excite|agitate|influence|induce|rouse
+persuadeo	persuādeō, persuādēre	f	ikna etmek	persuade
+pertineo	pertineō, pertinēre	f	yaramak, ilgili olmak	pertain|relate|concern|tend|belong
+plebs	plēbs, plēbis	if	halk	common people|people
+poena	poena, poenae	if	ceza	punishment|penalty
+populus	populus, populī	im	halk, ulus	people|nation
+possum	possum, posse	f	-ebilmek; güçlü olmak	able|can; §avail|§power
+post	post	z	sonra	after
+potens	potēns, potentis	s	güçlü	§powerful|§mighty	possum
+potior	potior, potīrī	f	ele geçirmek, sahip olmak	possession|obtain|possess|master
+praecedo	praecēdō, praecēdere	f	üstün olmak; önde gitmek	surpass|excel|outstrip; go before|precede
+praesto	praestō, praestāre	f	üstün olmak	superior|surpass|excel|outdo
+praeter	praeter	z	dışında, hariç	except|besides
+principatus	prīncipātus, prīncipātūs	im	önderlik	first place|pre-eminence|chief|leadership|preference
+privatus	prīvātus, prīvāta	s	özel, tek kişiye ait	§private	privo
+pro	prō	z	-e göre, oranla; yerine	§in proportion|§in accordance; §instead of
+probo	probō, probāre	f	kanıtlamak, inandırmak	prove|show|demonstrate
+proelium	proelium, proeliī	in	çarpışma	battle|combat
+profectio	profectiō, profectiōnis	if	yola çıkış	departure|setting out|going away
+proficiscor	proficīscor, proficīscī	f	yola çıkmak	set out|start|go|depart
+prohibeo	prohibeō, prohibēre	f	uzak tutmak, engellemek	hold back|keep|prevent|hinder|restrain
+propterea	proptereā	z	bu yüzden (proptereā quod: çünkü)	therefore|on that account
+provincia	prōvincia, prōvinciae	if	eyalet	province
+proximus	proximus, proxima	s	en yakın	§nearest|§next
+quadraginta	quadrāgintā	z	kırk	forty
+quadringenti	quadringentī, quadringentae	s	dört yüz	four hundred
+quam	quam	z	quam maximus: olabildiğince büyük	§as possible|§with sup
+qui	quī, quae	z	ki o, -en, -diği	§who|§which
+quin	quīn	z	-diğinden (kuşku yok)	§that|§doubt
+quisque	quisque, quaeque	z	her biri	each|every
+quod/SCONJ	quod	z	çünkü; -diği için	because; §because
+recipio	recipiō, recipere	f	kabul etmek, almak	receive|admit|accept|take
+reditio	reditiō, reditiōnis	if	dönüş	returning|return
+regnum	rēgnum, rēgnī	in	krallık	kingdom|kingly|royalty|sovereignty
+reliquus	reliquus, reliqua	s	geri kalan	remaining|remains|left
+res	rēs, reī	if	şey, iş, olay	thing|matter|affair|event
+satis	satis	z	yeterli	enough|sufficient
+sementis	sēmentis, sēmentis	if	ekim (tohum ekme)	sowing|seeding
+senatus	senātus, senātūs	im	senato	senate
+sequor	sequor, sequī	f	izlemek, ardından gelmek	follow
+socius	socius, sociī	im	ortak, bağlaşık	companion|partner|ally|associate|confederate
+spero	spērō, spērāre	f	ummak	hope
+spes	spēs, speī	if	umut	hope
+subeo	subeō, subīre	f	altına girmek; göğüs germek	go under|come; undergo|submit|sustain|endure
+suppeto	suppetō, suppetere	f	yetecek kadar bulunmak	§at hand|§in store|hand|sufficient|enough
+suscipio	suscipiō, suscipere	f	üstlenmek	undertake|take upon
+suspicio	suspīciō, suspīciōnis	if	kuşku	suspicion|mistrust|distrust
+suus	suus, sua	s	kendi	own|his own
+tempus	tempus, temporis	in	zaman	time
+tertius	tertius, tertia	s	üçüncü	third
+tollo	tollō, tollere	f	kaldırmak; yok etmek	lift|raise; destroy|abolish|remove|take away
+totus	tōtus, tōta	s	bütün, tamamı	whole|entire|all
+trans	trāns	z	-in ötesinde, karşısında	across|beyond
+transeo	trānseō, trānsīre	f	geçmek	go over|pass over|cross
+tres	trēs, tria	z	üç	three
+ubi	ubi	z	-ince; nerede	§when; §where
+una	ūnā	z	birlikte	together
+undique	undique	z	her yandan	all sides|every side|everywhere|all parts
+unus	ūnus, ūna	s	bir, tek	one
+ut	ut	z	-mek için, -sin diye, -mesi; gibi	§in order that|§that; §as
+utor	ūtor, ūtī	f	kullanmak	use|employ
+vagor	vagor, vagārī	f	dolaşmak	wander|roam|range|rove|stroll
+vicus	vīcus, vīcī	im	köy	village
+vinculum	vinculum, vinculī	in	bağ; çoğul: zincir	band|bond|fetter|chain; prison|fetters
+virtus	virtūs, virtūtis	if	yiğitlik, erdem	bravery|courage|valor|virtue|manliness
+# Phaedrus
+ales	āles, ālitis	im	kuş	bird
+arbor	arbor, arboris	if	ağaç	tree
+avidus	avidus, avida	s	açgözlü	greedy|eager
+caseus	cāseus, cāseī	im	peynir	cheese
+celeriter	celeriter	z	çabucak	quickly|swiftly|speedily|§speedily	celer
+celsus	celsus, celsa	s	yüksek	high|lofty
+coepi|coepio	coepī, coepisse	f	başlamak	begin|commence	coepio
+comedo	comedō, comedere	f	yemek, yiyip bitirmek	eat
+corpus	corpus, corporis	in	gövde, beden	body
+corvus	corvus, corvī	im	karga	raven
+decor	decor, decōris	im	güzellik, zarafet	elegance|grace|beauty|comeliness
+decipio	dēcipiō, dēcipere	f	aldatmak	deceive|cheat|catch|beguile
+deinde	deinde	z	sonra	then|afterwards|next|thereafter
+demum	dēmum	z	ancak	at length|at last|not till
+dens	dēns, dentis	im	diş	tooth
+dolosus	dolōsus, dolōsa	s	kurnaz, hileci	crafty|cunning|deceitful
+dum	dum	z	-ken	while|whilst
+emitto	ēmittō, ēmittere	f	salıvermek, düşürmek	send|let go|let slip
+fenestra	fenestra, fenestrae	if	pencere	window
+gaudeo	gaudeō, gaudēre	f	sevinmek	rejoice|glad
+ingemisco	ingemīscō, ingemīscere	f	inlemek	groan|sigh
+loquor	loquor, loquī	f	konuşmak	speak|talk
+nitor	nitor, nitōris	im	parlaklık	brightness|splendor|lustre
+nullus	nūllus, nūlla	s	hiçbir	no|none|not any
+o	ō	z	ey, ah	§O|§oh
+os	ōs, ōris	in	ağız	mouth
+ostendo	ostendō, ostendere	f	göstermek	show|exhibit|display
+paenitentia	paenitentia, paenitentiae	if	pişmanlık	repentance|penitence
+penna	penna, pennae	if	tüy	feather
+prior	prior, prius	s	daha önde, daha üstün	former|first|superior|better|previous
+quantus	quantus, quanta	s	ne kadar	how great|how much
+rapio	rapiō, rapere	f	kapmak	snatch|seize
+resideo	resideō, residēre	f	oturmak, konmak	sit|settle
+si	sī	z	eğer	§if
+sic	sīc	z	şöyle, böyle	so|thus
+stultus	stultus, stulta	s	aptal	foolish|silly|simple
+stupor	stupor, stupōris	im	şaşkınlık, aptallık	stupidity|dulness|astonishment|amazement|stupefaction
+subdolus	subdolus, subdola	s	sinsi, aldatıcı	crafty|sly|cunning|deceitful|deceptive
+tunc	tunc	z	o zaman	then
+turpis	turpis, turpe	s	utanç verici, çirkin	shameful|disgraceful|base|ugly
+volo	volō, velle	f	istemek	wish|want|desire|willing
+vox	vōx, vōcis	if	ses	voice
+vulpes	vulpēs, vulpis	if	tilki	fox
+vultus	vultus, vultūs	im	yüz	face|countenance|visage|features
+# Özel adlar (tür öz: çekilmez, sözlükte adın kendisi aranır; açıklama elle)
+aedui	Haeduī, Haeduōrum	öz	Haedular (Orta Gallia'da halk, Roma'nın dostu)
+aquitani	Aquītānī, Aquītānōrum	öz	Aquitanlar (güneybatı Gallia halkları)
+belgae	Belgae, Belgārum	öz	Belgalar (kuzey Gallia halkları)
+boii	Boiī, Boiōrum	öz	Boiiler (Kelt halkı)
+casticus	Casticus, Casticī	öz	Casticus (Sequan soylusu)
+catamantaloedes	Catamantaloedēs, Catamantaloedis	öz	Catamantaloedes (Casticus'un babası)
+celtae	Celtae, Celtārum	öz	Keltler
+diviciacus	Dīviciācus, Dīviciācī	öz	Diviciacus (Haeduların önderlerinden)
+dumnorix	Dumnorīx, Dumnorīgis	öz	Dumnorix (Diviciacus'un kardeşi)
+galli	Gallī, Gallōrum	öz	Gallar
+gallia	Gallia, Galliae	öz	Gallia (bugünkü Fransa ve çevresi)
+garumna	Garumna, Garumnae	öz	Garumna ırmağı (bugün Garonne)
+germani	Germānī, Germānōrum	öz	Germenler
+helvetii	Helvētiī, Helvētiōrum	öz	Helvetler (bugünkü İsviçre'de Kelt halkı)
+helvetius	Helvētius, Helvētia	öz	Helvetlere ait
+iura	Iūra, Iūrae	öz	Jura dağı
+latobrigi	Latobrigī, Latobrigōrum	öz	Latobrigler (Helvetlerin komşusu)
+lemannus	Lemannus, Lemannī	öz	Lemannus gölü (bugün Cenevre gölü)
+marcus	Mārcus, Mārcī	öz	Marcus (ön ad)
+matrona	Matrona, Matronae	öz	Matrona ırmağı (bugün Marne)
+messala	Messāla, Messālae	öz	Messala (MÖ 61 konsülü)
+noreia	Nōrēia, Nōrēiae	öz	Noreia (Noricum'da şehir)
+noricus	Nōricus, Nōrica	öz	Noricum'a ait (bugünkü Avusturya)
+orgetorix	Orgetorīx, Orgetorīgis	öz	Orgetorix (Helvetlerin en zengini)
+piso	Pīsō, Pīsōnis	öz	Piso (MÖ 61 konsülü)
+rauraci	Rauracī, Rauracōrum	öz	Rauraclar (Basel yöresinde halk)
+rhenus	Rhēnus, Rhēnī	öz	Ren ırmağı
+rhodanus	Rhodanus, Rhodanī	öz	Rhodanus ırmağı (bugün Rhône)
+romanus	Rōmānus, Rōmāna	öz	Romalı, Roma'ya ait
+sequana	Sēquana, Sēquanae	öz	Sequana ırmağı (bugün Seine)
+sequani	Sēquanī, Sēquanōrum	öz	Sequanlar (Jura'nın batısında halk)
+sequanus	Sēquanus, Sēquana	öz	Sequan
+tulingi	Tulingī, Tulingōrum	öz	Tulingler (Helvetlerin komşusu)
+dis	dīves, dīvitis	s	zengin	rich
+at	at	z	ama	but
+ab	ab, ā	z	-den; tarafından	from; by
+ager	ager, agrī	im	toprak, topraklar; tarla	territory|land|district; field

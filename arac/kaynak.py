@@ -84,6 +84,8 @@ def main(k):
             o[Path(f).name.replace(".perseus", "").replace(".xml", "")] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", t)))
         (k / "metin.json").write_text(json.dumps(o, ensure_ascii=False))
         print(f"   metin.json: {len(o)} eser, {sum(len(x.split()) for x in o.values())} kelime")
+    # Morpheus'un uzunluk listesi: kapalı hecelerde de ünlünün kendi uzunluğunu verir (oku.py)
+    indir(HAM + "Alatius/latin-macronizer/master/latin_macronizer/macrons.txt", k / "mac/macrons.txt")
     gramer(k)
     print(f"hazır. Denetim: KAYNAK={k} python3 arac/dogrula.py")
 

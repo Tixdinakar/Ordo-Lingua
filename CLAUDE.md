@@ -19,6 +19,7 @@ Cihazlar: Android telefon ve tablet, PC (Chrome tabanlı). Arayüz dili Türkçe
 icerik/            elle yazılan kaynak (YAML)
   diller.yaml        diller: acik | plan | bekler
   la/kurs.yaml       iskelet: bölümler, üniteler, duraklar; dosyası olmayan ünite yolda "Sırada bekleyenler"de görünür
+  la/oku/            uzun (antik) metinler: <id>.yaml (Latince + çeviri), sozluk.tsv, elle.yml; <id>.json'u oku.py yazar
   la/NN-ad.yaml      ünite: kaynak, noktalar, not, kelimeler, dersler, metin
 veri/              derlenmiş JSON (elle düzenlenmez)
 denetim/           doğruluk denetimi: la.json (temiz çıkanlar, betik yazar), la-elle.yaml (gerekçeli istisnalar),
@@ -42,6 +43,7 @@ python3 arac/kur.py            # içerik + kabuk damgası (sw.js › SURUM ve do
 python3 arac/kaynak.py /home/claude/kaynak                        # denetimin kaynakları (oturum başına bir kez, ~1 dk)
 KAYNAK=/home/claude/kaynak python3 arac/dogrula.py [-v]           # doğruluk denetimi (~20 sn); içerik değişince kur.py'den sonra
 KAYNAK=/home/claude/kaynak python3 arac/dogrula.py sina           # denetimi dener: bilerek hata koyup kaçını yakaladığını sayar
+KAYNAK=/home/claude/kaynak python3 arac/oku.py [-v]               # uzun metinlerin denetimi; sonra kur.py ve dogrula.py
 python3 arac/kur.py denetle    # yalnız içerik denetimi
 python3 arac/kur.py damga      # yalnız js/css/html değiştiyse
 python3 arac/kur.py sayfa <boş klasör>     # claude.ai kopyasının dosyaları (denetlenmemiş içerik varsa hazırlamaz)
@@ -125,6 +127,15 @@ Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` 
 - Yeni kelimeler Dickinson'ın sık kullanılanlar listesinden seçilir (dcc.dickinson.edu/latin-core-list1).
 - Buğra'nın attığı PDF'ler (Familia Romana, Perek, Traupman, Vox Latina) telifli: yalnız karşılaştırma için; metni, cümlesi ve sayfası depoya, uygulamaya girmez.
 
+## Uzun metinler (25 Ara, Okuma › Antik metinler)
+Romalıların kendi metinleri, bölüm bölüm: `karga` (Phaedrus 1.13), `gallia` (Caesar, De bello Gallico 1.1–5). Ekran `okuma.js` › `uzunEkrani`: kelimeye dokununca metnin kendi sözlüğünden karşılık ve biçim, cümle başına TR düğmesi, + ile kendi kelimelerine ekleme, kalınan yer (`dil.la.oku` {id: {b, c, m biten bölüm, at}}, senkrona girer), biten her bölüm 5 puan.
+Yeni metin ya da bölüm:
+1. Yalnız elle çözümlenmiş metin seç (UD_Latin-PROIEL: De bello Gallico'nun çoğu, Cicero'nun mektupları, İncil; UD_Latin-Perseus: Phaedrus'un bir kısmı, Ovidius, Sallustius…). Cümle numaraları `ud`.
+2. `la` satırını uzunluk çizgileriyle yaz, `tr`yi kendin çevir (yayımlanmış çeviriden alma). Dize sonu " / ".
+3. `sozluk.tsv`ye yeni kelimeler: anlamın yanına Lewis & Short'ta aranacak İngilizcesi (`§` maddenin bütününde arar). Kurstaki kelime yazılmaz, kendiliğinden bağlanır.
+4. `oku.py`: çözümleme, sıfat–isim uyumu, uzunluk (Morpheus + Collatinus), anlam ve çeviride karşılığı olmayan kelime. `-v` çıktısını baştan sona gözle oku: betiğin tutmadığı yanlışlar oradan çıktı (hī "burada" diye bağlanmıştı). Çeviride başka türlü söylenen kelime `ser`, çözümlenmiş metnin yanlışı `duzelt` (gerekçesiyle), sözlüklerin tutmadığı biçim `elle.yml`.
+Çözümleme CC BY-NC-SA lisanslı: ekranın altındaki kaynak satırı kalkmaz, uygulama ticari olmaz. Çevirinin doğruluğunu betik ancak kelime kelime ölçer; anlamı Claude'un sorumluluğu.
+
 ## Yeni dil
 1. `icerik/diller.yaml`: `durum: acik`. 2. `js/cekirdek/diller.js`: hâller, zamanlar, tuş satırı, ses, söz dizimi serbest mi (`serbest`). 3. `icerik/<kod>/kurs.yaml` ve üniteler; yolun kendi hikâyesi olsun (Latince Via Appia; ör. Rusça Trans-Sibirya). 4. `arac/<dil>.py` çekim üreteci; `kur.py` şu an yalnız `latince.py` çağırır (`L.`), dile göre seçtir; `KEL` ve `kisalt` Kiril'e uymalı. 5. `kurallar()` Latinceye göredir (edat+isim, nōn, et, tamlayan), dile göre ayır. 6. Doğruluk denetimi o dil için de kurulmadan içerik yayımlanmaz (`dogrula.py` Latinceye göre). 7. Okunuş satırı `aciklama.js` › `okunusSatir`. Yazı yüzleri Kiril'i içeriyor. Kayıtta her dil ayrıdır (`P.dil[kod]`), başka bir şey gerekmez.
 
@@ -138,8 +149,10 @@ Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` 
 - **Kendi kelimeleri** (Sözlük › Kendi eklediğin; `ekran/kendi.js`): `dil.<kod>.kel` {id: {l, a, n nereden, ilk, at} | {sil, at}}, id `kendi-…`, tekrar kaydı `w:kendi-…`. `kendiKoy` oturum açılırken kelime dizinine koyar (`t: "x"`, `u: 1e9`: derslere şık olmaz), yalnız kelime sorusu çıkar. Silinen birleştirmede geri gelmez; sıfırlama kelimeleri silmez. **Denetlenmez** (uygulama söylüyor); Buğra isterse listesini denetle.
 - Seri: günde en az 10 puan; haftada bir gün ara serbest; **sınav modu**nda (Ayarlar) günler ne sayılır ne bozar. Gün gece 04.00'te döner. Bildirim, can, elmas, lig yok; eklemeden önce Buğra'ya sor.
 
+- **Aradan sonra** (25 Ara; `depo.js` › `donus`): en az üç tam gün hiç çalışılmadıysa Yol'da tek düğme, "Kısa tekrar": 10 kolay soru (`tekrarKur` `kolay`: en iyi hatırlananlardan, yalnız tanıma), günü saydırır. O gün sayı ve bozulan seri görünmez. Biriken 45'i geçerse (`YIGIN`) sayı hiçbir yerde yazılmaz. Sınav modundaki "Kısa tekrar" da aynısı.
+
 ## Kayıt ve senkron
-Profil: `{v, ayar: {ad: {v, at}}, gun: {günNo: {cihaz: {x puan, s sn, d, y, o}}}, rap: {id: bildirim}, dil: {la: {og, ders: {id: {n, b en iyi %, at}}, kel, sifir}}}`. IndexedDB `dil` › `kv` › `p`; yoksa localStorage, o da yoksa bellek. `birlestir(a, b)` sırası önemsiz ve tekrarı zararsızdır; yeni alan eklerken bunu koru (`birim.mjs` dener). İki sekme birbirini ezmez (`pz` damgası); kapanışta yetişmeyen yazı `dil.son`'dan alınır. Yalnız cihazda duranlar: `yarim` (yarım ders), `cihaz` (kimlik), `senkron` (gist anahtarı).
+Profil: `{v, ayar: {ad: {v, at}}, gun: {günNo: {cihaz: {x puan, s sn, d, y, o}}}, rap: {id: bildirim}, dil: {la: {og, ders: {id: {n, b en iyi %, at}}, kel, oku, sifir}}}`. IndexedDB `dil` › `kv` › `p`; yoksa localStorage, o da yoksa bellek. `birlestir(a, b)` sırası önemsiz ve tekrarı zararsızdır; yeni alan eklerken bunu koru (`birim.mjs` dener). İki sekme birbirini ezmez (`pz` damgası); kapanışta yetişmeyen yazı `dil.son`'dan alınır. Yalnız cihazda duranlar: `yarim` (yarım ders), `cihaz` (kimlik), `senkron` (gist anahtarı).
 Senkron (`senkron.js`): claude.ai'de sayfanın kendi veritabanı (`data/users/<kişi>/…`, yalnız sahibi görür), GitHub Pages'te kullanıcının gizli gist'i ("Dil senkron", `<ad>~<parça>.json`). Parçalar: `genel`, `la`, `la-0…3`. İki yer birbirini görmez; geçiş Ayarlar › Yedek ile (geri yükleme birleştirir).
 
 ## Arayüz
@@ -156,7 +169,7 @@ Soruda bayrak → "Nesine bakılsın?" (cevabım neden yanlış, açıklamayı a
 - **GitHub Pages**: `main` dalının kökü, adres tixdinakar.github.io/Ordo-Lingua/; telefona "Ana ekrana ekle" ya da Ayarlar › Cihaza kur (`js/kur.js`, `beforeinstallprompt`) ile kurulur, internetsiz çalışır (`sw.js`: kabuk sürüm sürüm topluca, içerik özetli). Yeni sürüm arka planda iner, sekme ekranında haber verilir.
 
 ## Yol haritası
-- [ ] Pages çalışınca `Astronomican/dil/` silinir; oradaki `sw.js` istisnası, `UYUM.md` ve `README.md` satırları güncellenir
+- [x] 25 Ara 2026: eski kopya `Astronomican/dil/` silindi, oradaki notlar güncellendi
 - [x] 24 Ara 2026: altyapı; Latince I–V
 - [x] 24 Ara 2026: doğruluk denetimi; I–V düzeltildi; VI–IX (ikinci çekim fiil ve isim, sum, zamirler) her biri bir okumayla: Laestrygon'lar, Marius, Horatius ile Vergilius, Spartacus. I. bölüm bitti: 106 kelime, 260 cümle, 5 metin
 - [x] 25 Ara 2026: MedLock'tan alınanlar (Buğra seçti): kurma düğmesi, konu seçerek alıştırma, kendi kelimeleri, "Tahmin ettim". Önerilip seçilmeyenler: widget, notlara not ekleme, yazı boyutu, düello; Plan ve Saat gereksiz bulundu
@@ -164,9 +177,8 @@ Soruda bayrak → "Nesine bakılsın?" (cevabım neden yanlış, açıklamayı a
 - [ ] Çevik'in VI. videodan sonraki bağlantıları (`kaynak.cevik.url`; oynatma listesi `kurs.yaml` › `liste`)
 - [ ] II. bölümün kalanı (XI–XX, Brundisium'a kadar)
 - [ ] Buğra kullandıkça: bildirimlere göre çeviri seçenekleri, ders uzunluğu, günlük hedef
-- [ ] Plan (25 Ara, Buğra; yalnız plan, sürmekte olan iş bitince ve ona sorup başla):
-  - Aradan sonra kısa dönüş: birkaç gün girilmediyse yol ekranında tek düğmeyle ~3 dakikalık kolay tekrar; biriken sayı ve bozulan seri öne çıkmaz. Sınav modundaki "Kısa tekrar"ın genişletilmişi, yeni ekran açma.
-  - Okuyucuyu ünite metinlerinin dışına taşımak: `okuma.js`teki kelimeye dokunma, ileride uzun ve öğrenilmemiş kelimeli metinlerde de (önce antik metinler) çalışsın; okunan yer saklansın. Kelime karşılıkları doğruluk denetiminden geçmeden yayımlanmaz.
+- [x] 25 Ara 2026: aradan sonra kısa dönüş; uzun metin okuyucusu (Karga ile tilki, Gallia Savaşı 1.1–5)
+- [ ] Yeni antik metin: hedef Horatius, Sermōnēs 1.5 (çözümlenmiş metni yok; önce dayanağı bulunmalı)
 - [ ] 2027 yazı: Rusça (önce Kiril alfabesi, `arac/rusca.py`)
 
 ## Sayfa kimliği

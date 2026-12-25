@@ -378,3 +378,16 @@ textarea.giris{min-height:96px;resize:none}
 .pen table.uc td{padding-left:3px;padding-right:0}
 .pen table.uc th{padding-left:3px}
 table.uc abbr{text-decoration:none}
+/* uzun metin */
+.okm.uzun h2{font:650 26px/1.2 var(--yb);margin:20px 0 10px}
+.okm.uzun .okc{padding:9px 0}
+.okm.uzun .c{font-size:22px;line-height:1.65}
+.okm.uzun .tr{margin-top:6px}
+.dz{padding-left:1.1em;text-indent:-1.1em}
+.yanlar{display:flex;flex-direction:column;flex:none}
+.trd{font:700 13.5px/1 var(--ui);color:var(--soluk)}
+.trd[aria-expanded=true]{color:var(--ana-yazi)}
+.okm .kald{font-size:14.5px;color:var(--soluk);border-top:2px solid var(--sari);padding-top:7px;margin-top:6px}
+.kunye{font-size:14px;margin-top:26px}
+.d.kucuk{min-height:40px;padding:0 13px;font-size:15px}
+#sekme .say.nokta{min-width:11px;width:11px;height:11px;padding:0}

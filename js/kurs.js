@@ -10,7 +10,7 @@ export const dizin = () => getir("dizin.json");
 
 export async function kursYukle(dil) {
   const s = await getir(`${dil.kod}/kurs.json`, dil.h);
-  const K = { kod: dil.kod, ad: dil.ad, yol: s.yol, birim: s.birim, liste: s.liste, bolum: s.bolum, sozluk: s.kelime, nokta: s.nokta,
+  const K = { kod: dil.kod, ad: dil.ad, yol: s.yol, birim: s.birim, liste: s.liste, bolum: s.bolum, sozluk: s.kelime, nokta: s.nokta, oku: s.oku || [], o: {},
     k: {}, c: {}, d: {}, n: Object.fromEntries(s.nokta.map(n => [n.id, n])), u: {}, m: {}, sira: [], unite: [] };
   for (const b of s.bolum) for (const u of b.unite) K.unite.push(u);
   K.acik = K.unite.filter(u => u.id);
@@ -18,7 +18,9 @@ export async function kursYukle(dil) {
   return K;
 }
 /** İlk açılışta çevrimdışı işçisi henüz yokken inen içerik önbelleğe girmez; işçi gelince aynı adresler bir kez daha istenir. */
-export const onbellege = (dil, K) => Promise.all([getir("dizin.json"), getir(`${K.kod}/kurs.json`, dil.h), ...K.acik.map(u => getir(`${K.kod}/${u.id}.json`, u.h))]);
+export const onbellege = (dil, K) => Promise.all([getir("dizin.json"), getir(`${K.kod}/kurs.json`, dil.h), ...K.acik.map(u => getir(`${K.kod}/${u.id}.json`, u.h)), ...K.oku.map(m => getir(`${K.kod}/o-${m.id}.json`, m.h))]);
+/** Uzun metin: bölümler, çözümlenmiş kelimeler ve metnin kendi sözlüğü. */
+export const uzunYukle = async (K, id) => K.o[id] ||= await getir(`${K.kod}/o-${id}.json`, K.oku.find(m => m.id === id).h);
 const suren = new Map();
 export function uniteYukle(K, no) {
   if (K.u[no]) return Promise.resolve(K.u[no]);

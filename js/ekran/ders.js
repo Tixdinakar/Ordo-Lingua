@@ -3,7 +3,7 @@
 // Sınavda sonuç şeridi yoktur, değerlendirme sondadır.
 // Ders ve sınav her cevaptan sonra cihazda saklanır: geri tuşu onay istemez, uygulama kapansa da kaldığı yerden sürer.
 import { $, $$, esc, yb, ikon, pencere, bildir, titre, dilE, dilDe } from "../yardim.js";
-import { G, bitenDersler, adimBul, sonraki } from "../durum.js";
+import { G, bitenDersler, adimBul, sonraki, siradaki } from "../durum.js";
 import { D, P, YARIM, yarimKoy, ayar, ayarla, bugun, ogeIsle, dersBitti, gunEkle, raporla, kendiKoy } from "../depo.js";
 import { uniteyeKadar, uniteYukle } from "../kurs.js";
 import { TAHMIN } from "../cekirdek/tekrar.js";
@@ -11,7 +11,7 @@ import { dersKur, tekrarKur, serbestKur, konuKur, kendiKur, sinavKur } from "../
 import { bicim, duz, gorunen, noktaBul, CINS } from "../cekirdek/alistirma.js";
 import { DILLER, KISI, halAd } from "../cekirdek/diller.js";
 import { denetleHedef, denetleTurkce, denetleBicim, sade, kelimeler } from "../cekirdek/metin.js";
-import { oturumPuan, gunToplam } from "../cekirdek/puan.js";
+import { oturumPuan, gunToplam, SERI_ESIK } from "../cekirdek/puan.js";
 import { rasgele } from "../cekirdek/rasgele.js";
 import { bicimAcik, uyumAcik, yerindeAcik, kelimeAcik, cumleY, nedenler, vurguAcik, okunusSatir, ipucu } from "../aciklama.js";
 import { sesVar, kendiliginden, soyle, sus } from "../ses.js";
@@ -30,7 +30,7 @@ export async function dersEkrani(kap, v) {
   const sesli = () => ayar("sesli") && sesVar(K.kod), o = { r: rasgele(v.tohum || `${v.id || v.tur}-${Date.now()}`), no: v.id && D().ders[v.id] ? D().ders[v.id].n : 0, ses: sesli(), klavye: ayar("klavye") };
   // aynı ders yarım kaldıysa ve içeriği değişmediyse kaldığı yerden
   const uh = (K.unite.find(u => u.no === v.no) || {}).h, sakli = v.id && !v.sorular && YARIM && YARIM.id === v.id && YARIM.h === uh ? JSON.parse(JSON.stringify(YARIM.O)) : null;
-  const sorular = sakli ? [1] : v.sorular || (v.tur === "ders" ? dersKur(K, v.id, o) : sinav ? sinavKur(K, v.no, o) : v.tur === "tekrar" ? tekrarKur(K, D().og, bitenDersler(), bugun(), { ...o, en: v.en || 15 }) : v.alt === "konu" ? konuKur(K, D().og, bitenDersler(), v.secim, o) : v.alt === "kendi" ? kendiKur(K, o) : serbestKur(K, D().og, bitenDersler(), v.alt, o));
+  const sorular = sakli ? [1] : v.sorular || (v.tur === "ders" ? dersKur(K, v.id, o) : sinav ? sinavKur(K, v.no, o) : v.tur === "tekrar" ? tekrarKur(K, D().og, bitenDersler(), bugun(), { ...o, en: v.kisa ? 10 : v.en || 15, kolay: v.kisa }) : v.alt === "konu" ? konuKur(K, D().og, bitenDersler(), v.secim, o) : v.alt === "kendi" ? kendiKur(K, o) : serbestKur(K, D().og, bitenDersler(), v.alt, o));
   if (!sorular.length) return bosEkran(kap, v);
   const bilinen = new Set(Object.values(K.k).flatMap(w => w.f ? Object.values(w.f).flat().filter(Boolean).map(b => sade(duz(b), K.kod)) : [sade(w.l, K.kod)]));
   // hangi biçim hangi kelimenin? (ek hatasını kelime hatasından ayırmak için)
@@ -93,7 +93,7 @@ export async function dersEkrani(kap, v) {
   function bitir() {
     O.bitti = true; kapanis(); if (sakli || (YARIM && YARIM.id === v.id)) yarimKoy(null);
     const oran = O.toplam ? Math.round(100 * O.dogru / O.toplam) : 0, once = gunToplam(P, bugun()).x, gecti = !sinav || oran >= 80;
-    let puan = oturumPuan(v.tur, O.dogru, O.toplam); if (!gecti) puan = 5;
+    let puan = oturumPuan(v.tur, O.dogru, O.toplam); if (!gecti) puan = 5; if (v.kisa) puan = Math.max(puan, SERI_ESIK);      // kısa tekrar da günü sayar
     if (sinav && O.notlar) ogeIsle(O.notlar);
     if (sinav && gecti) atlananlar(K, v.no);
     if (v.id && gecti) { dersBitti(v.id, oran); taslariOturt(v.id); }
@@ -295,16 +295,16 @@ function hedefSonuc(C, c, m, yazili) {
 
 // ---------- sonuç ----------
 function sonucEkrani(kap, { v, K, O, oran, puan, gecti, once }) {
-  const sinav = v.tur === "sinav", a = v.id && adimBul(v.id), son = a && gecti ? sonraki(v.id) : null, h = ayar("hedef"), dk = Math.max(1, Math.round(O.sure / 60));
+  const sinav = v.tur === "sinav", a = v.id && adimBul(v.id), son = a && gecti ? sonraki(v.id) : v.kisa ? siradaki() : null, h = ayar("hedef"), dk = Math.max(1, Math.round(O.sure / 60));
   const yeni = v.tur === "ders" && O.kuyruk.filter(q => q.s.t === "tanit").map(q => K.k[q.s.k]);
   const u = a && a.u, vardi = sinav && gecti && u && u.durak;
   const b = sinav ? (gecti ? (vardi ? `${u.durak}, ${u.mil}. mil` : "Ünite bitti") : "Bu sefer olmadı") : v.tur === "ders" ? "Ders bitti" : v.tur === "metin" ? "Okuma bitti" : v.tur === "serbest" ? "Alıştırma bitti" : "Tekrar bitti";
-  const p = sinav ? (gecti ? (vardi && u.bilgi ? u.bilgi : "Yolun devamı açıldı.") : `Yüzde 80 gerekiyordu. Aşağıdakilere bakıp yeniden girebilirsin.`) : once < h && once + puan >= h ? "Bugünkü hedefini doldurdun." : oran === 100 ? "Hiç yanlışın yok." : O.yanlis.length ? "Yanlışların tekrar listene girdi." : "";
+  const p = v.kisa ? "Bu kadarı bugüne yeter. Vaktin varsa yol kaldığın yerden sürüyor." : sinav ? (gecti ? (vardi && u.bilgi ? u.bilgi : "Yolun devamı açıldı.") : `Yüzde 80 gerekiyordu. Aşağıdakilere bakıp yeniden girebilirsin.`) : once < h && once + puan >= h ? "Bugünkü hedefini doldurdun." : oran === 100 ? "Hiç yanlışın yok." : O.yanlis.length ? "Yanlışların tekrar listene girdi." : "";
   kap.innerHTML = `<div class="sonuc"><h1>${esc(b)}</h1>${v.son || p ? `<p>${v.son || esc(p)}</p>` : ""}
     <div class="sayilar"><div><b>${O.dogru}/${O.toplam}</b><span>${sinav ? "doğru" : "ilk denemede doğru"}</span></div><div><b>+${puan}</b><span>puan</span></div><div><b>${dk}</b><span>dakika</span></div></div>
     ${yeni && yeni.length ? `<h2 style="font-size:18px;margin-bottom:10px">Yeni kelimelerin</h2><div class="dizi">${yeni.map(w => `<span class="tk yb" lang="${K.kod}">${esc(w.l)}</span>`).join("")}</div>` : ""}
     ${O.yanlis.length ? `<h2 style="font-size:18px;margin:26px 0 2px">${sinav ? "Yanlışların" : "Bir daha bak"}</h2><ul class="yanl">${O.yanlis.slice(0, sinav ? 30 : 6).map(({ s, r }) => yanlisSatir(K, s, r)).join("")}</ul>` : ""}
-    <div class="sira" style="margin-top:28px">${son ? `<button type="button" class="d ana" data-son style="flex:1">${esc(son.tur === "sinav" ? "Sınava gir" : son.tur === "metin" ? "Okumaya geç" : son.u !== u ? "Sıradaki ünite" : "Sıradaki ders")}</button>` : ""}${sinav && !gecti ? `<button type="button" class="d ana" data-yine style="flex:1">Yeniden gir</button>` : ""}<button type="button" class="d${son || (sinav && !gecti) ? "" : " ana"}" data-yol style="flex:1">${v.tur === "ders" || sinav ? "Yola dön" : "Bitir"}</button></div></div>`;
+    <div class="sira" style="margin-top:28px">${son ? `<button type="button" class="d ana" data-son style="flex:1">${esc(v.kisa ? son.cta : son.tur === "sinav" ? "Sınava gir" : son.tur === "metin" ? "Okumaya geç" : son.u !== u ? "Sıradaki ünite" : "Sıradaki ders")}</button>` : ""}${sinav && !gecti ? `<button type="button" class="d ana" data-yine style="flex:1">Yeniden gir</button>` : ""}<button type="button" class="d${son || (sinav && !gecti) ? "" : " ana"}" data-yol style="flex:1">${v.tur === "ders" || sinav ? "Yola dön" : "Bitir"}</button></div></div>`;
   kap.scrollTop = 0;
   $("[data-yol]", kap).onclick = () => v.tur === "ders" || sinav ? basa() : geri();
   const s = $("[data-son]", kap); if (s) s.onclick = () => degistir(...adimHedef(son));

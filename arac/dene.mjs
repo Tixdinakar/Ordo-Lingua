@@ -310,6 +310,36 @@ const SENARYO = {
     for (const [no, id] of [[6, "la06-m"], [7, "la07-m"], [8, "la08-m"], [9, "la09-m"]]) { await gitEkran(p, "metin", { id, no }); await p.waitForTimeout(150); await p.click("[data-tr]"); await foto(p, "93-" + id); await olc(p, id); await p.goBack(); await p.waitForTimeout(100); }
     await c.close();
   },
+  async "aradan sonra"() {
+    const { c, p, ac } = await cihaz({ en: 360, boy: 740 }); await ac(); await doldur(p, 60, 40);
+    await p.evaluate(async () => { const { P, bugun, CIHAZ, kaydet } = await import("./js/depo.js"), b = bugun(); P.gun = { [b - 9]: { [CIHAZ]: { x: 25, s: 600, d: 20, y: 3, o: 2 } } }; await kaydet(true); (await import("./js/yon.js")).sekme("tekrar"); });
+    await p.waitForTimeout(120); let m = await metin(p); bekle(/Kısa bir tekrarla başla/.test(m) && !/\d+ öğe/.test(m), "tekrar ekranı sayıyı öne çıkarıyor: " + m.slice(0, 120)); await foto(p, "95-donus-tekrar"); await olc(p, "dönüş tekrar");
+    await p.click("#sekme [data-s=yol]"); await p.waitForTimeout(120); m = await metin(p); bekle(/Kaldığın yer duruyor/.test(m), "dönüş karşılaması yok"); bekle(await p.$("#sekme .say.nokta") && !/\d/.test(await p.innerText("#sekme [data-s=tekrar]")), "sekmede sayı duruyor"); await foto(p, "94-donus-yol"); await olc(p, "dönüş yol");
+    await p.click("[data-kisa]"); const g = await oturum(p, { yanlis: i => i === 2 }); bekle(g.length >= 9 && g.length <= 12 && !g.some(x => /yaz/.test(x)), "kısa tekrar kolay değil: " + g); await p.waitForTimeout(100); await foto(p, "96-donus-sonuc"); m = await metin(p); bekle(/bugüne yeter/.test(m), "dönüş sonucu: " + m.slice(0, 100)); await olc(p, "dönüş sonuç");
+    await p.click("[data-yol]"); await p.waitForTimeout(250); bekle(!/Kaldığın yer duruyor/.test(await metin(p)), "oturum bitince karşılama kalkmadı"); await foto(p, "97-donus-sonrasi"); await c.close();
+  },
+  async "uzun metin"() {
+    for (const [en, boy, tema] of [[360, 740, "light"], [800, 1280, "dark"], [1280, 800, "light"]]) {
+      const { c, p, ac } = await cihaz({ en, boy, tema }); await ac(); await doldur(p, 40); const e = `u-${en}-`;
+      await p.click("#sekme [data-s=okuma]"); await p.waitForTimeout(100); await olc(p, "okuma listesi"); await p.evaluate(() => { document.querySelector("#ekran").scrollTop = 9999; }); await foto(p, e + "liste");
+      await p.click("[data-u=karga]"); await p.waitForSelector(".uzun"); await p.waitForTimeout(150); await foto(p, e + "karga"); await olc(p, "karga");
+      await p.click("[data-geri]"); await p.waitForTimeout(200); await p.click("[data-u=gallia]"); await p.waitForSelector(".uzun"); await p.waitForTimeout(150); await foto(p, e + "gallia"); await olc(p, "gallia");
+      const dok = async k => { await p.evaluate(k => [...document.querySelectorAll(".okc .c button")].find(b => b.textContent === k).click(), k); await p.waitForTimeout(80); return p.innerText("[data-serit]"); };
+      let s = await dok("incolunt"); bekle(/oturmak/.test(s) && /incolere/.test(s) && /onlar/.test(s), "incolunt şeridi: " + s); await foto(p, e + "kelime"); await olc(p, "uzun kelime");
+      await p.click("[data-ekle]"); await p.waitForTimeout(120); bekle((await profil(p)).dil.la.kel && Object.values((await profil(p)).dil.la.kel).some(k => /^incolō/.test(k.l) && /Caesar/.test(k.n)), "kelime eklenmedi");
+      s = await dok("Hī"); bekle(/bu/.test(s) && !/burada/.test(s), "Hī şeridi: " + s); s = await dok("Gallia"); bekle(!(await p.$("[data-ekle]")), "özel ada ekle düğmesi çıktı");
+      await dok("est"); await p.click("[data-serit] [data-k]"); await p.waitForSelector(".ortu.ac"); await p.waitForTimeout(250); await p.goBack(); await p.waitForTimeout(300); bekle(await p.$(".uzun"), "geri tuşu metinden çıkardı");
+      await p.click("[data-ct='1']"); bekle(/farklıdır/.test(await p.innerText(".okc[data-i='1']")), "çeviri açılmadı"); await foto(p, e + "ceviri");
+      await p.click("[data-son]"); await p.waitForTimeout(250); bekle(/II\. Orgetorix/.test(await metin(p)), "ikinci bölüm açılmadı");
+      await p.evaluate(() => document.querySelector(".okc[data-i='3']").scrollIntoView({ block: "start" })); await p.waitForTimeout(800);
+      const yer = (await profil(p)).dil.la.oku.gallia; bekle(yer.b === 2 && yer.c >= (en < 500 ? 3 : 1) && yer.m === 1, "yer saklanmadı: " + JSON.stringify(yer));
+      await p.goBack(); await p.waitForTimeout(250); bekle(en > 500 || /II\. bölüm, \d\. cümlede kaldın/.test(await metin(p)), "listede kalınan yer yok"); await p.waitForTimeout(400);
+      await p.reload(); await p.waitForSelector("#sekme button"); await p.waitForTimeout(250); await p.click("#sekme [data-s=okuma]"); await p.click("[data-u=gallia]"); await p.waitForSelector(".uzun"); await p.waitForTimeout(400);
+      if (yer.c > 1) { const r = await p.evaluate(c => { const s = document.querySelector(`.okc[data-i='${c - 1}']`).getBoundingClientRect(); return s.top; }, yer.c); bekle(r > 40 && r < boy * .6, "kaldığı yer ekranda değil: " + r); bekle(/Burada kalmıştın/.test(await metin(p)), "kaldığın yer işareti yok"); } await foto(p, e + "kaldigi"); await olc(p, "kaldığı yer");
+      await p.click("[data-bol]"); await p.waitForSelector(".ortu.ac"); await p.waitForTimeout(250); await foto(p, e + "bolumler"); await p.click("[data-b='5']"); await p.waitForTimeout(500); bekle(/V\. Köyler/.test(await metin(p)), "bölüm seçilmedi"); await olc(p, "V. bölüm");
+      await p.click("[data-son]"); await p.waitForTimeout(300); bekle(/Caesar, Gallia Savaşı\. Okudun/.test(await metin(p)), "bitti görünmüyor: " + (await metin(p)).slice(-300)); await c.close();
+    }
+  },
   async "sıfatlar"() {
     for (const [en, boy, tema] of [[360, 740, "light"], [412, 915, "dark"]]) {
       const { c, p, ac } = await cihaz({ en, boy, tema }); await ac(); await doldur(p, 80); const e = `s-${en}-`;
