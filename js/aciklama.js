@@ -39,6 +39,10 @@ export function yerindeAcik(K, c, i) {
     const [m, oid, oe] = c.p[bag[1]], o = K.k[oid], sc = e.split(".")[1];
     return `${bicimAcik(K, w, e)} ${oe.split(".")[1] === sc[0] ? `${y(K, esc(m))} ${CINS[o.c]}; sıfat onun cinsini, sayısını ve hâlini alır.` : "Özne iki kişi, biri erkek: sıfat eril çoğul olur."}`;
   }
+  if (w.s === "is") {
+    const z = (c.z || []).find(x => x[0] === i);
+    return `${bicimAcik(K, w, e)} “${esc(yerinde || w.a[0])}”${z ? `; ${y(K, esc(c.p[z[1]][0]))} yerine, ${CINS[e.slice(-1)]}` : ""}.`;
+  }
   const f = yerinde && e.startsWith("acc") && c.p.map(p => K.k[p[1]]).find(x => x.yh);
   return f ? `${bicimAcik(K, w, e, "")} ${y(K, esc(f.l))} nesnesini bu hâlle ister, Türkçede “${esc(yerinde)}” deriz.` : bicimAcik(K, w, e, anlamC(K, c, i));
 }

@@ -1,0 +1,200 @@
+no: 12
+kaynak:
+  perek: "İşaret zamirleri: is, ea, id"
+  familia: "7–12. bölüm (eum, eam, eius, eī), 14 (çoğulu)"
+
+noktalar:
+  - {id: z-is-nom, ad: "is, ea, id: o, onu", tur: sifat, sinif: is, hal: [nom, acc]}
+  - {id: z-is-obl, ad: "is, ea, id: onun, ona, onunla", tur: sifat, sinif: is, hal: [gen, dat, abl]}
+
+not: |
+  Türkçede tek bir “o” var: o adam da o, o kız da o, o söz de. Latincede “o”, yerini tuttuğu ismin **cinsine** göre üçe ayrılır: *is* eril, *ea* dişil, *id* nötr.
+
+  > Puella cantat; eam spectō. = Kız şarkı söylüyor; onu seyrediyorum.
+  > Puer cantat; eum spectō. = Çocuk şarkı söylüyor; onu seyrediyorum.
+  > Templum antīquum est; id amō. = Tapınak eski; onu seviyorum.
+
+  ## Cins ve sayı isimden, hâl cümleden
+
+  Zamir ismin yerini tutar ama onun hâlini almaz. Yukarıda *puella* öznedir, *eam* ise *spectō*'nun nesnesi olduğu için accusativustur. Okurken bir *eum* görünce geriye bak: tekil ve eril isim hangisiydi?
+
+  ## Tekil
+
+  {{sifat is s}}
+
+  ## Çoğul
+
+  {{sifat is p}}
+
+  Eklerin çoğu *bonus*'tan tanıdık. Yeni olan ikisi: genetivus tekil **eius**, dativus tekil **eī**. İkisi de üç cinste aynıdır. *eī* “ona” da olur, çoğul “onlar” da.
+
+  ## İsmin önünde: o adam
+
+  Aynı kelime ismin yanında durunca onu gösterir ve sıfat gibi uyar:
+
+  > Eum virum timeō. = O adamdan korkuyorum.
+  > Ea terra pulchra est. = O toprak güzel.
+
+  ## Şart değil
+
+  Özne belliyse *is* çoğu zaman yazılmaz: *cantat* tek başına “o şarkı söylüyor” demektir. Yazılmışsa ya vurgu vardır ya da özne değişmiştir.
+
+  ! *eius* “onun”dur, “kendi” değil: *Rēgīna tacet; cōnsilium eius laudō*, kraliçe susuyor, onun planını övüyorum. “Kendi planını övüyor” demek için başka bir kelime gerekir, o sonraki ünitede.
+
+kelimeler:
+  - {k: "is, ea, id", t: s, a: [o, bu], ile: [puella, vir, puer, femina, templum, verbum, oppidum, servus, via, insula, donum, captivus, nuntius, terra], iz: "id est (i.e.): yani; Freud'un “id”i"}
+  - {k: statim, t: z, a: [hemen], iz: "acil serviste “stat”: hemen"}
+  - {k: "Gallus, Gallī", c: m, a: [Galyalı], id: gallus, iz: "Galya; Galata"}
+  - {k: "lēgātus, lēgātī", c: m, a: [elçi], iz: "İng. delegate, delege"}
+  - {k: diū, t: z, a: [uzun süre], tani: true}
+  - {k: "populus, populī", c: m, a: [halk], iz: "popüler, popülasyon"}
+  - {k: "socius, sociī", c: m, a: [müttefik], voc: false, iz: "sosyal, sosyoloji"}
+  - {k: "oppugnō, oppugnāre, oppugnāvī, oppugnātum", a: [saldırmak], yh: dat, iz: "pugnō'dan: savaşmak", not: "saldırılan yer accusativus alır: oppidum oppugnat, şehre saldırıyor"}
+  - {k: "occupō, occupāre, occupāvī, occupātum", a: [ele geçirmek], iz: "İng. occupy (işgal etmek)"}
+  - {k: "proelium, proeliī", c: n, a: [çarpışma], tani: true}
+  - {k: undique, t: z, a: [her yandan], tani: true}
+  - {k: "terra, terrae", c: f, a: [toprak, ülke], iz: "teras, İt. terra"}
+  - {k: "trādō, trādere, trādidī, trāditum", a: [teslim etmek], iz: "İng. tradition (elden ele geçen)"}
+  - {k: "frūmentum, frūmentī", c: n, a: [tahıl], iz: "İt. frumento (buğday)"}
+  - {k: "cognōscō, cognōscere, cognōvī, cognitum", a: [öğrenmek], iz: "kognitif (bilişsel)"}
+  - {k: "praemium, praemiī", c: n, a: [ödül], tani: true, iz: "prim, İng. premium"}
+  - {k: cotīdiē, t: z, a: [her gün], tani: true, iz: "reçetede quotidie (q.d.): günde bir"}
+  - {k: "cōnsilium, cōnsiliī", c: n, a: [plan, öğüt], iz: "konsültasyon ile aynı kökten"}
+  - {k: "moveō, movēre, mōvī, mōtum", a: [yerinden oynatmak, kaldırmak], iz: "motor; nervus oculomotorius (gözü oynatan)", not: "castra movēre: kampı kaldırmak"}
+  - {k: "fuga, fugae", c: f, a: [kaçış], iz: "psikiyatride füg (kaçış)"}
+  - {k: "imperium, imperiī", c: n, a: [egemenlik], tani: true, iz: "İng. empire, emperyal"}
+  - {k: "rēgnum, rēgnī", c: n, a: [krallık], tani: true, iz: "rēgīna'nın kökünden; İng. reign"}
+  - {k: itaque, t: z, a: [bu yüzden]}
+  - {k: "discēdō, discēdere, discessī, discessum", a: [ayrılmak]}
+  - {k: "fāma, fāmae", c: f, a: [ün, söylenti], iz: "İng. fame, famous"}
+  - {k: "signum, signī", c: n, a: [işaret, sancak], tani: true, iz: "sinyal; tıpta signum (bulgu)"}
+  - {k: "praeda, praedae", c: f, a: [ganimet], tani: true, iz: "predatör (avcı)"}
+  - {k: "Brennus, Brennī", c: m, a: [Brennus], ozel: true}
+  - {k: "Curius, Curiī", c: m, a: [Curius], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "Onu görüyorum"
+    alt: "is, ea, id tekil: özne ve nesne"
+    yeni: [is, statim, gallus, legatus, diu]
+    noktalar: [z-is-nom]
+    cumleler:
+      - "Puella ambulat; eam spectō. = Kız yürüyor; onu seyrediyorum. {puella=nom.s}"
+      - "Gallus in silvā est; eum videō. = Galyalı ormanda; onu görüyorum. {gallus=nom.s}"
+      - "Templum magnum est; id amō. = Tapınak büyük; onu seviyorum. {templum=nom.s; id=acc.sn}"
+      - "Lēgātus epistulam habet, sed eam nōn legit. = Elçinin bir mektubu var ama onu okumuyor. | Elçinin mektubu var ama onu okumuyor. {lēgātus=nom.s; legit=praes.3s}"
+      - "Puella nautam vocat; is nōn respondet. = Kız denizciyi çağırıyor; o cevap vermiyor. {puella=nom.s; is=nom.sm; respondet=praes.3s}"
+      - "Gallī lēgātum tenent; statim eum līberābimus. = Galyalılar elçiyi tutuyor; onu hemen kurtaracağız. | Galyalılar elçiyi tutuyorlar; onu hemen kurtaracağız. | Galyalılar elçiyi tutuyor; hemen onu kurtaracağız. {gallī=nom.p}"
+      - "Medicum diū exspectāvimus; nunc eum videō. = Doktoru uzun süre bekledik; şimdi onu görüyorum."
+      - "Dōnum meum parvum est; id nōn laudās. = Hediyem küçük; onu övmüyorsun. | Benim hediyem küçük; onu övmüyorsun. {dōnum=nom.s; id=acc.sn}"
+  - id: 2
+    ad: "Onları çağırıyorum"
+    alt: "eī, eae, ea ve eōs, eās, ea"
+    yeni: [populus, socius, oppugno, occupo, proelium, undique]
+    noktalar: [z-is-nom]
+    cumleler:
+      - "Puerī currunt; eōs vocō. = Çocuklar koşuyor; onları çağırıyorum. | Çocuklar koşuyorlar; onları çağırıyorum. {puerī=nom.p}"
+      - "Fēminae tacent; eās rogāmus. = Kadınlar susuyor; onlara soruyoruz. | Kadınlar susuyorlar; onlara soruyoruz. {fēminae=nom.p}"
+      - "Sociī nostrī bonī sunt; eōs nōn relinquēmus. = Müttefiklerimiz iyi; onları terk etmeyeceğiz. | Müttefiklerimiz iyi; onları bırakmayacağız. {sociī=nom.p}"
+      - "Gallī multa oppida habent; Rōmānī ea oppugnant. = Galyalıların birçok şehri var; Romalılar onlara saldırıyor. | Galyalıların birçok şehri var; Romalılar onlara saldırıyorlar. {gallī=nom.p; oppida=acc.p; rōmānī=nom.p; ea=acc.pn}"
+      - "Populus sociōs vocat; eī statim respondent. = Halk müttefikleri çağırıyor; onlar hemen cevap veriyor. | Halk müttefikleri çağırıyor; onlar hemen cevap veriyorlar. {populus=nom.s; eī=nom.pm}"
+      - "Proelium longum erat; Gallī undique currēbant. = Çarpışma uzundu; Galyalılar her yandan koşuyordu. | Çarpışma uzundu; Galyalılar her yandan koşuyorlardı. {proelium=nom.s; gallī=nom.p}"
+      - "Rōmānī īnsulās occupāvērunt; eās diū tenuērunt. = Romalılar adaları ele geçirdi; onları uzun süre tuttular. {rōmānī=nom.p}"
+      - "Verba magistrī pulchra sunt; ea semper laudō. = Öğretmenin sözleri güzel; onları her zaman övüyorum. | Öğretmenin sözleri güzel; onları hep övüyorum. {verba=nom.p; magistrī=gen.s; ea=acc.pn}"
+  - id: 3
+    ad: "O adam, o kız"
+    alt: "ismin önünde, sıfat gibi"
+    yeni: [terra, trado, frumentum, cognosco, praemium, cotidie]
+    noktalar: [z-is-nom]
+    cumleler:
+      - "Eum virum timeō. = O adamdan korkuyorum. | O adamdan korkarım."
+      - "Ea terra pulchra est. = O toprak güzel. | O ülke güzel. {ea=nom.sf; terra=nom.s}"
+      - "Id verbum nōn amō. = O sözü sevmiyorum. | O kelimeyi sevmiyorum. {id=acc.sn; verbum=acc.s}"
+      - "Eōs captīvōs trādēmus. = O esirleri teslim edeceğiz."
+      - "Eae fēminae frūmentum portant. = O kadınlar tahıl taşıyor. | O kadınlar tahıl taşıyorlar. | O kadınlar tahılı taşıyor. {fēminae=nom.p; frūmentum=acc.s}"
+      - "Eam viam herī cognōvimus. = O yolu dün öğrendik. | Dün o yolu öğrendik."
+      - "Ea praemia magna sunt. = O ödüller büyük. {ea=nom.pn; praemia=nom.p}"
+      - "Is puer cotīdiē labōrat. = O çocuk her gün çalışıyor. | O çocuk her gün çalışır. {puer=nom.s}"
+  - id: 4
+    ad: "Onun planı, ona su"
+    alt: "eius ve eī, eōrum ve eīs"
+    yeni: [consilium, moveo, fuga, imperium, regnum]
+    noktalar: [z-is-obl]
+    cumleler:
+      - "Rēgīna tacet; cōnsilium eius laudō. = Kraliçe susuyor; onun planını övüyorum. | Kraliçe susuyor; onun öğüdünü övüyorum. {rēgīna=nom.s; cōnsilium=acc.s; eius=gen.sf}"
+      - "Lēgātus fessus est; eī aquam portāmus. = Elçi yorgun; ona su taşıyoruz. | Elçi yorgun; ona suyu taşıyoruz. {lēgātus=nom.s; eī=dat.sm}"
+      - "Fīlius meus in īnsulā est; eī saepe scrībō. = Oğlum adada; ona sık sık yazıyorum. | Benim oğlum adada; ona sık sık yazıyorum. {fīlius=nom.s; eī=dat.sm}"
+      - "Gallī castra movent; cōnsilia eōrum cognōvimus. = Galyalılar kampı kaldırıyor; onların planlarını öğrendik. | Galyalılar kampı kaldırıyorlar; onların planlarını öğrendik. {gallī=nom.p; castra=acc.p; cōnsilia=acc.p; eōrum=gen.pm}"
+      - "Sociī aquam petunt; eīs nūntium mittō. = Müttefikler su istiyor; onlara bir haberci gönderiyorum. | Müttefikler su istiyorlar; onlara bir haberci gönderiyorum. {sociī=nom.p; eīs=dat.pm}"
+      - "Servī currunt; fugam eōrum spectāmus. = Köleler koşuyor; onların kaçışını seyrediyoruz. | Köleler koşuyorlar; onların kaçışını seyrediyoruz. {servī=nom.p; eōrum=gen.pm}"
+      - "Rēgnum Gallōrum parvum est; imperium Rōmānōrum magnum est. = Galyalıların krallığı küçük; Romalıların egemenliği büyük. {rēgnum=nom.s; imperium=nom.s}"
+  - id: 5
+    ad: "Onunla, onsuz"
+    alt: "cum eō, ad eum, sine eīs"
+    yeni: [itaque, discedo, fama, praeda]
+    noktalar: [z-is-obl, z-is-nom]
+    cumleler:
+      - "Amīcus meus in castrīs est; cum eō manēbō. = Arkadaşım kampta; onunla kalacağım. | Benim arkadaşım kampta; onunla kalacağım. {amīcus=nom.s; eō=abl.sm}"
+      - "Perīculum magnum est; itaque discēdimus. = Tehlike büyük; bu yüzden ayrılıyoruz. {perīculum=nom.s; discēdimus=praes.1p}"
+      - "Īnsula pulchra est; in eā habitāmus. = Ada güzel; onda yaşıyoruz. {īnsula=nom.s; eā=abl.sf}"
+      - "Magister puellās vocat; eae ad eum currunt. = Öğretmen kızları çağırıyor; onlar ona koşuyor. | Öğretmen kızları çağırıyor; onlar ona koşuyorlar. {magister=nom.s; eae=nom.pf}"
+      - "Poēta discessit, sed fāma eius manet. = Şair ayrıldı ama onun ünü kalıyor. {poēta=nom.s; fāma=nom.s; eius=gen.sm}"
+      - "Sociī discēdunt; sine eīs nōn pugnābimus. = Müttefikler ayrılıyor; onlarsız savaşmayacağız. | Müttefikler ayrılıyorlar; onlarsız savaşmayacağız. {sociī=nom.p; eīs=abl.pm}"
+      - "Gallī praedam portant; eam occupābimus. = Galyalılar ganimet taşıyor; onu ele geçireceğiz. | Galyalılar ganimeti taşıyor; onu ele geçireceğiz. {gallī=nom.p}"
+  - id: 6
+    ad: "Halk, tahıl, savaş"
+    alt: "hepsi bir arada, okumadan önce"
+    yeni: [signum]
+    noktalar: [z-is-nom, z-is-obl]
+    cumleler:
+      - "Populus frūmentum petit; itaque id statim trādēmus. = Halk tahıl istiyor; bu yüzden onu hemen teslim edeceğiz. {populus=nom.s; frūmentum=acc.s; id=acc.sn}"
+      - "Gallī terram nostram occupant; eam dēfendēmus. = Galyalılar toprağımızı ele geçiriyor; onu savunacağız. | Galyalılar toprağımızı ele geçiriyorlar; onu savunacağız. | Galyalılar bizim toprağımızı ele geçiriyor; onu savunacağız. | Galyalılar ülkemizi ele geçiriyor; onu savunacağız. {gallī=nom.p}"
+      - "Rōmānī oppidum oppugnāvērunt; populus id nōn trādidit. = Romalılar şehre saldırdı; halk onu teslim etmedi. | Romalılar şehre saldırdılar; halk onu teslim etmedi. {rōmānī=nom.p; oppidum=acc.s; populus=nom.s; id=acc.sn}"
+      - "Populus fugam Gallōrum spectat et rīdet. = Halk Galyalıların kaçışını seyrediyor ve gülüyor. {populus=nom.s}"
+      - "Fāma lēgātī magna est; itaque eum vocāmus. = Elçinin ünü büyük; bu yüzden onu çağırıyoruz. {fāma=nom.s; lēgātī=gen.s}"
+      - "Ex eā terrā frūmentum portant. = O topraktan tahıl taşıyorlar. | O ülkeden tahıl taşıyorlar. {frūmentum=acc.s}"
+      - "Sociī signa mōvērunt; cum eīs discēdēmus. = Müttefikler sancakları kaldırdı; onlarla ayrılacağız. | Müttefikler sancakları kaldırdılar; onlarla ayrılacağız. {sociī=nom.p; signa=acc.p; eīs=abl.pm}"
+
+metin:
+  ad: Brennus et Rōmānī
+  alt: "Bitmeyen istek"
+  giris: >-
+    MÖ 390. Galyalılar Roma'ya girer. Tepedeki kalede direnen Romalılar aylar sonra açlıktan bitkin düşer ve pazarlığa oturur. Galyalıların başında Brennus vardır.
+  cumleler:
+    - "Gallī oppidum Rōmānōrum occupāvērunt. = Galyalılar Romalıların şehrini ele geçirdi. {gallī=nom.p; oppidum=acc.s}"
+    - "Brennus multa dōna petit; Rōmānī ea parant. = Brennus birçok hediye istiyor; Romalılar onları hazırlıyor. {Brennus=nom.s; dōna=acc.p; rōmānī=nom.p; ea=acc.pn}"
+    - "Tum lēgātus eōrum clāmat: Iam multa dōna habētis! = O zaman onların elçisi bağırıyor: “Artık birçok hediyeniz var!” {lēgātus=nom.s; eōrum=gen.pm; dōna=acc.p}"
+    - "Brennus eī gladium mōnstrat et dīcit: Nōs vīcimus, vōs miserī estis. = Brennus ona bir kılıç gösteriyor ve diyor: “Biz kazandık, siz zavallısınız.” {Brennus=nom.s; eī=dat.sm; nōs=nom.p; vōs=nom.p}"
+    - "Mox Camillus cum multīs sociīs ad Gallōs currit. = Az sonra Camillus birçok müttefikle Galyalılara koşuyor. {Camillus=nom.s; sociīs=abl.p}"
+    - "Camillus clāmat: Dōna nōn trādēmus; patriam armīs līberābimus! = Camillus bağırıyor: “Hediyeleri teslim etmeyeceğiz; vatanı silahlarla kurtaracağız!” {Camillus=nom.s; dōna=acc.p; armīs=abl.p}"
+    - "Proelium longum erat, sed Gallī discessērunt. = Çarpışma uzundu ama Galyalılar ayrıldı. {proelium=nom.s; gallī=nom.p}"
+    - "Populus Camillum diū laudābit. = Halk Camillus'u uzun süre övecek. {populus=nom.s}"
+  sorular:
+    - {s: "Romalılar önce ne yapıyor?", d: "İstenen hediyeleri hazırlıyorlar", y: ["Şehri savunmaya çıkıyorlar", "Galyalılara tahıl taşıyorlar", "Esirleri geri veriyorlar", "Müttefiklere mektup yazıyorlar"]}
+    - {s: "Elçi itiraz edince Brennus ne yapıyor?", d: "Ona kılıcını gösteriyor", y: ["Hediyeleri geri veriyor", "Camillus'u çağırıyor", "Şehirden ayrılıyor", "Elçiyi serbest bırakıyor"]}
+    - {s: "Camillus vatanı neyle kurtaracağını söylüyor?", d: "Silahlarla", y: ["Hediyelerle", "Sözlerle", "Müttefiklerin tahılıyla", "Bir planla"]}
+  son: >-
+    Livius'a göre (5.48–49) istenen bin libre altındır; Galyalılar hileli ağırlık kullanır, itiraz gelince Brennus kılıcını da teraziye atıp *vae victīs* der: “yazık yenilenlere”. Camillus'un yetişmesi büyük olasılıkla sonradan eklenmiş bir tesellidir.
+hikaye:
+  ad: Curius
+  alt: "Hediyeyi geri çeviren komutan"
+  giris: >-
+    Mānius Curius, Beneventum'da Pyrrhus'u yenen komutandır. Yaşlanınca küçük çiftliğine çekilir. Bir zamanlar yendiği Samnit halkı ise onu unutmamıştır.
+  cumleler:
+    - "Curius in agrō parvō habitat. = Curius küçük bir tarlada yaşıyor. {Curius=nom.s; agrō=abl.s}"
+    - "Is vir multa oppida occupāvit, sed servōs nōn habet. = O adam birçok şehri ele geçirdi ama köleleri yok. {is=nom.sm; vir=nom.s; oppida=acc.p}"
+    - "Hodiē populus lēgātōs ad eum mittit; eī multa dōna portant. = Bugün halk ona elçiler gönderiyor; onlar birçok hediye taşıyor. {populus=nom.s; eī=nom.pm; dōna=acc.p}"
+    - "Curius in hortō sedet; eōs videt et tacet. = Curius bahçede oturuyor; onları görüyor ve susuyor. {Curius=nom.s}"
+    - "Lēgātī eī dīcunt: Dōna pulchra habēmus; ea tibi trādēmus. = Elçiler ona diyor: “Güzel hediyelerimiz var; onları sana teslim edeceğiz.” {lēgātī=nom.p; eī=dat.sm; dōna=acc.p; ea=acc.pn; tibi=dat.s}"
+    - "Curius rīdet et eīs respondet: Dōna vestra nōn petō. = Curius gülüyor ve onlara cevap veriyor: “Hediyelerinizi istemiyorum.” {Curius=nom.s; eīs=dat.pm; dōna=acc.p}"
+    - "Populus vester multa dōna habet, sed ego eum vīcī. = “Halkınızın birçok hediyesi var ama ben onu yendim.” {populus=nom.s; dōna=acc.p}"
+    - "Lēgātī cum dōnīs statim discēdunt. = Elçiler hediyelerle hemen ayrılıyor. {lēgātī=nom.p; dōnīs=abl.p}"
+    - "Curius nunc quoque in agrō labōrat. = Curius şimdi de tarlada çalışıyor. {Curius=nom.s; agrō=abl.s}"
+    - "Dōna eōrum nōn petīvit; itaque fāma eius semper manēbit. = Onların hediyelerini istemedi; bu yüzden onun ünü her zaman kalacak. {dōna=acc.p; eōrum=gen.pm; fāma=nom.s; eius=gen.sm}"
+  sorular:
+    - {s: "Curius'un neyi yok?", d: "Köleleri", y: ["Tarlası", "Bahçesi", "Ünü", "Evi"]}
+    - {s: "“Eōs videt” derken Curius kimi görüyor?", d: "Elçileri", y: ["Kölelerini", "Efendileri", "Romalıları", "Arkadaşlarını"]}
+    - {s: "“Ego eum vīcī” derken Curius kimi yendiğini söylüyor?", d: "Elçilerin halkını", y: ["Elçilerin efendisini", "Romalıların elçisini", "Kendi müttefiklerini", "Bahçesindeki köleleri"]}
+    - {s: "Hediyelere sonunda ne oluyor?", d: "Elçilerle geri gidiyor", y: ["Curius'un bahçesinde kalıyor", "Romalılara veriliyor", "Şehirde satılıyor", "Kölelere dağıtılıyor"]}
+  son: >-
+    Cicero'ya göre (Dē senectūte 55–56) elçiler Samnitlerdi, getirdikleri de altındı. Ocak başında oturan Curius, altını olmanın değil, altını olanlara hükmetmenin şerefli olduğunu söyledi.

@@ -52,6 +52,7 @@ function siklar(r, dogru, aday) {
 export const tanit = (K, w, c) => ({ t: "tanit", k: w.id, c: c && c.id, og: [] });
 
 export function kelimeSec(K, w, yon, r, havuz) {
+  if (w.tn) yon = "yt";                                          // yalnız tanınacak kelime
   const ayri = havuz.filter(o => o.id !== w.id && !o.oz && !o.a.some(a => w.a.map(yalin).includes(yalin(a))));
   const once = r.karistir(ayri.filter(o => o.t === w.t)), sonra = r.karistir(ayri.filter(o => o.t !== w.t)), L = [...once, ...sonra];
   const m = yon === "yt" ? o => o.a[0] : gorunen;
@@ -111,9 +112,31 @@ export function bosluk(K, c, r, noktalar) {
   return { t: "sec", tur: "bosluk", c: c.id, i, k: w.id, e: p[2], ...siklar(r, duz(bicim(K, w, p[2])), r.karistir(yakinBicim(K, w, p[2])).filter(x => !olur.has(x.toLowerCase()))), og: n ? ["g:" + n] : kelOg(w) };
 }
 
+// ---------- cümle çözümleme ----------
+/** Cümlede doğru kelimeye dokun. tur: ozne | nesne | sifat (hangi ismi anlatıyor) | zamir (kimin yerini tutuyor). f: sorulan kelime, i: doğru cevaplar. */
+export function cozumle(K, c) {
+  const P = c.p, n = P.length, cl = c.c || P.map(() => 0), w = i => K.k[P[i][1]], L = [];
+  if (n < 3) return L;
+  const edatli = i => { let j = i - 1; while (j >= 0 && w(j).t === "s") j--; return j >= 0 && w(j).t === "e"; };
+  const katan = i => [i, ...(c.s || []).filter(([, h, y]) => h === i && !y).map(x => x[0])];       // “bona puella”: sıfatına dokunmak da olur
+  const ekle = (tur, f, i) => { const m = tur === "ozne" || tur === "nesne" ? i : f, k = w(m), g = noktaBul(K, k, P[m][2]); L.push({ t: "bul", tur, c: c.id, f, i: katan(i).filter(x => x !== f), og: g ? ["g:" + g] : kelOg(k) }); };
+  for (const no of new Set(cl)) {
+    if (no < 0) continue;
+    const ix = P.map((_, i) => i).filter(i => cl[i] === no), F = ix.filter(i => w(i).t === "f"), is = i => w(i).t === "i" || w(i).s === "is" && !(c.s || []).some(x => x[0] === i);
+    if (!F.length || F.some(i => w(i).s === "sum") || ix.length < 2) continue;
+    const N = ix.filter(i => is(i) && P[i][2].startsWith("nom")), A = ix.filter(i => is(i) && P[i][2].startsWith("acc") && !edatli(i));
+    if (N.length === 1) ekle("ozne", F[0], N[0]);
+    if (A.length === 1 && F.length === 1) ekle("nesne", F[0], A[0]);
+  }
+  const isim = P.filter((p, i) => w(i).t === "i").length;
+  for (const [a, h, y] of c.s || []) if (h >= 0 && !y && isim > 1) ekle("sifat", a, h);
+  for (const [a, h] of c.z || []) if (isim > 1 || n > 3) ekle("zamir", a, h);
+  return L.filter(s => n - 1 > s.i.length);                                                       // seçilecek yanlış kelime kalmıyorsa soru değildir
+}
+
 // ---------- çekim ----------
 // yalnız çoğulu olan isimler (arma) çekim sorusuna girmez
-export const noktaKelime = (K, n, ws) => n.tur === "sifat" ? ws.filter(w => w.t === "s" && w.s === n.sinif) : ws.filter(w => !w.oz && w.s === n.sinif && w.t === (n.tur === "fiil" ? "f" : "i") && (w.t === "f" || cinsUyar(n, w) && (w.s === "zamir" ? noktaEtiket(K, n, w).length : w.f.s && w.f.p)));
+export const noktaKelime = (K, n, ws) => n.tur === "sifat" ? ws.filter(w => w.t === "s" && !w.tn && w.s === n.sinif) : ws.filter(w => !w.oz && !w.tn && w.s === n.sinif && w.t === (n.tur === "fiil" ? "f" : "i") && (w.t === "f" || cinsUyar(n, w) && (w.s === "zamir" ? noktaEtiket(K, n, w).length : w.f.s && w.f.p)));
 export function noktaEtiket(K, n, w, sahis) {
   if (n.tur === "fiil") return (sahis || KISILER).map(s => `${n.zaman}.${s}`);
   return ["s", "p"].flatMap(s => n.hal.map(h => `${h}.${s}`)).filter(e => bicim(K, w, e));
@@ -162,7 +185,7 @@ export function uyumSor(K, n, w, r, tur) {
   if (!uy.length) return null;
   const o = r.sec(uy), h = r.sec(n.hal), s = w.sy ? "p" : r.sec(["s", "p"]), e = `${h}.${s}${o.c}`;
   const H = DILLER[K.kod].haller.filter(x => x !== "voc"), tum = ["s", "p"].filter(x => !w.sy || x === "p").flatMap(x => H.map(y => [y, x])), is = (y, x) => duz(bicim(K, o, `${y}.${x}`)), sf = (y, x) => duz(bicim(K, w, `${y}.${x}${o.c}`));
-  const ad = is(h, s), b = sf(h, s), tr = ikili(K, w, o, h, s), ortak = { k: w.id, o: o.id, e, og: ["g:" + n.id] }, once = !!w.sy, cift = (x, y) => once ? `${y} ${x}` : `${x} ${y}`;
+  const ad = is(h, s), b = sf(h, s), tr = ikili(K, w, o, h, s), ortak = { k: w.id, o: o.id, e, og: ["g:" + n.id] }, once = !!w.sy || w.s === "is", cift = (x, y) => once ? `${y} ${x}` : `${x} ${y}`;
   const okur = tum.filter(([y, x]) => is(y, x) === ad);                                  // poētae: şairin, şaire, şairler
   if (tur === "yaz") return { t: "yaz", tur: "uyum", ...ortak, soru: tr, ad, once, cevap: b, kabul: [b] };
   if (tur === "yt") {

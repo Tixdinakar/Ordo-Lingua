@@ -54,6 +54,7 @@ async function cevapla(p, s, dogru, sinav, sonra) {
   if (s.t === "tanit") { await bas("[data-is]"); return; }
   if (s.t === "sec") await bas(`.sik[data-i="${dogru ? s.d : (s.d + 1) % s.x.length}"]`);
   else if (s.t === "vurgu") await bas(`.hec button[data-i="${dogru ? s.d : (s.d + 1) % s.h.length}"]`);
+  else if (s.t === "bul") await bas(`.bulc [data-b="${dogru ? s.i[0] : await p.evaluate(s => [...document.querySelectorAll(".bulc [data-b]")].map(b => +b.dataset.b).find(i => !s.i.includes(i)), s)}"]`);
   else if (s.t === "diz") {
     const hedef = await p.evaluate(s => { const c = DIL.G.K.c[s.c]; return s.yon === "yt" ? c.tr[0].replace(/[.,;:!?“”"]/g, "").split(/\s+/).filter(Boolean) : c.p.map(p => p[0]); }, s);
     const n = x => x.normalize("NFC").toLocaleLowerCase(s.yon === "yt" ? "tr" : "en"), kul = new Set(), L = dogru ? hedef : hedef.slice(0, -1);
@@ -178,6 +179,14 @@ const SENARYO = {
     await gitEkran(p, "metin", { id: "la10-o", no: 10 }); await p.waitForSelector(".okc"); await foto(p, "38-okuma-sinavi"); await p.click("[data-soru]"); await oturum(p, { yanlis: i => i < 2 }); bekle(/Okuma sınavı bitti/.test(await metin(p)), "okuma sınavı sonucu yok"); await p.click("[data-yol]"); await p.waitForTimeout(100);
     await p.click("#sekme [data-s=ben]").catch(() => gitEkran(p, "ben")); await p.waitForTimeout(150); m = await metin(p); bekle(/Okuduğunu anlama/.test(m) && /yüzde 70/.test(m), "ilerlemede okuma başarısı yok: " + m.slice(0, 600)); await foto(p, "39-okuma-basarisi"); await olc(p, "okuma başarısı");
     await p.click("[data-m]"); await p.waitForSelector(".okc"); await c.close();
+  },
+  async "çözümleme"() {
+    for (const [en, boy, tema] of [[360, 740, "light"], [800, 1280, "dark"]]) {
+      const { c, p, ac } = await cihaz({ en, boy, tema }); await ac(); await doldur(p, 200); const e = `c-${en}-`;
+      const S = await p.evaluate(async () => { const A = await import("./js/cekirdek/alistirma.js"), K = DIL.G.K, L = Object.values(K.c).filter(c => c.u >= 10).flatMap(c => A.cozumle(K, c)); return ["ozne", "nesne", "sifat", "zamir"].map(t => L.filter(s => s.tur === t).at(-1)); });
+      await gitEkran(p, "ders", { tur: "serbest", sorular: S }); await oturum(p, { yanlis: i => i === 3, sonra: async (s, iyi) => { await p.waitForTimeout(200); await foto(p, e + s.tur); await olc(p, "çözümleme " + s.tur); } });
+      await foto(p, e + "sonuc"); await olc(p, "çözümleme sonuç"); await c.close();
+    }
   },
   async "tekrar"() {
     const { c, p, ac } = await cihaz(); await ac(); await doldur(p, 25, 6);
@@ -306,7 +315,7 @@ const SENARYO = {
     // zamir, sum, sahip olmak, nötr, yalnız çoğul, seslenme: ekranda doğru görünüyor mu, eşdeğer biçimler sayılıyor mu?
     const { c, p, ac } = await cihaz(); await ac(); await doldur(p, 60);
     await p.click("#sekme [data-s=sozluk]");
-    for (const [w, bek] of [["ego", /mihi/], ["se", /kendine/], ["arma", /armōrum/], ["sum", /erāmus|sumus/], ["habeo", /sahibim/], ["oppidum", /oppida/], ["dominus", /domine/], ["castra", /kampta?|kamp/], ["dico", /söylüyorum/]]) {
+    for (const [w, bek] of [["ego", /mihi/], ["se", /kendine/], ["arma", /armōrum/], ["sum", /erāmus|sumus/], ["habeo", /sahibim/], ["oppidum", /oppida/], ["dominus", /domine/], ["castra", /kampta?|kamp/], ["is", /eōrum/], ["diu", /uzun süre/], ["dico", /söylüyorum/]]) {
       await p.click(`[data-w="${w}"]`); await p.waitForSelector(".ortu.ac"); await p.waitForTimeout(260); const m = await p.innerText(".ortu"); bekle(bek.test(m), `${w} kartı: ${m.slice(0, 120)}`); bekle(!/undefined|null/.test(m), w + " kartında boş değer");
       await foto(p, "90-kelime-" + w); await olc(p, "kelime " + w); await p.goBack(); await p.waitForTimeout(280);
     }
@@ -318,7 +327,7 @@ const SENARYO = {
       await gitEkran(p, "ders", { tur: "serbest", id: null, no: 9, sorular: [{ t: "yaz", tur: "cumle", yon: "ty", c: id, og: [] }] }); await p.waitForSelector("#cevap"); await p.fill("#cevap", yaz); await p.click("[data-is]"); await p.waitForSelector(".dalt.iyi,.dalt.kotu");
       bekle((await p.$(".dalt.iyi") !== null) === iyi, `${yaz}: ${iyi ? "doğru sayılmalıydı" : "yanlış sayılmalıydı"}`); bekle(sonuc.test(await p.innerText(".dalt")), `${yaz} açıklaması: ${await p.innerText(".dalt")}`); await p.waitForTimeout(220); await foto(p, "92-" + yaz.replace(/ /g, "-")); await p.goBack(); await p.waitForTimeout(150);
     }
-    for (const [no, id] of [[6, "la06-m"], [7, "la07-m"], [8, "la08-m"], [9, "la09-m"], [11, "la11-m"]]) { await gitEkran(p, "metin", { id, no }); await p.waitForTimeout(150); await p.click("[data-tr]"); await foto(p, "93-" + id); await olc(p, id); await p.goBack(); await p.waitForTimeout(100); }
+    for (const [no, id] of [[6, "la06-m"], [7, "la07-m"], [8, "la08-m"], [9, "la09-m"], [11, "la11-m"], [12, "la12-m"]]) { await gitEkran(p, "metin", { id, no }); await p.waitForTimeout(150); await p.click("[data-tr]"); await foto(p, "93-" + id); await olc(p, id); await p.goBack(); await p.waitForTimeout(100); }
     await c.close();
   },
   async "aradan sonra"() {

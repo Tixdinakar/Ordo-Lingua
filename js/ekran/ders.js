@@ -164,7 +164,7 @@ const uyumBos = s => { const b = '<span aria-label="boşluk">_____</span>'; retu
 const TUR = {
   tanit(C) {
     const { K, s, govde } = C, w = K.k[s.k], c = s.c && K.c[s.c], ilk = w.k ? w.k.split(", ") : [w.l];
-    govde.innerHTML = `<p class="yon">Yeni kelime</p><div class="kart"><div class="sesli"><div class="met">${yb(ilk[0], K.kod, "kel")}${ilk.length > 1 ? `<span class="dig" lang="${K.kod}">${esc(ilk.slice(1).join(", "))}</span>` : ""}<p class="oku">Okunuşu: ${okunusSatir(K, w.l)}</p></div>${hop(K, w.l)}</div>
+    govde.innerHTML = `<p class="yon">${w.tn ? "Okurken tanıman yeter, yazdırmam" : "Yeni kelime"}</p><div class="kart"><div class="sesli"><div class="met">${yb(ilk[0], K.kod, "kel")}${ilk.length > 1 ? `<span class="dig" lang="${K.kod}">${esc(ilk.slice(1).join(", "))}</span>` : ""}<p class="oku">Okunuşu: ${okunusSatir(K, w.l)}</p></div>${hop(K, w.l)}</div>
       <p class="anl">${esc(w.a.join(", "))}</p>${w.not ? `<p class="soluk">${esc(w.not)}</p>` : ""}${cinsAd(w) ? `<p class="soluk">${cinsAd(w)} isim</p>` : ""}${w.s === "zamir" ? `<p class="soluk">${["dat", "acc"].map(h => { const i = DILLER[K.kod].haller.indexOf(h), s = Object.keys(w.f)[0]; return `${esc(w.tr[s][i])} <span lang="${K.kod}" style="color:var(--yazi);font-size:18px">${esc(w.f[s][i])}</span>`; }).join(", ")}</p>` : ""}
       ${c ? `<div class="orn"><div class="sesli"><div class="met">${cumleY(K, c)}<p class="soluk">${esc(c.tr[0])}</p></div>${hop(K, c.y, "sade")}</div></div>` : ""}${w.iz ? `<p class="iz">Tanıdık: ${esc(w.iz)}</p>` : ""}</div>`;
     hopBagla(C); kendiOku(C, w.l); return {};
@@ -184,7 +184,7 @@ const TUR = {
     }
     if (s.tur === "uyum") {
       const o = K.k[s.o], yt = s.yon === "yt", tam = yt ? s.soru : s.once ? `${s.x[s.d]} ${s.ad}` : `${s.ad} ${s.x[s.d]}`;
-      govde.innerHTML = `<p class="yon">${yt ? "Ne demek?" : "Sıfatın hangi biçimi uyar?"}</p><div class="sesli"><div class="met"><div class="metin yb" lang="${K.kod}">${yt ? esc(s.soru) : uyumBos(s)}</div><p class="altn">${yt ? "" : `${esc(s.soru)} (${yb(w.l, K.kod)})`}</p></div>${yt ? hop(K, s.soru) : ""}</div>`;
+      govde.innerHTML = `<p class="yon">${yt ? "Ne demek?" : w.s === "is" ? "Zamirin hangi biçimi uyar?" : "Sıfatın hangi biçimi uyar?"}</p><div class="sesli"><div class="met"><div class="metin yb" lang="${K.kod}">${yt ? esc(s.soru) : uyumBos(s)}</div><p class="altn">${yt ? "" : `${esc(s.soru)} (${yb(w.l, K.kod)})`}</p></div>${yt ? hop(K, s.soru) : ""}</div>`;
       hopBagla(C); if (yt) kendiOku(C, s.soru);
       return siklar(C, s.x, s.d, !yt, i => ({ dogru: i === s.d, acik: `<p>${uyumAcik(K, w, o, s.e)}</p>`, notlar: hepsi(s, i === s.d ? 3 : 1), oku: yt ? "" : tam, yazilan: s.x[i], bek: s.x[s.d] }));
     }
@@ -246,6 +246,20 @@ const TUR = {
       isaretle: r => G2.forEach(b => { const y = r.y.includes(b.dataset.e); b.classList.add(y ? "y1" : "d1"); b.style.borderColor = ""; if (y) b.textContent = duz(bicim(K, w, b.dataset.e)); }),
     };
   },
+  bul(C) {
+    const { K, s, govde } = C, c = K.c[s.c], m = yb(c.p[s.f][0], K.kod), dogru = s.i[0];
+    const [b, alt] = { ozne: ["Özneye dokun", `${m}: bunu kim, ne yapıyor?`], nesne: ["Nesneye dokun", `${m} fiilinin nesnesi hangisi?`], sifat: [`${m} hangi ismi anlatıyor?`, "O isme dokun"], zamir: [`${m} hangi ismin yerini tutuyor?`, "O isme dokun"] }[s.tur];
+    govde.innerHTML = `<p class="yon">${b}</p><p class="altn" style="margin-top:0">${alt}</p><div class="metin yb bulc" lang="${K.kod}">${c.p.map((p, i) => `<span class="nw">${i === s.f ? `<mark>${esc(p[0])}</mark>` : `<button type="button" data-b="${i}">${esc(p[0])}</button>`}${esc(p[3])}</span>`).join(" ")}</div>`;
+    const B = $$("[data-b]", govde), neden = { ozne: "Özne nominativus olur.", nesne: "Fiilin doğrudan nesnesi accusativus olur.", sifat: "Sıfat isminin cinsini, sayısını ve hâlini alır.", zamir: "Zamir yerini tuttuğu ismin cinsini ve sayısını alır, hâlini kendi cümlesinden." }[s.tur];
+    const son = i => ({ dogru: s.i.includes(i), acik: `<p>${yerindeAcik(K, c, dogru)}</p><p>${neden} ${esc(c.tr[0])}</p>`, notlar: hepsi(s, s.i.includes(i) ? 3 : 1), oku: c.y, yazilan: c.p[i][0], bek: c.p[dogru][0] });
+    let sec = -1;
+    B.forEach(z => z.onclick = () => {
+      const i = +z.dataset.b;
+      if (C.sinav) { sec = i; B.forEach(x => x.classList.toggle("d1", x === z)); return C.hazir(true); }
+      B.forEach(x => { x.disabled = true; if (s.i.includes(+x.dataset.b) && (+x.dataset.b === dogru || x === z)) x.classList.add("d1"); else if (x === z) x.classList.add("y1"); }); C.cevapla(son(i));
+    });
+    return C.sinav ? { kontrol: () => son(sec) } : {};
+  },
   vurgu(C) {
     const { K, s, govde } = C;
     govde.innerHTML = `<p class="yon">Vurgu hangi hecede?</p><div class="hec">${s.h.map((h, i) => `<button type="button" lang="${K.kod}" data-i="${i}">${esc(h)}</button>`).join("")}</div><p class="altn" style="text-align:center">${esc(s.a || "")}</p>`;
@@ -302,7 +316,7 @@ function sonucEkrani(kap, { v, K, O, oran, puan, gecti, once }) {
   (s || y || $("[data-yol]", kap)).focus({ preventScroll: true });
 }
 function yanlisSatir(K, s, r) {
-  const soru = s.t === "vurgu" ? yb(s.m, K.kod) : s.tur === "hazir" ? s.soru : s.t === "cekim" ? `${yb(gorunen(K.k[s.k]), K.kod)} tablosu` : s.c ? (s.yon === "yt" ? cumleY(K, K.c[s.c]) : esc(K.c[s.c].tr[0])) : s.yon === "yt" ? yb(s.soru, K.kod) : esc(s.soru);
+  const soru = s.t === "vurgu" ? yb(s.m, K.kod) : s.tur === "hazir" ? s.soru : s.t === "cekim" ? `${yb(gorunen(K.k[s.k]), K.kod)} tablosu` : s.c ? (s.yon === "yt" || s.t === "bul" ? cumleY(K, K.c[s.c]) : esc(K.c[s.c].tr[0])) : s.yon === "yt" ? yb(s.soru, K.kod) : esc(s.soru);
   const hedefte = s.t !== "vurgu" && s.tur !== "hazir" && s.yon !== "yt";
   return `<li><div>${soru}</div><p>${r.yazilan ? `Senin: ${hedefte ? yb(r.yazilan, K.kod) : esc(r.yazilan)}` : ""}</p><p class="dg">${hedefte ? yb(r.bek, K.kod) : esc(r.bek)}</p></li>`;
 }

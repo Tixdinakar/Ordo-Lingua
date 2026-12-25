@@ -16,7 +16,12 @@ kelime:
   moerus: "Az geçen ad: Hyginus, Fabulae 257 (Moerus, Moerum, Moerō). Yunancası Μοῖρος, oe çift seslidir."
   nuntius: "Lewis & Short tek maddede: başta sıfat (nuntĭus, a, um), içinde “nuntĭus, ii, m., one who brings intelligence, a reporter, messenger”. Collatinus nūntius, m."
   poenus: "Lewis & Short yalnız gönderme yapar (Poenus, i, v. Poeni): “Poeni, ōrum, m., … the Carthaginians”. Collatinus Poenus."
+  curius: "u kısadır: Lewis & Short Cŭrĭus; vezin de gösterir: Horatius, Carm. 1.12.41 “hunc et incomptis Curium capillis” (Sappho dizesi). Ad olarak seslenmesi -ī (Allen & Greenough § 49.c); Collatinus sıfat gibi -ie veriyor."
+  gallus: "Lewis & Short, Gallus 2: “Gallus, i, m., a Gaul”. Betik aynı yazılan başka maddeye (horoz) bakıyor."
 bicim:
+  is gen.sm: "eius: i iki ünlü arasında çift ünsüz okunur (ei-ius), hece uzun ama e kısadır: Allen & Greenough êius (şapka: uzun hece, kısa ünlü). Lewis & Short ve Collatinus heceyi uzun gösterir (ējus)."
+  is gen.sf: "gen.sm ile aynı."
+  is gen.sn: "gen.sm ile aynı."
   meus voc.sm: "Allen & Greenough § 110.a not ve § 145: meus'un eril seslenmesi mī; Familia Romana 19.94 da mī. Collatinus düzenli “mee” üretiyor."
 cumle: {}
 not:
@@ -24,3 +29,4 @@ not:
   vidēsne: "vidēs + soru eki -ne (Lewis & Short, -nĕ: “interrog. and enclit. part.”)."
   cantāō: "Notta yanlış biçim diye gösteriliyor: cantāō değil cantō."
   ita: "Allen & Greenough 604.a: sondaki a kısa (ită, quiă, pută); Lewis & Short da ĭta ve ĭtăque. Collatinus ĭtā veriyor."
+  Tuticus: "Equus Tuticus, Samnium'da bir durak: Cicero, Att. 6.1.1 (Equotutico); Itinerarium Antonini 112. Sözlüklerde yok; uzunlukları bilinmediği için çizgisiz."

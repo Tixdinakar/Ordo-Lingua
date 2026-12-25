@@ -99,6 +99,8 @@ def kelime(d, no, zamanlar):
             w[a] = d[a]
     if d.get("ozel"):
         w["oz"] = 1
+    if d.get("tani"):                              # yalnız okurken tanınacak: Latinceye çevirtilmez, yazdırılmaz
+        w["tn"] = 1
     taban = d.get("ty") or re.sub(r"\s*\(.*?\)", "", d["a"][0])
     tam = None
     if tur == "f":
@@ -120,8 +122,15 @@ def kelime(d, no, zamanlar):
         w["s"] = tam["sinif"]
         w["f"] = {k: tam[k] for k in "sp" if k in tam}
         w["tr"] = {k: [T.isim(taban, h, "s" if d.get("tek") else k, d.get("tyg")) for h in L.HAL] for k in w["f"]}
+        if d.get("voc") is False and "s" in w["f"]:   # seslenme hâli kaynaklarda tanıklı değil (socius)
+            w["f"]["s"][5] = w["tr"]["s"][5] = ""
         if d.get("tek"):                          # castra: Latincede çoğul, Türkçede tekil (kamp)
             w["tk"] = 1
+    elif tur == "s" and p[0] in L.ISARET:
+        w["s"], w["f"] = p[0], L.isaret(p[0])
+        tam = w["f"]
+        if d.get("ile"):
+            w["il"] = d["ile"]
     elif tur == "s":
         tam = L.sifat(*p[:3])
         if tam["sinif"] != "12" or L.duz(tam["m"]["s"][0]) != p[0]:
@@ -186,6 +195,13 @@ def baglar(par, c, tr=()):
     for i, p in enumerate(par):
         if W[p[1]]["t"] != "s":
             continue
+        if W[p[1]]["s"] in L.ISARET:                      # is vir: “o adam”; yanında uyduğu isim yoksa zamirdir (yerini())
+            j = i + 1
+            while j < len(par) and W[par[j][1]]["t"] == "s" and W[par[j][1]]["s"] not in L.ISARET:
+                j += 1
+            if j < len(par) and c[j] == c[i] and uyar_mi(p[2], par[j][2], W[par[j][1]]):
+                o.append([i, j, 0])
+            continue
         ix = [j for j in range(len(par)) if c[j] == c[i]]
         sm = next((j for j in ix if W[par[j][1]].get("s") == "sum"), None)
         uy = sorted((j for j in ix if uyar_mi(p[2], par[j][2], W[par[j][1]])), key=lambda j: (abs(j - i), j > i))
@@ -212,6 +228,17 @@ def baglar(par, c, tr=()):
                 if b in yk and b == a + 2 and par[a + 1][1] == "et":
                     yk.add(a)
             o.append([i, ad[0] if ad[0] in uy else None, int(i in yk)])
+    return o
+
+
+def yerini(par, bag):
+    """Tek başına duran işaret zamirleri -> [sıra, yerini tuttuğu ismin sırası | None]. Önceki isimlerden cinsi ve sayısı uyan tek bir isim varsa odur."""
+    o, B = [], {i for i, _, _ in bag}
+    for i, p in enumerate(par):
+        if W[p[1]]["t"] == "s" and W[p[1]]["s"] in L.ISARET and i not in B:
+            sc = p[2].split(".")[1]
+            J = [j for j in range(i) if W[par[j][1]]["t"] == "i" and W[par[j][1]]["s"] != "zamir" and (par[j][2][-1], W[par[j][1]]["c"]) == (sc[0], sc[1])]
+            o.append([i, J[-1] if len({par[j][1] for j in J}) == 1 else None])
     return o
 
 
@@ -278,7 +305,7 @@ def coz(yer, la, ipucu, dizin, bilinen):
     return par
 
 
-def kurallar(par):
+def kurallar(par, tek=()):
     """Latincede sıra serbest; bozulmaması gerekenler: cümlecik sırası, edat+isim, nōn+sonraki, X et Y, tamlayan, sıfat+isim (['s',sıfat,isim]: önce de sonra da olur).
     c: her kelimenin cümleciği (-1: seslenme, her yerde durabilir). k: ['b',i] i'den hemen sonra i+1 gelir | ['y',i,j] yan yana | ['e',i,j,k] j ortada."""
     fiil = [p[1] and W[p[1]]["t"] == "f" for p in par]
@@ -309,9 +336,9 @@ def kurallar(par):
             k.append(["e", i - 1, i, i + 1])
         elif w["t"] == "b" and i and c[i] != c[i - 1]:
             k.append(["i", i])                      # yeni cümleciğin ilk kelimesi
-        if p[2].startswith("gen") and w["t"] == "i" and i:
+        if p[2].startswith("gen") and (w["t"] == "i" or i in tek) and i:
             j = i - 1
-            while j >= 0 and W[par[j][1]]["t"] == "s" and uyar_mi(par[j][2], p[2], w):      # bonae rēgīnae fīlia
+            while j >= 0 and W[par[j][1]]["t"] == "s" and w["t"] == "i" and uyar_mi(par[j][2], p[2], w):      # bonae rēgīnae fīlia
                 j -= 1
             if j >= 0:
                 k.append(["y", j, i])
@@ -321,10 +348,19 @@ def kurallar(par):
 VAR = {"praes": "var", "impf": "vardı", "fut": "olacak", "perf": "vardı", "plup": "vardı", "futp": "olacak"}
 
 
-def yerinde(par, c, tr):
+def zf(par, c, i):
+    """Zamiri nesne alan fiil Türkçede başka hâl istiyorsa (eum timeō: ondan) o hâl"""
+    f = next((W[q[1]] for j, q in [*enumerate(par)][i + 1:] + [*enumerate(par)][:i][::-1] if c[j] == c[i] and W[q[1]]["t"] == "f"), None)
+    return {"abl": "den", "dat": "dat"}.get((f or {}).get("yh"), "")
+
+
+def yerinde(par, c, tr, tek=()):
     """Kelimeye dokununca görünen karşılık cümledeki göreviyle ayrılıyorsa beşinci göze yazılır (silvam timet: ormandan)."""
     for i, p in enumerate(par):
         w, (a, _, b) = W[p[1]], p[2].partition(".")
+        if i in tek:                                             # eam spectō: onu
+            p.append(T.isaret(w["s"], a, b[0], T.HAL_EDAT.get(edat(par, i), "") or zf(par, c, i) if a == "acc" else T.HAL_EDAT.get(edat(par, i), "")))
+            continue
         f = next((W[q[1]] for j, q in enumerate(par) if c[j] == c[i] and j > i and W[q[1]]["t"] == "f"), None) \
             or next((W[q[1]] for j, q in reversed(list(enumerate(par))) if c[j] == c[i] and W[q[1]]["t"] == "f"), None)
         if w["t"] == "i" and a == "acc" and f and f.get("yh") and not edat(par, i):
@@ -352,13 +388,16 @@ def degisik(par, tr, bag=()):
             s2 = "p" if p[2].endswith("s") else "s"
             o.append([i, L.duz(w["f"][s2][L.HAL.index("abl")]), f"abl.{s2}"])
     for i, h, yk in bag:                                    # “mutluyum”: konuşan kadınsa laeta, erkekse laetus
-        if h == -1 and yk:
+        if h == -1 and yk and not any(W[q[1]].get("s") in L.ISARET and q[2].startswith("nom") for q in par):      # is laetus est: cinsi belli
             w, sy = W[par[i][1]], par[i][2][-2]
             for cn in "mf":
                 if cn != par[i][2][-1]:
                     b = L.duz(w["f"][sy + cn][0])
                     o.append([i, b[0].upper() + b[1:] if par[i][0][0].isupper() else b, f"nom.{sy}{cn}"])
     return o
+
+
+BELIRSIZ = []
 
 
 def cumle(yer, s, dizin, bilinen):
@@ -374,7 +413,8 @@ def cumle(yer, s, dizin, bilinen):
             hata(yer, f"Türkçe cümle noktasız: {t}")
     if len(set(tr)) != len(tr):
         hata(yer, f"aynı çeviri iki kez: {s}")
-    c, k = kurallar(par)
+    c, _ = kurallar(par)
+    c, k = kurallar(par, [i for i, _ in yerini(par, baglar(par, c, tr))])
     bag = baglar(par, c, tr)
     for i, h, yk in bag:
         if h is None:
@@ -382,12 +422,17 @@ def cumle(yer, s, dizin, bilinen):
             return None
         if not yk:
             k.append(["s", i, h])
-    yerinde(par, c, tr)
+    zm = yerini(par, bag)
+    yerinde(par, c, tr, [i for i, _ in zm])
     o = {"id": "c" + ozet(L.kisalt(la).lower())[:6], "y": la, "tr": tr, "p": par}
     if y := degisik(par, tr, bag):
         o["ya"] = y
     if bag:
         o["s"] = bag
+    if x := [z for z in zm if z[1] is not None]:                # z: zamir hangi ismin yerini tutuyor
+        o["z"] = x
+    if len(x) < len(zm):
+        BELIRSIZ.append(f"{yer}: {la}")
     if any(c):
         o["c"] = c
     if k:
@@ -563,6 +608,9 @@ def kurs(kod):
                 for p in c["p"]:
                     kul[p[1]] = kul.get(p[1], 0) + 1
                 dd["c"].append(c["id"])
+                if BELIRSIZ:
+                    uyar(y2, f"zamirin kimi gösterdiği cümleden belli değil: {c['y']}")
+                    BELIRSIZ.clear()
                 o["cumle"].append(c)
             if d.get("sahis"):
                 dd["sahis"] = d["sahis"]
@@ -574,7 +622,7 @@ def kurs(kod):
         for i in kendi:
             if i not in ogretilen and not W[i].get("oz"):
                 hata(yer, f"kelime hiçbir derste öğretilmiyor: {W[i]['l']}")
-            elif kul.get(i, 0) < 2 and not W[i].get("oz"):
+            elif kul.get(i, 0) < 2 and not W[i].get("oz") and not W[i].get("tn"):
                 uyar(yer, f"“{W[i]['l']}” yalnız {kul.get(i, 0)} cümlede geçiyor")
         for tur, harf in METIN:
             if not (m := u.get(tur)):
@@ -590,6 +638,7 @@ def kurs(kod):
                     uyar(y2, f"{nk} kelime; {az}–{cok} arası olmalı")
             if tur == "okuma":                               # görülmemiş metin: önceki hiçbir cümle geçmez
                 o[tur]["sinav"] = 1
+            BELIRSIZ.clear()
             for c in o[tur]["cumle"]:
                 if tur != "metin" and c["id"] in gorulen:
                     hata(y2, f"cümle başka yerde de var: {c['y']} ({gorulen[c['id']]})")

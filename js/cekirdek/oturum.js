@@ -18,7 +18,17 @@ const zamanKur = (K, dersler) => {
 };
 const uniteKelime = (K, no) => Object.values(K.k).filter(w => w.u <= no && !w.oz);
 
+const kelYaz = (K, w, r, havuz) => w.tn ? A.kelimeSec(K, w, "yt", r, havuz) : A.kelimeYaz(K, w);
+/** Verilen cümlelerden bir çözümleme sorusu; noktalar verilirse önce onları ölçen. Zamir ve sıfat, özne–nesneden önce gelir. */
+function bulSoru(K, S, r, noktalar) {
+  const L = S.filter(c => c.u >= 5).flatMap(c => A.cozumle(K, c)), on = noktalar ? L.filter(s => s.og.some(a => noktalar.includes(a.slice(2)))) : [], M = on.length ? on : L;
+  if (!M.length) return null;
+  const T = [...new Set(M.map(s => s.tur))], az = T.filter(t => t === "zamir" || t === "sifat"), t = az.length && r() < .6 ? r.sec(az) : r.sec(T);
+  return r.sec(M.filter(s => s.tur === t));
+}
 function cumleSoru(K, c, tur, r, L, o, noktalar) {
+  if ((tur === "ty" || tur === "yaz") && c.p.some(p => K.k[p[1]].tn)) tur = "yt";      // yalnız tanınacak kelime Latinceye çevirtilmez
+  if (tur === "bul") { const b = bulSoru(K, [c], r); if (b) return b; tur = "yt"; }
   if (tur === "dinle" && !o.ses) tur = "yt";
   if (tur === "ty" && o.klavye) tur = "yaz";
   if (tur === "bosluk") { const b = A.bosluk(K, c, r, noktalar); if (b) return b; tur = "ty"; }
@@ -62,6 +72,7 @@ export function dersKur(K, id, o) {
   G(0, "tablo");
   sec.forEach((c, i) => {
     q.push(cumleSoru(K, c, T[i], r, cumle, o, d.n));
+    if (i === 2 || i === 4) { const b = bulSoru(K, S.filter(x => x !== c), r, d.n); if (b && !q.some(s => s.t === "bul" && s.c === b.c && s.f === b.f)) q.push(b); }
     if (i === 1) G(1, "yt"); if (i === 3) G(2, "ty"); if (i === sec.length - 1) G(3, "yaz");
   });
   return q;
@@ -85,6 +96,7 @@ function ogelerden(K, H, L, r, en, o) {
       const n = K.n[id];
       if (n.tur === "vurgu") s = H.vurgu.length ? A.vurguSor(r.sec(H.vurgu)) : null;
       else if (!n.tur) { const S = H.soru.filter(x => x.n === id); s = S.length ? A.hazirSoru(r.sec(S), r) : null; }
+      else if (!o.kolay && n.tur !== "fiil" && r() < .35 && (s = bulSoru(K, H.cumle, r, [id])) && s.og.includes(a)) { /* çözümleme */ }
       else s = noktaSoru(K, id, H.kelime, r, g <= 1 ? r.sec(["yt", "tablo"]) : g === 2 ? r.sec(["ty", "yt", "tablo"]) : "yaz");
     } else {
       const w = K.k[id];
@@ -93,7 +105,7 @@ function ogelerden(K, H, L, r, en, o) {
         const c = S[0][0]; kul.add(c.id);
         s = cumleSoru(K, c, g <= 1 ? r.sec(["yt", "yt", "bosluk"]) : g === 2 ? r.sec(["ty", "yt", "bosluk"]) : r.sec(["yaz", "ty", "yt"]), r, H.cumle, o);
         if (!s.og.includes(a)) s = A.kelimeSec(K, w, "yt", r, havuz);
-      } else s = g <= 1 ? A.kelimeSec(K, w, "yt", r, havuz) : g === 2 ? A.kelimeSec(K, w, "ty", r, havuz) : A.kelimeYaz(K, w);
+      } else s = g <= 1 ? A.kelimeSec(K, w, "yt", r, havuz) : g === 2 ? A.kelimeSec(K, w, "ty", r, havuz) : kelYaz(K, w, r, havuz);
     }
     if (s) { q.push(s); s.og.forEach(x => bekler.delete(x)); }
     bekler.delete(a);
@@ -110,7 +122,7 @@ export function serbestKur(K, og, biten, tur, o) {
     return Array.from({ length: 12 }, (_, i) => noktaSoru(K, r.sec(N), H.kelime, r, ["tablo", "yt", "ty", "yaz"][i % 4])).filter(Boolean);
   }
   if (tur === "dinle") return r.al(H.cumle, 10).map(c => cumleSoru(K, c, "dinle", r, H.cumle, { ...o, ses: true }));
-  if (tur === "kelime") return r.al(H.kelime, 14).map((w, i) => i % 3 === 2 ? A.kelimeYaz(K, w) : A.kelimeSec(K, w, i % 3 ? "ty" : "yt", r, havuz));
+  if (tur === "kelime") return r.al(H.kelime, 14).map((w, i) => i % 3 === 2 ? kelYaz(K, w, r, havuz) : A.kelimeSec(K, w, i % 3 ? "ty" : "yt", r, havuz));
   const L = Object.entries(og).filter(([a, k]) => k.l > 0 || k.s < 3).filter(([a]) => K.k[a.slice(2)] || K.n[a.slice(2)]).sort((a, b) => b[1].l - a[1].l || a[1].s - b[1].s).slice(0, 15);
   return ogelerden(K, H, L, r, 12, o);
 }
@@ -134,8 +146,8 @@ export function konuKur(K, og, biten, secim, o) {
     if (!n.tur) { const x = S.filter(s => s.n === id); return x.length ? A.hazirSoru(r.sec(x), r) : null; }
     return noktaSoru(K, id, H.kelime, r, ["yt", "tablo", "ty", "yaz"][(i + Math.floor(i / N.length)) % 4]);
   };
-  const T = ["yt", "bosluk", "ty", "yt", "yaz"], cumle = i => cumleSoru(K, C[i % C.length], T[(i + Math.floor(i / C.length)) % T.length], r, H.cumle, o);
-  const kel = i => { const w = W[i % W.length], t = (i + Math.floor(i / W.length)) % 3; return t === 2 ? A.kelimeYaz(K, w) : A.kelimeSec(K, w, t ? "ty" : "yt", r, havuz); };
+  const T = ["yt", "bosluk", "ty", "bul", "yaz"], cumle = i => cumleSoru(K, C[i % C.length], T[(i + Math.floor(i / C.length)) % T.length], r, H.cumle, o);
+  const kel = i => { const w = W[i % W.length], t = (i + Math.floor(i / W.length)) % 3; return t === 2 ? kelYaz(K, w, r, havuz) : A.kelimeSec(K, w, t ? "ty" : "yt", r, havuz); };
   const tur = [[N, nokta], [C, cumle], [N, nokta], [C, cumle], [W, kel]].filter(([L]) => L.length), say = new Map(), gor = new Set(), q = [];
   for (let i = 0; tur.length && q.length < secim.n && i < secim.n * 8; i++) {
     const f = tur[i % tur.length][1], j = say.get(f) || 0, s = f(j); say.set(f, j + 1);
@@ -158,5 +170,6 @@ export function sinavKur(K, no, o) {
   for (let i = 0; i < 6; i++) q.push(noktaSoru(K, N[i % N.length], kelime, r, ["yt", "ty", "yaz"][i % 3]));
   const C = r.al(kendi, 8);
   ["bosluk", "bosluk", "ty", "ty", "yt", "yt", "yaz", "yaz"].forEach((t, i) => C[i] && q.push(cumleSoru(K, C[i], t, r, cumle, { ...o, ses: false }, N)));
+  if (no >= 5) for (let i = 0; i < 2; i++) { const b = bulSoru(K, kendi, r, i ? null : N); if (b && !q.some(s => s && s.t === "bul" && s.c === b.c)) q.push(b); }
   return r.karistir(q.filter(Boolean));
 }

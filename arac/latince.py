@@ -119,6 +119,18 @@ def zamir(l):
     return {"sinif": "zamir", sayi: b}
 
 
+# işaret zamirleri: cinse göre çekilir, sıfat gibi de durur (is vir), tek başına da (eum videō). nom gen dat acc abl
+ISARET = {
+    "is": {"sm": ["is", "eius", "eī", "eum", "eō"], "pm": ["eī", "eōrum", "eīs", "eōs", "eīs"],
+           "sf": ["ea", "eius", "eī", "eam", "eā"], "pf": ["eae", "eārum", "eīs", "eās", "eīs"],
+           "sn": ["id", "eius", "eī", "id", "eō"], "pn": ["ea", "eōrum", "eīs", "ea", "eīs"]},
+}
+
+
+def isaret(l):
+    return {k: [*v, ""] for k, v in ISARET[l].items()}
+
+
 def isim(nom, gen, cins, i_govde=False, cogul=True):
     """Döner: {sinif, s:[nom gen dat acc abl voc], p:[...]}"""
     f = {}

@@ -514,6 +514,13 @@ def turkce_bek(K, c, i):
                 if habeo and h == "acc":
                     o += iyelik(cog, "nom")
         return o
+    if w["t"] == "s" and w["s"] in L.ISARET and not any(a == i for a, _, _ in bag(K, c)):
+        h, s = tag.split(".")
+        yer = T.HAL_EDAT.get(edati(c, i), "")
+        fi = fiili(K, c, i)
+        if h == "acc" and not yer and fi is not None and K[P[fi][1]].get("yh"):
+            yer = {"abl": "den", "dat": "dat"}[K[P[fi][1]]["yh"]]
+        return [T.isaret(w["s"], h, s[0], yer)]
     if w["t"] == "s":
         return [trk(a) for a in w["a"]]
     if wid == "non" and not any(K[P[j][1]]["t"] == "f" for j in cumlecik(c, i)):
@@ -945,7 +952,8 @@ def main():
         if d["metin"] < 5:
             s.append(f"antik metinlerde en sık biçimi {d['metin']} kez")
         if s and w["id"] in ek:
-            d["elle"], s = ek[w["id"]], []
+            # gerekçe uzunluktan söz etmiyorsa uzunluk farkı örtülmez (Curius böyle Cūrius diye kaçmıştı)
+            d["elle"], s = ek[w["id"]], [x for x in s if "uzunluk" in x and "zunlu" not in ek[w["id"]]]
             n["elle"] += 1
         sorun += [f"kelime {w['l']}: {x}" for x in s]
         n["kelime"] += 1

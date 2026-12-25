@@ -13,7 +13,7 @@ YUMUSAR_FIIL = {"et", "git", "tat", "güt", "dit", "seyret", "affet", "hisset", 
                 "keşfet", "bahset", "kastet", "zikret", "küfret", "devret", "terk et", "fethet", "mahvet", "farzet", "hükmet", "kahret", "vadet", "naklet"}
 # İki heceli ama son ünsüzü yumuşamayan ya da hece düşen isimler: {kök: ünlüyle başlayan ekten önceki gövde}
 GOVDE = {"su": "suy", "oğul": "oğl", "şehir": "şehr", "burun": "burn", "ağız": "ağz", "boyun": "boyn", "beyin": "beyn",
-         "nehir": "nehr", "zehir": "zehr", "şiir": "şiir", "zafer": "zafer", "millet": "millet", "devlet": "devlet", "hayat": "hayat",
+         "nehir": "nehr", "zehir": "zehr", "şiir": "şiir", "zafer": "zafer", "millet": "millet", "işaret": "işaret", "ganimet": "ganimet", "hareket": "hareket", "ticaret": "ticaret", "cesaret": "cesaret", "ziyaret": "ziyaret", "eyalet": "eyalet", "alet": "alet", "devlet": "devlet", "hayat": "hayat",
          "cumhuriyet": "cumhuriyet", "adalet": "adalet", "hak": "hakk", "at": "at", "ok": "ok", "et": "et", "ot": "ot",
          "yurt": "yurd", "dert": "derd", "kurt": "kurd", "gök": "göğ", "çok": "çoğ", "renk": "reng"}
 
@@ -131,6 +131,20 @@ ZAMIRLER = {
     "nōs": ["biz", "(bizim)", "bize", "bizi", "bizimle", "bizden"], "vōs": ["siz", "(sizin)", "size", "sizi", "sizinle", "sizden"],
     "sē": [None, "(kendinin)", "kendine", "kendini", "kendiyle", "kendinden"],
 }
+
+
+# tek başına duran işaret zamiri: nom gen dat acc, ile, -den; loc: in eā, siz: sine eō
+ISARET = {"is": {"s": ["o", "onun", "ona", "onu", "onunla", "ondan"], "p": ["onlar", "onların", "onlara", "onları", "onlarla", "onlardan"]}}
+
+
+def isaret(l, h, sayi, yer=""):
+    """yer: edattan gelen hâl (loc | ile | dat | den | siz)"""
+    z = ISARET[l][sayi]
+    if yer == "loc":
+        return "onda" if sayi == "s" else "onlarda"
+    if yer == "siz":
+        return "onsuz" if sayi == "s" else "onlarsız"
+    return z[{"ile": 4, "den": 5, "dat": 2}.get(yer) or {"nom": 0, "gen": 1, "dat": 2, "acc": 3, "abl": 4}[h]]
 
 
 def zamir(l):

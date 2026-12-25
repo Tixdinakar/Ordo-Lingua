@@ -173,6 +173,13 @@ dene("bütün dersler, sınavlar ve tekrarlar kurulur; her soru çözülebilir",
     if (s.t === "yaz" && s.tur !== "cumle") assert.ok(s.soru && s.kabul.every(Boolean), yer);
     if (s.t === "cekim") { const d = s.bos.map(e => A.duz(A.bicim(K, K.k[s.k], e))); for (const b of d) assert.ok(s.tas.includes(b), yer); }
     if (yer !== "dinle") assert.notEqual(s.yon, "dinle", yer + ": dinleme sorusu");
+    if (s.t === "bul") {
+      const x = K.c[s.c], w = K.k[x.p[s.i[0]][1]]; assert.ok(!s.i.includes(s.f) && x.p.length - 1 > s.i.length, yer + " çözümleme: " + x.y);
+      if (s.tur === "ozne") assert.ok(x.p[s.i[0]][2].startsWith("nom"), x.y); if (s.tur === "nesne") assert.ok(x.p[s.i[0]][2].startsWith("acc"), x.y);
+      if (s.tur === "zamir") assert.equal(w.c, x.p[s.f][2].slice(-1), x.y);
+    }
+    if (s.c && (s.yon === "ty" || s.t === "yaz")) assert.ok(!K.c[s.c].p.some(p => K.k[p[1]].tn), yer + ": tanınacak kelime Latinceye çevirtiliyor");
+    if (s.k && K.k[s.k].tn) assert.notEqual(s.yon, "ty", yer);
     if (s.t === "vurgu") assert.equal(s.h.join(""), s.m);
     for (const o of s.og) assert.ok(K.k[o.slice(2)] || K.n[o.slice(2)], o);
   };

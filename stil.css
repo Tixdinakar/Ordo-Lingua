@@ -394,3 +394,8 @@ table.uc abbr{text-decoration:none}
 .okb i{grid-column:2;grid-row:1/3;height:8px;border-radius:4px;background:var(--cizgi);overflow:hidden}
 .okb i b{display:block;height:100%;background:var(--sari)}
 .okb .y{grid-column:3;grid-row:1/3;text-align:right;font-variant-numeric:tabular-nums}
+.bulc{font-size:27px;line-height:1.9;margin-top:14px}
+.bulc button{font:inherit;color:inherit;padding:2px 7px;margin:0 -2px;border-radius:8px;border-bottom:2px solid var(--cizgi2)}
+.bulc mark{background:var(--sari);color:var(--sari-ust);padding:2px 6px;border-radius:8px}
+.bulc .d1{background:var(--dogru-ac);border-color:var(--dogru)}
+.bulc .y1{background:var(--yanlis-ac);border-color:var(--yanlis)}
