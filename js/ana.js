@@ -35,7 +35,7 @@ function ciz(yon) {
   if (aktif && aktif !== s) aktif.kaydir = ekran.scrollTop;
   if (birak) { const b = birak; birak = null; Promise.resolve(b).then(f => f && f()); }
   const k = document.createElement("div");
-  uyg.classList.toggle("tam", s.ekran === "ders" || s.ekran === "morsders");
+  uyg.classList.toggle("tam", ["ders", "morsders", "metin", "uzun"].includes(s.ekran));
   ekran.replaceChildren(k); ekran.scrollTop = 0;
   sekmeler();
   const r = EKRAN[s.ekran](k, s.veri || {});
