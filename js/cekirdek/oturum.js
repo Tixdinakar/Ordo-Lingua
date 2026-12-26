@@ -39,6 +39,7 @@ function cumleSoru(K, c, tur, r, L, o, noktalar) {
 function noktaSoru(K, nid, ws, r, tur, sahis) {
   const n = K.n[nid], uy = A.noktaKelime(K, n, ws);
   if (!uy.length) return null;
+  if (n.sinif === "quī" && tur !== "tablo") { const s = A.ilgiSor(K, n, r); if (s) return s; }
   if (n.tur === "sifat") {
     const ik = uy.filter(w => w.il);                             // meus, tuus: Türkçesi ismin ekini de değiştirir, cümlede ve tabloda sorulur
     return tur === "tablo" || !ik.length ? A.sifatTablo(K, n, r.sec(uy), r) : A.uyumSor(K, n, r.sec(ik), r, tur);

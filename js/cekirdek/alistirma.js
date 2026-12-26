@@ -25,6 +25,8 @@ export function anlam(K, w, e) {
 export const gorunen = w => w.t === "f" && w.k ? w.k.split(", ")[1] : w.l;
 /** İşaret zamiri: is, hic, ille. Yanında isim varsa sıfattır, isimden önce söylenir. */
 export const isaretMi = w => w.s === "is" || w.s === "hic" || w.s === "ille";
+/** İlgi zamiri quī, quae, quod: cinsi ve sayısı öndeki isimden, hâli kendi cümleciğinden. */
+export const ilgiMi = w => w.s === "quī";
 const yalin = s => s.replace(/\s*\(.*?\)/g, "").toLocaleLowerCase("tr");
 const cinsUyar = (n, w) => !n.cins || n.cins.includes(w.c);
 /** Biçimin gramer noktası: hangi ünitede öğretildi? */
@@ -116,18 +118,24 @@ export function bosluk(K, c, r, noktalar) {
   return { t: "sec", tur: "bosluk", c: c.id, i, k: w.id, e: p[2], ...siklar(r, duz(bicim(K, w, p[2])), r.karistir(yakinBicim(K, w, p[2])).filter(x => !olur.has(x.toLowerCase()))), og: n ? ["g:" + n] : kelOg(w) };
 }
 
+/** İlgi zamiri tek başına sorulmaz: quī'nin biçimini cümlesi belirler. Öğrenilmiş cümlelerden biri, zamirin yeri boş. */
+export function ilgiSor(K, n, r) {
+  const S = Object.values(K.c).filter(c => c.p.some(p => ilgiMi(K.k[p[1]]) && noktaBul(K, K.k[p[1]], p[2]) === n.id) && c.p.every(p => K.k[p[1]].oz || K.ogretilen.has(p[1])));
+  return S.length ? bosluk(K, r.sec(S), r, [n.id]) : null;
+}
+
 // ---------- cümle çözümleme ----------
 /** Cümlede doğru kelimeye dokun. tur: ozne | nesne | sifat (hangi ismi anlatıyor) | zamir (kimin yerini tutuyor). f: sorulan kelime, i: doğru cevaplar. */
 export function cozumle(K, c) {
   const P = c.p, n = P.length, cl = c.c || P.map(() => 0), w = i => K.k[P[i][1]], L = [];
   if (n < 3) return L;
-  const edatli = i => { let j = i - 1; while (j >= 0 && w(j).t === "s") j--; return j >= 0 && w(j).t === "e"; };
+  const edatli = i => { let j = i - 1; while (j >= 0 && w(j).t === "s" && !ilgiMi(w(j))) j--; return j >= 0 && w(j).t === "e"; };
   const katan = i => [i, ...(c.s || []).filter(([, h, y]) => h === i && !y).map(x => x[0])];       // “bona puella”: sıfatına dokunmak da olur
   const ekle = (tur, f, i) => { const m = tur === "ozne" || tur === "nesne" ? i : f, k = w(m), g = noktaBul(K, k, P[m][2]); L.push({ t: "bul", tur, c: c.id, f, i: katan(i).filter(x => x !== f), og: g ? ["g:" + g] : kelOg(k) }); };
   const ort = P.some(p => p[2].startsWith("epp."));                                               // captus est: fiil ortaçtır, sum sayılmaz
   for (const no of new Set(cl)) {
     if (no < 0) continue;
-    const ix = P.map((_, i) => i).filter(i => cl[i] === no), F = ix.filter(i => w(i).t === "f" && !(ort && w(i).s === "sum" && ix.some(j => P[j][2].startsWith("epp.")))), is = i => w(i).t === "i" || isaretMi(w(i)) && !(c.s || []).some(x => x[0] === i);
+    const ix = P.map((_, i) => i).filter(i => cl[i] === no), F = ix.filter(i => w(i).t === "f" && !(ort && w(i).s === "sum" && ix.some(j => P[j][2].startsWith("epp.")))), is = i => w(i).t === "i" || ilgiMi(w(i)) || isaretMi(w(i)) && !(c.s || []).some(x => x[0] === i);
     if (!F.length || F.some(i => w(i).s === "sum") || ix.length < 2) continue;
     const N = ix.filter(i => is(i) && P[i][2].startsWith("nom")), A = ix.filter(i => is(i) && P[i][2].startsWith("acc") && !edatli(i));
     if (N.length === 1) ekle("ozne", F[0], N[0]);
@@ -135,7 +143,7 @@ export function cozumle(K, c) {
   }
   const isim = P.filter((p, i) => w(i).t === "i").length;
   for (const [a, h, y] of c.s || []) if (h >= 0 && !y && isim > 1) ekle("sifat", a, h);
-  for (const [a, h] of c.z || []) if (isim > 1 || n > 3) ekle("zamir", a, h);
+  for (const [a, h] of c.z || []) if (w(h).t === "i" && (isim > 1 || n > 3)) ekle("zamir", a, h);
   return L.filter(s => n - 1 > s.i.length);                                                       // seçilecek yanlış kelime kalmıyorsa soru değildir
 }
 

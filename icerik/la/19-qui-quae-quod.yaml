@@ -1,0 +1,263 @@
+no: 19
+kaynak:
+  perek: "İlgi zamiri"
+  familia: "3. bölüm (quī, quae, quem, quam)"
+
+noktalar:
+  - {id: z-qui-nom, ad: "quī, quae, quod: özne (koşan)", tur: sifat, sinif: "quī", hal: [nom]}
+  - {id: z-qui-acc, ad: "quem, quam, quod: nesne (gördüğüm)", tur: sifat, sinif: "quī", hal: [acc]}
+  - {id: z-qui-obl, ad: "cuius, cui, quō, quā: -in, -e, edatla", tur: sifat, sinif: "quī", hal: [gen, dat, abl]}
+
+not: |
+  “Koşan çocuk”, “gördüğüm kız”. Türkçe bunu fiile ek takarak yapar ve ismin önüne koyar. Latince çoğu zaman ismin arkasına küçük bir cümle ekler, başına da **ilgi zamirini** getirir: *quī, quae, quod*.
+
+  > Puer, quī dormit, parvus est. = Uyuyan çocuk küçük.
+  > Puella, quam videō, rīdet. = Gördüğüm kız gülüyor.
+
+  ## İki soru, iki cevap
+
+  - **Cinsi ve sayısı** önündeki isimden gelir: *puer* için *quī*, *puella* için *quae*, *templum* için *quod*.
+  - **Hâli** kendi küçük cümlesindeki işinden gelir: özneyse nominativus, nesneyse accusativus.
+
+  İkinci örnekte *puella* özne, ama *quam* accusativus; çünkü *videō*'nun nesnesi odur.
+
+  ## Çekimi
+
+  {{sifat quī s}}
+
+  {{sifat quī p}}
+
+  *cuius* ile *cui*, *huius* ile *huic* gibidir; cins ayırmaz.
+
+  ## Türkçesi nasıl bulunur?
+
+  | Zamir | İşi | Türkçesi |
+  | *quī currit* | özne | koş**an** |
+  | *quem videō* | nesne | gör**düğüm** |
+  | *cui crēdō* | -e | inan**dığım** |
+  | *cuius fīlius dormit* | -in | oğlu uyuy**an** |
+  | *in quā habitō* | edatla | yaşa**dığım** |
+
+  Önce zamiri bul, sonra o küçük cümlenin fiilini. Zamir özneyse **-en**, değilse **-diği**; *cuius*'ta özne onun oğluysa, atıysa yine **-en**. Türkçe burada şimdiki zamanla geçmişi ayırmaz: *quī currit* de *quī cucurrit* de “koşan”dır.
+
+  ! Edat zamirin önünde durur: *urbs, in quā habitō*. *cum* iki yerde de durabilir: Livius *cum quō* yazar, Caesar ile Cicero daha çok *quōcum, quibuscum*.
+
+  ## Kaçanlar
+
+  Önde isim yoksa *is* onun yerini tutar: *eī, quī fugiunt* kaçanlar, *id, quod videō* gördüğüm şey. Caesar bunu sık kullanır.
+
+  ! *quae* dört işe yarar: “-en” (dişil tekil, dişil çoğul, nötr çoğul) ve nötr çoğulun nesnesi. Öndeki isme ve fiile bak.
+
+  Virgüller eski Romalılardan kalmadı, sonradan kondu. Bu kursta küçük cümle hep iki virgül arasında; birçok baskıda virgül yoktur, orada seni *quī* uyarır.
+
+kelimeler:
+  - {k: "quī, quae, quod", t: s, a: ["-en, -diği"], not: "ilgi zamiri: önündeki ismi anlatan küçük cümleyi açar"}
+  - {k: "liber, librī", c: m, a: [kitap], iz: "İng. library, İt. libro"}
+  - {k: "cadō, cadere, cecidī, cāsum", a: [düşmek], iz: "kaza anlamında İng. accident; kadavra"}
+  - {k: "quaerō, quaerere, quaesīvī, quaesītum", a: [aramak], iz: "İng. question, request"}
+  - {k: "accipiō, accipere, accēpī, acceptum", a: [almak], iz: "akseptör, İng. accept"}
+  - {k: "emō, emere, ēmī, ēmptum", a: [satın almak], iz: "İng. pre-empt"}
+  - {k: "ānulus, ānulī", c: m, a: [yüzük], iz: "anulus fibrosus (omurlar arası diskin halkası)"}
+  - {k: "perdō, perdere, perdidī, perditum", a: [kaybetmek], tani: true, iz: "İt. perdere"}
+  - {k: "bēstia, bēstiae", c: f, a: [hayvan], iz: "İng. beast"}
+  - {k: "intrō, intrāre, intrāvī, intrātum", a: [girmek], yh: dat, iz: "İng. enter, intra-"}
+  - {k: "vestīgium, vestīgiī", c: n, a: [iz], iz: "vestigial (körelmiş) organ"}
+  - {k: "spēlunca, spēluncae", c: f, a: [mağara], iz: "İng. spelunker (mağaracı)"}
+  - {k: "crēdō, crēdere, crēdidī, crēditum", a: [inanmak], iz: "kredi, İt. credere", not: "dativus ister, Türkçedeki gibi: sana inanıyorum"}
+  - {k: "reddō, reddere, reddidī, redditum", a: [geri vermek], iz: "İng. render"}
+  - {k: "auxilium, auxiliī", c: n, a: [yardım], iz: "İng. auxiliary (yardımcı)"}
+  - {k: "fortūna, fortūnae", c: f, a: [talih], iz: "İng. fortune"}
+  - {k: "aeger, aegra, aegrum", t: s, a: [hasta], ile: [puer, puella, leo, equus, miles, rex, canis], iz: "aegrōtus (hasta kişi)"}
+  - {k: "piscis, piscis", c: m, i: true, a: [balık], iz: "İt. pesce; Pisces (Balık burcu)"}
+  - {k: tamen, t: z, a: [yine de]}
+  - {k: "cēlō, cēlāre, cēlāvī, cēlātum", a: [saklamak], tani: true, iz: "İng. conceal"}
+  - {k: "vulpēs, vulpis", c: f, i: true, a: [tilki], tani: true, iz: "Vulpes vulpes (kızıl tilki)"}
+  - {k: "cauda, caudae", c: f, a: [kuyruk], tani: true, iz: "cauda equina, kaudal"}
+  - {k: "vacca, vaccae", c: f, a: [inek], tani: true, iz: "vaksin: ilk aşı inek çiçeğindendi"}
+  - {k: "piscātor, piscātōris", c: m, a: [balıkçı], tani: true, iz: "İt. pescatore"}
+  - {k: "Herculēs, Herculis", c: m, a: [Herkül], ozel: true}
+  - {k: "Cācus, Cācī", c: m, a: [Cacus], ozel: true}
+  - {k: "Polycratēs, Polycratis", c: m, a: [Polycrates], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "Koşan çocuk"
+    alt: "quī, quae, quod: özne"
+    yeni: [qui, liber, cado, quaero]
+    noktalar: [z-qui-nom]
+    cumleler:
+      - "Puer, quī currit, fīlius meus est. = Koşan çocuk oğlum. | Koşan çocuk benim oğlum. | Koşan çocuk oğlumdur."
+      - "Puella, quae cantat, fīlia rēgis est. = Şarkı söyleyen kız kralın kızı. | Şarkı söyleyen kız kralın kızıdır. {puella=nom.s; fīlia=nom.s; rēgis=gen.s}"
+      - "Templum, quod in īnsulā est, antīquum est. = Adada olan tapınak eski. | Adadaki tapınak eski. | Adadaki tapınak eskidir. {templum=nom.s}"
+      - "Mīles, quī sedet, fessus est. = Oturan asker yorgun. | Oturan asker yorgundur. {mīles=nom.s}"
+      - "Arbor, quae cecidit, ingēns erat. = Düşen ağaç kocamandı. {arbor=nom.s; ingēns=nom.sf}"
+      - "Virum, quī librum legit, videō. = Kitap okuyan adamı görüyorum. | Kitabı okuyan adamı görüyorum. {legit=praes.3s}"
+      - "Servum, quī fūgit, quaerimus. = Kaçan köleyi arıyoruz."
+      - "Fēminam, quae tacet, timeō. = Susan kadından korkuyorum."
+      - "Librum novum quaerō. = Yeni bir kitap arıyorum. | Yeni kitap arıyorum. | Yeni kitabı arıyorum."
+  - id: 2
+    ad: "Gördüğüm kız"
+    alt: "quem, quam, quod: nesne"
+    yeni: [accipio, emo, anulus, perdo]
+    noktalar: [z-qui-acc]
+    cumleler:
+      - "Puella, quam amō, rīdet. = Sevdiğim kız gülüyor. {puella=nom.s}"
+      - "Liber, quem legō, longus est. = Okuduğum kitap uzun. | Okuduğum kitap uzundur."
+      - "Dōnum, quod accēpī, pulchrum est. = Aldığım hediye güzel. | Aldığım hediye güzeldir. {dōnum=nom.s; quod=acc.sn}"
+      - "Equus, quem ēmistī, celer est. = Satın aldığın at hızlı. | Satın aldığın at hızlıdır. {celer=nom.sm}"
+      - "Vir, quem vocās, nōn respondet. = Çağırdığın adam cevap vermiyor."
+      - "Epistulam, quam pater scrīpsit, legimus. = Babanın yazdığı mektubu okuyoruz. {pater=nom.s; legimus=praes.1p}"
+      - "Canis, quem timēs, parvus est. = Korktuğun köpek küçük. | Korktuğun köpek küçüktür. {canis=nom.s}"
+      - "Epistulam ā rēge accēpimus. = Kraldan bir mektup aldık. | Kraldan mektup aldık. | Kraldan mektubu aldık."
+      - "Ānulum, quem rēx mihi mīsit, perdidī. = Kralın bana gönderdiği yüzüğü kaybettim. {mihi=dat.s}"
+    sorular:
+      - {n: z-qui-acc, s: "*Puella, quam amō, rīdet.* Burada *quam* neden accusativus?", d: "*amō* fiilinin nesnesi olduğu için", y: ["*puella* özne olduğu için", "*rīdet* fiilinin nesnesi olduğu için", "*puella* dişil olduğu için", "virgülden sonra geldiği için"], a: "Zamirin hâli kendi küçük cümlesinden gelir: *quam amō*, “onu seviyorum”. *puella*'dan yalnız cinsini ve sayısını alır."}
+      - {n: z-qui-acc, s: "“Beni gören adam”da ilgi zamiri hangisi: *vir, ___ mē videt*?", d: "quī", y: ["quem", "quam", "cui", "quod"], a: "Gören odur, yani özne: nominativus. *vir, quem videō* “gördüğüm adam” olurdu."}
+  - id: 3
+    ad: "Koşan çocuklar"
+    alt: "çoğul: quī, quae; quōs, quās, quae"
+    yeni: [bestia, intro, vestigium, spelunca]
+    noktalar: [z-qui-nom, z-qui-acc]
+    cumleler:
+      - "Puellae, quae saltant, laetae sunt. = Dans eden kızlar mutlu. | Dans eden kızlar mutludur. {puellae=nom.p; laetae=nom.pf}"
+      - "Mīlitēs, quī in castrīs manent, dormiunt. = Kampta kalan askerler uyuyor. | Kampta kalan askerler uyuyorlar. {mīlitēs=nom.p}"
+      - "Bēstiae, quae in silvā habitant, hominēs timent. = Ormanda yaşayan hayvanlar insanlardan korkuyor. | Ormanda yaşayan hayvanlar insanlardan korkar. {bēstiae=nom.p; hominēs=acc.p}"
+      - "Librī, quōs ēmimus, hīc sunt. = Satın aldığımız kitaplar burada. {librī=nom.p; ēmimus=perf.1p}"
+      - "Verba, quae dīxistī, intellēxī. = Söylediğin sözleri anladım. {verba=acc.p; quae=acc.pn}"
+      - "Vestīgia, quae vidēmus, magna sunt. = Gördüğümüz izler büyük. | Gördüğümüz izler büyüktür. {vestīgia=nom.p; quae=acc.pn; magna=nom.pn}"
+      - "Vestīgia lupī in silvā invēnimus. = Ormanda kurdun izlerini bulduk. {vestīgia=acc.p; lupī=gen.s; invēnimus=perf.1p}"
+      - "Puerī spēluncam intrant. = Çocuklar mağaraya giriyor. | Çocuklar mağaraya giriyorlar. {puerī=nom.p}"
+      - "Cīvēs, quōs cōnsul vocāvit, conveniunt. = Konsülün çağırdığı vatandaşlar toplanıyor. | Konsülün çağırdığı vatandaşlar toplanıyorlar. {cīvēs=nom.p; cōnsul=nom.s}"
+  - id: 4
+    ad: "İnandığım arkadaş"
+    alt: "cui, quibus; cuius, quōrum"
+    yeni: [credo, reddo, auxilium, fortuna]
+    noktalar: [z-qui-obl]
+    cumleler:
+      - "Amīcus, cui crēdō, tacet. = İnandığım arkadaş susuyor. {cui=dat.sm}"
+      - "Cīvēs auxilium petunt. = Vatandaşlar yardım istiyor. | Vatandaşlar yardım istiyorlar. {cīvēs=nom.p; auxilium=acc.s}"
+      - "Mīlitēs, quibus auxilium mittimus, fortēs sunt. = Yardım gönderdiğimiz askerler cesur. | Yardım gönderdiğimiz askerler cesurdur. {mīlitēs=nom.p; quibus=dat.pm; auxilium=acc.s; fortēs=nom.pm}"
+      - "Fēmina, cui ānulum reddidī, laeta est. = Yüzüğü geri verdiğim kadın mutlu. | Yüzüğü geri verdiğim kadın mutludur. {fēmina=nom.s; cui=dat.sf}"
+      - "Fēmina, cuius fīlius in bellō est, trīstis est. = Oğlu savaşta olan kadın üzgün. | Oğlu savaşta olan kadın üzgündür. {fēmina=nom.s; cuius=gen.sf; trīstis=nom.sf}"
+      - "Poētam, cuius librum legō, amō. = Kitabını okuduğum şairi seviyorum. {cuius=gen.sm}"
+      - "Virī, quōrum nōmina audīs, Rōmānī sunt. = Adlarını duyduğun adamlar Romalı. | Adlarını duyduğun adamlar Romalıdır. {virī=nom.p; nōmina=acc.p; rōmānī=nom.p}"
+      - "Fortūna mihi pecūniam reddidit. = Talih bana parayı geri verdi. | Talih parayı bana geri verdi. {fortūna=nom.s; mihi=dat.s}"
+    sorular:
+      - {n: z-qui-obl, s: "*cui* ile *cuius* neyi ayırır?", d: "*cui* “ona”, *cuius* “onun”", y: ["*cui* eril, *cuius* dişil", "*cui* tekil, *cuius* çoğul", "*cui* özne, *cuius* nesne", "*cui* soru, *cuius* cevap"], a: "İkisi de cins ayırmaz. *vir, cui crēdō* inandığım adam; *vir, cuius fīlium amō* oğlunu sevdiğim adam."}
+      - {n: z-qui-obl, s: "“Oğlu hasta olan kral”: *rēx, ___ fīlius aeger est*?", d: "cuius", y: ["cui", "quī", "quem", "quōrum"], a: "Kralın oğlu: genetivus. Hasta olan kral değil oğlu, o yüzden *quī* olmaz."}
+  - id: 5
+    ad: "Yaşadığımız kent"
+    alt: "edatla: in quā, cum quō, ā quō"
+    yeni: [aeger, piscis, tamen]
+    noktalar: [z-qui-obl]
+    cumleler:
+      - "Urbs, in quā habitāmus, antīqua est. = Yaşadığımız kent eski. | İçinde yaşadığımız kent eski. | Yaşadığımız kent eskidir. {antīqua=nom.sf; urbs=nom.s}"
+      - "Amīcus, cum quō ambulō, medicus est. = Birlikte yürüdüğüm arkadaş doktor. | Birlikte yürüdüğüm arkadaş doktordur."
+      - "Puer aeger est, tamen rīdet. = Çocuk hasta, yine de gülüyor. | Çocuk hasta ama yine de gülüyor. {puer=nom.s; aeger=nom.sm}"
+      - "Vir, ā quō epistulam accēpī, aeger est. = Kendisinden mektup aldığım adam hasta. | Kendisinden mektup aldığım adam hastadır. {aeger=nom.sm}"
+      - "Fēmina dolum parāvit, tamen eī crēdō. = Kadın bir hile hazırladı, yine de ona inanıyorum. | Kadın hile hazırladı, yine de ona inanıyorum. {fēmina=nom.s; eī=dat.sf}"
+      - "Puerum, quī in flūmen cecidit, quaerimus. = Nehre düşen çocuğu arıyoruz. | Nehrin içine düşen çocuğu arıyoruz. {flūmen=acc.s}"
+      - "Bellum, dē quō scrībis, longum erat. = Hakkında yazdığın savaş uzundu. {bellum=nom.s; longum=nom.sn}"
+      - "Oppidum, ad quod vēnimus, parvum est. = Geldiğimiz şehir küçük. | Geldiğimiz şehir küçüktür. | Geldiğimiz kasaba küçük. {oppidum=nom.s; parvum=nom.sn}"
+      - "Piscēs, quōs cēpimus, parvī sunt. = Yakaladığımız balıklar küçük. | Yakaladığımız balıklar küçüktür. {piscēs=nom.p; parvī=nom.pm}"
+      - "Silva, ex quā lupus vēnit, ingēns est. = Kurdun geldiği orman kocaman. | Kurdun geldiği orman kocamandır. {silva=nom.s; ingēns=nom.sf}"
+  - id: 6
+    ad: "Kaçanlar"
+    alt: "is, quī…: önde isim yoksa"
+    yeni: [celo, vulpes, cauda, piscator]
+    noktalar: [z-qui-nom, z-qui-acc]
+    cumleler:
+      - "Eōs, quī fugiunt, nōn timēmus. = Kaçanlardan korkmuyoruz. | Kaçanlardan korkmayız."
+      - "Is, quī semper timet, nōn vincit. = Her zaman korkan kazanmıyor. | Her zaman korkan kazanmaz. | Hep korkan kazanmaz."
+      - "Eum, quī mē vocāvit, nōn videō. = Beni çağıranı görmüyorum. {mē=acc.s}"
+      - "Eīs, quī auxilium petunt, pecūniam mittimus. = Yardım isteyenlere para gönderiyoruz. {eīs=dat.pm; auxilium=acc.s}"
+      - "Vulpēs caudam longam habet. = Tilkinin uzun bir kuyruğu var. | Tilkinin uzun kuyruğu var. {vulpēs=nom.s}"
+      - "Piscātor piscem, quem cēpit, cēlat. = Balıkçı yakaladığı balığı saklıyor. {piscātor=nom.s}"
+      - "Canis, cuius cauda brevis est, aeger est. = Kuyruğu kısa olan köpek hasta. | Kuyruğu kısa olan köpek hastadır. {canis=nom.s; cuius=gen.sm; cauda=nom.s; brevis=nom.sf; aeger=nom.sm}"
+      - "Is, quī pecūniam perdidit, trīstis est. = Parayı kaybeden üzgün. | Para kaybeden üzgün. | Parayı kaybeden üzgündür. {trīstis=nom.sm}"
+  - id: 7
+    ad: "Mağaranın önünde"
+    alt: "hepsi bir arada; okumadan önce"
+    yeni: [vacca]
+    noktalar: [z-qui-nom, z-qui-acc, z-qui-obl]
+    cumleler:
+      - "Spēlunca, in quā bēstia dormit, magna est. = Hayvanın uyuduğu mağara büyük. | İçinde hayvanın uyuduğu mağara büyük. {spēlunca=nom.s; bēstia=nom.s; magna=nom.sf}"
+      - "Nāvis, quam exspectābāmus, tandem vēnit. = Beklediğimiz gemi sonunda geldi. {nāvis=nom.s; vēnit=perf.3s}"
+      - "Vaccae, quās agricola quaerit, in silvā sunt. = Çiftçinin aradığı inekler ormanda. {vaccae=nom.p; agricola=nom.s}"
+      - "Dux, cuius mīlitēs fūgērunt, trīstis est. = Askerleri kaçan komutan üzgün. | Askerleri kaçan komutan üzgündür. {dux=nom.s; cuius=gen.sm; mīlitēs=nom.p; trīstis=nom.sm}"
+      - "Homō, quī multōs amīcōs habet, fēlīx est. = Birçok arkadaşı olan insan şanslı. | Birçok arkadaşı olan insan şanslıdır. {homō=nom.s; fēlīx=nom.sm}"
+      - "Vacca aegra nōn ambulat. = Hasta inek yürümüyor. {vacca=nom.s; aegra=nom.sf}"
+      - "Hostēs aurum, quod cēlāvimus, nōn invenient. = Düşmanlar sakladığımız altını bulmayacak. | Düşmanlar sakladığımız altını bulmayacaklar. {hostēs=nom.p; aurum=acc.s; quod=acc.sn; invenient=fut.3p}"
+      - "Vulpēs, quae in spēluncam intrāvit, parva erat. = Mağaraya giren tilki küçüktü. | Mağaranın içine giren tilki küçüktü. {vulpēs=nom.s; parva=nom.sf}"
+      - "Fortūna eōs, quī fortēs sunt, amat. = Talih cesur olanları seviyor. | Talih cesur olanları sever. {fortūna=nom.s; fortēs=nom.pm}"
+
+metin:
+  ad: Herculēs et Cācus
+  alt: "Ters giden izler"
+  giris: >-
+    Roma daha kurulmamıştır. Herkül, uzak batıdan getirdiği güzel ineklerle Tiber kıyısında mola verir. Yakındaki tepede bir dev yaşar.
+  cumleler:
+    - "Herculēs fessus erat et in rīpā flūminis dormiēbat. = Herkül yorgundu ve nehrin kıyısında uyuyordu. {herculēs=nom.s; flūminis=gen.s}"
+    - "Cācus, quī in spēluncā habitābat, vaccās pulchrās, quās Herculēs dūxerat, vīdit. = Mağarada yaşayan Cacus, Herkül'ün götürdüğü güzel inekleri gördü. {herculēs=nom.s}"
+    - "Itaque dolum parāvit: vaccās caudīs in spēluncam trāxit. = Bu yüzden bir hile hazırladı: inekleri kuyruklarından mağaranın içine çekti. {caudīs=abl.p}"
+    - "Omnia vestīgia, quae in terrā erant, ex spēluncā dūcēbant. = Toprakta olan bütün izler mağaradan dışarı götürüyordu. | Topraktaki bütün izler mağaradan dışarı götürüyordu. {vestīgia=nom.p; omnia=nom.pn}"
+    - "Posteā Herculēs vestīgia vīdit, sed vaccās, quās quaerēbat, nōn invēnit. = Sonradan Herkül izleri gördü ama aradığı inekleri bulmadı. {herculēs=nom.s; vestīgia=acc.p; invēnit=perf.3s}"
+    - "Subitō vōcem vaccae, quae in spēluncā erat, audīvit. = Birden mağarada olan ineğin sesini duydu. | Birden mağaradaki ineğin sesini duydu. {vaccae=gen.s}"
+    - "Statim cucurrit et Cācum, quī vaccās cēlābat, interfēcit. = Hemen koştu ve inekleri saklayan Cacus'u öldürdü."
+    - "Pāstōrēs, quī Cācum timēbant, tandem laetī erant. = Cacus'tan korkan çobanlar sonunda mutluydu. {pāstōrēs=nom.p; laetī=nom.pm}"
+  sorular:
+    - {s: "Cacus inekleri neden kuyruklarından çekiyor?", d: "İzler ters yönü göstersin diye", y: ["İnekler uyanmasın diye", "Boynuzlarından korktuğu için", "Mağaranın kapısı dar olduğu için", "Çobanlar öyle istediği için"]}
+    - {s: "Herkül inekleri nasıl buluyor?", d: "Bir ineğin sesini duyarak", y: ["İzleri geri sayarak", "Çobanlara sorarak", "Cacus'u izleyerek", "Nehrin kıyısını arayarak"]}
+    - {s: "*Pāstōrēs, quī Cācum timēbant*: korkan kim?", d: "Çobanlar", y: ["Cacus", "Herkül", "İnekler", "Hem Cacus hem Herkül"]}
+  son: >-
+    Livius (1.7) anlatır: Cacus en güzel hayvanları seçip kuyruklarından geri geri mağaraya sürükler, ama içeriden gelen ses onu ele verir. Romalılar Herkül'e bu zaferi için şehrin sığır pazarında bir sunak ayırmıştı.
+hikaye:
+  ad: Vulpēs et leō
+  alt: "Yalnız giden izler"
+  giris: >-
+    Horatius'un da andığı eski bir masal.
+  cumleler:
+    - "Leō fessus erat: bēstiae, quās vidēbat, semper fugiēbant. = Aslan yorgundu: gördüğü hayvanlar hep kaçıyordu. {leō=nom.s; bēstiae=nom.p}"
+    - "Itaque novum dolum parāvit. = Bu yüzden yeni bir hile hazırladı."
+    - "In spēluncā sedēbat et clāmābat: Aeger sum, amīcī! Auxilium petō! = Mağarada oturuyordu ve bağırıyordu: “Hastayım, arkadaşlar! Yardım istiyorum!” {aeger=nom.sm; amīcī=voc.p; auxilium=acc.s}"
+    - "Multae bēstiae, quae leōnī crēdēbant, spēluncam intrāvērunt. = Aslana inanan birçok hayvan mağaraya girdi. {bēstiae=nom.p; leōnī=dat.s}"
+    - "Tandem vulpēs quoque vēnit, sed ante spēluncam mānsit. = Sonunda tilki de geldi ama mağaranın önünde kaldı. {vulpēs=nom.s; vēnit=perf.3s}"
+    - "Leō rogāvit: Cūr ibi manēs, amīca? Cūr nōn intrās? = Aslan sordu: “Neden orada kalıyorsun, arkadaş? Neden girmiyorsun?” {leō=nom.s; amīca=voc.s}"
+    - "Vulpēs respondit: Vestīgia, quae in spēluncam dūcunt, videō; vestīgia, quae ex spēluncā dūcunt, nōn videō. = Tilki cevap verdi: “Mağaranın içine götüren izleri görüyorum; mağaradan dışarı götüren izleri görmüyorum.” {vulpēs=nom.s; respondit=perf.3s; vestīgia=acc.p; quae=nom.pn}"
+    - "Tum vulpēs rogāvit: Ubi sunt bēstiae, quās vocāvistī? = Sonra tilki sordu: “Çağırdığın hayvanlar nerede?” {vulpēs=nom.s; bēstiae=nom.p}"
+    - "Leō nōn respondit; vulpēs, quam exspectāverat, discessit. = Aslan cevap vermedi; beklediği tilki ayrıldı. {leō=nom.s; vulpēs=nom.s; respondit=perf.3s}"
+  sorular:
+    - {s: "Aslan neden hasta olduğunu söylüyor?", d: "Hayvanlar ayağına gelsin diye", y: ["Gerçekten yaralandığı için", "Tilki ondan korksun diye", "Mağarayı satmak istediği için", "Yalnız kalmak istediği için"]}
+    - {s: "Tilki nerede duruyor?", d: "Mağaranın önünde", y: ["Mağaranın içinde", "Ormanın sınırında", "Aslanın yanında", "Bir ağacın altında"]}
+    - {s: "Tilki izlerde neyi fark ediyor?", d: "Hepsi içeri gidiyor", y: ["Hepsi çok eski", "Hepsi aslana ait", "Hepsi dışarı çıkıyor", "Hepsi birden kesiliyor"]}
+    - {s: "Öteki hayvanlara ne olmuş olmalı?", d: "Aslan onları yemiş", y: ["Başka kapıdan çıkmışlar", "Aslana yiyecek aramışlar", "Tilkiyi bekliyorlarmış", "Hastalanıp uyumuşlar"]}
+  son: >-
+    Horatius (Epistulae 1.1.73–75) halk gibi düşünmeyi reddederken tilkinin cevabını hatırlatır: izler onu korkutur, çünkü hepsi aslana doğru gider, hiçbiri geri dönmez.
+okuma:
+  ad: Ānulus Polycratis
+  alt: "Dördüncü okuma sınavı"
+  giris: >-
+    MÖ 6. yüzyıl. Polycrates, Ege'deki Samos adasını yönetir.
+  cumleler:
+    - "Polycratēs, quem fortūna semper amābat, rēx īnsulae erat. = Talihin hep sevdiği Polycrates adanın kralıydı. {polycratēs=nom.s; īnsulae=gen.s; fortūna=nom.s; rēx=nom.s}"
+    - "Hostēs, cum quibus pugnābat, semper superābat; nāvēs, quās mittēbat, numquam perdēbat. = Savaştığı düşmanları her zaman yeniyordu; gönderdiği gemileri hiç kaybetmiyordu. {hostēs=acc.p; nāvēs=acc.p}"
+    - "Tum ab amīcō, quī trāns mare habitābat, epistulam accēpit. = O sırada denizin ötesinde yaşayan arkadaştan bir mektup aldı. {mare=acc.s}"
+    - "Amīcus scrīpsit: Homō, quem fortūna semper amat, in magnō perīculō est. = Arkadaş yazdı: “Talihin hep sevdiği insan büyük bir tehlikede.” {homō=nom.s; fortūna=nom.s}"
+    - "Itaque id, quod amās, in mare iaciēs. = “Bu yüzden sevdiğini denize atacaksın.” {mare=acc.s; id=acc.sn; quod=acc.sn}"
+    - "Rēx eī crēdidit: ānulum pulchrum, quem pater eī mīserat, in mare iēcit. = Kral ona inandı: babasının ona gönderdiği güzel yüzüğü denize attı. {rēx=nom.s; pater=nom.s; eī=dat.sm; mare=acc.s}"
+    - "Clāmāvit: Nunc trīstis sum: id, quod amābam, perdidī! = Bağırdı: “Şimdi üzgünüm: sevdiğimi kaybettim!” {trīstis=nom.sm; id=acc.sn; quod=acc.sn}"
+    - "Mox piscātor piscem ingentem cēpit et eum rēgī trādidit. = Az sonra bir balıkçı kocaman bir balık yakaladı ve onu krala teslim etti. {piscātor=nom.s; rēgī=dat.s}"
+    - "Servī, quī cibum parābant, in ventre piscis ānulum, quem rēx iēcerat, invēnērunt. = Yiyecek hazırlayan köleler balığın karnında kralın attığı yüzüğü buldular. {servī=nom.p; piscis=gen.s; rēx=nom.s}"
+    - "Rēx laetus erat et amīcō epistulam mīsit, sed amīcus nōn rīsit. = Kral mutluydu ve arkadaşa bir mektup gönderdi ama arkadaş gülmedi. {rēx=nom.s; laetus=nom.sm; amīcō=dat.s}"
+    - "Respondit: Mare tibi ānulum, quem perdidistī, reddidit. = Cevap verdi: “Deniz sana kaybettiğin yüzüğü geri verdi.” {respondit=perf.3s; mare=nom.s; tibi=dat.s}"
+    - "Perīculum tuum magnum est: iam amīcus tuus nōn sum. = “Tehliken büyük: artık arkadaşın değilim.” {perīculum=nom.s; magnum=nom.sn; tuum=nom.sn}"
+    - "Posteā Polycratēs ab hostibus captus et necātus est. = Sonradan Polycrates düşmanlar tarafından yakalandı ve öldürüldü. {polycratēs=nom.s}"
+  sorular:
+    - {s: "Polycrates'in gemilerine ne oluyordu?", d: "Hepsi geri dönüyordu", y: ["Düşmana satılıyordu", "Fırtınada batıyordu", "Arkadaşına gidiyordu", "Balık taşıyordu"]}
+    - {s: "Arkadaşının mektubunda ne yazıyor?", d: "Hep şanslı olanın tehlikede olduğu", y: ["Düşmanların adaya yaklaştığı", "Yüzüğün aslında kendisinin olduğu", "Denizin bu yıl tehlikeli olduğu", "Kralın babasının hastalandığı"]}
+    - {s: "Kral neden o yüzüğü atıyor?", d: "Arkadaşının öğüdüne uyduğu için", y: ["Yüzük artık parmağına olmadığı için", "Balıkçıya borcu olduğu için", "Babasına kızdığı için", "Arkadaşı yüzüğü istediği için"]}
+    - {s: "Yüzük nerede bulunuyor?", d: "Balığın karnında", y: ["Balıkçının evinde", "Nehrin kıyısında", "Bir geminin içinde", "Kölelerin kampında"]}
+    - {s: "Yüzüğü krala kim göndermişti?", d: "Babası", y: ["Arkadaşı", "Bir balıkçı", "Köleleri", "Düşmanları"]}
+    - {s: "Haberi alan arkadaş ne yapıyor?", d: "Dostluğu bitiriyor", y: ["Krala yeni bir yüzük gönderiyor", "Adaya gelip kutluyor", "Balıkçıyı ödüllendiriyor", "Düşmanlarla anlaşıyor"]}
+  son: >-
+    Herodotos (3.40–43) anlatır; mektubu yazan, Mısır kralı Amasis'tir. Cicero (De finibus 5.92) aynı krala “şanslı” denmesine takılır: bir Pers valisi onu çarmıha gerdirmişti.

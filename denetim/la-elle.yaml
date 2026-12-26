@@ -34,6 +34,7 @@ kelime:
   amica: "Lewis & Short, amicus maddesinin içinde: “ămīca, ae, f. In bon. part., a female friend (very rare)”. Collatinus amīca."
   damocles: "Lewis & Short: Dāmō^cles: a uzun, o iki türlü. Collatinus Dāmoclēs."
   hicz: "Uzunluk: hic ile hoc'un ünlüsü kısadır, hece sonundaki çift c yüzünden uzundur: Allen & Greenough § 146, not 1: “The vowel in hīc, hōc, was originally short, and perhaps this quantity was always retained”; aynı yerde gen. hûius (uzun hece, kısa ünlü). huic tek hecedir, ui çift sesli. Collatinus ile Lewis & Short heceyi uzun gösterir."
+  polycrates: "Az geçen ad. Lewis & Short: “Pŏly^crătes, is, m., a prince of Samos and friend of Amasis”; Cicero, De finibus 5.92: Polycratem. Antik metinlerde 18 yerde adı geçer, biçim biçim az."
 bicim:
   is gen.sm: "eius: i iki ünlü arasında çift ünsüz okunur (ei-ius), hece uzun ama e kısadır: Allen & Greenough êius (şapka: uzun hece, kısa ünlü). Lewis & Short ve Collatinus heceyi uzun gösterir (ējus)."
   is gen.sf: "gen.sm ile aynı."
@@ -47,8 +48,17 @@ bicim:
   ingens acc.sn: "Tek biçimli sıfatın nötr tekili eriliyle aynıdır: Allen & Greenough § 118 (atrōx, nötrü atrōx; nötr çoğulu atrōcia). Collatinus'un çekimi bozuk."
   ingens voc.sn: "Tek biçimli sıfatın nötr tekili eriliyle aynıdır: Allen & Greenough § 118 (atrōx, nötrü atrōx; nötr çoğulu atrōcia). Collatinus'un çekimi bozuk."
   custodio epp: "Lewis & Short: custōdĭo, īvi, or ĭi, ītum: ortacı custōdītus. Collatinus kısa i veriyor."
+  hercules gen.p: "Tek kişinin adı, çoğulu kursta kullanılmaz ve sorulmaz (özel ad)."
+  qui gen.sm: "Allen & Greenough § 147: gen. cûius (şapka: uzun hece, kısa ünlü; eius gibi). Collatinus heceyi uzun gösterir."
+  qui gen.sf: "gen.sm ile aynı."
+  qui gen.sn: "gen.sm ile aynı."
+  qui dat.sm: "cui tek hecedir, ui çift sesli: Allen & Greenough § 2 (“The Diphthongs are ae, au, ei, eu, oe, ui”). Collatinus ayrı i yazıyor."
+  qui dat.sf: "dat.sm ile aynı."
+  qui dat.sn: "dat.sm ile aynı."
 cumle: {}
 not:
+  quōcum: "Allen & Greenough § 150.d: cum, ilgi zamirinin arkasına yapışır: quōcum, quīcum, quibuscum."
+  quibuscum: "quōcum ile aynı: Allen & Greenough § 150.d."
   el: "Kelime değil, puella'nın hecesi (pu·el·la)."
   vidēsne: "vidēs + soru eki -ne (Lewis & Short, -nĕ: “interrog. and enclit. part.”)."
   cantāō: "Notta yanlış biçim diye gösteriliyor: cantāō değil cantō."

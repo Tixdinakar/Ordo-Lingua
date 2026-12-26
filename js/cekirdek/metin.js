@@ -33,9 +33,15 @@ function obekler(n, k) {
 /** Serbest sırada kural denetimi. yer[i]: beklenen i. kelimenin cevaptaki yeri. */
 export function siraUygun(yer, c, k) {
   const n = yer.length;
-  if (c) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (c[i] >= 0 && c[i] < c[j] && yer[i] > yer[j]) return false;      // -1: seslenme, yeri serbest
+  const ilgi = (k || []).filter(x => x[0] === "r"), ic = new Set(ilgi.map(x => x[3]));                        // quī cümleciği: ana cümlenin içine girer
+  if (c) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!ic.has(c[i]) && !ic.has(c[j]) && c[i] >= 0 && c[i] < c[j] && yer[i] > yer[j]) return false;      // -1: seslenme, yeri serbest
   const ob = obekler(n, k || []), yan = (x, y) => [...x].some(i => [...y].some(j => Math.abs(yer[i] - yer[j]) === 1)), tek = i => new Set([i]);
   for (const s of new Set(ob)) if (s.size > 1) { const L = [...s].map(i => yer[i]); if (Math.max(...L) - Math.min(...L) !== s.size - 1) return false; }
+  for (const [, bas, h, no, serbest] of ilgi) {               // bölünmez, quī başta, isminin hemen arkasında; başka isimle karışmayacaksa cümlenin sonunda da olur
+    const L = yer.filter((_, i) => c[i] === no), a = Math.min(...L), son = Math.max(...L);
+    if (son - a !== L.length - 1 || yer[bas] !== a || yer[h] > a) return false;
+    if (![...ob[h]].some(i => yer[i] === a - 1) && !(k.some(x => x[0] === "y" && (x[1] === h || x[2] === h) && yer[x[1] === h ? x[2] : x[1]] === a - 1)) && !(serbest && !yer.some((y, i) => y > son && c[i] === c[h]))) return false;
+  }
   for (const [t, a, b, d] of k || []) {
     if (t === "b" && ![...ob[a + 1]].some(j => yer[j] === yer[a] + 1)) return false;
     if (t === "y" && !yan(ob[a], ob[b])) return false;
@@ -68,6 +74,7 @@ export function denetleHedef(cevap, cumle, dil, o = {}) {
 function tekDenetim(cevap, cumle, dil, { serbest = false, bilinen = null, yazili = false } = {}) {
   const bek = cumle.p.map(p => sade(p[0], dil));
   let cev = Array.isArray(cevap) ? cevap.map(x => sade(x, dil)) : kelimeler(cevap, dil);
+  if (dil === "la" && bek.includes("cum")) cev = cev.flatMap(x => /^qu(o|a|ibus)cum$/.test(x) ? ["cum", x.slice(0, -3)] : [x]);      // quōcum = cum quō
   const kaymalar = [];
   if (yazili) cev = cev.map(x => {
     if (bek.includes(x)) return x;

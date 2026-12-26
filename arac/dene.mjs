@@ -202,6 +202,23 @@ const SENARYO = {
       await gitEkran(p, "not", { no: 15 }); await p.waitForTimeout(200); await olc(p, "not 15"); if (FOTO) await p.screenshot({ path: join(FOTO, e + "not.png"), fullPage: true }); await c.close();
     }
   },
+  async "ilgi cümlesi"() {
+    for (const [en, boy, tema] of [[360, 740, "light"], [800, 1280, "dark"]]) {
+      const { c, p, ac } = await cihaz({ en, boy, tema }); await ac(); await doldur(p, 400); const e = `q-${en}-`;
+      const S = await p.evaluate(async () => {
+        const A = await import("./js/cekirdek/alistirma.js"), { rasgele } = await import("./js/cekirdek/rasgele.js"), K = DIL.G.K, r = rasgele("q"), C = y => Object.values(K.c).find(c => c.y.startsWith(y)), a = C("Puella, quam amō"), b = C("Amīcus, cum quō"), z = C("Eōs, quī fugiunt");
+        return [A.cumleDiz(K, a, "yt", r, Object.values(K.c)), A.cumleDiz(K, a, "ty", r, Object.values(K.c)), A.bosluk(K, a, r, ["z-qui-acc"]), A.bosluk(K, b, r, ["z-qui-obl"]), A.cozumle(K, a).find(s => s.tur === "zamir"), A.cozumle(K, a).find(s => s.tur === "nesne"), A.sifatTablo(K, K.n["z-qui-obl"], K.k.qui, r), A.cumleYaz(K, z, "ty")];
+      });
+      let j = 0; await gitEkran(p, "ders", { tur: "serbest", sorular: S }); await oturum(p, { yanlis: i => i === 2, sonra: async s => { await p.waitForTimeout(200); await foto(p, `${e}${++j}-${s.t}`); await olc(p, "ilgi " + s.t); if (j === 3) bekle(/Cinsi ve sayısı .* hâli kendi cümlesinden: amō fiilinin nesnesi/.test((await p.innerText(".dalt")).replace(/\s+/g, " ")), "quam açıklaması: " + await p.innerText(".dalt")); } });
+      // “koşan” geçmiş de olabilir; quōcum bitişik de yazılır
+      for (const [y, yaz] of [["Puer, quī currit", "puer qui cucurrit filius meus est"], ["Amīcus, cum quō", "amicus quocum ambulo medicus est"]]) {
+        const id = await p.evaluate(y => Object.values(DIL.G.K.c).find(c => c.y.startsWith(y)).id, y);
+        await gitEkran(p, "ders", { tur: "serbest", id: null, no: 19, sorular: [{ t: "yaz", tur: "cumle", yon: "ty", c: id, og: [] }] }); await p.waitForSelector("#cevap"); await p.fill("#cevap", yaz); await p.click("[data-is]"); await p.waitForSelector(".dalt.iyi,.dalt.kotu"); bekle(await p.$(".dalt.iyi"), yaz + " doğru sayılmadı"); await p.waitForTimeout(200); await foto(p, e + yaz.split(" ")[1]); await p.goBack(); await p.waitForTimeout(150);
+      }
+      await p.evaluate(async () => (await import("./js/ekran/sozluk.js")).kelimeAc("qui")); await p.waitForSelector(".ortu.ac"); await p.waitForTimeout(260); bekle(/quibus/.test(await p.innerText(".ortu")), "quī kartında tablo yok"); await foto(p, e + "kart"); await olc(p, "quī kartı"); await p.goBack(); await p.waitForTimeout(280);
+      await gitEkran(p, "not", { no: 19 }); await p.waitForTimeout(200); await olc(p, "not 19"); if (FOTO) { await p.setViewportSize({ width: en, height: 3000 }); await p.waitForTimeout(200); await foto(p, e + "not"); } await c.close();
+    }
+  },
   async "ilk açılış ve dakika"() {
     const { c, p, ac } = await cihaz(); await ac();
     const ileriAl = sn => p.evaluate(sn => { const n = Date.now.bind(Date); Date.now = () => n() + sn * 1000; }, sn);

@@ -136,6 +136,12 @@ dene("Latince cümle: sıfat isminin önünde de arkasında da olur, başka ismi
   assert.ok(H("pulchrae et magnae insulae sunt", "Īnsulae magnae et pulchrae sunt.").dogru); assert.ok(H("pulchra est filia reginae", "Fīlia rēgīnae pulchra est.").dogru);
   const x = H("laeta sum", "Laetus sum."); assert.ok(x.dogru); assert.equal(x.baska, "Laeta"); assert.ok(!H("laeti sum", "Laetus sum.").dogru);
 });
+dene("Latince cümle: ilgi cümleciği bölünmez, isminin arkasında durur, bağlı değilse sona gidebilir", () => {
+  const c = y => { const x = Object.values(K.c).find(c => c.y === y); assert.ok(x, y); return x; }, o = { serbest: true }, d = (a, y) => M.denetleHedef(a, c(y), "la", o).dogru;
+  const a = "Puella, quam amō, rīdet.", b = "Amīcus, cum quō ambulō, medicus est.", e = "Is, quī semper timet, nōn vincit.", s = "Servum, quī fūgit, quaerimus.";
+  for (const [x, y] of [["puella quam amo ridet", a], ["ridet puella quam amo", a], ["puella ridet quam amo", a], ["amicus quocum ambulo medicus est", b], ["amicus cum quo ambulo est medicus", b], ["is qui timet semper non vincit", e], ["quaerimus servum qui fugit", s], ["servum qui fugiebat quaerimus", s]]) assert.ok(d(x, y), x);
+  for (const [x, y] of [["puella amo quam ridet", a], ["quam amo puella ridet", a], ["puella quam ridet amo", a], ["puella quae amo ridet", a], ["servum qui quaerimus fugit", s], ["amicus quo cum ambulo medicus est", b]]) assert.ok(!d(x, y), x);
+});
 dene("Türkçe karşılık: çeviri listesi, büyük İ/I, kesme", () => {
   const t = c("Semper labōrās.").tr;
   assert.equal(M.denetleTurkce("hep çalışıyorsun", t).dogru, true);

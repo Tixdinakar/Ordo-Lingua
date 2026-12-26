@@ -142,6 +142,9 @@ ISARET = {
     "ille": {"sm": ["ille", "illīus", "illī", "illum", "illō"], "pm": ["illī", "illōrum", "illīs", "illōs", "illīs"],
              "sf": ["illa", "illīus", "illī", "illam", "illā"], "pf": ["illae", "illārum", "illīs", "illās", "illīs"],
              "sn": ["illud", "illīus", "illī", "illud", "illō"], "pn": ["illa", "illōrum", "illīs", "illa", "illīs"]},
+    "quī": {"sm": ["quī", "cuius", "cui", "quem", "quō"], "pm": ["quī", "quōrum", "quibus", "quōs", "quibus"],
+            "sf": ["quae", "cuius", "cui", "quam", "quā"], "pf": ["quae", "quārum", "quibus", "quās", "quibus"],
+            "sn": ["quod", "cuius", "cui", "quod", "quō"], "pn": ["quae", "quōrum", "quibus", "quae", "quibus"]},
 }
 
 

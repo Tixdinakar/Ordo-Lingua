@@ -21,7 +21,7 @@ GOVDE = {"su": "suy", "genç": "genc", "kavim": "kavm", "karın": "karn", "sanat
 # Latince edat -> Türkçede hangi ek: in silvā ormanda, cum fīliā kızıyla, ad oppidum şehre, ex oppidō şehirden
 # Bazıları Türkçede ek değil ayrı kelimedir: (hâl, kelime). in + accusativus: ormanın içine (ya da ormana)
 EDAT = {"in+abl": [("loc", "")], "in+acc": [("gen", "içine"), ("dat", "")], "cum+abl": [("ile", "")], "ad+acc": [("dat", ""), ("gen", "yanında")],
-        "ex+abl": [("den", ""), ("gen", "içinden")], "sine+abl": [("siz", "")], "ab+abl": [("den", ""), ("nom", "tarafından"), ("gen", "tarafından")],
+        "ex+abl": [("den", ""), ("gen", "içinden"), ("den", "dışarı")], "sine+abl": [("siz", "")], "ab+abl": [("den", ""), ("nom", "tarafından"), ("gen", "tarafından")],
         "per+acc": [("gen", "içinden"), ("nom", "boyunca")], "contra+acc": [("dat", "karşı")], "post+acc": [("den", "sonra")], "supra+acc": [("gen", "üstünde")],
         "ante+acc": [("gen", "önünde"), ("den", "önce")], "inter+acc": [("gen", "arasında")], "trans+acc": [("gen", "ötesinde"), ("gen", "ötesine")], "apud+acc": [("gen", "yanında")], "de+abl": [("nom", "hakkında"), ("den", "")]}
 
@@ -137,6 +137,25 @@ def edilgen(mastar):
     return on + g + "m" + iki(g) + "k"
 
 
+def ilgi(mastar, zaman, sahis, ozne, olumsuz=False):
+    """İlgi cümlesinin fiili. ozne: zamir özne mi (koşan) değil mi (gördüğüm). Türkçe şimdiki ile geçmişi ayırmaz: koşan, gördüğüm.
+    Döner: [ilk karşılık, öbürleri…]"""
+    on, g = bol(mastar)
+    y = g[:-1] + "d" if g in YUMUSAR_FIIL else {"de": "di", "ye": "yi"}.get(g, g)
+    if olumsuz:
+        g = y = g + "m" + iki(g)
+    gel = y + ("y" if y[-1] in UNLU else "") + iki(y) + "c" + iki(y)
+    if ozne:
+        if zaman in ("fut", "futp"):
+            return [on + gel + "k", on + gel + "k olan"]
+        m = [on + y + ("y" if y[-1] in UNLU else "") + iki(y) + "n"]
+        return m + ([on + g + "m" + dort(g) + "ş olan"] if zaman in ("perf", "plup") else [])
+    k = gel + "ğ" if zaman in ("fut", "futp") else g + ("t" if g[-1] in SERT else "d") + dort(g) + "ğ"
+    u = dort(k)
+    ek = {"1s": u + "m", "2s": u + "n", "3s": u, "1p": u + "m" + u + "z", "2p": u + "n" + u + "z"}
+    return [on + k + ek[sahis]] if sahis != "3p" else [on + k[:-1] + "kl" + iki(k) + "r" + dort(iki(k)), on + k + u]
+
+
 def olmak(zaman, sahis):
     i = SAHIS.index(sahis)
     if zaman == "praes":
@@ -168,6 +187,7 @@ ZAMIRLER = {
 # tek başına duran işaret zamiri: nom gen dat acc, ile, -den; loc: in eā, siz: sine eō
 ISARET = {"is": {"s": ["o", "onun", "ona", "onu", "onunla", "ondan"], "p": ["onlar", "onların", "onlara", "onları", "onlarla", "onlardan"]},
           "hic": {"s": ["bu", "bunun", "buna", "bunu", "bununla", "bundan"], "p": ["bunlar", "bunların", "bunlara", "bunları", "bunlarla", "bunlardan"]},
+          "quī": {"s": ["ki o", "ki onun", "ki ona", "ki onu", "ki onunla", "ki ondan"], "p": ["ki onlar", "ki onların", "ki onlara", "ki onları", "ki onlarla", "ki onlardan"]},
           "ille": {"s": ["şu", "şunun", "şuna", "şunu", "şununla", "şundan"], "p": ["şunlar", "şunların", "şunlara", "şunları", "şunlarla", "şunlardan"]}}
 
 
@@ -255,6 +275,12 @@ def _sina():
     assert I("oğul")[:4] == ["oğul", "oğlun", "oğla", "oğlu"] and I("oğul", "p")[2] == "oğullara" and I("kılıç")[3] == "kılıcı" and I("at")[1] == "atın" and I("bıçak")[2] == "bıçağa"
     assert I("orman", "p") == ["ormanlar", "ormanların", "ormanlara", "ormanları", "ormanlarla / ormanlardan"]
     S = lambda a, e, h, s="s": [yer_bicim([isim(a, x, s) for x in ("nom", "gen", "dat", "acc", "abl", "voc")], *y) for y in EDAT[f"{e}+{h}"]]
+    G = lambda m, z="praes", s="3s", o=True, n=False: ilgi(m, z, s, o, n)[0]
+    assert [G(m) for m in ("koşmak", "şarkı söylemek", "terk etmek", "demek", "okumak", "gitmek", "ders vermek", "öğretmek", "olmak", "yemek")] == ["koşan", "şarkı söyleyen", "terk eden", "diyen", "okuyan", "giden", "ders veren", "öğreten", "olan", "yiyen"]
+    assert G("gelmek", "fut") == "gelecek" and G("uyumak", n=True) == "uyumayan" and G("gülmek", n=True) == "gülmeyen" and ilgi("gelmek", "perf", "3s", True)[1] == "gelmiş olan"
+    D = lambda m, z="praes", n=False: [ilgi(m, z, s, False, n)[0] for s in SAHIS]
+    assert D("görmek") == ["gördüğüm", "gördüğün", "gördüğü", "gördüğümüz", "gördüğünüz", "gördükleri"] and D("terk etmek", "perf")[0] == "terk ettiğim" and D("korkmak")[5] == "korktukları"
+    assert D("okumak", "fut") == ["okuyacağım", "okuyacağın", "okuyacağı", "okuyacağımız", "okuyacağınız", "okuyacakları"] and D("sevmek", n=True)[0] == "sevmediğim" and D("söylemek")[2] == "söylediği" and D("satın almak")[3] == "satın aldığımız"
     assert I("sağ el", "p")[4] == "sağ ellerle / sağ ellerden" and I("kâtip")[3] == "kâtibi"
     assert S("orman", "in", "acc") == ["ormanın içine", "ormana"] and S("orman", "in", "abl") == ["ormanda"] and S("savaş", "post", "acc") == ["savaştan sonra"] and S("kılıç", "sine", "abl") == ["kılıçsız"]
     assert isaret("is", "abl", "s", "loc") == "onda" and isaret("is", "abl", "s", "siz") == "onsuz" and isaret("hic", "abl", "p", "siz") == "bunlarsız" and isaret("ille", "abl", "s", "loc") == "şunda"
