@@ -13,7 +13,7 @@ noktalar:
   - {id: i1-abl, ad: "Birinci çekim isim, ablativus", tur: isim, sinif: "1", hal: [abl]}
 
 not: |
-  Türkçede “kız kraliçeyi seviyor” ile “kızı kraliçe seviyor” farklı şeyler söyler; farkı kelimenin yeri değil **-i** eki yapar. Latince de tam böyle: ismin görevini sonundaki ek söyler, sıra serbesttir.
+  Türkçede “kız kraliçeyi seviyor” ile “kızı kraliçe seviyor” farklı şeyler söyler; farkı kelimenin yeri değil **-i** eki yapar. Latince de tam böyle: ismin görevini sonundaki ek söyler. Bu yüzden sıra Türkçedeki gibi esnektir; değişince kimin kimi sevdiği değil, vurgu değişir. En alışılmış sıra özne, nesne, fiildir.
 
   > Puella rēgīnam amat. = Kız kraliçeyi seviyor.
   > Rēgīnam puella amat. = Kız kraliçeyi seviyor.

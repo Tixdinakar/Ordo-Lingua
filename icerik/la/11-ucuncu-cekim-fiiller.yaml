@@ -10,7 +10,7 @@ noktalar:
   - {id: f3-fut, ad: "Üçüncü çekim, futurum", tur: fiil, sinif: "3", zaman: fut}
   - {id: f3-perf, ad: "Üçüncü çekim, perfectum", tur: fiil, sinif: "3", zaman: perf}
   - {id: f3-plup, ad: "Üçüncü çekim, plusquamperfectum", tur: fiil, sinif: "3", zaman: plup}
-  - {id: f3-futp, ad: "Üçüncü çekim, futurum perfectum", tur: fiil, sinif: "3", zaman: futp}
+  - {id: f3-futp, ad: "Üçüncü çekim, futurum perfectum", tur: fiil, sinif: "3", zaman: futp, tani: true}
 
 not: |
   Mastarı kısa e'li **-ere** ile biten fiiller üçüncü çekimdir: *dīcere*, söylemek. *monēre*'nin ē'si uzundu, bunun e'si kısa. En kalabalık çekim budur; okurken en çok bu fiillere rastlarsın.
@@ -196,10 +196,10 @@ hikaye:
     - "Rēgulus in Āfricā captīvus est. = Regulus Afrika'da esir. {Rēgulus=nom.s; Āfricā=abl.s; captīvus=nom.s}"
     - "Poenī captīvum ad Rōmānōs mittunt. = Kartacalılar esiri Romalılara gönderiyor. {poenī=nom.p}"
     - "Rēgulus Poenīs dīcit: Captīvōs vestrōs petam, tum ad vōs nāvigābō. = Regulus Kartacalılara diyor: “Esirlerinizi isteyeceğim, sonra gemiyle size geleceğim.” {Rēgulus=nom.s; poenīs=dat.p; vōs=acc.p}"
-    - "Mox in patriā est; Rōmānīs dīcit: Poenī captīvōs petunt. = Az sonra vatanda; Romalılara diyor: “Kartacalılar esirleri istiyor.” {rōmānīs=dat.p; poenī=nom.p}"
+    - "Mox ad patriam nāvigat et Rōmānīs dīcit: Poenī captīvōs petunt. = Az sonra vatana gemiyle gidiyor ve Romalılara diyor: “Kartacalılar esirleri istiyor.” {rōmānīs=dat.p; poenī=nom.p}"
     - "Rōmānī respondent: Captīvōs mittēmus et tē līberābimus. = Romalılar cevap veriyor: “Esirleri göndereceğiz ve seni kurtaracağız.” {rōmānī=nom.p; tē=acc.s}"
     - "Sed Rēgulus dīcit: Captīvōs nōn mittētis. = Ama Regulus diyor: “Esirleri göndermeyeceksiniz.” {Rēgulus=nom.s}"
-    - "Cum captīvīs Poenī vincent; ego fessus sum. = “Esirlerle Kartacalılar kazanacak; ben yorgunum.” {captīvīs=abl.p; poenī=nom.p}"
+    - "Captīvī arma portābunt et Poenī vincent; ego fessus sum et nōn pugnābō. = “Esirler silah taşıyacak ve Kartacalılar kazanacak; ben yorgunum ve savaşmayacağım.” {captīvī=nom.p; arma=acc.p; poenī=nom.p}"
     - "Amīcī Rēgulum tenent et rogant: Cūr nōs relinquis? = Arkadaşları Regulus'u tutuyor ve soruyor: “Neden bizi terk ediyorsun?” {amīcī=nom.p; nōs=acc.p}"
     - "Rēgulus respondet: Poenī mē exspectant. = Regulus cevap veriyor: “Kartacalılar beni bekliyor.” {Rēgulus=nom.s; poenī=nom.p; mē=acc.s}"
     - "Patriam relinquit et cum Poenīs nāvigat. = Vatanı terk ediyor ve Kartacalılarla gemiyle gidiyor. {poenīs=abl.p}"

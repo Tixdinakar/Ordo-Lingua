@@ -25,11 +25,14 @@ const kelYaz = (K, w, r, havuz) => w.tn ? A.kelimeSec(K, w, "yt", r, havuz) : A.
 function bulSoru(K, S, r, noktalar) {
   const L = S.filter(c => c.u >= 5).flatMap(c => A.cozumle(K, c)), on = noktalar ? L.filter(s => s.og.some(a => noktalar.includes(a.slice(2)))) : [], M = on.length ? on : L;
   if (!M.length) return null;
-  const T = [...new Set(M.map(s => s.tur))], az = T.filter(t => t === "zamir" || t === "sifat"), t = az.length && r() < .6 ? r.sec(az) : r.sec(T);
+  const T = [...new Set(M.map(s => s.tur))], az = T.filter(t => t === "zamir" || t === "sifat" || t === "anafiil"), t = az.length && r() < .6 ? r.sec(az) : r.sec(T);
   return r.sec(M.filter(s => s.tur === t));
 }
+/** Yalnız tanınması istenen zaman geçiyor mu (futurum perfectum: laudāverō, laudātus erit)? De bello Gallico'da çekimli fiillerin binde ikisi. */
+const seyrek = (K, c) => c.p.some(p => p[2].startsWith("futp.") || p[2].startsWith("fut.") && K.k[p[1]].s === "sum" && c.p.some(q => q[2].startsWith("epp.")));
 function cumleSoru(K, c, tur, r, L, o, noktalar) {
   if ((tur === "ty" || tur === "yaz") && c.p.some(p => K.k[p[1]].tn)) tur = "yt";      // yalnız tanınacak kelime Latinceye çevirtilmez
+  if (tur !== "bul" && tur !== "dinle" && seyrek(K, c)) tur = "yt";
   if (tur === "bul") { const b = bulSoru(K, [c], r); if (b) return b; tur = "yt"; }
   if (tur === "dinle" && !o.ses) tur = "yt";
   if (tur === "ty" && o.klavye) tur = "yaz";
@@ -41,6 +44,7 @@ function cumleSoru(K, c, tur, r, L, o, noktalar) {
 function noktaSoru(K, nid, ws, r, tur, sahis) {
   const n = K.n[nid], uy = A.noktaKelime(K, n, ws);
   if (!uy.length) return null;
+  if (n.tani) tur = "yt";                                        // tablo doldurma ve yazdırma yok, Latincesini görüp tanımak yeter
   if (n.sinif === "quī" && tur !== "tablo") { const s = A.ilgiSor(K, n, r); if (s) return s; }
   if (n.tur === "sifat") {
     const ik = uy.filter(w => w.il);                             // meus, tuus: Türkçesi ismin ekini de değiştirir, cümlede ve tabloda sorulur

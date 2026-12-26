@@ -6,7 +6,7 @@ kaynak:
 noktalar:
   - {id: ep-perf, ad: "captus est: edilgen perfectum", tur: fiil, sinif: hep, zaman: eperf}
   - {id: ep-plup, ad: "captus erat: edilgen plusquamperfectum", tur: fiil, sinif: hep, zaman: eplup}
-  - {id: ep-futp, ad: "captus erit: edilgen futurum perfectum", tur: fiil, sinif: hep, zaman: efutp}
+  - {id: ep-futp, ad: "captus erit: edilgen futurum perfectum", tur: fiil, sinif: hep, zaman: efutp, tani: true}
 
 edilgen:
   hep: []
@@ -96,7 +96,7 @@ dersler:
       - "Templum aedificātum est. = Tapınak inşa edildi. {templum=nom.s}"
       - "Captīvus līberātus est. = Esir özgür bırakıldı. | Esir kurtarıldı."
       - "Oppidum ā nautīs conditum est. = Şehir denizciler tarafından kuruldu. | Kasaba denizciler tarafından kuruldu. {oppidum=nom.s}"
-      - "Epistula ad patrem missa est. = Mektup babaya gönderildi. | Mektup babasına gönderildi. {epistula=nom.s}"
+      - "Epistula ad patrem missa est. = Mektup babasına gönderildi. | Mektup babaya gönderildi. {epistula=nom.s}"
       - "Posteā pōns ā cōnsule aedificātus est. = Sonradan köprü konsül tarafından inşa edildi. | Köprü sonradan konsül tarafından inşa edildi. {pōns=nom.s}"
       - "Dux ab hostibus captus est. = Komutan düşmanlar tarafından yakalandı. | Komutan düşmanlar tarafından alındı."
       - "Graecī multās urbēs condidērunt. = Yunanlar birçok kent kurdu. | Yunanlar birçok kent kurdular. | Yunanlar birçok şehir kurdu. {graecī=nom.p; urbēs=acc.p}"

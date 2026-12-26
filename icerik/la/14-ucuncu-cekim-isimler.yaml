@@ -30,7 +30,7 @@ not: |
 
   {{isim rēx}}
 
-  *rēgēs* hem “krallar” hem “kralları”dır. Hangisi olduğunu fiil söyler: *Rēgēs vocant*, krallar çağırıyor; *Rēgēs vocat*, kralları çağırıyor. Dativus ile ablativus da çoğulda aynıdır: *rēgibus*.
+  *rēgēs* hem “krallar” hem “kralları”dır. Çoğu zaman fiille öteki isim söyler: *Rēgēs cōnsulem vocant*, krallar konsülü çağırıyor; *Cōnsul rēgēs vocat*, konsül kralları çağırıyor. Dativus ile ablativus da çoğulda aynıdır: *rēgibus*.
 
   ## Nötr
 
@@ -42,7 +42,7 @@ not: |
 
   ## Genetivus çoğulu -ium olanlar
 
-  Yalın hâli ile genetivusunun hece sayısı eşit olanlar (*hostis, hostis*) ve gövdesi iki ünsüzle bitenler (*urbs, urb[is]*) genetivus çoğulunda **-ium** alır: *hostium, urbium*. *pater, māter, frāter* kuralın dışındadır: *patrum, mātrum*. *mare* gibi nötrlerde i daha da çok görünür: *in marī*, çoğulu *maria*.
+  Yalın hâli ile genetivusunun hece sayısı eşit olanlar (*hostis, hostis*) ve gövdesi iki ünsüzle biten kısa isimler (*urbs, urb[is]*: gövde *urb-*, sonu r ve b) genetivus çoğulunda **-ium** alır: *hostium, urbium*. *pater, māter, frāter* kuralın dışındadır: *patrum, mātrum*. *mare* gibi nötrlerde i daha da çok görünür: *in marī*, çoğulu *maria*.
 
   ## Sıfat yine cinse uyar, eke değil
 
@@ -162,7 +162,7 @@ dersler:
       - "Flūmen magnum est. = Nehir büyük. {flūmen=nom.s; magnum=nom.sn}"
       - "Nōmina mīlitum sciō. = Askerlerin adlarını biliyorum. {nōmina=acc.p}"
       - "Puer in flūmen salit. = Çocuk nehrin içine atlıyor. | Çocuk nehre atlıyor. {puer=nom.s; flūmen=acc.s; salit=praes.3s}"
-      - "Servus aquam in capite portat. = Köle suyu başta taşıyor. | Köle suyu başında taşıyor. | Köle başında su taşıyor. {servus=nom.s}"
+      - "Servus aquam in capite portat. = Köle suyu başında taşıyor. | Köle başında su taşıyor. {servus=nom.s}"
       - "Medicus vulnera hominis videt. = Doktor insanın yaralarını görüyor. | Doktor adamın yaralarını görüyor. {medicus=nom.s; vulnera=acc.p; hominis=gen.s}"
       - "Corpora hostium in flūmine sunt. = Düşmanların bedenleri nehirde. {corpora=nom.p}"
       - "Mīles caput et corpus scūtō dēfendit. = Asker başını ve bedenini kalkanla savunuyor. | Asker başı ve bedeni kalkanla savunuyor. {caput=acc.s; corpus=acc.s; scūtō=abl.s; dēfendit=praes.3s}"
@@ -225,8 +225,8 @@ hikaye:
     - "Androclus dominum malum habēbat. = Androclus'un kötü bir efendisi vardı. {Androclus=nom.s; malum=acc.sm}"
     - "Tandem ex urbe fugit et in montēs venit. = Sonunda kentten kaçıyor ve dağlara geliyor. | Sonunda kentten kaçıyor ve dağların içine geliyor. {fugit=praes.3s; montēs=acc.p; venit=praes.3s}"
     - "Ibi leō magnus ad eum venit; homō miser mortem exspectat. = Orada büyük bir aslan ona geliyor; zavallı adam ölümü bekliyor. {magnus=nom.sm; venit=praes.3s; miser=nom.sm}"
-    - "Sed leō eī pedem suum mōnstrat: in pede spīna est. = Ama aslan ona kendi ayağını gösteriyor: ayakta bir diken var. {eī=dat.sm; spīna=nom.s}"
-    - "Androclus spīnam ex pede trahit; leō laetus cum homine manet. = Androclus dikeni ayaktan çekiyor; mutlu aslan adamla kalıyor. {Androclus=nom.s}"
+    - "Sed leō eī pedem suum mōnstrat: in pede spīna est. = Ama aslan ona kendi ayağını gösteriyor: ayağında bir diken var. {eī=dat.sm; spīna=nom.s}"
+    - "Androclus spīnam ex pede trahit; leō laetus cum homine manet. = Androclus dikeni ayağından çekiyor; mutlu aslan adamla kalıyor. {Androclus=nom.s}"
     - "Sed mox mīlitēs servum capiunt et ad urbem dūcunt. = Ama az sonra askerler köleyi yakalıyor ve kente götürüyor. {mīlitēs=nom.p}"
     - "Cīvēs eum contrā leōnem mittunt. = Vatandaşlar onu bir aslana karşı gönderiyor. {cīvēs=nom.p}"
     - "Leō ad hominem currit, sed eum cognōscit et ad pedēs eius sedet. = Aslan adama koşuyor ama onu tanıyor ve onun ayaklarının yanında oturuyor. {pedēs=acc.p; eius=gen.sm}"

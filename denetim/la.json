@@ -856,40 +856,6 @@ null,
 ],
 "y": "Magister rogat: Ubi est dīligentia? Ubi est studium?"
 },
-"08ce03f7": {
-"kal": [
-[
-"iaciō",
-"acc",
-8
-],
-[
-"mittō",
-"acc",
-502
-],
-[
-"iaciō",
-"in+acc",
-5157
-]
-],
-"oy": [
-3,
-3,
-2,
-2,
-0,
-3,
-3,
-2,
-3,
-null,
-3,
-2
-],
-"y": "Rēx eī crēdidit: ānulum pulchrum, quem pater eī mīserat, in mare iēcit."
-},
 "08e1b83a": {
 "kal": [],
 "oy": [
@@ -2021,6 +1987,45 @@ null,
 ],
 "y": "Nūntius epistulam longam legit."
 },
+"15c1bb9a": {
+"kal": [
+[
+"iaciō",
+"acc",
+8
+],
+[
+"accipiō",
+"acc",
+573
+],
+[
+"accipiō",
+"ab+abl",
+6985
+],
+[
+"iaciō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+3,
+2,
+2,
+1,
+3,
+null,
+3,
+2,
+null,
+3,
+2
+],
+"y": "Rēx eī crēdidit: ānulum pulchrum, quem ā patre accēperat, in mare iēcit."
+},
 "15c24dfa": {
 "kal": [
 [
@@ -2221,6 +2226,33 @@ null,
 3
 ],
 "y": "Mox nautās iuvābunt."
+},
+"1933b4e5": {
+"kal": [
+[
+"mōnstrō",
+"acc",
+10
+],
+[
+"sum",
+"in+abl",
+12872
+]
+],
+"oy": [
+null,
+2,
+2,
+2,
+3,
+3,
+null,
+3,
+1,
+3
+],
+"y": "Sed leō eī pedem suum mōnstrat: in pede spīna est."
 },
 "194e24de": {
 "kal": [
@@ -3721,6 +3753,38 @@ null,
 ],
 "y": "Epistula familiam perturbāvit."
 },
+"25b77e3c": {
+"kal": [
+[
+"teneō",
+"acc",
+1029
+],
+[
+"teneō",
+"acc",
+1029
+],
+[
+"teneō",
+"acc",
+1029
+]
+],
+"oy": [
+2,
+3,
+3,
+null,
+3,
+3,
+3,
+3,
+null,
+3
+],
+"y": "Porsenna multōs puerōs et multās puellās tenet; Cloeliam quoque tenet."
+},
 "26728996": {
 "kal": [
 [
@@ -4045,38 +4109,6 @@ null,
 2
 ],
 "y": "Verba, quae dīxistī, intellēxī."
-},
-"29e452ed": {
-"kal": [
-[
-"trahō",
-"acc",
-79
-],
-[
-"trahō",
-"ex+abl",
-3846
-],
-[
-"maneō",
-"cum+abl",
-1243
-]
-],
-"oy": [
-3,
-3,
-null,
-3,
-3,
-3,
-2,
-null,
-3,
-3
-],
-"y": "Androclus spīnam ex pede trahit; leō laetus cum homine manet."
 },
 "29f4e0aa": {
 "kal": [],
@@ -5562,37 +5594,6 @@ null,
 ],
 "y": "Saepe rogābātis, nunc nōn rogātis."
 },
-"35e5538a": {
-"kal": [
-[
-"teneō",
-"acc",
-1029
-],
-[
-"teneō",
-"abl",
-48
-],
-[
-"mūtō",
-"in+acc",
-5157
-]
-],
-"oy": [
-3,
-3,
-0,
-3,
-1,
-null,
-null,
-3,
-2
-],
-"y": "Rēx arborem dextrā tenet; ea statim in aurum mūtātur."
-},
 "36070f5a": {
 "kal": [],
 "oy": [
@@ -6552,6 +6553,38 @@ null,
 3
 ],
 "y": "Fēmina stēllās amat."
+},
+"3efd0d1e": {
+"kal": [
+[
+"trahō",
+"acc",
+79
+],
+[
+"trahō",
+"ex+abl",
+3846
+],
+[
+"maneō",
+"cum+abl",
+1243
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+3,
+3,
+2,
+null,
+3,
+3
+],
+"y": "Androclus spīnam ex pede trahit; leō laetus cum homine manet."
 },
 "3f0ebba0": {
 "kal": [],
@@ -7979,6 +8012,38 @@ null,
 ],
 "y": "Procul equōs videō."
 },
+"4d92aba7": {
+"kal": [
+[
+"nāvigō",
+"ad+acc",
+7164
+],
+[
+"dīcō",
+"dat",
+990
+],
+[
+"petō",
+"acc",
+206
+]
+],
+"oy": [
+null,
+null,
+3,
+3,
+null,
+2,
+3,
+2,
+2,
+3
+],
+"y": "Mox ad patriam nāvigat et Rōmānīs dīcit: Poenī captīvōs petunt."
+},
 "4de84a92": {
 "kal": [
 [
@@ -8434,30 +8499,6 @@ null,
 2
 ],
 "y": "Rogābunt."
-},
-"52e3c378": {
-"kal": [
-[
-"necō",
-"acc",
-6
-],
-[
-"teneō",
-"acc",
-1029
-]
-],
-"oy": [
-0,
-3,
-null,
-3,
-null,
-1,
-3
-],
-"y": "Pontius Rōmānōs nōn necat, sed arma tenet."
 },
 "52e42bd1": {
 "kal": [
@@ -10674,6 +10715,34 @@ null,
 ],
 "y": "Mox hastae et sagittae in viīs volant."
 },
+"6932c2a2": {
+"kal": [
+[
+"mittō",
+"dat",
+59
+],
+[
+"mittō",
+"acc",
+502
+]
+],
+"oy": [
+3,
+2,
+3,
+null,
+0,
+3,
+3,
+null,
+3,
+null,
+3
+],
+"y": "Rēx laetus erat et amīcō epistulam mīsit, sed amīcus nōn rīsit."
+},
 "69793538": {
 "kal": [
 [
@@ -10960,27 +11029,29 @@ null,
 ],
 "y": "Aqua epistulae nocet."
 },
-"6c6859c5": {
+"6c0b9605": {
 "kal": [
 [
 "portō",
 "acc",
 42
-],
-[
-"portō",
-"in+abl",
-12872
 ]
 ],
 "oy": [
+0,
+2,
+3,
+null,
+1,
+1,
+3,
 3,
 3,
 null,
-3,
+null,
 3
 ],
-"y": "Servus aquam in capite portat."
+"y": "Captīvī arma portābunt et Poenī vincent; ego fessus sum et nōn pugnābō."
 },
 "6c82b8ff": {
 "kal": [
@@ -12422,23 +12493,6 @@ null,
 ],
 "y": "Rēgīna cōgitābat et lūnam spectābat."
 },
-"779bf25e": {
-"kal": [
-[
-"mittō",
-"ad+acc",
-7164
-]
-],
-"oy": [
-1,
-null,
-3,
-2,
-3
-],
-"y": "Epistula ad patrem missa est."
-},
 "77ab9b6d": {
 "kal": [
 [
@@ -12654,6 +12708,54 @@ null,
 3
 ],
 "y": "Graecī diū contrā Trōiānōs pugnāverant, sed urbs nōn occupāta erat."
+},
+"796cc614": {
+"kal": [
+[
+"accipiō",
+"ab+abl",
+6985
+],
+[
+"habitō",
+"trans+acc",
+37
+],
+[
+"accipiō",
+"acc",
+573
+]
+],
+"oy": [
+null,
+null,
+3,
+2,
+null,
+2,
+3,
+3,
+3
+],
+"y": "Tum ab amīcō, quī trāns mare habitābat, epistulam accēpit."
+},
+"799d05db": {
+"kal": [
+[
+"mittō",
+"ad+acc",
+7164
+]
+],
+"oy": [
+1,
+null,
+3,
+2,
+3
+],
+"y": "Epistula ad patrem missa est."
 },
 "79f07781": {
 "kal": [
@@ -17190,37 +17292,6 @@ null,
 ],
 "y": "Delphīnus ex aquā salit."
 },
-"a493192d": {
-"kal": [
-[
-"sum",
-"in+abl",
-12872
-],
-[
-"dīcō",
-"dat",
-990
-],
-[
-"petō",
-"acc",
-206
-]
-],
-"oy": [
-null,
-null,
-2,
-3,
-1,
-3,
-2,
-2,
-3
-],
-"y": "Mox in patriā est; Rōmānīs dīcit: Poenī captīvōs petunt."
-},
 "a4b79b4f": {
 "kal": [
 [
@@ -17418,6 +17489,31 @@ null,
 3
 ],
 "y": "Templum novum spectāmus."
+},
+"a5fb4729": {
+"kal": [
+[
+"necō",
+"acc",
+6
+],
+[
+"teneō",
+"acc",
+1029
+]
+],
+"oy": [
+0,
+3,
+null,
+3,
+null,
+1,
+2,
+3
+],
+"y": "Pontius Rōmānōs nōn necat, sed arma Rōmānōrum tenet."
 },
 "a5fee4ee": {
 "kal": [
@@ -19736,34 +19832,6 @@ null,
 ],
 "y": "Labōrāmus et cantāmus."
 },
-"bd10555b": {
-"kal": [
-[
-"mittō",
-"dat",
-59
-],
-[
-"mittō",
-"acc",
-502
-]
-],
-"oy": [
-3,
-2,
-3,
-null,
-0,
-3,
-3,
-null,
-3,
-null,
-3
-],
-"y": "Rēx laetus erat et amīcō epistulam mīsit, sed amīcus nōn rīsit."
-},
 "bd1b7493": {
 "kal": [
 [
@@ -21584,33 +21652,6 @@ null,
 ],
 "y": "Tandem vēnistis!"
 },
-"cf8334fb": {
-"kal": [
-[
-"mōnstrō",
-"acc",
-10
-],
-[
-"sum",
-"in+abl",
-12872
-]
-],
-"oy": [
-null,
-2,
-2,
-2,
-3,
-3,
-null,
-3,
-1,
-3
-],
-"y": "Sed leō eī pedem suum mōnstrat: in pede spīna est."
-},
 "cf854e47": {
 "kal": [],
 "oy": [
@@ -23077,30 +23118,6 @@ null,
 ],
 "y": "Mox causam nārrābō."
 },
-"dbf56f98": {
-"kal": [
-[
-"teneō",
-"acc",
-1029
-],
-[
-"teneō",
-"acc",
-1029
-]
-],
-"oy": [
-2,
-2,
-3,
-3,
-3,
-null,
-3
-],
-"y": "Porsenna multās puellās tenet; Cloeliam quoque tenet."
-},
 "dc02dbad": {
 "kal": [],
 "oy": [
@@ -23157,6 +23174,37 @@ null,
 2
 ],
 "y": "Iterum missī estis."
+},
+"dc5a995b": {
+"kal": [
+[
+"teneō",
+"acc",
+1029
+],
+[
+"teneō",
+"abl",
+48
+],
+[
+"mūtō",
+"in+acc",
+5157
+]
+],
+"oy": [
+3,
+3,
+0,
+3,
+1,
+null,
+null,
+3,
+2
+],
+"y": "Rēx arborem dextrā tenet; ea statim in aurum mūtātur."
 },
 "dc900350": {
 "kal": [
@@ -23905,25 +23953,6 @@ null,
 3
 ],
 "y": "Mox in viā arma vident."
-},
-"e46c8704": {
-"kal": [
-[
-"vincō",
-"cum+abl",
-1243
-]
-],
-"oy": [
-null,
-3,
-1,
-0,
-3,
-3,
-3
-],
-"y": "Cum captīvīs Poenī vincent; ego fessus sum."
 },
 "e4ba9750": {
 "kal": [],
@@ -26862,6 +26891,28 @@ null,
 ],
 "y": "Cūr nōn audīmur?"
 },
+"fda7a918": {
+"kal": [
+[
+"portō",
+"acc",
+42
+],
+[
+"portō",
+"in+abl",
+12872
+]
+],
+"oy": [
+3,
+3,
+null,
+3,
+3
+],
+"y": "Servus aquam in capite portat."
+},
 "fdd04304": {
 "kal": [],
 "oy": [
@@ -27034,37 +27085,6 @@ null,
 2
 ],
 "y": "Amīca gemmās suās spectāvit et tacuit."
-},
-"ff980ace": {
-"kal": [
-[
-"accipiō",
-"ab+abl",
-6985
-],
-[
-"habitō",
-"trans+acc",
-37
-],
-[
-"accipiō",
-"acc",
-573
-]
-],
-"oy": [
-null,
-null,
-3,
-2,
-null,
-2,
-3,
-3,
-3
-],
-"y": "Tum ab amīcō, quī trāns mare habitābat, epistulam accēpit."
 },
 "ffdd0cc1": {
 "kal": [
@@ -31379,18 +31399,18 @@ null,
 },
 "ozet": {
 "bicim": 12779,
-"ceviri": 2350,
+"ceviri": 2349,
 "cumle": 1582,
 "kelime": 599,
 "sorun": 0
 },
 "yazi": {
-"kurs": "658cc29b",
-"la01": "7bfd9baf",
+"kurs": "53d671cb",
+"la01": "df17b05a",
 "la02": "1838bb28",
 "la03": "2391141e",
-"la04": "223117d9",
-"la05": "a441b821",
+"la04": "a941dd36",
+"la05": "5cd986be",
 "la05k1": "5949951a",
 "la05k2": "426106e2",
 "la06": "54e67452",
@@ -31406,22 +31426,22 @@ null,
 "la09": "6ef64a06",
 "la09k1": "436bd7eb",
 "la09k2": "6846081c",
-"la10": "6644ed70",
+"la10": "c3e36df4",
 "la10k1": "7f03252d",
 "la10k2": "f26a4eaf",
 "la10k3": "e6c61ac8",
-"la11": "b4e7e767",
+"la11": "ac82ec28",
 "la11k1": "9c0b9893",
 "la11k2": "df307b91",
 "la11k3": "e69e5887",
 "la12": "46921599",
 "la13": "f8bbc68d",
-"la14": "e0b54480",
-"la15": "e4ecc99a",
+"la14": "ac17bacb",
+"la15": "4b0ff9e1",
 "la16": "6c3db197",
 "la17": "ec48fac6",
 "la18": "7c3ad428",
-"la19": "1f249b29",
+"la19": "37d4d8e8",
 "la20": "c7724f70"
 }
 }

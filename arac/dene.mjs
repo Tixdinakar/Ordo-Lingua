@@ -196,13 +196,13 @@ const SENARYO = {
     k = (await profil(p)).dil.la.ders["la05-h"]; bekle(k.i === 75 && k.n === 2 && k.b === 100, "ikinci çözüş ilk okuyuşu değiştirdi: " + JSON.stringify(k));
     await gitEkran(p, "metin", { id: "la06-h", no: 6 }); await p.waitForSelector(".okc"); await p.click("[data-ac]"); await p.waitForSelector(".okc .c button"); await p.click("[data-soru]"); await oturum(p); bekle(!(await profil(p)).dil.la.ders["la06-h"].ia, "açıklamalı okuma ölçüye girdi");
     await gitEkran(p, "metin", { id: "la10-o", no: 10 }); await p.waitForSelector(".okc"); await foto(p, "38-okuma-sinavi"); await p.click("[data-soru]"); await oturum(p, { yanlis: i => i < 2 }); bekle(/Okuma sınavı bitti/.test(await metin(p)), "okuma sınavı sonucu yok"); await p.click("[data-yol]"); await p.waitForTimeout(100);
-    await p.click("#sekme [data-s=ben]").catch(() => gitEkran(p, "ben")); await p.waitForTimeout(150); m = await metin(p); bekle(/Okuduğunu anlama/.test(m) && /yüzde 70/.test(m), "ilerlemede okuma başarısı yok: " + m.slice(0, 600)); await foto(p, "39-okuma-basarisi"); await olc(p, "okuma başarısı");
+    await p.click("#sekme [data-s=ben]").catch(() => gitEkran(p, "ben")); await p.waitForTimeout(150); m = await metin(p); bekle(/Okuduğunu anlama/.test(m) && /üçüncü metinden sonra/.test(m) && /%\d+/.test(m), "ilerlemede okuma başarısı yok: " + m.slice(0, 600)); await foto(p, "39-okuma-basarisi"); await olc(p, "okuma başarısı");
     await p.click("[data-m]"); await p.waitForSelector(".okc"); await c.close();
   },
   async "çözümleme"() {
     for (const [en, boy, tema] of [[360, 740, "light"], [800, 1280, "dark"]]) {
       const { c, p, ac } = await cihaz({ en, boy, tema }); await ac(); await doldur(p, 200); const e = `c-${en}-`;
-      const S = await p.evaluate(async () => { const A = await import("./js/cekirdek/alistirma.js"), K = DIL.G.K, L = Object.values(K.c).filter(c => c.u >= 10).flatMap(c => A.cozumle(K, c)); return ["ozne", "nesne", "sifat", "zamir"].map(t => L.filter(s => s.tur === t).at(-1)); });
+      const S = await p.evaluate(async () => { const A = await import("./js/cekirdek/alistirma.js"), K = DIL.G.K, L = Object.values(K.c).filter(c => c.u >= 10).flatMap(c => A.cozumle(K, c)); return ["ozne", "nesne", "sifat", "zamir", "anafiil"].map(t => L.filter(s => s.tur === t).at(-1)); });
       await gitEkran(p, "ders", { tur: "serbest", sorular: S }); await oturum(p, { yanlis: i => i === 3, sonra: async (s, iyi) => { await p.waitForTimeout(200); await foto(p, e + s.tur); await olc(p, "çözümleme " + s.tur); } });
       await foto(p, e + "sonuc"); await olc(p, "çözümleme sonuç"); await c.close();
     }

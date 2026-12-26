@@ -10,7 +10,7 @@ noktalar:
   - {id: sum-fut, ad: "sum, futurum", tur: fiil, sinif: sum, zaman: fut}
   - {id: sum-perf, ad: "sum, perfectum", tur: fiil, sinif: sum, zaman: perf}
   - {id: sum-plup, ad: "sum, plusquamperfectum", tur: fiil, sinif: sum, zaman: plup}
-  - {id: sum-futp, ad: "sum, futurum perfectum", tur: fiil, sinif: sum, zaman: futp}
+  - {id: sum-futp, ad: "sum, futurum perfectum", tur: fiil, sinif: sum, zaman: futp, tani: true}
 
 not: |
   Türkçede “olmak” çoğu zaman yalnız bir ektir: şair·**im**, burada·**sın**. Latincede ayrı bir fiildir: *poēta sum*, *hīc es*. Düzensizdir ama en çok bunu kullanacaksın.

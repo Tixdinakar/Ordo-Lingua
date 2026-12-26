@@ -206,6 +206,19 @@ dene("bütün dersler, sınavlar ve tekrarlar kurulur; her soru çözülebilir",
     for (const tur of ["zayif", "cekim", "dinle", "kelime"]) O.serbestKur(K, og, biten, tur, { r }).forEach(s => bak(s, tur));
   }
 });
+dene("futurum perfectum yalnız tanınır; ana fiil sorusu küçük cümlenin fiilini doğru saymaz", () => {
+  const og = Object.fromEntries(Object.values(K.n).filter(n => n.tani).map(n => ["g:" + n.id, { s: 90, d: 5, t: 60, n: 5, l: 0, v: 70 }])), biten = Object.fromEntries(K.sira.map(x => [x, 1])); assert.equal(Object.keys(og).length, 5);
+  for (let t = 0; t < 40; t++) for (const s of [...O.tekrarKur(K, og, biten, 100, { r: rasgele(t) }), ...O.dersKur(K, "la04-4", { no: t % 2, r: rasgele(t) }), ...O.dersKur(K, "la16-5", { no: t % 2, r: rasgele(t) })]) {
+    if (s.og.some(a => K.n[a.slice(2)] && K.n[a.slice(2)].tani && a[0] === "g")) assert.ok(!["cekim", "yaz"].includes(s.t) && s.yon !== "ty", JSON.stringify(s));
+    if (s.c && (s.yon === "ty" || s.t === "yaz")) assert.ok(!K.c[s.c].p.some(p => p[2].startsWith("futp.")), K.c[s.c].y);
+  }
+  let n = 0;
+  for (const c of Object.values(K.c)) for (const s of A.cozumle(K, c).filter(s => s.tur === "anafiil")) {
+    n++; const cn = c.c[s.f]; for (const i of s.i) { assert.notEqual(c.c[i], cn, c.y); assert.ok(K.k[c.p[i][1]].t === "f" || c.p[i][2].startsWith("epp."), c.y); }
+    assert.equal(c.p.filter((p, i) => c.c[i] === c.c[s.i[0]] && K.k[p[1]].t === "f" && !p[2].startsWith("epp.")).length, 1, c.y);
+  }
+  assert.ok(n > 40, "ana fiil sorusu: " + n);
+});
 dene("kelime paketleri: ünite dersi ve sınavı paket kelimesi sormaz; paket yalnız öğrettiklerini sınar", () => {
   const pk = w => !Number.isInteger(K.k[w].u), bak = (q, yer) => { for (const s of q) { if (s.k) assert.ok(!pk(s.k), `${yer}: ${s.k}`); if (s.c) assert.ok(!K.c[s.c].p.some(p => pk(p[1])), `${yer}: ${K.c[s.c].y}`); } };
   for (let t = 0; t < 8; t++) for (const u of K.acik.filter(u => !u.pk)) { for (const d of u.ders) bak(O.dersKur(K, d.id, { no: t % 2, r: rasgele(d.id + t) }), d.id); bak(O.sinavKur(K, u.no, { r: rasgele("s" + t) }), u.id + "-s"); }

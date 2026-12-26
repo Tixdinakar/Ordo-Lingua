@@ -248,9 +248,9 @@ const TUR = {
   },
   bul(C) {
     const { K, s, govde } = C, c = K.c[s.c], m = yb(c.p[s.f][0], K.kod), dogru = s.i[0];
-    const [b, alt] = { ozne: ["Özneye dokun", `${m}: bunu kim, ne yapıyor?`], nesne: ["Nesneye dokun", `${m} fiilinin nesnesi hangisi?`], sifat: [`${m} hangi ismi anlatıyor?`, "O isme dokun"], zamir: [`${m} hangi ismin yerini tutuyor?`, "O isme dokun"] }[s.tur];
+    const [b, alt] = { ozne: ["Özneye dokun", `${m}: bunu kim, ne yapıyor?`], nesne: ["Nesneye dokun", `${m} fiilinin nesnesi hangisi?`], sifat: [`${m} hangi ismi anlatıyor?`, "O isme dokun"], zamir: [`${m} hangi ismin yerini tutuyor?`, "O isme dokun"], anafiil: ["Asıl fiile dokun", `${m} ile başlayan araya girmiş cümle. Onu atla: ana cümlenin fiili hangisi?`] }[s.tur];
     govde.innerHTML = `<p class="yon">${b}</p><p class="altn" style="margin-top:0">${alt}</p><div class="metin yb bulc" lang="${K.kod}">${c.p.map((p, i) => `<span class="nw">${i === s.f ? `<mark>${esc(p[0])}</mark>` : `<button type="button" data-b="${i}">${esc(p[0])}</button>`}${esc(p[3])}</span>`).join(" ")}</div>`;
-    const B = $$("[data-b]", govde), neden = { ozne: "Özne nominativus olur.", nesne: "Fiilin doğrudan nesnesi accusativus olur.", sifat: "Sıfat isminin cinsini, sayısını ve hâlini alır.", zamir: "Zamir yerini tuttuğu ismin cinsini ve sayısını alır, hâlini kendi cümlesinden." }[s.tur];
+    const B = $$("[data-b]", govde), neden = { ozne: "Özne nominativus olur.", nesne: "Fiilin doğrudan nesnesi accusativus olur.", sifat: "Sıfat isminin cinsini, sayısını ve hâlini alır.", zamir: "Zamir yerini tuttuğu ismin cinsini ve sayısını alır, hâlini kendi cümlesinden.", anafiil: "Araya giren cümlenin kendi fiili var; ana cümleninki onun dışında kalır." }[s.tur];
     const son = i => ({ dogru: s.i.includes(i), acik: `<p>${yerindeAcik(K, c, dogru)}</p><p>${neden} ${esc(c.tr[0])}</p>`, notlar: hepsi(s, s.i.includes(i) ? 3 : 1), oku: c.y, yazilan: c.p[i][0], bek: c.p[dogru][0] });
     let sec = -1;
     B.forEach(z => z.onclick = () => {

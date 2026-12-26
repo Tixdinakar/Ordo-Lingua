@@ -7,7 +7,7 @@ kaynak:
 noktalar:
   - {id: f1-perf, ad: "Birinci çekim, perfectum", tur: fiil, sinif: "1", zaman: perf}
   - {id: f1-plup, ad: "Birinci çekim, plusquamperfectum", tur: fiil, sinif: "1", zaman: plup}
-  - {id: f1-futp, ad: "Birinci çekim, futurum perfectum", tur: fiil, sinif: "1", zaman: futp}
+  - {id: f1-futp, ad: "Birinci çekim, futurum perfectum", tur: fiil, sinif: "1", zaman: futp, tani: true}
 
 not: |
   Önceki üç zaman **bitmemiş** işleri anlatıyordu. Bu üçü **bitmiş** işleri anlatır ve gövdeleri de ayrıdır: *vocā-* yerine *vocāv-*.
@@ -34,11 +34,13 @@ not: |
 
   {{fiil vocō futp}}
 
+  Bu zaman seyrektir, Caesar'ın Galya Savaşı'nda neredeyse hiç geçmez. Ezberleme; görünce “bitmiş olacak” diye tanıman yeter. Sorular da yalnız bunu ister.
+
   ! *vocāvēr[unt]* “çağırdılar”, *vocāver[ant]* “çağırmışlardı”, *vocāver[int]* “çağırmış olacaklar”. Üçü de “onlar”; farkı sondaki ünlü söyler.
 
 kelimeler:
   - {k: "vulnerō, vulnerāre, vulnerāvī, vulnerātum", a: [yaralamak], iz: "tıpta vulnus (yara), İng. vulnerable"}
-  - {k: "volō, volāre, volāvī, volātum", a: [uçmak], iz: "İt. volare"}
+  - {k: "volō, volāre, volāvī, volātum", a: [uçmak], iz: "İt. volare", not: "Caesar'da çok geçen *volō* (istiyorum) başka bir fiildir, ileride gelecek; mastarları da ayrıdır"}
   - {k: iam, t: z, a: [çoktan, artık], iz: "İt. già"}
   - {k: anteā, t: z, a: [daha önce], iz: "tıpta anterior (ön)"}
   - {k: "superō, superāre, superāvī, superātum", a: [yenmek], iz: "İt. superare"}

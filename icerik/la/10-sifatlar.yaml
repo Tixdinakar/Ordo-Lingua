@@ -190,7 +190,7 @@ metin:
     - "Hērennius respondet: Rōmānōs līberābis et multōs amīcōs habēbis. = Herennius cevap veriyor: “Romalıları özgür bırakacaksın ve birçok dostun olacak.” {hērennius=nom.s}"
     - "Pontius tacet et Hērennium spectat. = Pontius susuyor ve Herennius'u seyrediyor. {pontius=nom.s}"
     - "Tum Hērennius respondet: Rōmānōs necābis et patria tua in perīculō nōn erit. = O zaman Herennius cevap veriyor: “Romalıları öldüreceksin ve senin vatanın tehlikede olmayacak.” {hērennius=nom.s; patria=nom.s}"
-    - "Pontius Rōmānōs nōn necat, sed arma tenet. = Pontius Romalıları öldürmüyor ama silahları alıkoyuyor. {pontius=nom.s; arma=acc.p}"
+    - "Pontius Rōmānōs nōn necat, sed arma Rōmānōrum tenet. = Pontius Romalıları öldürmüyor ama Romalıların silahlarını alıkoyuyor. {pontius=nom.s; arma=acc.p}"
     - "Rōmānī miserī sine armīs ambulant et tacent. = Zavallı Romalılar silahsız yürüyor ve susuyor. {rōmānī=nom.p}"
   sorular:
     - {s: "Romalıların yürüdüğü yol nasıl?", d: "Dar ve uzun", y: ["Kısa ve güzel", "Yeni ve büyük", "Eski ve güzel", "Yeni ve dar"]}
@@ -227,7 +227,7 @@ okuma:
   giris: >-
     MÖ 508. Etrüsk kralı Porsenna Roma'yla barış yapmış, karşılığında genç rehineler almıştır. Kampı Tiber'in kıyısındadır.
   cumleler:
-    - "Porsenna multās puellās tenet; Cloeliam quoque tenet. = Porsenna birçok kız tutuyor; Cloelia'yı da tutuyor. {Porsenna=nom.s}"
+    - "Porsenna multōs puerōs et multās puellās tenet; Cloeliam quoque tenet. = Porsenna birçok çocuk ve birçok kız tutuyor; Cloelia'yı da tutuyor. {Porsenna=nom.s}"
     - "Virī in rīpā sedent et puellās spectant. = Adamlar kıyıda oturuyor ve kızları seyrediyor. {virī=nom.p}"
     - "Sed hodiē virī fessī sunt: puellās nōn spectant. = Ama bugün adamlar yorgun: kızları seyretmiyorlar. {virī=nom.p}"
     - "Cloelia puellās vocat: Via nostra in aquā est! = Cloelia kızları çağırıyor: “Yolumuz suda!” {Cloelia=nom.s; via=nom.s}"

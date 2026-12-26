@@ -37,7 +37,7 @@ export function benEkrani(kap) {
 /** Okuma başarısı: ilk kez görülen, yardımsız okunan metinlerin sorularından. */
 function okumaHTML(K) {
   const { L, oran } = okumaBasari(), ilk = K.acik.find(u => u.hikaye), son = L.slice(-5).reverse(); if (!ilk) return "";
-  return `<h2>Okuduğunu anlama</h2>${L.length ? `<p class="soluk">İlk kez gördüğün ${L.length} metni yardımsız okudun, soruların yüzde ${oran} kadarını doğru bildin.</p>
+  return `<h2>Okuduğunu anlama</h2>${L.length ? `<p class="soluk">İlk kez gördüğün ${L.length} metni yardımsız okudun${L.length < 3 ? ". " : ", "}${L.length < 3 ? "Ortalama, üçüncü metinden sonra çıkar: bir iki metnin sonucu tesadüf olabilir." : `soruların yüzde ${oran} kadarını doğru bildin.`}</p>
     <ul class="okb">${son.map(({ m, u, i }) => `<li><button type="button" data-m="${m.id}" data-no="${u.no}"><span class="yb" lang="${K.kod}">${esc(m.ad)}</span><small>${m.sinav ? "okuma sınavı" : uniteYer(u.no)}</small><i aria-hidden="true"><b style="width:${i}%"></b></i><span class="y">%${i}</span></button></li>`).join("")}</ul>` : `<p class="soluk">İlk hikâye ${roma(ilk.no)}. ünitede: <span class="yb" lang="${K.kod}">${esc(ilk.hikaye.ad)}</span>. Yardımsız okuyup sorularını çözünce sonucun burada görünür.</p>`}`;
 }
 

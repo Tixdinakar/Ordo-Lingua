@@ -38,7 +38,7 @@ not: |
   | *cuius fīlius dormit* | -in | oğlu uyuy**an** |
   | *in quā habitō* | edatla | yaşa**dığım** |
 
-  Önce zamiri bul, sonra o küçük cümlenin fiilini. Zamir özneyse **-en**, değilse **-diği**; *cuius*'ta özne onun oğluysa, atıysa yine **-en**. Türkçe burada şimdiki zamanla geçmişi ayırmaz: *quī currit* de *quī cucurrit* de “koşan”dır.
+  Önce zamiri bul, sonra o küçük cümlenin fiilini. Çevirirken başlangıç noktan şu olsun: zamir özneyse **-en**, değilse **-diği**; *cuius*'ta özne onun oğluysa, atıysa yine **-en**. Türkçe burada şimdiki zamanla geçmişi ayırmaz: *quī currit* de *quī cucurrit* de “koşan”dır.
 
   ! Edat zamirin önünde durur: *urbs, in quā habitō*. *cum* iki yerde de durabilir: Livius *cum quō* yazar, Caesar ile Cicero daha çok *quōcum, quibuscum*.
 
@@ -241,14 +241,14 @@ okuma:
   cumleler:
     - "Polycratēs, quem fortūna semper amābat, rēx īnsulae erat. = Talihin hep sevdiği Polycrates adanın kralıydı. {polycratēs=nom.s; īnsulae=gen.s; fortūna=nom.s; rēx=nom.s}"
     - "Hostēs, cum quibus pugnābat, semper superābat; nāvēs, quās mittēbat, numquam perdēbat. = Savaştığı düşmanları her zaman yeniyordu; gönderdiği gemileri hiç kaybetmiyordu. {hostēs=acc.p; nāvēs=acc.p}"
-    - "Tum ab amīcō, quī trāns mare habitābat, epistulam accēpit. = O sırada denizin ötesinde yaşayan arkadaştan bir mektup aldı. {mare=acc.s}"
+    - "Tum ab amīcō, quī trāns mare habitābat, epistulam accēpit. = O sırada denizin ötesinde yaşayan arkadaşından bir mektup aldı. {mare=acc.s}"
     - "Amīcus scrīpsit: Homō, quem fortūna semper amat, in magnō perīculō est. = Arkadaş yazdı: “Talihin hep sevdiği insan büyük bir tehlikede.” {homō=nom.s; fortūna=nom.s}"
     - "Itaque id, quod amās, in mare iaciēs. = “Bu yüzden sevdiğini denize atacaksın.” {mare=acc.s; id=acc.sn; quod=acc.sn}"
-    - "Rēx eī crēdidit: ānulum pulchrum, quem pater eī mīserat, in mare iēcit. = Kral ona inandı: babasının ona gönderdiği güzel yüzüğü denize attı. {rēx=nom.s; pater=nom.s; eī=dat.sm; mare=acc.s}"
+    - "Rēx eī crēdidit: ānulum pulchrum, quem ā patre accēperat, in mare iēcit. = Kral ona inandı: babasından aldığı güzel yüzüğü denize attı. {rēx=nom.s; eī=dat.sm; mare=acc.s}"
     - "Clāmāvit: Nunc trīstis sum: id, quod amābam, perdidī! = Bağırdı: “Şimdi üzgünüm: sevdiğimi kaybettim!” {trīstis=nom.sm; id=acc.sn; quod=acc.sn}"
     - "Mox piscātor piscem ingentem cēpit et eum rēgī trādidit. = Az sonra bir balıkçı kocaman bir balık yakaladı ve onu krala teslim etti. {piscātor=nom.s; rēgī=dat.s}"
     - "Servī, quī cibum parābant, in ventre piscis ānulum, quem rēx iēcerat, invēnērunt. = Yiyecek hazırlayan köleler balığın karnında kralın attığı yüzüğü buldular. {servī=nom.p; piscis=gen.s; rēx=nom.s}"
-    - "Rēx laetus erat et amīcō epistulam mīsit, sed amīcus nōn rīsit. = Kral mutluydu ve arkadaşa bir mektup gönderdi ama arkadaş gülmedi. {rēx=nom.s; laetus=nom.sm; amīcō=dat.s}"
+    - "Rēx laetus erat et amīcō epistulam mīsit, sed amīcus nōn rīsit. = Kral mutluydu ve arkadaşına bir mektup gönderdi ama arkadaş gülmedi. {rēx=nom.s; laetus=nom.sm; amīcō=dat.s}"
     - "Respondit: Mare tibi ānulum, quem perdidistī, reddidit. = Cevap verdi: “Deniz sana kaybettiğin yüzüğü geri verdi.” {respondit=perf.3s; mare=nom.s; tibi=dat.s}"
     - "Perīculum tuum magnum est: iam amīcus tuus nōn sum. = “Tehliken büyük: artık arkadaşın değilim.” {perīculum=nom.s; magnum=nom.sn; tuum=nom.sn}"
     - "Posteā Polycratēs ab hostibus captus et necātus est. = Sonradan Polycrates düşmanlar tarafından yakalandı ve öldürüldü. {polycratēs=nom.s}"

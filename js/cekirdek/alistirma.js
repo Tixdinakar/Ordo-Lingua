@@ -125,7 +125,7 @@ export function ilgiSor(K, n, r) {
 }
 
 // ---------- cümle çözümleme ----------
-/** Cümlede doğru kelimeye dokun. tur: ozne | nesne | sifat (hangi ismi anlatıyor) | zamir (kimin yerini tutuyor). f: sorulan kelime, i: doğru cevaplar. */
+/** Cümlede doğru kelimeye dokun. tur: ozne | nesne | sifat (hangi ismi anlatıyor) | zamir (kimin yerini tutuyor) | anafiil (quī'nin cümlesinin dışındaki asıl fiil). f: sorulan kelime, i: doğru cevaplar. */
 export function cozumle(K, c) {
   const P = c.p, n = P.length, cl = c.c || P.map(() => 0), w = i => K.k[P[i][1]], L = [];
   if (n < 3) return L;
@@ -140,6 +140,10 @@ export function cozumle(K, c) {
     const N = ix.filter(i => is(i) && P[i][2].startsWith("nom")), A = ix.filter(i => is(i) && P[i][2].startsWith("acc") && !edatli(i));
     if (N.length === 1) ekle("ozne", F[0], N[0]);
     if (A.length === 1 && F.length === 1) ekle("nesne", F[0], A[0]);
+  }
+  for (const [t, bas, h, cn] of c.k || []) if (t === "r") {                                         // quī'li cümlede asıl yargı: araya giren küçük cümleyi atlayıp ana fiili bulmak
+    const q = P.findIndex((p, i) => cl[i] === cn && ilgiMi(w(i))), ana = cl[h], F = P.map((_, i) => i).filter(i => cl[i] === ana && (w(i).t === "f" || P[i][2].startsWith("epp.")));
+    const g = noktaBul(K, w(q), P[q][2]); if (F.length && F.filter(i => !P[i][2].startsWith("epp.")).length === 1) L.push({ t: "bul", tur: "anafiil", c: c.id, f: q, i: F, og: g ? ["g:" + g] : kelOg(w(q)) });
   }
   const isim = P.filter((p, i) => w(i).t === "i").length;
   for (const [a, h, y] of c.s || []) if (h >= 0 && !y && isim > 1) ekle("sifat", a, h);

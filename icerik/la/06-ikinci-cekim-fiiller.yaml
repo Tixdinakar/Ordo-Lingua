@@ -10,7 +10,7 @@ noktalar:
   - {id: f2-fut, ad: "İkinci çekim, futurum", tur: fiil, sinif: "2", zaman: fut}
   - {id: f2-perf, ad: "İkinci çekim, perfectum", tur: fiil, sinif: "2", zaman: perf}
   - {id: f2-plup, ad: "İkinci çekim, plusquamperfectum", tur: fiil, sinif: "2", zaman: plup}
-  - {id: f2-futp, ad: "İkinci çekim, futurum perfectum", tur: fiil, sinif: "2", zaman: futp}
+  - {id: f2-futp, ad: "İkinci çekim, futurum perfectum", tur: fiil, sinif: "2", zaman: futp, tani: true}
 
 not: |
   Mastarı **-ēre** ile biten fiiller ikinci çekimdir: *monēre*, uyarmak. *-re*'yi atınca gövde kalır: *monē-*. Ekler birinci çekimle aynı, yalnız ā'nın yerinde **ē** var. (Kısa e'li -ere başka bir çekimin mastarıdır, ileride gelecek.)
