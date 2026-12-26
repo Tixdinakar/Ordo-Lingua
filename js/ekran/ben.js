@@ -1,4 +1,5 @@
 // İlerleme ve ayarlar.
+import { morsOzet } from "./mors.js";
 import { $, $$, esc, ikon, pencere, bildir, tarihYaz, titresimAyarla, roma } from "../yardim.js";
 import { G, okumaBasari, siradaki, adimBul, uniteYer } from "../durum.js";
 import { P, D, ayar, ayarla, bugun, kaydet, yedek, yedekAl, sifirla } from "../depo.js";
@@ -73,7 +74,7 @@ export function ayarlarEkrani(kap) {
   $("[data-den]", kap).onclick = () => denetimAnlat(G.K);
   const kopyala = async (m, ad) => { try { await navigator.clipboard.writeText(m); bildir("Kopyalandı, Claude'a yapıştırabilirsin"); } catch (e) { pencere(`<h2>${ad}</h2><textarea class="giris" rows="10" readonly aria-label="${ad}" style="font-size:14px">${esc(m)}</textarea>`, { ad }); } };
   const kp = $("[data-kopya]", kap); if (kp) kp.onclick = () => kopyala(raporMetni(rap), "Bildirimler");
-  $("[data-durum]", kap).onclick = () => { const s = siradaki(); kopyala(durumMetni(G.K, P, bugun(), s ? `${uniteYer(s.u.no)}, ${s.u.ad}: ${s.ad}` : "") + (rap.length ? "\n\n" + raporMetni(rap) : ""), "Durumun"); };
+  $("[data-durum]", kap).onclick = () => { const s = siradaki(); kopyala(durumMetni(G.K, P, bugun(), s ? `${uniteYer(s.u.no)}, ${s.u.ad}: ${s.ad}` : "") + (morsOzet() ? "\n" + morsOzet() : "") + (rap.length ? "\n\n" + raporMetni(rap) : ""), "Durumun"); };
   const rt = $("[data-raptemiz]", kap); if (rt) rt.onclick = () => { for (const [k, r] of rap) P.rap[k] = { sil: 1, at: Date.now(), k: r.k }; kaydet(); yine(); };
   $("[data-yedek]", kap).onclick = async () => {
     const ad = `dil-yedek-${new Date().toLocaleDateString("sv")}.json`, m = yedek();

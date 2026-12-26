@@ -453,6 +453,46 @@ const SENARYO = {
       await p.goBack(); await gitEkran(p, "metin", { id: "la10-m", no: 10 }); await p.waitForTimeout(150); await p.click("[data-tr]"); await foto(p, e + "metin"); await olc(p, "la10-m"); await c.close();
     }
   },
+  async "mors"() {
+    // Diller penceresinden girilir; üç ders (biri yanlışlı) çözülür, maniple gerçekten basılıp bırakılır
+    for (const [en, boy, tema] of [[360, 640, "light"], [412, 915, "dark"], [1280, 800, "light"]]) {
+      const { c, p, ac } = await cihaz({ en, boy, tema }), e = `mors-${en}-`; await ac(); const gor = new Set();
+      await p.evaluate(() => { window.__ton = 0; const g = GainNode.prototype, o = AudioParam.prototype.setTargetAtTime; AudioParam.prototype.setTargetAtTime = function (v, ...a) { if (v > 0) window.__ton++; return o.call(this, v, ...a); }; void g; });
+      await p.click("[data-dil]"); await p.waitForSelector(".ortu.ac"); await p.waitForTimeout(260); await foto(p, e + "diller"); await olc(p, "diller"); await p.click("[data-mors]"); await p.waitForSelector(".mtab");
+      await p.waitForTimeout(150); await foto(p, e + "ana"); await olc(p, "mors ana"); await p.click(".mtab [data-h=S]"); await p.waitForTimeout(250); bekle(await p.evaluate(() => window.__ton === 3), "S üç kez ötmedi");
+      const vur = async kod => { const b = await p.locator(".manipl").boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); for (const x of kod) { await p.mouse.down(); await p.waitForTimeout(x === "-" ? 240 : 40); await p.mouse.up(); await p.waitForTimeout(60); } };
+      const coz = async ({ yanlis = () => false } = {}) => {
+        for (let n = 0; n < 60; n++) {
+          const s = await p.evaluate(() => DIL.mors.simdi()), i = await p.evaluate(() => DIL.mors.i()); if (!s) return n;
+          const K = await p.evaluate(async s => { const M = await import("./js/cekirdek/mors.js"); return s.w ? M.harfler(s.w).map(h => M.KOD[h]) : [M.KOD[s.h]]; }, s), y = yanlis(s, n), t = s.t + (s.w ? "-w" : "") + (s.h && s.h.length > 1 ? "-i" : "");
+          if (!gor.has(t)) { gor.add(t); await p.waitForTimeout(60); await foto(p, e + t); await olc(p, "mors " + t); }
+          if (s.t === "tanit") await p.click("[data-devam]");
+          else if (s.t === "duy") await p.locator("[data-x]").nth((s.x.indexOf(s.h) + (y ? 1 : 0)) % s.x.length).click();
+          else if (s.t === "yaz") { const H = await p.evaluate(async w => (await import("./js/cekirdek/mors.js")).harfler(w), s.w); for (const h of y ? H.slice(1) : H) await p.click(`[data-t="${h}"]`); await p.click("[data-is]"); }
+          else if (y) await p.click("[data-bil]");
+          else for (const k of K) { await vur(k); await p.waitForTimeout(800); }
+          if (s.t === "tanit") continue;
+          await p.waitForSelector(".dalt.iyi,.dalt.kotu", { timeout: 4000 }).catch(async () => { await foto(p, e + "takildi"); throw new Error(`takıldı: ${JSON.stringify(s)} · ${await metin(p)}`); }); const iyi = await p.$(".dalt.iyi"); bekle(!!iyi === !y, `${t} ${s.w || s.h}: ${iyi ? "doğru" : "yanlış"} sayıldı`);
+          if (!iyi) { if (!gor.has(t + "-y")) { gor.add(t + "-y"); await p.waitForTimeout(230); await foto(p, e + t + "-y"); await olc(p, "mors yanlış " + t); } await p.click("[data-devam]"); }
+          await p.waitForFunction(i => DIL.mors.i() > i, i, { timeout: 4000 });
+        }
+      };
+      await p.click(".sira [data-d=mo01]"); await p.waitForSelector(".manipl"); await vur("."); await p.waitForTimeout(850); bekle(/Oldu/.test(await p.innerText(".mgel")), "tanıtımda gönderme tanınmadı");
+      await coz(); await p.waitForSelector(".sonuc"); await foto(p, e + "sonuc"); await olc(p, "mors sonuç"); let P = await profil(p);
+      bekle(P.dil.mo.ders.mo01.b === 100 && Object.keys(P.dil.mo.og).length === 4, "ders kaydı " + JSON.stringify(P.dil.mo.ders)); bekle(!Object.keys((P.dil.la || {}).og || {}).length, "Latinceye yazıldı"); bekle(Object.values(Object.values(P.gun)[0])[0].x >= 15, "puan yok");
+      if (en > 360) { await c.close(); continue; }
+      await p.click("[data-son]"); await p.waitForTimeout(100); const y = new Set(); await coz({ yanlis: s => { if (y.has(s.t + !!s.w) || s.t === "tanit") return false; y.add(s.t + !!s.w); return true; } }); await p.waitForSelector(".sonuc"); await foto(p, e + "sonuc-y"); await olc(p, "mors sonuç yanlış");
+      P = await profil(p); bekle(P.dil.mo.ders.mo02.b < 100, "yanlış sayılmadı"); await p.click("[data-bit]"); await p.waitForSelector(".mtab"); bekle(/3\. ders/.test(await metin(p)), "sıradaki ders");
+      // yarıda bırakmak öğrendiğini silmez; işaret dersi doğrudan açılabilir
+      await p.click(".liste [data-d=mo12]"); await p.waitForSelector(".manipl"); await foto(p, e + "tanit-i"); await olc(p, "mors işaret"); await p.click("[data-devam]"); await p.click("[data-devam]"); await p.waitForSelector("[data-x]"); await p.waitForTimeout(100); await foto(p, e + "duy-i"); await olc(p, "mors işaret sorusu"); await p.click("[data-ses]"); bekle(!(await profil(p)).ayar.morsSes.v, "ses kapanmadı"); await p.goBack(); await p.waitForSelector(".mtab");
+      // yarına geç: tekrar bekler, Tekrar sekmesinde de görünür
+      await p.evaluate(async () => { const d = await import("./js/depo.js"); for (const k of Object.values(d.P.dil.mo.og)) k.v = d.bugun(); await d.kaydet(true); }); await p.goBack(); await p.waitForTimeout(150); await p.click("#sekme [data-s=tekrar]"); await p.waitForTimeout(100); bekle(/işaret bekliyor/.test(await metin(p)), "tekrar sekmesinde yok"); await foto(p, e + "tekrar"); await p.click("[data-mors]"); await p.waitForSelector(".mtab"); await foto(p, e + "ana2"); await olc(p, "mors ana 2");
+      await p.click(".sira [data-tek]"); await p.waitForTimeout(80); const t = await coz(); bekle(t >= 8, "tekrar " + t); await p.click("[data-bit]"); await p.waitForSelector(".mtab");
+      // serbest
+      await p.click("[data-ser]"); await p.waitForSelector(".manipl"); await p.locator(".manipl").scrollIntoViewIfNeeded(); await vur("..."); await p.waitForTimeout(800); await vur("---"); await p.waitForTimeout(2300); await vur("-"); await p.waitForTimeout(850); bekle((await p.innerText(".mcik")).trim() === "SO T", "serbest: " + await p.innerText(".mcik"));
+      await p.fill("#mors-yazi", "Işık ve İzmir"); await foto(p, e + "serbest"); await olc(p, "mors serbest"); await p.click("[data-cal]"); await p.waitForTimeout(100); await p.goBack(); await p.waitForSelector(".mtab"); await c.close();
+    }
+  },
   async "görünüm"() {
     for (const [en, boy, tema] of [[360, 640, "light"], [412, 915, "dark"], [800, 1280, "light"], [1280, 800, "dark"], [740, 360, "light"]]) {
       ad = `görünüm ${en}×${boy} ${tema}`; const { c, p, ac } = await cihaz({ en, boy, tema }); await ac(); const e = `g-${en}-`;

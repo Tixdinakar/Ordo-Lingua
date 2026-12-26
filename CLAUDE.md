@@ -32,9 +32,11 @@ arac/              kur.py (derleyici), latince.py (çekim), turkce.py (Türkçe 
 js/cekirdek/       saf işlevler (ekran, ağ, kayıt bilmez; node'da denenir): tekrar (FSRS-6), metin (cevap denetimi),
                    latince (hece, vurgu, okunuş), alistirma (soru üreteci), oturum (ders, tekrar, sınav kurucu),
                    profil (birleştirme), puan (seri, puan), turkce (ekler), diller (dile özel ayarlar)
-js/                ana (açılış, sekmeler), yon (gezinme, geri tuşu), depo (kayıt), senkron, ses, kurs (içerik yükleme),
+                   mors (Mors kodu: tablo, zamanlama, dersler, sorular)
+js/                manipl (Mors sesi, ışığı, basma düğmesi), ana (açılış, sekmeler), yon (gezinme, geri tuşu), depo (kayıt), senkron, ses, kurs (içerik yükleme),
                    durum (yoldaki adımlar), aciklama ("neden" metinleri), tas (yol döşemesi), yardim (arayüz araçları)
 js/ekran/          yol, ders (soru ekranı + sonuç), not, okuma, tekrar, sozluk, ben (ilerleme + ayarlar), dil (dil seçimi),
+                   mors (ders, tekrar, serbest: üç ekran bir dosyada),
                    denetim ("nasıl denetleniyor?" penceresi; dogrula.py değişirse oradaki sözler de)
 ```
 Çatı ya da paket yok; ES modülleri olduğu gibi çalışır.
@@ -176,6 +178,12 @@ Yeni metin ya da bölüm:
 
 ## Yeni dil
 1. `icerik/diller.yaml`: `durum: acik`. 2. `js/cekirdek/diller.js`: hâller, zamanlar, tuş satırı, ses, söz dizimi serbest mi (`serbest`). 3. `icerik/<kod>/kurs.yaml` ve üniteler; yolun kendi hikâyesi olsun (Latince Via Appia; ör. Rusça Trans-Sibirya). 4. `arac/<dil>.py` çekim üreteci; `kur.py` şu an yalnız `latince.py` çağırır (`L.`), dile göre seçtir; `KEL` ve `kisalt` Kiril'e uymalı. 5. `kurallar()` Latinceye göredir (edat+isim, nōn, et, tamlayan), dile göre ayır. 6. Doğruluk denetimi o dil için de kurulmadan içerik yayımlanmaz (`dogrula.py` Latinceye göre). 7. Okunuş satırı `aciklama.js` › `okunusSatir`. Yazı yüzleri Kiril'i içeriyor. Kayıtta her dil ayrıdır (`P.dil[kod]`), başka bir şey gerekmez.
+
+## Mors kodu (26 Ara 2026, Buğra istedi)
+Dil değil: `diller.yaml`da yok, derleyiciden geçmez; içeriği `js/cekirdek/mors.js`te. Diller penceresinin altından açılır, tekrarı bekliyorsa Tekrar sekmesinde de görünür. Kaydı `P.dil.mo` (`og` `m:A`, `ders` `mo01`…`mo12`; kimlikler kalıcı), puanı ve dakikası ortak güne yazılır, senkron olduğu gibi taşır.
+- Kulakla öğretilir: harfin hızı hep 18 kelime/dk, yalnız araları açılır (`HIZ`). Soru türleri `tanit`, `duy` (duyduğunu seç), `bas` (maniple ile gönder, harf ya da kelime), `yaz` (kelimeyi dinleyip yaz). Her cevap hemen kaydedilir, yarım ders saklanmaz. Ses kapalıysa aynı sorular ışıktan okunur.
+- Kodlar ITU-R M.1677-1; `birim.mjs` tabloyu ayrıca yazılmış kopyayla karşılaştırır. Ç Ğ Ö Ş Ü o standartta yok ve Türkçe kaynaklar ayrılıyor (Ş için `.--..` de `----` de yazan var): Türkçe Vikipedi'deki tablo alındı, 8. dersin başında bu söyleniyor. ı ile i aynı kod.
+- Ders kelimeleri yalnız o ana kadarki harflerle yazılır (`birim.mjs` tutar). Maniple eşikleri `manipl.js` başında: 190 ms'den uzun basış çizgi, 750 ms ara harfi bitirir.
 
 ## Öğrenme mantığı
 - **Öğe** = kelime (`w:amo`) ya da gramer noktası (`g:i1-acc`). Her soru hangi öğeleri ölçtüğünü taşır (`og`). Not: 3 doğru, 2 zorlandı (küçük yazım, ipucuna bakma), 1 yanlış. Cümlede yalnız yanlış kelimenin notu düşer; kelimenin başka biçimi yazıldıysa kelime değil **ek** (nokta) yanlış sayılır.

@@ -1,15 +1,20 @@
 // Dil seçimi.
-import { $$, esc, ikon, pencere, bildir } from "../yardim.js";
+import { $, $$, esc, ikon, pencere, bildir } from "../yardim.js";
 import { G } from "../durum.js";
 import { ayar, ayarla } from "../depo.js";
+import { git } from "../yon.js";
+import { morsDurum } from "./mors.js";
+import { DERSLER } from "../cekirdek/mors.js";
 
 let degistirici = async () => {};
 export const dilDegisince = f => { degistirici = f; };
 export function dilSec() {
+  const M = morsDurum(), mn = DERSLER.filter(d => M.dr[d.id]).length;
   const w = pencere(`<h2>Diller</h2><ul class="liste" style="margin-top:8px">${G.diller.map(d => {
     const a = d.durum === "acik", s = a && d.kod === ayar("dil");
     return `<li><button type="button" data-k="${d.kod}"${a ? "" : ' aria-disabled="true"'}><span class="g"><b>${esc(d.ad)}</b><small>${a ? `${d.say.unite} ünite, ${d.say.kelime} kelime hazır` : esc(d.ne || "")}</small></span>${s ? ikon("onay") : ""}</button></li>`;
-  }).join("")}</ul>`, { ad: "Diller" });
+  }).join("")}</ul><h3>Dil dışında</h3><ul class="liste"><li><button type="button" data-mors><span class="g"><b>Mors kodu</b><small>${M.bek ? `${M.bek} işaret tekrar bekliyor` : mn ? `${mn}/${DERSLER.length} ders bitti` : `${DERSLER.length} ders, dinleyerek ve göndererek`}</small></span>${ikon("ileri")}</button></li></ul>`, { ad: "Diller" });
+  $("[data-mors]", w.el).onclick = async () => { await w.kapat(); git("mors"); };
   $$("[data-k]", w.el).forEach(b => b.onclick = async () => {
     const d = G.diller.find(x => x.kod === b.dataset.k);
     if (d.durum !== "acik") return bildir(`${d.ad}: ${d.ne || "hazır değil"}`);

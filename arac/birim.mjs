@@ -12,6 +12,7 @@ import * as P from "../js/cekirdek/profil.js";
 import * as Pu from "../js/cekirdek/puan.js";
 import * as Tr from "../js/cekirdek/turkce.js";
 import { anlamC } from "../js/aciklama.js";
+import * as Mo from "../js/cekirdek/mors.js";
 import { durumMetni, zorlar } from "../js/cekirdek/durumozet.js";
 
 const kok = new URL("../", import.meta.url);
@@ -272,5 +273,37 @@ dene("konu seçerek alıştırma: yalnız seçilen üniteler, tekrarsız, istene
   const q = O.konuKur(K, og, b, { u: [7, 8, 9], yanlis: true, n: 20 }, { r: rasgele("y") });
   assert.ok(q.length); for (const s of q) assert.ok(s.og.includes("w:servus") , JSON.stringify(s));
   assert.equal(O.konuKur(K, {}, b, { u: [2], yanlis: true, n: 20 }, { r: rasgele("z") }).length, 0);
+});
+dene("mors: kodlar standartla aynı, dersler ve sorular tutarlı", () => {
+  // ITU-R M.1677-1'den ayrıca yazıldı (tablodan kopyalanmadı)
+  const ITU = "a.- b-... c-.-. d-.. e. f..-. g--. h.... i.. j.--- k-.- l.-.. m-- n-. o--- p.--. q--.- r.-. s... t- u..- v...- w.-- x-..- y-.-- z--.. 0----- 1.---- 2..--- 3...-- 4....- 5..... 6-.... 7--... 8---.. 9----.";
+  for (const x of ITU.split(" ")) assert.equal(Mo.KOD[x[0].toUpperCase()], x.slice(1), x);
+  for (const [h, k] of [[".", ".-.-.-"], [",", "--..--"], ["?", "..--.."], ["/", "-..-."], ["-", "-....-"], ["basla", "-.-.-"], ["bekle", ".-..."], ["anlasildi", "...-."], ["bitti", ".-.-."], ["kapat", "...-.-"], ["hata", "........"], ["Ç", "-.-.."], ["Ğ", "--.-."], ["Ö", "---."], ["Ş", ".--.."], ["Ü", "..--"]]) assert.equal(Mo.KOD[h], k, h);
+  assert.equal(Mo.KOD.sos, Mo.KOD.S + Mo.KOD.O + Mo.KOD.S);
+  const H = Object.keys(Mo.KOD); assert.equal(new Set(Object.values(Mo.KOD)).size, H.length, "aynı kod iki kez"); for (const h of H) assert.equal(Mo.coz(Mo.KOD[h]), h);
+  assert.deepEqual([...Mo.TUM].sort(), [...H].sort()); assert.equal(new Set(Mo.TUM).size, Mo.TUM.length);
+  // PARIS + kelime arası = 50 birim (hız tanımı)
+  const c = Mo.cizelge([...Mo.metinDizi("paris"), null], "tam", 1); assert.equal(c.sure + 3, 50);
+  assert.deepEqual(Mo.cizelge(["A"], "yavas", 1), { vur: [[0, 1], [2, 3]], sure: 5 });
+  assert.deepEqual(Mo.metinDizi("Işık iki"), ["I", "Ş", "I", "K", null, "I", "K", "I"]);
+  let bilinen = [];
+  for (const d of Mo.DERSLER) {
+    const hav = new Set([...bilinen, ...d.h]);
+    for (const w of d.w ? d.w.split(" ") : []) { assert.ok(Mo.harfler(w).length === [...w].length, w); for (const h of Mo.harfler(w)) assert.ok(hav.has(h), `${d.id} ${w}: ${h} öğretilmedi`); assert.ok(Mo.harfler(w).some(h => d.h.includes(h)), `${d.id} ${w}: yeni harf yok`); }
+    for (let t = 0; t < 200; t++) for (const once of [bilinen, []]) {
+      const Q = Mo.dersKur(d, once, rasgele(`${d.id}${t}`)), g = new Set(once);
+      assert.ok(Q.length >= 13 && Q.length <= 36, `${d.id} ${Q.length}`);
+      for (const q of Q) {
+        if (q.t === "tanit") g.add(q.h); const hs = q.w ? Mo.harfler(q.w) : [q.h]; for (const h of hs) assert.ok(g.has(h), `${d.id}: ${h} tanıtılmadan soruldu`);
+        if (q.x) { assert.ok(q.x.includes(q.h)); assert.equal(new Set(q.x).size, q.x.length); assert.ok(q.x.length >= 3 && q.x.length <= 5, `${d.id} ${q.x}`); for (const x of q.x) assert.equal(!!Mo.ISARET[x], !!Mo.ISARET[q.h]); }
+        if (q.tus) for (const h of hs) assert.ok(q.tus.includes(h));
+      }
+      for (const h of d.h) assert.ok(Q.some(q => q.t === "duy" && q.h === h) && Q.some(q => q.t === "bas" && q.h === h));
+    }
+    bilinen = [...bilinen, ...d.h];
+  }
+  const og = {}; for (const h of Mo.TUM) og["m:" + h] = T.isle(null, 100, h === "Q" ? 1 : 3);
+  const Q = Mo.tekrarKur(og, rasgele("t"), { gun: og["m:Q"].v }); assert.ok(Q.some(q => q.h === "Q") && !Q.some(q => q.h === "E"));
+  assert.equal(Mo.tekrarKur(og, rasgele("t"), { gun: 100 }).length, 19);
 });
 console.log(`${n} deneme geçti, ${sorular.length} soru denetlendi`);

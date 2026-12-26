@@ -15,8 +15,9 @@ import { tekrarEkrani } from "./ekran/tekrar.js";
 import { sozlukEkrani } from "./ekran/sozluk.js";
 import { benEkrani, ayarlarEkrani } from "./ekran/ben.js";
 import { dilDegisince } from "./ekran/dil.js";
+import { morsEkrani, morsDersEkrani, morsSerbestEkrani } from "./ekran/mors.js";
 
-const EKRAN = { yol: yolEkrani, tekrar: tekrarEkrani, okuma: okumaEkrani, sozluk: sozlukEkrani, ben: benEkrani, ders: dersEkrani, not: notEkrani, metin: metinEkrani, uzun: uzunEkrani, ayarlar: ayarlarEkrani };
+const EKRAN = { yol: yolEkrani, tekrar: tekrarEkrani, okuma: okumaEkrani, sozluk: sozlukEkrani, ben: benEkrani, ders: dersEkrani, not: notEkrani, metin: metinEkrani, uzun: uzunEkrani, ayarlar: ayarlarEkrani, mors: morsEkrani, morsders: morsDersEkrani, morsserbest: morsSerbestEkrani };
 const SEKME = [["yol", "Yol", "yol"], ["tekrar", "Tekrar", "tekrar"], ["okuma", "Okuma", "kitap"], ["sozluk", "Sözlük", "sozluk"], ["ben", "İlerleme", "mozaik"]];
 const uyg = $("#uyg"), ekran = $("#ekran"), cubuk = $("#sekme");
 globalThis.DIL = { G };                                   // denemeler (arac/dene.mjs) ve hata ayıklama için
@@ -33,7 +34,7 @@ function ciz(yon) {
   if (aktif && aktif !== s) aktif.kaydir = ekran.scrollTop;
   if (birak) { const b = birak; birak = null; Promise.resolve(b).then(f => f && f()); }
   const k = document.createElement("div");
-  uyg.classList.toggle("tam", s.ekran === "ders");
+  uyg.classList.toggle("tam", s.ekran === "ders" || s.ekran === "morsders");
   ekran.replaceChildren(k); ekran.scrollTop = 0;
   sekmeler();
   const r = EKRAN[s.ekran](k, s.veri || {});
