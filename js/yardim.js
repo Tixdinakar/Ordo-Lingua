@@ -33,11 +33,12 @@ const S = {
 export const ikon = (ad, c = "") => `<svg class="ik ${c}" viewBox="0 0 24 24" aria-hidden="true">${S[ad] || ""}</svg>`;
 
 let bt = 0;
-export function bildir(m, dugme, is) {
+/** kal: kendiliğinden kapanmaz */
+export function bildir(m, dugme, is, kal) {
   const e = $("#bildirim");
   e.innerHTML = `<span>${esc(m)}</span>${dugme ? `<button type="button">${esc(dugme)}</button>` : ""}`;
   if (dugme) $("button", e).onclick = () => { e.classList.remove("ac"); is(); };
-  e.classList.add("ac"); clearTimeout(bt); bt = setTimeout(() => e.classList.remove("ac"), dugme ? 8000 : 3200);
+  e.classList.add("ac"); clearTimeout(bt); if (!kal) bt = setTimeout(() => e.classList.remove("ac"), dugme ? 8000 : 3200);
 }
 
 /** Alttan açılan pencere. Geri tuşu önce onu kapatır. Döner: {el, kapat} */

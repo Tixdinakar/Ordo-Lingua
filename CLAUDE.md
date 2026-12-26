@@ -33,7 +33,7 @@ js/cekirdek/       saf işlevler (ekran, ağ, kayıt bilmez; node'da denenir): t
                    latince (hece, vurgu, okunuş), alistirma (soru üreteci), oturum (ders, tekrar, sınav kurucu),
                    profil (birleştirme), puan (seri, puan), turkce (ekler), diller (dile özel ayarlar)
                    mors (Mors kodu: tablo, zamanlama, dersler, sorular)
-js/                manipl (Mors sesi, ışığı, basma düğmesi), ana (açılış, sekmeler), yon (gezinme, geri tuşu), depo (kayıt), senkron, ses, kurs (içerik yükleme),
+js/                guncelle (yeni sürüm), manipl (Mors sesi, ışığı, basma düğmesi), ana (açılış, sekmeler), yon (gezinme, geri tuşu), depo (kayıt), senkron, ses, kurs (içerik yükleme),
                    durum (yoldaki adımlar), aciklama ("neden" metinleri), tas (yol döşemesi), yardim (arayüz araçları)
 js/ekran/          yol, ders (soru ekranı + sonuç), not, okuma, tekrar, sozluk, ben (ilerleme + ayarlar), dil (dil seçimi),
                    mors (ders, tekrar, serbest: üç ekran bir dosyada),
@@ -221,7 +221,7 @@ Soruda bayrak → "Nesine bakılsın?" (cevabım neden yanlış, açıklamayı a
 
 ## Yayın
 - **claude.ai kopyası** (özel): `kur.py sayfa` çıktısı Artifact'in çoklu dosya yayımıyla gider; yetenekler `db`, `user`, `downloads`, `tts`, `ui`. Sayfanın kimliği (slug) en altta. İlerleme orada durur: **yeni sayfa açma, aynısını güncelle.**
-- **GitHub Pages**: `main` dalının kökü, adres tixdinakar.github.io/Ordo-Lingua/; telefona "Ana ekrana ekle" ya da Ayarlar › Cihaza kur (`js/kur.js`, `beforeinstallprompt`) ile kurulur, internetsiz çalışır (`sw.js`: kabuk sürüm sürüm topluca, içerik özetli). Yeni sürüm arka planda iner, sekme ekranında haber verilir.
+- **GitHub Pages**: `main` dalının kökü, adres tixdinakar.github.io/Ordo-Lingua/; telefona "Ana ekrana ekle" ya da Ayarlar › Cihaza kur (`js/kur.js`, `beforeinstallprompt`) ile kurulur, internetsiz çalışır (`sw.js`: kabuk sürüm sürüm topluca, içerik özetli). Güncelleme `js/guncelle.js` (26 Ara gece, Buğra: “güncellemeler neden bana düşmüyor”; uygulama yalnız baştan açılırken bakıyordu, Android onu günlerce arkada tutuyor): açılışta, her geri dönüşte (en sık dakikada bir), internet gelince ve 20 dakikada bir sorar; iner inmez ekrana dokunulmamışsa kendisi yeniler, dokunulmuşsa “Yeni sürüm hazır · Yenile” sekmelerde kalır, derse karışmaz. Ayarlar › Güncelleme › “Şimdi bak”. Yayın sorusu gelince önce Actions'taki “pages build and deployment” ve canlı `sw.js`teki SURUM'a bak (kabuktan site kapalı, bulut tarayıcı açar).
 
 ## Yol haritası
 - [x] 25 Ara 2026: eski kopya `Astronomican/dil/` silindi, oradaki notlar güncellendi

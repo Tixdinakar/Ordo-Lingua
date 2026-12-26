@@ -1,5 +1,6 @@
 // İlerleme ve ayarlar.
 import { morsOzet } from "./mors.js";
+import { bak, simdiYenile, guncellenir } from "../guncelle.js";
 import { $, $$, esc, ikon, pencere, bildir, tarihYaz, titresimAyarla, roma } from "../yardim.js";
 import { G, okumaBasari, siradaki, adimBul, uniteYer } from "../durum.js";
 import { P, D, ayar, ayarla, bugun, kaydet, yedek, yedekAl, sifirla } from "../depo.js";
@@ -58,6 +59,7 @@ export function ayarlarEkrani(kap) {
     <h2>Senkron</h2><div data-sy></div>
     <h2>Durumun</h2><p class="soluk">Hangi ünitede olduğunu, okuma sonuçlarını ve en çok zorlandıklarını kopyalar${rap.length ? "; bildirimlerin de içinde" : ""}. Claude'a yapıştır, dersler ona göre düzelsin.</p><div class="sira" style="margin-top:12px"><button type="button" class="d" data-durum>Durumumu kopyala</button></div>
     <h2>Bildirimlerin</h2><p class="soluk">${rap.length ? `${rap.length} bildirim birikti. Kopyalayıp Claude'a yapıştır, içerik ona göre düzelsin.` : "Türkçesi garip gelen ya da anlamadığın bir yer olursa soruda bayrağa dokun, burada birikir."} <button type="button" class="ln" data-den>${esc(G.K.ad)} nasıl denetleniyor?</button></p>${rap.length ? `<div class="sira" style="margin-top:12px"><button type="button" class="d" data-kopya>Kopyala</button><button type="button" class="d" data-raptemiz>Temizle</button></div>` : ""}
+    ${guncellenir ? `<h2>Güncelleme</h2><p class="soluk">Uygulama her açılışta ve geri döndüğünde yeni sürüme kendisi bakar.</p><div class="sira" style="margin-top:12px"><button type="button" class="d" data-guncel>Şimdi bak</button></div>` : ""}
     <h2>Yedek</h2><p class="soluk">İlerlemenin tamamı tek dosyada. Geri yüklerken bu cihazdakiyle birleşir, bir şey silinmez.</p><div class="sira" style="margin-top:12px"><button type="button" class="d" data-yedek>Dosyaya kaydet</button><label class="d" style="cursor:pointer">Geri yükle<input type="file" id="yedek-dosya" accept=".json,application/json" hidden></label><button type="button" class="d" data-sifir>${esc(G.K.ad)} ilerlemesini sıfırla</button></div>
     <p class="soluk kucuk" style="margin-top:34px">Yol taşları ve miller Itinerarium Antonini'ye göre. Yazı yüzleri Commissioner ve Piazzolla (SIL OFL). Tekrar zamanlaması FSRS-6.</p></div>`;
   const yine = () => ayarlarEkrani(kap);
@@ -76,6 +78,11 @@ export function ayarlarEkrani(kap) {
   const kp = $("[data-kopya]", kap); if (kp) kp.onclick = () => kopyala(raporMetni(rap), "Bildirimler");
   $("[data-durum]", kap).onclick = () => { const s = siradaki(); kopyala(durumMetni(G.K, P, bugun(), s ? `${uniteYer(s.u.no)}, ${s.u.ad}: ${s.ad}` : "") + (morsOzet() ? "\n" + morsOzet() : "") + (rap.length ? "\n\n" + raporMetni(rap) : ""), "Durumun"); };
   const rt = $("[data-raptemiz]", kap); if (rt) rt.onclick = () => { for (const [k, r] of rap) P.rap[k] = { sil: 1, at: Date.now(), k: r.k }; kaydet(); yine(); };
+  const gn = $("[data-guncel]", kap); if (gn) gn.onclick = async () => {
+    gn.disabled = true; gn.textContent = "Bakılıyor"; const r = await bak(true);
+    if (r === "yeni") { gn.textContent = "Yeni sürüm iniyor"; geri(); setTimeout(simdiYenile, 60); return; }
+    gn.disabled = false; gn.textContent = "Şimdi bak"; bildir(r === "ayni" ? "Son sürümü kullanıyorsun" : "Bakılamadı, internetini kontrol et");
+  };
   $("[data-yedek]", kap).onclick = async () => {
     const ad = `dil-yedek-${new Date().toLocaleDateString("sv")}.json`, m = yedek();
     try {

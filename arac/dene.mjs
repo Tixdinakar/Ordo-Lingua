@@ -11,13 +11,14 @@ const pw = (await import(process.env.PW || "playwright")).default;
 const KOK = join(dirname(fileURLToPath(import.meta.url)), ".."), FOTO = process.argv[2], TEK = process.argv[3];
 if (FOTO) mkdirSync(FOTO, { recursive: true });
 const TUR = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".png": "image/png", ".webmanifest": "application/manifest+json" };
-let yeniSurum = false;                                // true: sw.js başka sürüm gibi sunulur
+let swIstek = 0, yeniSurum = "";                                // true: sw.js başka sürüm gibi sunulur
 const sunucu = http.createServer((q, y) => {
   let p = decodeURIComponent(new URL(q.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html";
   const f = join(KOK, p);
   if (!f.startsWith(KOK) || !existsSync(f) || statSync(f).isDirectory()) { y.writeHead(404); return y.end(); }
   y.writeHead(200, { "content-type": TUR[extname(f)] || "application/octet-stream" });
-  y.end(yeniSurum && p === "/sw.js" ? readFileSync(f, "utf8").replace('SURUM = "', 'SURUM = "x') : readFileSync(f));
+  if (p === "/sw.js") swIstek++;
+  y.end(yeniSurum && p === "/sw.js" ? readFileSync(f, "utf8").replace('SURUM = "', 'SURUM = "' + yeniSurum) : readFileSync(f));
 });
 await new Promise(r => sunucu.listen(0, "127.0.0.1", r));
 const URL_ = `http://127.0.0.1:${sunucu.address().port}/`;
@@ -302,9 +303,21 @@ const SENARYO = {
     await p.reload(); await p.waitForSelector("#sekme button"); bekle((await profil(p)).dil.la.ders["la04-1"], "internetsiz ilerleme kaydolmadı");
     const q = await c.newPage(); await q.goto(URL_); await q.waitForSelector("#sekme button"); await q.evaluate(async () => (await import("./js/depo.js")).dersBitti("la04-2", 100)); await q.waitForTimeout(100);      // iki sekme
     await p.evaluate(async () => (await import("./js/depo.js")).dersBitti("la04-3", 100)); await p.waitForTimeout(150); const iki = (await profil(p)).dil.la.ders; bekle(iki["la04-2"] && iki["la04-3"], "iki sekme birbirini ezdi: " + Object.keys(iki)); await q.close();
-    await c.setOffline(false); yeniSurum = true; await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); }); await p.waitForTimeout(1500); yeniSurum = false;
-    bekle(/Yeni sürüm indi/.test(await p.innerText("#bildirim")), "yeni sürüm haberi çıkmadı"); await p.click("#bildirim button"); await p.waitForSelector("#sekme button"); await p.waitForTimeout(300);
+    await c.setOffline(false); await p.click("#sekme [data-s=tekrar]"); yeniSurum = "x"; await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); }); await p.waitForTimeout(1500); yeniSurum = "";
+    bekle(/Yeni sürüm hazır/.test(await p.innerText("#bildirim")), "yeni sürüm haberi çıkmadı"); await p.click("#bildirim button"); await p.waitForSelector("#sekme button"); await p.waitForTimeout(300);
     const k = await p.evaluate(() => caches.keys()); bekle(k.filter(x => x.startsWith("dil-kabuk")).length === 1 && k.some(x => x.startsWith("dil-kabuk-x")), "eski kabuk silinmedi: " + k); bekle(k.every(x => x.startsWith("dil-")), "yabancı önbellek adı: " + k); await c.close();
+  },
+  async "güncelleme"() {
+    // arkada açık kalan uygulamaya dönünce yeni sürüm kendiliğinden gelmeli; ders ortasında gelmemeli
+    const { c, p, ac } = await cihaz({ sw: true }); await ac(); await p.waitForTimeout(2500); await p.reload(); await p.waitForSelector("#sekme button"); await p.waitForTimeout(300);
+    const git = async g => { await p.evaluate(g => { Object.defineProperty(document, "hidden", { configurable: true, get: () => g }); document.dispatchEvent(new Event("visibilitychange")); }, g); }, sur = () => p.evaluate(async () => (await caches.keys()).filter(k => k.startsWith("dil-kabuk")).join()), ileri = dk => p.evaluate(dk => { const t = Date.now; Date.now = () => t() + dk * 6e4; }, dk), isle = () => p.evaluate(() => { window.__eski = 1; }), eski = () => p.evaluate(() => window.__eski === 1);
+    await p.waitForTimeout(4000); await p.click("#sekme [data-s=sozluk]"); await isle(); let n = swIstek; await git(true); await git(false); await p.waitForTimeout(600); bekle(swIstek === n, "bir dakika geçmeden yeniden soruldu");
+    await ileri(5); yeniSurum = "a"; await git(true); await git(false); await p.waitForTimeout(3500); bekle(swIstek > n, "dönünce sorulmadı"); bekle(!(await eski()) && /dil-kabuk-a/.test(await sur()), "dokunulmamış ekran kendisi yenilenmedi: " + await sur()); await p.waitForSelector("#sekme button");
+    // ders açıkken: karışmaz, sekmeye dönünce düğme çıkar ve kaybolmaz
+    await p.waitForTimeout(3000); await isle(); await gitEkran(p, "ders", { tur: "ders", id: "la04-1", no: 4 }); await p.waitForSelector(".soru"); await ileri(5); yeniSurum = "b"; await git(true); await git(false); await p.waitForTimeout(3500); bekle(await eski() && /dil-kabuk-b/.test(await sur()), "ders açıkken yenilendi"); bekle(!(await p.$("#bildirim.ac")), "derste haber çıktı");
+    await p.mouse.click(5, 400); await p.goBack(); await p.waitForTimeout(9500); bekle(await p.$("#bildirim.ac button"), "Yenile düğmesi kayboldu"); await foto(p, "99-guncelle"); await p.click("#bildirim button"); await p.waitForSelector("#sekme button"); await p.waitForTimeout(300); bekle(!(await eski()) && /güncellendi/.test(await p.innerText("#bildirim")), "yenilenmedi");
+    // Ayarlar'daki düğme
+    await p.waitForTimeout(3000); await p.click("#sekme [data-s=ben]"); await gitEkran(p, "ayarlar"); await p.click("[data-guncel]"); await p.waitForTimeout(700); bekle(/Son sürümü/.test(await p.innerText("#bildirim")), "son sürüm denmedi: " + await p.innerText("#bildirim")); await isle(); await p.locator("[data-guncel]").scrollIntoViewIfNeeded(); await foto(p, "99-ayar"); yeniSurum = "c"; await p.click("[data-guncel]"); await p.waitForTimeout(4000); bekle(!(await eski()) && /dil-kabuk-c/.test(await sur()), "düğmeyle gelmedi"); yeniSurum = ""; await c.close();
   },
   async "senkron"() {
     const gist = { id: "g1", description: "Dil senkron", files: {} }; let istek = 0, var_ = false;

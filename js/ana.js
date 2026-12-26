@@ -7,6 +7,7 @@ import { G } from "./durum.js";
 import { sesBaslat } from "./ses.js";
 import "./kur.js";                                        // kurma izni açılışta bir kez gelir, erken dinlenir
 import { senkronBaslat } from "./senkron.js";
+import { guncelleBaslat, surumSoyle } from "./guncelle.js";
 import { yolEkrani } from "./ekran/yol.js";
 import { dersEkrani } from "./ekran/ders.js";
 import { notEkrani } from "./ekran/not.js";
@@ -44,20 +45,6 @@ function ciz(yon) {
 }
 const tazele = () => { const s = Yon.simdi(); if (!$(".ortu") && ["yol", "tekrar", "ben", "okuma"].includes(s.ekran)) { s.kaydir = ekran.scrollTop; ciz("tazele"); } else sekmeler(); };
 
-// yeni sürüm arka planda iner; ders ortasında rahatsız etmeden sekme ekranında haber verilir
-let surumVar = false;
-function surumSoyle() { if (surumVar && SEKME.some(([a]) => a === Yon.simdi().ekran)) { surumVar = false; bildir("Yeni sürüm indi", "Yenile", () => location.reload()); } }
-async function isciKur() {
-  // sayfayı üst klasörün işçisi (atlas) yönetiyor olabilir: bizimki mi diye adresine bakılır
-  const W = navigator.serviceWorker, bizim = () => W.controller && W.controller.scriptURL === new URL("sw.js", document.baseURI).href, ilk = !bizim();
-  try {
-    if (!ilk) W.addEventListener("controllerchange", () => { surumVar = true; surumSoyle(); }, { once: true });
-    await W.register("sw.js", { updateViaCache: "none" });
-    if (!ilk) return;
-    while (!bizim()) await new Promise(r => W.addEventListener("controllerchange", r, { once: true }));
-    await onbellege(G.diller.find(d => d.kod === G.K.kod), G.K);
-  } catch (e) { /* çevrimdışı çalışmaz, gerisi çalışır */ }
-}
 async function ac() {
   await basla();
   titresimAyarla(ayar("titresim"));
@@ -83,6 +70,6 @@ async function ac() {
   senkronBaslat(degisti => { if (degisti) tazele(); else if (Yon.simdi().ekran === "ayarlar" && !$(".ortu") && !ekran.contains(document.activeElement)) ciz("tazele"); });
   // geri kalan üniteler arka planda iner: internet gidince de çalışsın
   (globalThis.requestIdleCallback || (f => setTimeout(f, 1500)))(() => G.K.acik.forEach(u => uniteYukle(G.K, u.no).catch(() => {})));
-  if ("serviceWorker" in navigator && /(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname)) isciKur();
+  guncelleBaslat(() => !$(".ortu") && SEKME.some(([a]) => a === Yon.simdi().ekran), () => onbellege(G.diller.find(d => d.kod === G.K.kod), G.K).catch(() => {}));
 }
 ac().catch(e => { ekran.innerHTML = `<div class="sonuc"><h1>Açılamadı</h1><p>${esc(e && e.message)}</p></div>`; throw e; });

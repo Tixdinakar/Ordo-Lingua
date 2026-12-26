@@ -173,7 +173,7 @@ button.sat:hover b{text-decoration:underline;text-decoration-thickness:2px;text-
 .pen h2+p{margin-top:4px;color:var(--soluk)}
 .pen .d{margin-top:18px}
 @media (min-width:700px){.ortu{align-items:center;justify-items:center}.pen{width:min(520px,92vw);border-radius:18px;transform:translateY(24px);opacity:0;transition:transform .2s,opacity .2s}.ortu.ac .pen{opacity:1}.pen .tut{display:none}}
-#bildirim{position:fixed;left:50%;bottom:calc(76px + var(--alt));z-index:40;display:flex;align-items:center;gap:12px;max-width:min(92vw,460px);padding:11px 16px;border-radius:10px;background:var(--yazi);color:var(--zemin);font-weight:550;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:.2s}
+#bildirim{position:fixed;left:50%;bottom:calc(76px + var(--alt));z-index:40;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(92vw,460px);padding:11px 16px;border-radius:10px;background:var(--yazi);color:var(--zemin);font-weight:550;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:.2s}
 #bildirim.ac{opacity:1;transform:translate(-50%,0)}
 #bildirim.ac button{pointer-events:auto}
 #bildirim button{font-weight:750;color:var(--sari);min-height:32px}
