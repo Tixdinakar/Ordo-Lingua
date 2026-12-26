@@ -274,6 +274,11 @@ dene("konu seçerek alıştırma: yalnız seçilen üniteler, tekrarsız, istene
   assert.ok(q.length); for (const s of q) assert.ok(s.og.includes("w:servus") , JSON.stringify(s));
   assert.equal(O.konuKur(K, {}, b, { u: [2], yanlis: true, n: 20 }, { r: rasgele("z") }).length, 0);
 });
+dene("her metnin madalyonunda bir şekil var, ikisi aynı değil", () => {
+  const S = readFileSync(new URL("js/ekran/okuma.js", kok), "utf8").match(/const SEKIL = \{([\s\S]*?)\n\};/)[1], M = Object.fromEntries([...S.matchAll(/"?([a-z0-9-]+)"?: "([^"]+)"/g)].map(x => [x[1], x[2]]));
+  for (const id of [...K.acik.flatMap(u => Kr.metinler(u).map(m => m.id)), ...K.oku.map(m => m.id)]) assert.ok(M[id], id + " şekilsiz");
+  assert.equal(new Set(Object.values(M)).size, Object.keys(M).length, "aynı şekil iki metinde");
+});
 dene("mors: kodlar standartla aynı, dersler ve sorular tutarlı", () => {
   // ITU-R M.1677-1'den ayrıca yazıldı (tablodan kopyalanmadı)
   const ITU = "a.- b-... c-.-. d-.. e. f..-. g--. h.... i.. j.--- k-.- l.-.. m-- n-. o--- p.--. q--.- r.-. s... t- u..- v...- w.-- x-..- y-.-- z--.. 0----- 1.---- 2..--- 3...-- 4....- 5..... 6-.... 7--... 8---.. 9----.";

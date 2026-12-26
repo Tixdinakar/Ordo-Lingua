@@ -23,8 +23,8 @@ let bolme = "kisa";
 
 export function okumaEkrani(kap) {
   const K = G.K, L = K.acik.flatMap(u => metinler(u).map(m => [u, m])), s = siradaki(), simdi = s ? s.u.no : 99, okunan = L.filter(([, m]) => bitti(m.id)), kalan = L.filter(([, m]) => !bitti(m.id)), [bir, ...son] = kalan;
-  const kutu = L => `<div class="mizg">${L.map(([u, m]) => `<button type="button" class="miz" data-m="${m.id}" data-no="${u.no}">${madalyon(m.id, bitti(m.id) ? "tam" : u.no > simdi ? "uzak" : "")}<b lang="${K.kod}">${esc(m.ad)}</b></button>`).join("")}</div>`;
-  const kisa = () => `${bir ? `<button type="button" class="okh" data-m="${bir[1].id}" data-no="${bir[0].no}">${madalyon(bir[1].id, "buyuk")}<span class="g"><b lang="${K.kod}">${esc(bir[1].ad)}</b><span>${esc(bir[1].alt)}</span><span class="d sari">Oku</span></span></button>` : `<p class="soluk" style="margin-top:18px">Hazır metinlerin hepsini okudun.</p>`}
+  const kutu = L => `<div class="mizg">${L.map(([u, m]) => `<button type="button" class="miz" data-m="${m.id}" data-no="${u.no}"${bitti(m.id) ? ` aria-label="${esc(m.ad)}, okudun"` : ""}>${madalyon(m.id, bitti(m.id) ? "tam" : u.no > simdi ? "uzak" : "")}<b lang="${K.kod}">${esc(m.ad)}</b></button>`).join("")}</div>`;
+  const kisa = () => `${bir ? `<button type="button" class="okh" data-m="${bir[1].id}" data-no="${bir[0].no}">${madalyon(bir[1].id, "buyuk")}<span class="g"><b lang="${K.kod}">${esc(bir[1].ad)}</b><span>${esc(bir[1].alt)}<br>${bir[1].nk} kelime${bir[1].kapali ? ", yardımsız" : ""}</span><span class="d sari">Oku</span></span></button>` : `<p class="soluk" style="margin-top:18px">Hazır metinlerin hepsini okudun.</p>`}
     ${okunan.length ? `<h2>Okudukların</h2>${kutu([...okunan].reverse())}` : ""}${son.length ? `<h2>Sonra gelecekler</h2>${kutu(son)}` : ""}`;
   const uzun = () => `<p class="soluk" style="margin-top:16px">Romalıların kendi yazdıkları. Zordur; kelimeye dokun, takılınca Türkçesini aç.</p><div class="uzl">${K.oku.map(m => { const y = D().oku[m.id], n = m.b.length, bit = y && y.m >= n, top = m.b.reduce((a, b) => a + b[2], 0), ok = bit ? top : y ? m.b.filter(b => b[0] < y.b).reduce((a, b) => a + b[2], 0) + (y.c > 1 ? y.c : 0) : 0; return `<button type="button" class="uz" data-u="${m.id}">${madalyon(m.id, bit ? "tam" : "")}<span class="g"><b lang="${K.kod}">${esc(m.ad)}</b><small>${esc(m.yazar)}, ${esc(m.tr)}</small><span class="ilerleme"><i style="width:${Math.round(100 * ok / top)}%"></i></span></span><span class="d kucuk${bit ? "" : " ana"}">${bit ? "Yeniden" : ok ? "Devam et" : "Başla"}</span></button>`; }).join("")}</div>`;
   const ciz = () => {
@@ -54,7 +54,7 @@ function okuyucu(kap, { K, bas, ust = "", C, n, kelime, adim = () => {}, son, al
     dev.textContent = n < C.length ? "Devam" : son.yazi; if (tr) tr.setAttribute("aria-pressed", !$(".tr", S[aktif]).hidden);
   };
   const sec = i => { aktif = i; ciz(); };
-  $("[data-geri]", kap).onclick = geri; bos(); ciz();
+  $("[data-geri]", kap).onclick = geri; bos(); ciz(); dev.focus({ preventScroll: true });
   dev.onclick = () => { if (n >= C.length) return son.is(); n++; adim(n); $$(".sec", kap).forEach(x => x.classList.remove("sec")); bos(); sec(n - 1); goster(aktif); };
   $("[data-hep]", kap).onclick = () => { n = C.length; adim(n); ciz(); };
   if (tr) tr.onclick = () => { const t = $(".tr", S[aktif]); t.hidden = !t.hidden; ciz(); if (!t.hidden) t.scrollIntoView({ block: "nearest", behavior: azHareket() ? "auto" : "smooth" }); };

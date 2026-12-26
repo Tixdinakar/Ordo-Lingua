@@ -1,4 +1,5 @@
 Commissioner: Copyright 2019 The Commissioner Project Authors (github.com/kosbarts/Commissioner)
+Simge (Noto Emoji'den ayıklandı): Copyright 2013 Google LLC
 Piazzolla: Copyright 2018 The Piazzolla Project Authors (https://github.com/huertatipografica/piazzolla)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

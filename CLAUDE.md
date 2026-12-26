@@ -28,7 +28,7 @@ denetim/           doğruluk denetimi: la.json (temiz çıkanlar, betik yazar), 
 arac/              kur.py (derleyici), latince.py (çekim), turkce.py (Türkçe karşılıkların çekimi),
                    dogrula.py (doğruluk denetimi), kaynak.py (onun kaynaklarını indirir),
                    etiket.py (belirsiz biçimin etiketini bulur), aday.py (kelime paketleri için sıklık listesi),
-                   birim.mjs, dene.mjs (denemeler), simge.py (uygulama simgeleri, logo.png'den)
+                   birim.mjs, dene.mjs (denemeler), simge.py (uygulama simgeleri, logo.png'den), simge-yazi.py (metin madalyonlarının şekilleri)
 js/cekirdek/       saf işlevler (ekran, ağ, kayıt bilmez; node'da denenir): tekrar (FSRS-6), metin (cevap denetimi),
                    latince (hece, vurgu, okunuş), alistirma (soru üreteci), oturum (ders, tekrar, sınav kurucu),
                    profil (birleştirme), puan (seri, puan), turkce (ekler), diller (dile özel ayarlar)
@@ -168,7 +168,7 @@ Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` 
 - Buğra'nın attığı PDF'ler (Familia Romana, Perek, Traupman, Vox Latina) telifli: yalnız karşılaştırma için; metni, cümlesi ve sayfası depoya, uygulamaya girmez.
 
 ## Uzun metinler (25 Ara, Okuma › Antik metinler)
-Romalıların kendi metinleri, bölüm bölüm: `karga` (Phaedrus 1.13), `gallia` (Caesar, De bello Gallico 1.1–5). Ekran `okuma.js` › `uzunEkrani`: kelimeye dokununca metnin kendi sözlüğünden karşılık ve biçim, cümle başına TR düğmesi, + ile kendi kelimelerine ekleme, kalınan yer (`dil.la.oku` {id: {b, c, m biten bölüm, at}}, senkrona girer), biten her bölüm 5 puan.
+Romalıların kendi metinleri, bölüm bölüm: `karga` (Phaedrus 1.13), `gallia` (Caesar, De bello Gallico 1.1–5). Ekran `okuma.js` › `uzunEkrani`: kısa metinlerle aynı okuyucu; karşılık ve biçim metnin kendi sözlüğünden, + ile kendi kelimelerine ekleme, kalınan yer = açılan cümle sayısı (`dil.la.oku` {id: {b, c, m biten bölüm, at}}, senkrona girer), biten her bölüm 5 puan.
 Yeni metin ya da bölüm:
 1. Yalnız elle çözümlenmiş metin seç (UD_Latin-PROIEL: De bello Gallico'nun çoğu, Cicero'nun mektupları, İncil; UD_Latin-Perseus: Phaedrus'un bir kısmı, Ovidius, Sallustius…). Cümle numaraları `ud`.
 2. `la` satırını uzunluk çizgileriyle yaz, `tr`yi kendin çevir (yayımlanmış çeviriden alma). Dize sonu " / ".
@@ -210,6 +210,10 @@ Senkron (`senkron.js`): claude.ai'de sayfanın kendi veritabanı (`data/users/<k
 - Biçim: Türkçe metin Commissioner, öğrenilen dil Piazzolla (`.yb`, `lang` etiketi). Renkler `stil.css` başında (porfir, giallo antico, bazalt, mermer); koyu tema iki yerde birden (`prefers-color-scheme` ve `data-theme`). En küçük yazı 13 px. Büyük harfli etiket, gölgeli kart, gradyan yok.
 - Yol: Via Appia döşemesi (`tas.js`, güç diyagramı). Biten adım taşlarını oturtur, sınav mil taşıdır. Geçilen üniteler tek satırda toplanır, sıradaki ünite üstte kalır.
 - Metinler Buğra'ya konuşur; kod terimi ve övgü şişirme yok.
+- **Görünüş (27 Ara, Buğra: "biraz MedLock 3.0 biraz Duolingo'dan özensek, özellikle okuma çok karışık"; taslağı görüp "Koy" dedi).** MedLock 3.0'dan: ekranda tek büyük düğme, az yazı, ≥1100 px'te iki sütun (tablet ve PC ana ortam). Duolingo'dan: madalyonlar, cümle cümle ilerleme, altı kalın düğme (`--k` alt rengi; gölge, yer oynatmaz). Can, lig, bildirim yine yok; renkler, yazı yüzleri ve Via Appia yolu aynı. **Görünüşü değişecek ekranı önce resimle göster, onaysız yayına koyma.** Taslak ayrı dalda durur, yayın yalnız `main`den çıkar.
+- Okuma listesi: üstte sıradaki metin (`.okh`), altta madalyonlar (`.miz`; altın = okudun, soluk = ünitesi gelmedi), antik metinler ayrı bölmede. Şekiller `okuma.js` › `SEKIL`; yeni metne şekil yaz (yoksa `birim.mjs` düşer), sonra `arac/simge-yazi.py`.
+- Okuyucu (`okuyucu()`): cümleler "Devam"la açılır, etkin cümle koyu; Dinle, Türkçesi, Devam ve kelime kartı tek yerde (altta, geniş ekranda sağda). Okunmuş metin bütünüyle açık gelir.
+- Sırada (Buğra'ya söylendi): Tekrar ve İlerleme ekranları, önce taslak.
 
 ## Durum dökümü (26 Ara, Buğra onayladı; MedLock'taki kopyala–yapıştır yolu)
 Ayarlar › Durumun › "Durumumu kopyala": `cekirdek/durumozet.js` › `durumMetni` düz metin üretir (sıradaki adım, sınavlar, son 7 ve 30 gün, kelime güçleri, okumaların ilk yüzdesi, en çok zorlanılan konu ve kelimeler), sonuna bildirimler eklenir. Ad, anahtar, cihaz kimliği ve kendi eklediği kelimeler yazılmaz. Buğra yapıştırınca: önce zorlanılan konunun notuna, cümlelerine ve sorularına bak, sonra yeni ünite kararını ver (Yol haritası › Durak).
