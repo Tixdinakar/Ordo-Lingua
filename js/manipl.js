@@ -3,15 +3,18 @@ import { cizelge, coz } from "./cekirdek/mors.js";
 import { titre } from "./yardim.js";
 
 const TON = 620;
-let ac = null, kazanc = null, sesAcik = true;
+let ac = null, kazanc = null, sesAcik = true, uyku = 0;
 /** İlk dokunuşta çağrılır: tarayıcı sesi ancak dokunuşla açar. */
 export function sesHazirla() {
+  clearTimeout(uyku);
   try {
     if (!ac) { ac = new (globalThis.AudioContext || globalThis.webkitAudioContext)({ latencyHint: "interactive" }); const o = ac.createOscillator(); kazanc = ac.createGain(); kazanc.gain.value = 0; o.frequency.value = TON; o.connect(kazanc).connect(ac.destination); o.start(); }
-    if (ac.state !== "running") return ac.resume().catch(() => {});
+    if (ac.state !== "running") return Promise.race([ac.resume().catch(() => {}), new Promise(r => setTimeout(r, 600))]);      // ses açılmazsa ışık yine çalışsın
   } catch (e) { ac = null; }
   return Promise.resolve();
 }
+/** Mors ekranından çıkınca ses kanalı bırakılır: arkada açık kalıp pil yemesin, müziği kısmasın. */
+export const sesBirak = () => { sus(); clearTimeout(uyku); uyku = setTimeout(() => { if (ac && ac.state === "running") ac.suspend().catch(() => {}); }, 2000); };
 export const sesAyarla = a => { sesAcik = a; if (!a && kazanc) { kazanc.gain.cancelScheduledValues(0); kazanc.gain.value = 0; } };
 const seviye = (v, t) => { kazanc.gain.setTargetAtTime(v, t, .003); };   // keskin kesilirse çıt sesi gelir
 

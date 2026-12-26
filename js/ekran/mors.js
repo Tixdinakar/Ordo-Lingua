@@ -5,7 +5,7 @@ import { P, D, ayar, ayarla, bugun, ogeIsle, dersBitti, gunEkle, sureTut } from 
 import { oturumPuan } from "../cekirdek/puan.js";
 import { rasgele } from "../cekirdek/rasgele.js";
 import { KOD, ISARET, DERSLER, dersAd, gorunen, altAd, harfler, metinDizi, dersKur, tekrarKur, kacan } from "../cekirdek/mors.js";
-import { cal, sus, manipl, sesAyarla, sesHazirla } from "../manipl.js";
+import { cal, sus, manipl, sesAyarla, sesHazirla, sesBirak } from "../manipl.js";
 
 const MO = "mo";
 /** Kaydı okur ama yoksa açmaz. */
@@ -42,7 +42,7 @@ export function morsEkrani(kap) {
   $("[data-ser]", kap).onclick = () => git("morsserbest");
   $$("[data-hiz]", kap).forEach(b => b.onclick = () => { ayarla("morsHiz", b.dataset.hiz); $$("[data-hiz]", kap).forEach(z => z.setAttribute("aria-pressed", z === b)); });
   $$("[data-h]", kap).forEach(b => b.onclick = () => cal([b.dataset.h], { isik: isikla(b) }));
-  return sus;
+  return sesBirak;
 }
 const sira1 = h => /\d/.test(h) ? 2 : h.toLowerCase() === h.toUpperCase() ? 3 : 1;
 const sirala = (a, b) => sira1(a) - sira1(b) || a.localeCompare(b, "tr");
@@ -86,7 +86,7 @@ export function morsDersEkrani(kap, v) {
 
   function tanit(q, s) {
     const a = altAd(s.h);
-    govde.innerHTML = `<p class="yon">Yeni ${ISARET[s.h] ? "işaret" : "harf"}. Dinle, sonra sen gönder</p>${d && d.not && d.h[0] === s.h ? `<p class="mnot">${esc(d.not)}</p>` : ""}<div class="mbuyuk${ISARET[s.h] ? " uzun" : ""}">${esc(gorunen(s.h))}</div>${a ? `<p class="malt">${esc(a)}</p>` : ""}<div class="mgos">${sekil(KOD[s.h], KOD[s.h].length > 5 ? "orta" : "buyuk")}</div>${lamba("Dinle").replace("lamba", "lamba ufak")}<p class="mgel" aria-live="polite"></p><div class="itici"></div>${MANIPL}`;
+    govde.innerHTML = `<p class="yon">${S.bilinen.includes(s.h) ? "" : `Yeni ${ISARET[s.h] ? "işaret" : "harf"}. `}Dinle, sonra sen gönder</p>${d && d.not && d.h[0] === s.h ? `<p class="mnot">${esc(d.not)}</p>` : ""}<div class="mbuyuk${ISARET[s.h] ? " uzun" : ""}">${esc(gorunen(s.h))}</div>${a ? `<p class="malt">${esc(a)}</p>` : ""}<div class="mgos">${sekil(KOD[s.h], KOD[s.h].length > 5 ? "orta" : "buyuk")}</div>${lamba("Dinle").replace("lamba", "lamba ufak")}<p class="mgel" aria-live="polite"></p><div class="itici"></div>${MANIPL}`;
     const L = $(".lamba", govde), gel = $(".mgel", govde), c = () => cal([s.h], { isik: isikla(L) }); L.onclick = c;
     altCiz("", `<button type="button" class="d ana genis" data-devam>Devam</button>`); $("[data-devam]", alt).onclick = ileri;
     kopar = manipl($(".manipl", govde), { vur: k => { gel.innerHTML = sekil(k); }, harf: (h, k) => { gel.innerHTML = h === s.h ? `${sekil(k)} <b class="iyi">Oldu</b>` : `${sekil(k)} ${esc(neOldu(s.h, h, k))}`; } });
@@ -151,7 +151,7 @@ export function morsDersEkrani(kap, v) {
   }
   globalThis.DIL.mors = { simdi: () => bitti ? null : Q[O.i] && Q[O.i].s, i: () => O.i };     // denemeler için
   goster();
-  return () => { temizle(); if (!bitti) yazGun(); };
+  return () => { temizle(); sesBirak(); if (!bitti) yazGun(); };
 }
 /** Yanlış gönderilen harf için kısa yol gösterme. */
 export function neOldu(istenen, h, kod) {
@@ -175,5 +175,5 @@ export function morsSerbestEkrani(kap) {
   g.oninput = () => { const L = metinDizi(g.value); b.disabled = !L.length; cv.innerHTML = L.map(h => h === null ? `<span class="ara2"></span>` : `<span><b>${esc(h)}</b>${sekil(KOD[h])}</span>`).join(""); };
   b.onclick = () => cal(metinDizi(g.value), { hiz: ayar("morsHiz"), isik: isikla(b) });
   $("[data-geri]", kap).onclick = geri;
-  return () => { kopar(); sus(); dur(); };
+  return () => { kopar(); sesBirak(); dur(); };
 }

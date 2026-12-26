@@ -184,6 +184,8 @@ Dil değil: `diller.yaml`da yok, derleyiciden geçmez; içeriği `js/cekirdek/mo
 - Kulakla öğretilir: harfin hızı hep 18 kelime/dk, yalnız araları açılır (`HIZ`). Soru türleri `tanit`, `duy` (duyduğunu seç), `bas` (maniple ile gönder, harf ya da kelime), `yaz` (kelimeyi dinleyip yaz). Her cevap hemen kaydedilir, yarım ders saklanmaz. Ses kapalıysa aynı sorular ışıktan okunur.
 - Kodlar ITU-R M.1677-1; `birim.mjs` tabloyu ayrıca yazılmış kopyayla karşılaştırır. Ç Ğ Ö Ş Ü o standartta yok ve Türkçe kaynaklar ayrılıyor (Ş için `.--..` de `----` de yazan var): Türkçe Vikipedi'deki tablo alındı, 8. dersin başında bu söyleniyor. ı ile i aynı kod.
 - Ders kelimeleri yalnız o ana kadarki harflerle yazılır (`birim.mjs` tutar). Maniple eşikleri `manipl.js` başında: 190 ms'den uzun basış çizgi, 750 ms ara harfi bitirir.
+- 26 Ara akşam (Buğra: “hata var mı ya da yeterli mi”): on iki ders dokunmatik benzetimle baştan sona çözüldü. Düzeltilenler: şıklarda henüz tanıtılmamış harf yok; tekrarda vadesi gelen her harf dinletilir (eskiden yarısı yalnız gönderiliyordu), en çok beşi ayrıca gönderilir; atlanan harf yanlışa yazılır; yedi ve fazla nokta hata işareti sayılır; ses açılmazsa ışık yine çalışır; çıkınca ses kanalı bırakılır.
+- Eksik (Buğra'ya söylendi, onay bekliyor): birkaç kelimelik mesaj dinleme ve gönderme, aralıkların başarıya göre kendiliğinden kısalması, telsiz görüşmesi kalıpları (CQ, DE, K, 73).
 
 ## Öğrenme mantığı
 - **Öğe** = kelime (`w:amo`) ya da gramer noktası (`g:i1-acc`). Her soru hangi öğeleri ölçtüğünü taşır (`og`). Not: 3 doğru, 2 zorlandı (küçük yazım, ipucuna bakma), 1 yanlış. Cümlede yalnız yanlış kelimenin notu düşer; kelimenin başka biçimi yazıldıysa kelime değil **ek** (nokta) yanlış sayılır.

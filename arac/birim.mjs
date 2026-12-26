@@ -295,7 +295,7 @@ dene("mors: kodlar standartla aynı, dersler ve sorular tutarlı", () => {
       assert.ok(Q.length >= 13 && Q.length <= 36, `${d.id} ${Q.length}`);
       for (const q of Q) {
         if (q.t === "tanit") g.add(q.h); const hs = q.w ? Mo.harfler(q.w) : [q.h]; for (const h of hs) assert.ok(g.has(h), `${d.id}: ${h} tanıtılmadan soruldu`);
-        if (q.x) { assert.ok(q.x.includes(q.h)); assert.equal(new Set(q.x).size, q.x.length); assert.ok(q.x.length >= 3 && q.x.length <= 5, `${d.id} ${q.x}`); for (const x of q.x) assert.equal(!!Mo.ISARET[x], !!Mo.ISARET[q.h]); }
+        if (q.x) { assert.ok(q.x.includes(q.h)); for (const x of q.x) assert.ok(g.has(x), `${d.id}: ${x} tanıtılmadan şık oldu`); assert.equal(new Set(q.x).size, q.x.length); assert.ok(q.x.length >= 2 && q.x.length <= 5, `${d.id} ${q.x}`); for (const x of q.x) assert.equal(!!Mo.ISARET[x], !!Mo.ISARET[q.h]); }
         if (q.tus) for (const h of hs) assert.ok(q.tus.includes(h));
       }
       for (const h of d.h) assert.ok(Q.some(q => q.t === "duy" && q.h === h) && Q.some(q => q.t === "bas" && q.h === h));
@@ -304,6 +304,9 @@ dene("mors: kodlar standartla aynı, dersler ve sorular tutarlı", () => {
   }
   const og = {}; for (const h of Mo.TUM) og["m:" + h] = T.isle(null, 100, h === "Q" ? 1 : 3);
   const Q = Mo.tekrarKur(og, rasgele("t"), { gun: og["m:Q"].v }); assert.ok(Q.some(q => q.h === "Q") && !Q.some(q => q.h === "E"));
-  assert.equal(Mo.tekrarKur(og, rasgele("t"), { gun: 100 }).length, 19);
+  assert.equal(Mo.tekrarKur(og, rasgele("t"), { gun: 100 }).length, 21);
+  const V = Mo.tekrarKur(og, rasgele("v"), { gun: 200 }); assert.ok(V.filter(q => q.t === "bas" && q.h).every(q => V.some(z => z.t === "duy" && z.h === q.h)), "yalnız gönderilen harf var");
+  for (const [a, b, k] of [["TOST", "OST", "T"], ["TANE", "TANE", ""], ["TANE", "TENE", "A"], ["KARA", "KRA", "A"], ["SAAT", "SAT", "A"], ["MASA", "", "MASA"], ["ET", "TE", "E"], ["ATOM", "ATOMO", ""]]) assert.equal(Mo.kacan(a, b).join(""), k, a + " " + b);
+  assert.equal(Mo.coz("......."), "hata"); assert.equal(Mo.coz("......"), null);
 });
 console.log(`${n} deneme geçti, ${sorular.length} soru denetlendi`);

@@ -22,7 +22,8 @@ export const altAd = h => ISARET[h] ? ISARET[h][1] : ADI[h] || (h === "I" ? "ı 
 /** Türkçe büyük harfe çevirir; İ ile I tek koddur. */
 export const harfler = s => [...String(s).toLocaleUpperCase("tr").replace(/İ/g, "I")].filter(h => KOD[h]);
 const COZ = Object.fromEntries(Object.entries(KOD).map(([h, k]) => [k, h]));
-export const coz = kod => COZ[kod] || null;
+/** Sekiz noktayı sayarak basmak gerekmez: yedi ve fazlası hata işaretidir. */
+export const coz = kod => COZ[kod] || (/^\.{7,}$/.test(kod) ? "hata" : null);
 
 /** Zamanlama (ms). Harfin kendi hızı hep aynı (dakikada 18 kelime), yalnız harf ve kelime araları açılır: harf ses olarak tanınsın, sayılmasın. */
 export const BIRIM = 1200 / 18;
@@ -75,7 +76,7 @@ const buyuk = w => w.toLocaleUpperCase("tr");
 /** Ders: tanıt → duy → gönder iç içe, sonra kelimeler. bilinen: önceki derslerin harfleri */
 export function dersKur(d, bilinen, r) {
   const Q = [], eski = bilinen.filter(h => !d.h.includes(h)), hav = [...d.h, ...eski], gor = [];
-  const duy = h => ({ t: "duy", h, x: siklar(h, gor.length < 3 ? hav.filter(x => d.h.includes(x)) : [...new Set([...gor, ...eski])], r) }), yap = h => ({ t: "bas", h });
+  const duy = h => ({ t: "duy", h, x: siklar(h, [...new Set([...gor, ...eski])], r) }), yap = h => ({ t: "bas", h });
   for (let i = 0; i < d.h.length; i += 2) {
     const c = d.h.slice(i, i + 2);
     for (const h of c) { gor.push(h); Q.push({ t: "tanit", h }); }
@@ -95,17 +96,22 @@ export function tuslar(w, havuz, r) {
   const G = [...new Set(harfler(w))], hav = havuz.filter(h => !ISARET[h]), ek = r.al(hav.filter(h => !G.includes(h)), Math.max(4, 12 - G.length));
   return [...G, ...ek].sort((a, b) => a.localeCompare(b, "tr"));
 }
-/** Tekrar: vadesi gelenler (en çok 15); hiç yoksa ya da serbestse en zayıflardan karışık. */
-export function tekrarKur(og, r, { gun = gunNo(), n = 15 } = {}) {
+/** Tekrar: vadesi gelenler, hiç yoksa en zayıflar. Zor olan duymaktır: hepsi dinletilir, birkaçı ayrıca gönderilir. */
+export function tekrarKur(og, r, { gun = gunNo(), n = 12 } = {}) {
   const T = Object.entries(og).filter(([a]) => a.startsWith("m:") && KOD[a.slice(2)]).map(([a, k]) => [a.slice(2), k]), hav = T.map(x => x[0]);
   const v = T.filter(([, k]) => k.v <= gun).sort((a, b) => a[1].v - b[1].v || a[1].s - b[1].s);
   let L = (v.length ? v : [...T].sort((a, b) => a[1].s - b[1].s)).slice(0, n).map(x => x[0]);
-  const Q = r.karistir(L).map((h, i) => i % 2 ? { t: "bas", h } : { t: "duy", h, x: siklar(h, hav, r) });
+  const Q = r.karistir(L).map(h => ({ t: "duy", h, x: siklar(h, hav, r) }));
+  L.slice(0, 5).forEach((h, i) => Q.splice(Math.min(Q.length, 3 * i + 3), 0, { t: "bas", h }));
   const W = r.al(kelimeler(hav), v.length ? 2 : 4); W.forEach((w, i) => Q.push(i % 2 ? { t: "bas", w: buyuk(w) } : { t: "yaz", w: buyuk(w), tus: tuslar(w, hav, r) }));
   return Q;
 }
 /** Yazılan ile gönderilenin karşılaştırması: hangi harfler kaçmış */
 export function kacan(istenen, yazilan) {
   const a = harfler(istenen), b = harfler(yazilan);
-  return a.length === b.length ? a.filter((h, i) => h !== b[i]) : [];
+  const T = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));            // en uzun ortak sıra: atlanan harf sonrakileri kaydırmasın
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) T[i][j] = a[i] === b[j] ? 1 + T[i + 1][j + 1] : Math.max(T[i + 1][j], T[i][j + 1]);
+  const o = []; let i = 0, j = 0;
+  while (i < a.length) { if (j < b.length && a[i] === b[j]) { i++; j++; } else if (j < b.length && T[i][j + 1] > T[i + 1][j]) j++; else o.push(a[i++]); }
+  return o;
 }
