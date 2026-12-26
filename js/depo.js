@@ -106,6 +106,8 @@ export function sureTut() {
   return () => { olay.forEach(o => document.removeEventListener(o, vur, O)); document.removeEventListener("visibilitychange", gor); if (!document.hidden) yazS(); };
 }
 export function gunEkle(s) { const g = ((P.gun[bugun()] ||= {})[CIHAZ] ||= { x: 0, s: 0, d: 0, y: 0, o: 0 }); for (const k in s) g[k] = Math.round(((g[k] || 0) + s[k]) * 10) / 10; kaydet(); }
+/** Var olan bildirimi değiştirir (sınav yorumu ikinci dokunuşta düzelir). */
+export function raporDuzelt(id, r) { P.rap[id] = { ...P.rap[id], ...r, at: Date.now() }; kaydet(); }
 export function raporla(r) { const id = Date.now().toString(36) + CIHAZ; P.rap[id] = { ...r, at: Date.now() }; kaydet(); return id; }
 export function sifirla(kod) { const d = D(kod); d.sifir = Date.now(); d.og = {}; d.ders = {}; d.oku = {}; for (const [id] of kendiler(kod)) d.og["w:" + id] = yeniKel(d.sifir + 1); kaydet(true); }
 

@@ -385,6 +385,9 @@ table.uc abbr{text-decoration:none}
 .okm .kald{font-size:14.5px;color:var(--soluk);border-top:2px solid var(--sari);padding-top:7px;margin-top:6px}
 .kunye{font-size:14px;margin-top:26px}
 .d.kucuk{min-height:40px;padding:0 13px;font-size:15px}
+.yorum{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px}
+.yorum span{color:var(--soluk);margin-right:4px}
+.yorum [aria-pressed=true]{border-color:var(--ana-yazi);background:var(--ana-ac)}
 #sekme .say.nokta{min-width:11px;width:11px;height:11px;padding:0}
 .okm .yrd{margin:-8px 0 20px;padding-top:10px;border-top:2px solid var(--sari);font-size:16.5px}
 .okp p{font-size:20px;line-height:1.5;margin:0 0 8px}

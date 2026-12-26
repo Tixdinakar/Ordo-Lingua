@@ -202,6 +202,15 @@ const SENARYO = {
       await gitEkran(p, "not", { no: 15 }); await p.waitForTimeout(200); await olc(p, "not 15"); if (FOTO) await p.screenshot({ path: join(FOTO, e + "not.png"), fullPage: true }); await c.close();
     }
   },
+  async "durum dökümü"() {
+    const { c, p, ac } = await cihaz({ en: 360, boy: 740, ek: { permissions: ["clipboard-read", "clipboard-write"] } }); await ac();
+    const al = async () => { await gitEkran(p, "ayarlar"); await p.waitForSelector("[data-durum]"); await p.click("[data-durum]"); await p.waitForTimeout(150); bekle(/Kopyalandı/.test(await p.innerText("#bildirim")), "kopyalandı demedi"); const m = await p.evaluate(() => navigator.clipboard.readText()); await p.goBack(); await p.waitForTimeout(150); return m; };
+    bekle(/Sırada: 1\. ünite/.test(await al()), "boş hesabın dökümü");
+    await doldur(p, 40); await gitEkran(p, "ders", { tur: "sinav", id: "la05-s", no: 5 }); await oturum(p, { sinav: true, yanlis: i => i % 2 === 0 });
+    await p.waitForSelector(".yorum"); await p.click('[data-z="Kolay"]'); await p.click('[data-z="Zor"]'); await foto(p, "60-yorum"); await olc(p, "sınav yorumu"); await p.click("[data-yol]"); await p.waitForTimeout(200);
+    const m = await al(); bekle(/En çok zorlandığım/.test(m) && /Yorum · la · 5\. ünite, Ünite sınavı · sonuç %\d+ · Zor/.test(m) && !/· Kolay/.test(m) && !/undefined|NaN/.test(m), "döküm: " + m); if (FOTO) console.log(m);
+    await gitEkran(p, "ayarlar"); await p.waitForTimeout(150); await p.evaluate(() => document.querySelector("[data-durum]").scrollIntoView({ block: "center" })); await p.waitForTimeout(100); await foto(p, "61-durum"); await olc(p, "ayarlar durum"); await c.close();
+  },
   async "ilgi cümlesi"() {
     for (const [en, boy, tema] of [[360, 740, "light"], [800, 1280, "dark"]]) {
       const { c, p, ac } = await cihaz({ en, boy, tema }); await ac(); await doldur(p, 400); const e = `q-${en}-`;

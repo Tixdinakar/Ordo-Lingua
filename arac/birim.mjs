@@ -12,6 +12,7 @@ import * as P from "../js/cekirdek/profil.js";
 import * as Pu from "../js/cekirdek/puan.js";
 import * as Tr from "../js/cekirdek/turkce.js";
 import { anlamC } from "../js/aciklama.js";
+import { durumMetni, zorlar } from "../js/cekirdek/durumozet.js";
 
 const kok = new URL("../", import.meta.url);
 Kr.getirici(async y => JSON.parse(readFileSync(new URL("veri/" + y, kok), "utf8")));
@@ -226,6 +227,14 @@ dene("şıklı sorularda ikinci bir doğru cevap yok", () => {
       assert.equal(s.x.filter(x => an.has(x)).length, 1, `${yer}: ${s.soru} → ${s.x}`);
     }
   }
+});
+dene("durum dökümü: boş hesapta da çalışır, sayılar tutar, cihaz kimliği ve kendi kelimeleri sızmaz", () => {
+  const p = P.bosProfil(), D = P.dilBolumu(p, "la"); assert.match(durumMetni(K, p, 100), /Zorlandığım konu ya da kelime kaydı yok/);
+  D.og["w:servus"] = T.isle(T.isle(null, 90, 3), 95, 1); D.og["g:i2-nom"] = T.isle(null, 99, 1); D.og["w:canto"] = T.isle(null, 99, 3); D.og["w:kendi-1"] = T.isle(null, 99, 1); D.kel["kendi-1"] = { l: "gizli", a: "x", at: 1 };
+  D.ders["la02-1"] = { n: 1, b: 55, at: 1 }; D.ders["la05-h"] = { n: 1, b: 75, i: 50, ia: 1, at: 1 }; D.ders["la02-s"] = { n: 1, b: 90, at: 1 }; p.gun[100] = { cihaz9x: { x: 10, s: 600, d: 9, y: 1 } };
+  const m = durumMetni(K, p, 100, "2. ünite"); assert.deepEqual(zorlar(D.og, "w:").map(x => x[0]), ["w:servus", "w:kendi-1"]);
+  for (const r of [/Sırada: 2\. ünite/, new RegExp(`Ders: 1/${K.sira.length}`), /2:90/, /Son 7 gün: 1 gün çalışma, 10 dakika, 10 soruda %90/, /Cassandra: yardımsız ilk okuyuş %50, en iyi %75/, /la02-1 .* %55/, /kelimeler: servus$/m]) assert.match(m, r);
+  assert.ok(!/cihaz9x|gizli|undefined|NaN/.test(m), m);
 });
 const say = {}; for (const [s] of sorular) { const a = s.t + (s.tur ? ":" + s.tur : "") + (s.yon ? ":" + s.yon : ""); say[a] = (say[a] || 0) + 1; }
 console.log("    türler:", Object.entries(say).map(([a, b]) => `${a} ${b}`).join(", "));

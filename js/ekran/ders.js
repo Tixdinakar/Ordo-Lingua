@@ -4,7 +4,7 @@
 // Ders ve sınav her cevaptan sonra cihazda saklanır: geri tuşu onay istemez, uygulama kapansa da kaldığı yerden sürer.
 import { $, $$, esc, yb, ikon, pencere, bildir, titre, dilE, dilDe } from "../yardim.js";
 import { G, bitenDersler, adimBul, sonraki, siradaki } from "../durum.js";
-import { D, P, YARIM, yarimKoy, ayar, ayarla, bugun, ogeIsle, dersBitti, gunEkle, raporla, kendiKoy } from "../depo.js";
+import { D, P, YARIM, yarimKoy, ayar, ayarla, bugun, ogeIsle, dersBitti, gunEkle, raporla, raporDuzelt, kendiKoy } from "../depo.js";
 import { uniteyeKadar, uniteYukle } from "../kurs.js";
 import { TAHMIN } from "../cekirdek/tekrar.js";
 import { dersKur, tekrarKur, serbestKur, konuKur, kendiKur, sinavKur } from "../cekirdek/oturum.js";
@@ -298,7 +298,7 @@ function hedefSonuc(C, c, m, yazili) {
 // ---------- sonuç ----------
 function sonucEkrani(kap, { v, K, O, oran, puan, gecti, once }) {
   const sinav = v.tur === "sinav", a = v.id && adimBul(v.id), son = a && gecti ? sonraki(v.id) : v.kisa ? siradaki() : null, h = ayar("dakika"), dk = Math.max(1, Math.round(O.sure / 60));
-  const yeni = v.tur === "ders" && O.kuyruk.filter(q => q.s.t === "tanit").map(q => K.k[q.s.k]);
+  const yorumlu = sinav || v.ilk, yeni = v.tur === "ders" && O.kuyruk.filter(q => q.s.t === "tanit").map(q => K.k[q.s.k]);
   const okunan = v.tur === "metin" && K.m[v.id];
   const u = a && a.u, vardi = sinav && gecti && u && u.durak;
   const b = sinav ? (gecti ? (vardi ? `${u.durak}, ${u.mil}. mil` : "Ünite bitti") : "Bu sefer olmadı") : v.tur === "ders" ? "Ders bitti" : v.tur === "metin" ? (okunan && okunan.sinav ? "Okuma sınavı bitti" : "Okuma bitti") : v.tur === "serbest" ? "Alıştırma bitti" : "Tekrar bitti";
@@ -307,8 +307,11 @@ function sonucEkrani(kap, { v, K, O, oran, puan, gecti, once }) {
     <div class="sayilar"><div><b>${O.dogru}/${O.toplam}</b><span>${sinav ? "doğru" : "ilk denemede doğru"}</span></div><div><b>+${puan}</b><span>puan</span></div><div><b>${dk}</b><span>dakika</span></div></div>
     ${yeni && yeni.length ? `<h2 style="font-size:18px;margin-bottom:10px">Yeni kelimelerin</h2><div class="dizi">${yeni.map(w => `<span class="tk yb" lang="${K.kod}">${esc(w.l)}</span>`).join("")}</div>` : ""}
     ${O.yanlis.length ? `<h2 style="font-size:18px;margin:26px 0 2px">${sinav ? "Yanlışların" : "Bir daha bak"}</h2><ul class="yanl">${O.yanlis.slice(0, sinav ? 30 : 6).map(({ s, r }) => yanlisSatir(K, s, r)).join("")}</ul>` : ""}
+    ${yorumlu ? `<div class="yorum" role="group" aria-label="Nasıldı?"><span>Nasıldı?</span>${["Kolay", "Uygun", "Zor"].map(z => `<button type="button" class="d kucuk" data-z="${z}" aria-pressed="false">${z}</button>`).join("")}</div>` : ""}
     <div class="sira" style="margin-top:28px">${son ? `<button type="button" class="d ana" data-son style="flex:1">${esc(v.kisa ? son.cta : son.tur === "sinav" ? "Sınava gir" : son.tur === "metin" ? (son.kapali ? "Hikâyeye geç" : "Okumaya geç") : son.u !== u ? "Sıradaki ünite" : "Sıradaki ders")}</button>` : ""}${sinav && !gecti ? `<button type="button" class="d ana" data-yine style="flex:1">Yeniden gir</button>` : ""}<button type="button" class="d${son || (sinav && !gecti) ? "" : " ana"}" data-yol style="flex:1">${v.tur === "ders" || sinav ? "Yola dön" : "Bitir"}</button></div>${okunan && okunan.kapali ? `<p style="margin-top:14px;text-align:center"><button type="button" class="ln" data-aciklama>Metni kelimeleriyle yeniden oku</button></p>` : ""}</div>`;
   kap.scrollTop = 0;
+  // MedLock'taki "Test nasıldı?": sınavdan ve yardımsız okumadan sonra, istersen. Ayarlar › Bildirimlerin'de birikir
+  let yid = null; $$("[data-z]", kap).forEach(b => b.onclick = () => { const r = { k: "yorum", dil: K.kod, d: v.id, z: b.dataset.z, sc: oran }; yid ? raporDuzelt(yid, r) : yid = raporla(r); $$("[data-z]", kap).forEach(x => x.setAttribute("aria-pressed", x === b)); });
   $("[data-yol]", kap).onclick = () => v.tur === "ders" || sinav ? basa() : geri();
   const ak = $("[data-aciklama]", kap); if (ak) ak.onclick = () => degistir("metin", { id: v.id, no: v.no });
   const s = $("[data-son]", kap); if (s) s.onclick = () => degistir(...adimHedef(son));

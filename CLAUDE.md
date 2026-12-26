@@ -186,6 +186,11 @@ Senkron (`senkron.js`): claude.ai'de sayfanın kendi veritabanı (`data/users/<k
 - Yol: Via Appia döşemesi (`tas.js`, güç diyagramı). Biten adım taşlarını oturtur, sınav mil taşıdır. Geçilen üniteler tek satırda toplanır, sıradaki ünite üstte kalır.
 - Metinler Buğra'ya konuşur; kod terimi ve övgü şişirme yok.
 
+## Durum dökümü (26 Ara, Buğra onayladı; MedLock'taki kopyala–yapıştır yolu)
+Ayarlar › Durumun › "Durumumu kopyala": `cekirdek/durumozet.js` › `durumMetni` düz metin üretir (sıradaki adım, sınavlar, son 7 ve 30 gün, kelime güçleri, okumaların ilk yüzdesi, en çok zorlanılan konu ve kelimeler), sonuna bildirimler eklenir. Ad, anahtar, cihaz kimliği ve kendi eklediği kelimeler yazılmaz. Buğra yapıştırınca: önce zorlanılan konunun notuna, cümlelerine ve sorularına bak, sonra yeni ünite kararını ver (Yol haritası › Durak).
+Sınavdan ve ilk yardımsız okumadan sonra "Nasıldı? Kolay / Uygun / Zor" (MedLock'taki "Test nasıldı?"): `rap` içinde `k: "yorum"`, istemezse dokunmaz.
+Buğra MedLock'tan özellik alınabileceğini söyledi (26 Ara); MedLock'un kendisine yine dokunulmaz. 25 Ara'da seçmedikleri (widget, notlara not, yazı boyutu, düello) sorulmadan eklenmez.
+
 ## Bildirimler
 Soruda bayrak → "Nesine bakılsın?" (cevabım neden yanlış, açıklamayı anlamadım, Türkçesi garip, ses yanlış); yanlış sayılan **Türkçe** çeviride "Benimki de doğru". İkisi Ayarlar › Bildirimlerin'de birikir, Buğra kopyalayıp yapıştırır ("Dil uygulaması bildirimleri"). Satırda cümle, kimliği ve onun cevabı yazar. Çevirisi gerçekten doğruysa o cümleye `|` ile ekle; değilse nedenini kısaca söyle. "Cevabım neden yanlış" gelirse önce Latince cevabının gerçekten yanlış olup olmadığını denetle: doğruysa kural (`kurallar`, `degisik`) eksiktir. Sonra `kur.py`, denemeler, yayın; "Temizle"ye basabileceğini söyle.
 
