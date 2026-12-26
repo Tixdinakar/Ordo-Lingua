@@ -189,6 +189,8 @@ def isim(nom, gen, cins, i_govde=False, cogul=True):
         else:
             f["s"] = [g + "|us", g + "|ūs", g + "|uī", g + "|um", g + "|ū", g + "|us"]
             f["p"] = [g + "|ūs", g + "|uum", g + "|ibus", g + "|ūs", g + "|ibus", g + "|ūs"]
+        if nom == "domus":                  # ikinci çekimle karışık: Allen & Greenough § 93 (domōrum geç ya da şiirde)
+            f["s"][4], f["p"][3] = "dom|ō", "dom|ōs"
     elif gen.endswith("is"):
         g, f["sinif"] = gen[:-2], "3"
         um = "ium" if i_govde else "um"

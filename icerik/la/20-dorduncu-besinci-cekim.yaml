@@ -1,0 +1,209 @@
+no: 20
+kaynak:
+  perek: "Dördüncü ve beşinci çekim isimler"
+  familia: "12–13. bölüm (manus, exercitus, cornū; diēs)"
+
+noktalar:
+  - {id: i4-nom, ad: "Dördüncü çekim: manus, manum", tur: isim, sinif: "4", cins: mf, hal: [nom, acc]}
+  - {id: i4-obl, ad: "Dördüncü çekim: manūs, manuī, manū", tur: isim, sinif: "4", cins: mf, hal: [gen, dat, abl]}
+  - {id: i4-n, ad: "Dördüncü çekim, nötr: cornū", tur: isim, sinif: "4", cins: n, hal: [nom, acc, gen, abl]}
+  - {id: i5-nom, ad: "Beşinci çekim: rēs, rem", tur: isim, sinif: "5", hal: [nom, acc]}
+  - {id: i5-obl, ad: "Beşinci çekim: reī, rē, rēbus", tur: isim, sinif: "5", hal: [gen, dat, abl]}
+
+not: |
+  Son iki isim çekimi. İkisi de küçük: içlerinde az kelime var, ama o az kelime her sayfada geçer: el, ordu, ev, iş, gün, umut.
+
+  ## Dördüncü çekim: -us, -ūs
+
+  {{isim manus}}
+
+  Çoğu erildir (*exercitus, senātus, impetus*). *manus* ile *domus* dişildir: *manus mea, domus nova*.
+
+  Az sayıda nötrü vardır; tekilde neredeyse hiç değişmez:
+
+  {{isim cornū}}
+
+  ! *-us* ile biten isim artık üç türlü olabilir: *dominus, dominī* · *corpus, corporis* · *manus, manūs*. Ayıran genetivustur.
+
+  ## Beşinci çekim: -ēs
+
+  {{isim rēs}}
+
+  Hepsi dişildir, yalnız *diēs* çoğu zaman erildir: *diēs longus*. Ünlüden sonra ek uzun kalır (*di[ēī]*), ünsüzden sonra kısalır (*r[eī], sp[eī]*).
+
+  *rēs* cümleye göre “iş, şey, olay” olur. *rēs pūblica*, “halkın işi”, devlet demektir.
+
+  ## domus
+
+  *domus* ikinci çekimden de ek alır: ablativusu *domō*, çoğul accusativusu *domōs*. Üç biçimi edatsız kullanılır: *domī* evde, *domum* eve, *domō* evden.
+
+  ## Anatomide
+
+  *prōcessus, ductus, plexus, sinus* dördüncü çekimdendir. Çoğulları da *-us* diye yazılır ama uzun okunur: *ductus* bir kanal, *duct[ūs]* kanallar. *cornū* da oradadır: *cornua* boynuzlar. *faciēs* (yüz) beşinci çekimdendir.
+
+  ## Süre
+
+  “Kaç gün, kaç yıl?” sorusunun cevabı accusativustur, edat almaz.
+
+  > Paucōs diēs tē exspectāvī. = Birkaç gün seni bekledim.
+
+edilgen:
+  o: [rescindo]
+
+kelimeler:
+  - {k: "manus, manūs", c: f, a: [el], iz: "manuel, manikür; İt. mano"}
+  - {k: "exercitus, exercitūs", c: m, a: [ordu], iz: "exerceō (çalıştırmak): talimli birlik; İt. esercito"}
+  - {k: "impetus, impetūs", c: m, a: [saldırı], iz: "İng. impetus, impetuous", not: "impetum facere: saldırmak"}
+  - {k: "domus, domūs", c: f, a: [ev], iz: "İng. domestic; Domus (evcil: Canis domesticus)"}
+  - {k: "senātus, senātūs", c: m, a: [senato], iz: "senex'ten: yaşlılar kurulu"}
+  - {k: domī, t: z, y: yer, a: [evde], not: "domus'un eski bulunma hâli"}
+  - {k: "gerō, gerere, gessī, gestum", a: [yürütmek], iz: "jest; İng. gestation (gebelik)", not: "bellum gerere: savaş yürütmek, savaşmak"}
+  - {k: propter, t: e, a: [yüzünden], y: acc, not: "accusativus ile"}
+  - {k: "cornū, cornūs", c: n, a: [boynuz], iz: "cornu anterius (omurilikte ön boynuz); kornea"}
+  - {k: "tangō, tangere, tetigī, tāctum", a: [dokunmak], yh: dat, iz: "taktil duyu; İng. contact, tangent"}
+  - {k: "crūs, crūris", c: n, a: [bacak], tani: true, iz: "crus cerebri; crural"}
+  - {k: "genū, genūs", c: n, a: [diz], tani: true, iz: "genu varum, genu valgum"}
+  - {k: "rēs, reī", c: f, a: [iş, şey, olay], iz: "İng. real; rēs pūblica: republic"}
+  - {k: "diēs, diēī", c: m, a: [gün], iz: "İt. buongiorno'daki giorno; reçetede b.i.d. (bis in diē, günde iki kez)"}
+  - {k: "spēs, speī", c: f, a: [umut], cogul: false, iz: "İt. speranza"}
+  - {k: "fidēs, fideī", c: f, a: [bağlılık, güven], cogul: false, iz: "İng. fidelity; bona fide (iyi niyetle)"}
+  - {k: "paucus, pauca, paucum", t: s, a: [birkaç, az], say: true, ile: [miles, dies, puella, verbum, liber, annus], iz: "İt. poco; tıpta pauci- (az): pauciartiküler", not: "neredeyse hep çoğul: paucī, paucae, pauca"}
+  - {k: "annus, annī", c: m, a: [yıl], iz: "İng. annual, anniversary"}
+  - {k: sub, t: e, a: [altında], y: abl, iz: "subkutan (deri altı), sublingual", not: "ablativus ile"}
+  - {k: "aciēs, aciēī", c: f, a: [cephe], cogul: false, iz: "ācer'le aynı kökten: keskin kenar, savaş düzeni"}
+  - {k: "cervus, cervī", c: m, a: [geyik], tani: true, iz: "Cervus elaphus (kızıl geyik)"}
+  - {k: "rāmus, rāmī", c: m, a: [dal], iz: "ramus mandibulae, ramifikasyon"}
+  - {k: "fōns, fontis", c: m, i: true, a: [pınar], tani: true, iz: "İng. fountain; İt. fonte"}
+  - {k: "rescindō, rescindere, rescidī, rescissum", a: [yıkmak], iz: "İng. rescind (yürürlükten kaldırmak)", not: "pontem rescindere: köprüyü yıkmak; asıl anlamı kesip ayırmak"}
+  - {k: "Cocles, Coclitis", c: m, a: [Cocles], ozel: true}
+
+dersler:
+  - id: 1
+    ad: "El, ordu, saldırı"
+    alt: "dördüncü çekim: -us, -um; çoğul -ūs"
+    yeni: [manus, exercitus, impetus, domus]
+    noktalar: [i4-nom]
+    cumleler:
+      - "Exercitus magnus est. = Ordu büyük. | Ordu büyüktür. {exercitus=nom.s; magnus=nom.sm}"
+      - "Puer manum mātris tenet. = Çocuk annenin elini tutuyor. {puer=nom.s; mātris=gen.s}"
+      - "Cīvēs impetum timent. = Vatandaşlar saldırıdan korkuyor. | Vatandaşlar saldırıdan korkuyorlar. {cīvēs=nom.p}"
+      - "Domum novam aedificāmus. = Yeni bir ev inşa ediyoruz. | Yeni ev inşa ediyoruz. | Yeni evi inşa ediyoruz."
+      - "Hostēs impetum fēcērunt. = Düşmanlar bir saldırı yaptı. | Düşmanlar saldırı yaptı. | Düşmanlar bir saldırı yaptılar. {hostēs=nom.p}"
+      - "Manūs meae parvae sunt. = Ellerim küçük. | Benim ellerim küçük. {manūs=nom.p; meae=nom.pf; parvae=nom.pf}"
+      - "Exercitum hostium vidēmus. = Düşmanların ordusunu görüyoruz. {hostium=gen.p}"
+      - "Exercitus, quem dux regit, fessus est. = Komutanın yönettiği ordu yorgun. | Komutanın yönettiği ordu yorgundur. {exercitus=nom.s; dux=nom.s; fessus=nom.sm}"
+  - id: 2
+    ad: "Senatoda, evde"
+    alt: "-ūs, -uī, -ū, -ibus; propter"
+    yeni: [senatus, domi, gero, propter]
+    noktalar: [i4-obl]
+    cumleler:
+      - "Cōnsul in senātū sedet. = Konsül senatoda oturuyor. {cōnsul=nom.s; senātū=abl.s}"
+      - "Pater domī manet. = Baba evde kalıyor. {pater=nom.s}"
+      - "Impetum exercitūs timēmus. = Ordunun saldırısından korkuyoruz. {exercitūs=gen.s}"
+      - "Senātus exercituī frūmentum mittit. = Senato orduya tahıl gönderiyor. {senātus=nom.s; exercituī=dat.s; frūmentum=acc.s}"
+      - "Rōmānī contrā Gallōs bellum gerunt. = Romalılar Galyalılara karşı savaş yürütüyor. | Romalılar Galyalılara karşı savaş yürütüyorlar. {rōmānī=nom.p; bellum=acc.s}"
+      - "Propter bellum agrōs relīquimus. = Savaş yüzünden tarlaları terk ettik. {bellum=acc.s; relīquimus=perf.1p}"
+      - "Dōnum manibus meīs parāvī. = Hediyeyi ellerimle hazırladım. {dōnum=acc.s; manibus=abl.p; meīs=abl.pf}"
+      - "Domī multōs librōs habēmus. = Evde birçok kitabımız var."
+  - id: 3
+    ad: "Boynuz, diz, bacak"
+    alt: "nötr: cornū, cornua"
+    yeni: [cornu, tango, crus, genu]
+    noktalar: [i4-n]
+    cumleler:
+      - "Equus cornua nōn habet. = Atın boynuzları yok. {cornua=acc.p}"
+      - "Puer cornū tetigit. = Çocuk boynuza dokundu. {puer=nom.s; cornū=acc.s}"
+      - "Ignem nōn tangimus. = Ateşe dokunmuyoruz. | Ateşe dokunmayız."
+      - "Medicus genū puerī tangit. = Doktor çocuğun dizine dokunuyor. {medicus=nom.s; genū=acc.s; puerī=gen.s}"
+      - "Canis crūra brevia habet. = Köpeğin kısa bacakları var. {canis=nom.s; crūra=acc.p; brevia=acc.pn}"
+      - "Cornua, quae vidēs, gravia sunt. = Gördüğün boynuzlar ağır. | Gördüğün boynuzlar ağırdır. {cornua=nom.p; quae=acc.pn; gravia=nom.pn}"
+      - "Mīles, cuius genua vulnerāta sunt, nōn ambulat. = Dizleri yaralanan asker yürümüyor. {mīles=nom.s; cuius=gen.sm; genua=nom.p}"
+      - "Crūra puerī longa sunt. = Çocuğun bacakları uzun. | Çocuğun bacakları uzundur. {crūra=nom.p; puerī=gen.s; longa=nom.pn}"
+  - id: 4
+    ad: "İş, gün, umut"
+    alt: "beşinci çekim: rēs, reī, rem, rē"
+    yeni: [res, dies, spes, fides]
+    noktalar: [i5-nom, i5-obl]
+    cumleler:
+      - "Diēs brevis erat. = Gün kısaydı. {diēs=nom.s; brevis=nom.sm}"
+      - "Rēs facilis nōn est. = İş kolay değil. | İş kolay değildir. | Olay kolay değil. {rēs=nom.s; facilis=nom.sf}"
+      - "Semper spem habēmus. = Her zaman umudumuz var. | Hep umudumuz var."
+      - "Fidem amīcī laudō. = Arkadaşın bağlılığını övüyorum. {amīcī=gen.s}"
+      - "Multōs diēs tē exspectāvī. = Birçok gün seni bekledim. | Seni birçok gün bekledim. {diēs=acc.p; tē=acc.s}"
+      - "Dē hāc rē nōn scrīpsistī. = Bu iş hakkında yazmadın. | Bu olay hakkında yazmadın. {rē=abl.s; hāc=abl.sf}"
+      - "In hīs rēbus magnum perīculum est. = Bu işlerde büyük bir tehlike var. | Bu işlerde büyük tehlike var. {rēbus=abl.p; hīs=abl.pf; perīculum=nom.s; magnum=nom.sn}"
+      - "Propter hanc rem nōn vēnī. = Bu iş yüzünden gelmedim. | Bu olay yüzünden gelmedim. {rem=acc.s; hanc=acc.sf}"
+      - "Spēs hominēs nōn relinquit. = Umut insanları terk etmiyor. | Umut insanları terk etmez. {spēs=nom.s; hominēs=acc.p}"
+      - "Fidēs canis magna est. = Köpeğin bağlılığı büyük. | Köpeğin bağlılığı büyüktür. {fidēs=nom.s; canis=gen.s; magna=nom.sf}"
+  - id: 5
+    ad: "Birkaç yıl, ağacın altında"
+    alt: "paucī; süre; sub"
+    yeni: [paucus, annus, sub, acies]
+    noktalar: [i4-obl, i5-obl]
+    cumleler:
+      - "Paucī mīlitēs fūgērunt. = Birkaç asker kaçtı. | Az asker kaçtı. {mīlitēs=nom.p}"
+      - "Puella sub arbore sedet. = Kız ağacın altında oturuyor. {puella=nom.s}"
+      - "Hic annus longus est. = Bu yıl uzun. | Bu yıl uzundur. {annus=nom.s}"
+      - "Paucōs annōs urbem rēxit. = Birkaç yıl kenti yönetti. | Kenti birkaç yıl yönetti. | Birkaç yıl şehri yönetti."
+      - "Dux in aciē pugnat. = Komutan cephede savaşıyor. {dux=nom.s; aciē=abl.s}"
+      - "In domō rēgis multī servī sunt. = Kralın evinde birçok köle var. {domō=abl.s; rēgis=gen.s; servī=nom.p; multī=nom.pm}"
+      - "Bellum, quod gessimus, longum erat. = Yürüttüğümüz savaş uzundu. {bellum=nom.s; quod=acc.sn; longum=nom.sn}"
+      - "Sub ponte nāvis est. = Köprünün altında bir gemi var. {nāvis=nom.s}"
+      - "Aciem hostium pepulimus. = Düşmanların cephesini püskürttük. {hostium=gen.p}"
+      - "Paucōs diēs domī nōs exspectābis. = Birkaç gün evde bizi bekleyeceksin. | Bizi birkaç gün evde bekleyeceksin. | Birkaç gün bizi evde bekleyeceksin. {diēs=acc.p; nōs=acc.p}"
+  - id: 6
+    ad: "Pınarın başında"
+    alt: "hepsi bir arada; okumadan önce"
+    yeni: [cervus, ramus, fons, rescindo]
+    noktalar: [i4-n, i4-nom, i5-nom]
+    cumleler:
+      - "Cervus aquam fontis bibit. = Geyik pınarın suyunu içiyor. {cervus=nom.s; fontis=gen.s; bibit=praes.3s}"
+      - "Cornua cervī pulchra sunt. = Geyiğin boynuzları güzel. | Geyiğin boynuzları güzeldir. {cornua=nom.p; cervī=gen.s; pulchra=nom.pn}"
+      - "Rāmī arborum longī sunt. = Ağaçların dalları uzun. | Ağaçların dalları uzundur. {rāmī=nom.p; arborum=gen.p; longī=nom.pm}"
+      - "Senex sub rāmīs dormit. = Yaşlı adam dalların altında uyuyor. {senex=nom.s}"
+      - "Exercitus pontem rescindit. = Ordu köprüyü yıkıyor. {exercitus=nom.s; rescindit=praes.3s}"
+      - "Fōns, quem quaerimus, in silvā est. = Aradığımız pınar ormanda. {fōns=nom.s}"
+      - "Puer rāmum manū frēgit. = Çocuk dalı eliyle kırdı. | Çocuk dalı elle kırdı. {puer=nom.s; manū=abl.s}"
+      - "Propter impetum hostium pontem rescidimus. = Düşmanların saldırısı yüzünden köprüyü yıktık. {impetum=acc.s; hostium=gen.p; rescidimus=perf.1p}"
+
+metin:
+  ad: Cocles in ponte
+  alt: "Köprüde tek başına"
+  giris: >-
+    MÖ 6. yüzyılın sonu. Porsenna'nın ordusu Roma'ya yürür. Nehri geçen tek yol tahta bir köprüdür.
+  cumleler:
+    - "Exercitus hostium ad pontem vēnit. = Düşmanların ordusu köprüye geldi. {exercitus=nom.s; hostium=gen.p; vēnit=perf.3s}"
+    - "Rōmānī, quī impetum timēbant, pontem relinquēbant. = Saldırıdan korkan Romalılar köprüyü terk ediyordu. {rōmānī=nom.p}"
+    - "Cocles clāmāvit: Ego impetum hostium exspectābō, vōs pontem rescindētis! = Cocles bağırdı: “Ben düşmanların saldırısını bekleyeceğim, siz köprüyü yıkacaksınız!” {cocles=nom.s; hostium=gen.p; vōs=nom.p}"
+    - "Hostēs impetum fēcērunt, sed Cocles pontem diū dēfendit. = Düşmanlar bir saldırı yaptı ama Cocles köprüyü uzun süre savundu. {hostēs=nom.p; cocles=nom.s; dēfendit=perf.3s}"
+    - "Tandem pōns ā Rōmānīs rescissus est. = Sonunda köprü Romalılar tarafından yıkıldı. {pōns=nom.s; rōmānīs=abl.p}"
+    - "Tum Cocles cum armīs in flūmen saluit; cīvēs eum in rīpā exspectābant. = Sonra Cocles silahlarla nehrin içine atladı; vatandaşlar onu kıyıda bekliyordu. {cocles=nom.s; cīvēs=nom.p}"
+    - "Senātus fidem et virtūtem virī laudāvit et eī magnum agrum trādidit. = Senato adamın bağlılığını ve cesaretini övdü ve ona büyük bir tarla teslim etti. {senātus=nom.s; virī=gen.s; eī=dat.sm}"
+  sorular:
+    - {s: "Cocles neden köprüde kalıyor?", d: "Köprü yıkılana kadar düşmanı oyalamak için", y: ["Nehri yüzerek geçemediği için", "Kaçan askerleri geri çağırmak için", "Porsenna ile barış konuşmak için", "Köprüyü tek başına yıkmak için"]}
+    - {s: "Köprüyü yıkanlar kim?", d: "Romalılar", y: ["Düşmanlar", "Cocles", "Senatörler", "Nehrin suları"]}
+    - {s: "Senato ona ne veriyor?", d: "Bir tarla", y: ["Yeni silahlar", "Bir at", "Komutanlık", "Bir ev"]}
+  son: >-
+    Livius (2.10) anlatır: şehir ona bir heykel dikti ve bir günde çevresini sürebildiği kadar toprak verdi. Livius ekler: gelecek kuşaklar bu işe inanmaktan çok hayran olacaktı.
+hikaye:
+  ad: Cervus et cornua
+  alt: "Övülen boynuzlar"
+  giris: >-
+    Phaedrus'tan bir masal.
+  cumleler:
+    - "Cervus aquam fontis bibēbat et in aquā cornua sua vīdit. = Geyik pınarın suyunu içiyordu ve suda kendi boynuzlarını gördü. {cervus=nom.s; fontis=gen.s; cornua=acc.p}"
+    - "Laetus erat et clāmāvit: Cornua mea magna et pulchra sunt! = Mutluydu ve bağırdı: “Boynuzlarım büyük ve güzel!” {laetus=nom.sm; cornua=nom.p; mea=nom.pn; magna=nom.pn; pulchra=nom.pn}"
+    - "Sed crūra, quae sub corpore videō, pulchra nōn sunt; ea nōn amō. = “Ama bedenin altında gördüğüm bacaklar güzel değil; onları sevmiyorum.” {crūra=nom.p; quae=acc.pn; pulchra=nom.pn; ea=acc.pn}"
+    - "Subitō clāmōrem hominum et vōcēs canum audīvit. = Birden insanların bağırışını ve köpeklerin seslerini duydu. {vōcēs=acc.p; canum=gen.p; hominum=gen.p}"
+    - "Statim per agrōs fūgit; crūra, quae nōn amābat, celeria erant. = Hemen tarlaların içinden kaçtı; sevmediği bacaklar hızlıydı. {fūgit=perf.3s; crūra=nom.p; quae=acc.pn; celeria=nom.pn}"
+    - "Canēs impetum fēcērunt, sed eum nōn cēpērunt. = Köpekler bir saldırı yaptı ama onu yakalamadı. {canēs=nom.p}"
+    - "Tum in silvam fūgit, sed ibi rāmī arborum cornua eius tenuērunt. = Sonra ormanın içine kaçtı ama orada ağaçların dalları onun boynuzlarını tuttu. {rāmī=nom.p; arborum=gen.p; cornua=acc.p; eius=gen.sm; fūgit=perf.3s}"
+    - "Cervus, quem canēs iam tenēbant, clāmāvit: Crūra, quae nōn laudābam, mē līberābant; cornua, quae amābam, mē necant! = Köpeklerin artık tuttuğu geyik bağırdı: “Övmediğim bacaklar beni kurtarıyordu; sevdiğim boynuzlar beni öldürüyor!” {cervus=nom.s; canēs=nom.p; crūra=nom.p; quae=acc.pn; mē=acc.s; cornua=nom.p}"
+  sorular:
+    - {s: "Geyik suda neyi beğeniyor?", d: "Boynuzlarını", y: ["Bacaklarını", "Gözlerini", "Bütün bedenini", "Hiçbir şeyini"]}
+    - {s: "Tarlalarda köpekler onu neden yakalayamıyor?", d: "Bacakları hızlı olduğu için", y: ["Boynuzlarından korktukları için", "Suya atladığı için", "İnsanlar onları çağırdığı için", "Ağaçların arkasına saklandığı için"]}
+    - {s: "Ormanda ne oluyor?", d: "Dallar boynuzlarına takılıyor", y: ["Yolunu kaybediyor", "Bacağını kırıyor", "Pınara geri dönüyor", "Köpekler izini kaybediyor"]}
+    - {s: "Sonunda neyi anlıyor?", d: "Beğenmediği şeyin ona yaradığını", y: ["Köpeklerin ondan güçlü olduğunu", "Ormanın tarladan güvenli olduğunu", "Boynuzlarının yeterince büyük olmadığını", "Suyun onu aldattığını"]}
+  son: >-
+    Phaedrus (1.12) masalı dizeyle anlatır ve geyiğe aynı şeyi söyletir: küçümsediği işine yaramış, övdüğü başına dert olmuştur.

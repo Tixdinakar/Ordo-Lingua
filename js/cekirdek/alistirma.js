@@ -120,7 +120,7 @@ export function bosluk(K, c, r, noktalar) {
 
 /** İlgi zamiri tek başına sorulmaz: quī'nin biçimini cümlesi belirler. Öğrenilmiş cümlelerden biri, zamirin yeri boş. */
 export function ilgiSor(K, n, r) {
-  const S = Object.values(K.c).filter(c => c.p.some(p => ilgiMi(K.k[p[1]]) && noktaBul(K, K.k[p[1]], p[2]) === n.id) && c.p.every(p => K.k[p[1]].oz || K.ogretilen.has(p[1])));
+  const S = Object.values(K.c).filter(c => c.u === n.u && c.p.some(p => ilgiMi(K.k[p[1]]) && noktaBul(K, K.k[p[1]], p[2]) === n.id) && c.p.every(p => K.k[p[1]].oz || K.ogretilen.has(p[1])));
   return S.length ? bosluk(K, r.sec(S), r, [n.id]) : null;
 }
 

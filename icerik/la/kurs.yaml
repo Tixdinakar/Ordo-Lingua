@@ -56,4 +56,5 @@ bolumler:
          bilgi: "Horatius, tapınakta tütsünün ateşsiz eridiğine inandırmaya çalışan yerlilere güler (Sermōnēs 1.5)."}
       - {no: 19, ad: "İlgi zamiri: quī, quae, quod", durak: Spēluncae, mil: 350,
          bilgi: "Adı “mağaralar” demek; eski yol listesinde (Itinerarium Antonini) Brundisium'dan önceki son durak."}
-      - {no: 20, ad: "Dördüncü ve beşinci çekim isimler"}
+      - {no: 20, ad: "Dördüncü ve beşinci çekim isimler", durak: Brundisium, mil: 369,
+         bilgi: "Horatius'un yolculuğu da şiiri de bu limanda biter (Sermōnēs 1.5.104). Yolun sonundasın."}

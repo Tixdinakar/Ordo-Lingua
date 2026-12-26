@@ -35,6 +35,7 @@ kelime:
   damocles: "Lewis & Short: Dāmō^cles: a uzun, o iki türlü. Collatinus Dāmoclēs."
   hicz: "Uzunluk: hic ile hoc'un ünlüsü kısadır, hece sonundaki çift c yüzünden uzundur: Allen & Greenough § 146, not 1: “The vowel in hīc, hōc, was originally short, and perhaps this quantity was always retained”; aynı yerde gen. hûius (uzun hece, kısa ünlü). huic tek hecedir, ui çift sesli. Collatinus ile Lewis & Short heceyi uzun gösterir."
   polycrates: "Az geçen ad. Lewis & Short: “Pŏly^crătes, is, m., a prince of Samos and friend of Amasis”; Cicero, De finibus 5.92: Polycratem. Antik metinlerde 18 yerde adı geçer, biçim biçim az."
+  domi: "Ayrı madde değil, domus maddesinin içinde: Lewis & Short, domus: “domi … at home, in the house”; Allen & Greenough § 93, not 1: “The Locative is domī … at home”. Uzunluğu da oradan."
 bicim:
   is gen.sm: "eius: i iki ünlü arasında çift ünsüz okunur (ei-ius), hece uzun ama e kısadır: Allen & Greenough êius (şapka: uzun hece, kısa ünlü). Lewis & Short ve Collatinus heceyi uzun gösterir (ējus)."
   is gen.sf: "gen.sm ile aynı."
@@ -55,8 +56,20 @@ bicim:
   qui dat.sm: "cui tek hecedir, ui çift sesli: Allen & Greenough § 2 (“The Diphthongs are ae, au, ei, eu, oe, ui”). Collatinus ayrı i yazıyor."
   qui dat.sf: "dat.sm ile aynı."
   qui dat.sn: "dat.sm ile aynı."
+  cornu nom.s: "Allen & Greenough § 88: “Neuters have for nominative the simple stem, but with ū (long)”; Lewis & Short da cornū yazar. Collatinus kısa u veriyor."
+  cornu acc.s: "Allen & Greenough § 88: “Neuters have for nominative the simple stem, but with ū (long)”; Lewis & Short da cornū yazar. Collatinus kısa u veriyor."
+  cornu voc.s: "Allen & Greenough § 88: “Neuters have for nominative the simple stem, but with ū (long)”; Lewis & Short da cornū yazar. Collatinus kısa u veriyor."
+  cornu dat.s: "El kitaplarındaki biçim cornū, genū; Lewis & Short, cornū: “The dat. sing. apparently never used”. Sorulmaz (i4-n noktasında dat yok), yalnız tabloda görünür."
+  genu nom.s: "Allen & Greenough § 88: “Neuters have for nominative the simple stem, but with ū (long)”; Lewis & Short da cornū yazar. Collatinus kısa u veriyor."
+  genu acc.s: "Allen & Greenough § 88: “Neuters have for nominative the simple stem, but with ū (long)”; Lewis & Short da cornū yazar. Collatinus kısa u veriyor."
+  genu voc.s: "Allen & Greenough § 88: “Neuters have for nominative the simple stem, but with ū (long)”; Lewis & Short da cornū yazar. Collatinus kısa u veriyor."
+  genu dat.s: "El kitaplarındaki biçim cornū, genū; Lewis & Short, cornū: “The dat. sing. apparently never used”. Sorulmaz (i4-n noktasında dat yok), yalnız tabloda görünür."
+  domus gen.p: "Allen & Greenough § 93, not 2: “domōrum is late or poetic”; olağanı domuum. Collatinus domōrum veriyor."
+  cocles nom.s: "Allen & Greenough § 85: “-ĕs (gen. -itis)”, mīles, mīlitis gibi yalın hâlin e'si kısadır. Collatinus uzun yazıyor."
+  cocles voc.s: "Allen & Greenough § 85: “-ĕs (gen. -itis)”, mīles, mīlitis gibi yalın hâlin e'si kısadır. Collatinus uzun yazıyor."
 cumle: {}
 not:
+  Cocles: "Allen & Greenough § 85: “-ĕs (gen. -itis)”, mīles, mīlitis gibi yalın hâlin e'si kısadır. Collatinus uzun yazıyor."
   quōcum: "Allen & Greenough § 150.d: cum, ilgi zamirinin arkasına yapışır: quōcum, quīcum, quibuscum."
   quibuscum: "quōcum ile aynı: Allen & Greenough § 150.d."
   el: "Kelime değil, puella'nın hecesi (pu·el·la)."

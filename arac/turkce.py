@@ -23,7 +23,7 @@ GOVDE = {"su": "suy", "genç": "genc", "kavim": "kavm", "karın": "karn", "sanat
 EDAT = {"in+abl": [("loc", "")], "in+acc": [("gen", "içine"), ("dat", "")], "cum+abl": [("ile", "")], "ad+acc": [("dat", ""), ("gen", "yanında")],
         "ex+abl": [("den", ""), ("gen", "içinden"), ("den", "dışarı")], "sine+abl": [("siz", "")], "ab+abl": [("den", ""), ("nom", "tarafından"), ("gen", "tarafından")],
         "per+acc": [("gen", "içinden"), ("nom", "boyunca")], "contra+acc": [("dat", "karşı")], "post+acc": [("den", "sonra")], "supra+acc": [("gen", "üstünde")],
-        "ante+acc": [("gen", "önünde"), ("den", "önce")], "inter+acc": [("gen", "arasında")], "trans+acc": [("gen", "ötesinde"), ("gen", "ötesine")], "apud+acc": [("gen", "yanında")], "de+abl": [("nom", "hakkında"), ("den", "")]}
+        "ante+acc": [("gen", "önünde"), ("den", "önce")], "inter+acc": [("gen", "arasında")], "trans+acc": [("gen", "ötesinde"), ("gen", "ötesine")], "apud+acc": [("gen", "yanında")], "propter+acc": [("nom", "yüzünden")], "sub+abl": [("gen", "altında")], "de+abl": [("nom", "hakkında"), ("den", "")]}
 
 
 def edat_hal(e, h, edilgen_=False):

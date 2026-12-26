@@ -316,8 +316,8 @@ class Metin:
 
 
 # ---------- 3. Türkçe karşılık ----------
-YAKIN = {"cauda", "dextra", "venter", "dens", "os",  "uxor", "cor", "mens",  "sinistra", "caput", "corpus", "pes", "pater", "mater", "frater", "filia", "filius", "amicus", "amica", "puer", "dominus", "servus", "magister"}   # Türkçede kendiliğinden iyelik alır: cum fīliā “kızıyla”
-SERBEST = {"in+acc", "per+acc", "contra+acc", "supra+acc", "de+abl", "ab+abl", "post+acc", "ante+acc", "inter+acc", "trans+acc", "apud+acc", "in+abl", "cum+abl", "ad+acc", "ex+abl", "sine+abl"}               # yer, yön, eşlik her fiille olur; fiil başına örnek aranmaz
+YAKIN = {"cauda", "manus", "crus", "genu", "dextra", "venter", "dens", "os",  "uxor", "cor", "mens",  "sinistra", "caput", "corpus", "pes", "pater", "mater", "frater", "filia", "filius", "amicus", "amica", "puer", "dominus", "servus", "magister"}   # Türkçede kendiliğinden iyelik alır: cum fīliā “kızıyla”
+SERBEST = {"sub+abl", "propter+acc", "in+acc", "per+acc", "contra+acc", "supra+acc", "de+abl", "ab+abl", "post+acc", "ante+acc", "inter+acc", "trans+acc", "apud+acc", "in+abl", "cum+abl", "ad+acc", "ex+abl", "sine+abl"}               # yer, yön, eşlik her fiille olur; fiil başına örnek aranmaz
 ESANLAM = {"semper": ["her zaman", "hep"], "iam": ["çoktan", "artık"], "saepe": ["sık sık", "çoğu zaman"], "mox": ["yakında", "az sonra", "birazdan"],
            "et": ["ve"], "sed": ["ama", "fakat", ","], "nunc": ["şimdi", "artık"], "hodie": ["bugün"], "heri": ["dün"], "cras": ["yarın"], "antea": ["daha önce", "önceden"],
            "non": [], "quoque": ["da", "de", "ta", "te"], "etiam": ["bile", "da", "de", "ta", "te"], "numquam": ["hiç", "asla", "hiçbir zaman"], "tum": ["o zaman", "sonra", "o sırada"], "nam": ["çünkü"]}
@@ -565,7 +565,7 @@ def turkce_bek(K, c, i):
             return [x for a in w["a"] if wid in YAKIN for x in iyelik(a, "gen")] + [T.isim(parantezsiz(a), "gen", "s" if sy or w.get("tk") else s) for a in dict.fromkeys([w["tb"], *w["a"]])]
         if il and f and f["id"] == "habeo" and il[1] == "ozne" and h == "acc":      # quī equum habet: atı olan
             return [b for a in dict.fromkeys([w["tb"], *w["a"]]) for b in iyelik(parantezsiz(a) if s == "s" or sy else parantezsiz(a) + "l" + T.iki(parantezsiz(a)) + "r", "nom")]
-        sonra_gen = any(p[2].startswith("gen") for p in P[i + 1:i + 2] + P[max(0, i - 1):i])
+        sonra_gen = any(p[2].startswith("gen") for p in P[i + 1:i + 2] + P[max(0, i - 1):i]) or i + 3 < len(P) and P[i + 1][1] == "et" and P[i + 2][2] == tag and P[i + 3][2].startswith("gen")      # fidem et virtūtem virī
         habeo, o = f and f["id"] == "habeo", []
         for ad in dict.fromkeys([parantezsiz(w["tb"]), *(parantezsiz(a) for a in w["a"])]):        # arkadaş, dost
             tekil = iy or sy or w.get("tk")
@@ -743,6 +743,7 @@ def turkce_denet(K, c, tr, ilk=False):
 
 
 # ---------- 4. dilbilgisi kuralları ----------
+SURE = {"dies", "annus", "nox"}
 ZAMIR_KISI = {"ego": "1s", "tu": "2s", "nos": "1p", "vos": "2p"}
 
 
@@ -793,8 +794,8 @@ def uyum(K, c):
                 o.append(f"{P[i][0]} ile fiilin sayısı uymuyor")
             if h >= 0 and f[-2:-1] != "3":
                 o.append(f"{P[h][0]} … {P[i][0]}: fiil üçüncü kişi olmalı")
-        elif h is not None and P[i][1] == "multus" and P[i][2][-2] == "s":
-            o.append("multus burada yalnız çoğul öğretiliyor")
+        elif h is not None and P[i][1] in ("multus", "paucus") and P[i][2][-2] == "s":
+            o.append("multus, paucus burada yalnız çoğul öğretiliyor")
     for n in sorted(set(cl) - {-1}):
         ix = [i for i, x in enumerate(cl) if x == n]
         fi = [i for i in ix if K[P[i][1]]["t"] == "f" and P[i][2] and i not in ort]         # captus est'te kişiyi sum söyler
@@ -845,6 +846,8 @@ def uyum(K, c):
         if len(ver) > 1 and not ve:
             o.append(f"iki dativus: {' '.join(P[i][0] for i in ver)}")
         nes = [i for i in ix if P[i][2].startswith("acc") and K[P[i][1]]["t"] == "i" and not edati(c, i)]
+        if len(nes) > 1 and len([i for i in nes if P[i][1] not in SURE]) == 1:      # paucōs diēs tē exspectāvī: süre nesne değil
+            nes = [i for i in nes if P[i][1] not in SURE]
         if len(nes) > 1 and not ve and K[P[fi[0]][1]]["id"] != "doceo":
             o.append(f"iki nesne: {' '.join(P[i][0] for i in nes)}")
         for i in fi:
@@ -869,7 +872,7 @@ def uyum(K, c):
 
 
 KISI = set("puella regina femina agricola nauta poeta filia dominus servus amicus filius puer vir magister lupus medicus captivus nuntius gallus legatus populus socius romanus poenus scriba sabinus rex miles dux homo hostis "
-           "piscator vulpes vacca bestia hercules cacus senex iuvenis gens uxor graecus troianus lupa pastor sacerdos turba pater mater frater civis legio leo pirata ego tu nos vos se consul imperator mulier canis obses anser senator deus copiae delphinus equus".split())
+           "exercitus senatus cervus coclitis cocles piscator vulpes vacca bestia hercules cacus senex iuvenis gens uxor graecus troianus lupa pastor sacerdos turba pater mater frater civis legio leo pirata ego tu nos vos se consul imperator mulier canis obses anser senator deus copiae delphinus equus".split())
 
 
 def kaliplar(K, c):
