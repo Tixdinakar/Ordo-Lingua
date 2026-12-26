@@ -1,7 +1,7 @@
 // Ünite notu: önce okunur, sonra derslere geçilir. Sonunda ünitenin kaynağı (kitap konusu, video).
 import { $, esc, ikon, roma } from "../yardim.js";
 import { G, adimlar, bitti, siradaki } from "../durum.js";
-import { dersBitti } from "../depo.js";
+import { dersBitti, sureTut } from "../depo.js";
 import { uniteYukle } from "../kurs.js";
 import { sesVar, soyle, sus } from "../ses.js";
 import { geri, degistir } from "../yon.js";
@@ -24,5 +24,6 @@ export async function notEkrani(kap, v) {
   if (sesVar(K.kod)) kap.addEventListener("click", e => { const l = e.target.closest(`[lang=${K.kod}]`); if (l) soyle(l.textContent.replace(/\s+/g, " "), K.kod); });
   const g = new IntersectionObserver(L => { if (L.some(x => x.isIntersecting)) { oku(); g.disconnect(); } }, { root: kap.parentElement });
   g.observe($(".kayn", kap));
-  return () => { g.disconnect(); sus(); };
+  const sure = sureTut();
+  return () => { g.disconnect(); sure(); sus(); };
 }

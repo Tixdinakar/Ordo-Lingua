@@ -13,7 +13,8 @@ import { git } from "../yon.js";
 import { kendiListe } from "./kendi.js";
 
 const S = { ara: "", sekme: "kelime", suz: "hepsi" };
-export const gucHTML = k => { const g = guc(k); return `<span class="guc" role="img" aria-label="${["yeni", "taze", "oturuyor", "sağlam", "kalıcı"][g]}">${[1, 2, 3, 4].map(i => `<i${i <= g ? ' class="v"' : ""}></i>`).join("")}</span>`; };
+export const GUC = ["yeni", "taze", "oturuyor", "sağlam", "kalıcı"];
+export const gucHTML = k => { const g = guc(k); return `<span class="guc" role="img" aria-label="${GUC[g]}">${[1, 2, 3, 4].map(i => `<i${i <= g ? ' class="v"' : ""}></i>`).join("")}</span>`; };
 
 export function sozlukEkrani(kap) {
   const K = G.K;
@@ -57,7 +58,7 @@ export async function kelimeAc(id) {
   else if (w.t === "s") tablo = ["s", "p"].map(s => `<table class="uc"><tr><th>${s === "s" ? "tekil" : "çoğul"}</th>${["m", "f", "n"].map(c => `<th>${CINS[c]}</th>`).join("")}</tr>${Dl.halSira.filter(h => w.f.sm[Dl.haller.indexOf(h)]).map(h => `<tr><th><abbr title="${halAd(K.kod, h)[0]}">${h}.</abbr></th>${["m", "f", "n"].map(c => `<td lang="${K.kod}">${ekli(w.f[s + c][Dl.haller.indexOf(h)])}</td>`).join("")}</tr>`).join("")}</table>`).join("");
   const p = pencere(`<div class="sesli"><div class="met"><span class="kel" lang="${K.kod}">${esc(w.l)}</span>${w.k ? `<p class="soluk"><span lang="${K.kod}" style="font-size:18px">${esc(w.k)}</span></p>` : ""}<p class="soluk">${okunusSatir(K, w.l)}</p></div>${sesVar(K.kod) ? `<button type="button" class="hop" data-oku aria-label="Dinle">${ikon("ses")}</button>` : ""}</div>
     <p style="font-size:21px;font-weight:650;margin-top:10px">${esc(w.a.join(", "))}</p>${w.not ? `<p class="soluk">${esc(w.not)}</p>` : ""}${w.iz ? `<p class="soluk" style="margin-top:4px">Tanıdık: ${esc(w.iz)}</p>` : ""}
-    <p class="soluk" style="display:flex;align-items:center;gap:9px;margin-top:12px">${gucHTML(k)}${k ? (k.v <= bugun() ? "Tekrar sırası geldi" : `Sıradaki tekrar ${tarihYaz(gunTarih(k.v))}`) : `${roma(w.u)}. ünitede`}</p>
+    <p class="soluk" style="display:flex;align-items:center;gap:9px;margin-top:12px">${gucHTML(k)}<span>${k ? `Hafızanda ${GUC[guc(k)]}. ${k.v <= bugun() ? "Tekrar sırası geldi" : `Sıradaki tekrar ${tarihYaz(gunTarih(k.v))}`}` : `Henüz öğrenmedin, ${roma(w.u)}. ünitede`}</span></p>
     ${tablo}${orn.length ? `<h3>Cümlelerde</h3><ul class="liste">${orn.map(c => `<li><button type="button" data-c="${c.id}"><span class="g"><span style="font-size:18px">${cumleY(K, c)}</span><small>${esc(c.tr[0])}</small></span></button></li>`).join("")}</ul>` : ""}`, { ad: w.l });
   const h = p.el.querySelector("[data-oku]"); if (h) h.onclick = () => soyle(w.l, K.kod);
   if (sesVar(K.kod)) $$("[data-c]", p.el).forEach(b => b.onclick = () => soyle(K.c[b.dataset.c].y, K.kod));

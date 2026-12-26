@@ -2,7 +2,7 @@
 import { $, $$, esc, ikon, pencere, roma, azHareket, tarihYaz, den, ye } from "../yardim.js";
 import { G, adimlar, siradaki, bitti, uniteBitti, adimBul, oncekiDurak } from "../durum.js";
 import { P, D, YARIM, ayar, ayarla, bugun, vadesiGelen, donus, YIGIN } from "../depo.js";
-import { gunToplam, seri, sinavda } from "../cekirdek/puan.js";
+import { gunDakika, seri, sinavda } from "../cekirdek/puan.js";
 import { gunTarih } from "../cekirdek/tekrar.js";
 import { dose, bordur } from "../tas.js";
 import { git, sekme } from "../yon.js";
@@ -18,14 +18,14 @@ const halka = (x, h) => { const c = 2 * Math.PI * 12, o = Math.min(1, x / h); re
 const milTasi = mil => { const m = roma(mil); return `<svg viewBox="0 0 74 112" aria-hidden="true"><path class="golge" d="M58 104V36c0-6 6-9 10-4v72z"/><path class="sutun" d="M13 98V34a24 24 0 0 1 48 0v64z"/><path class="sutun" d="M7 97h60v12H7z"/><path class="bant" d="M13 78h48v9H13z"/><text x="37" y="38" style="font-size:12px">M·P</text><text x="37" y="60"${m.length > 4 ? ' textLength="40" lengthAdjust="spacingAndGlyphs"' : ""}>${m}</text></svg>`; };
 
 export function yolEkrani(kap) {
-  const K = G.K, sir = siradaki(), g = gunToplam(P, bugun()), h = ayar("hedef"), vad = vadesiGelen(), sm = sinavda(P, bugun()), dn = donus(), sr = seri(P, bugun());
+  const K = G.K, sir = siradaki(), g = gunDakika(P, bugun()), h = ayar("dakika"), vad = vadesiGelen(), sm = sinavda(P, bugun()), dn = donus(), sr = seri(P, bugun());
   const simdiU = sir ? sir.u : null;
   kap.innerHTML = `<div class="yolsay"><div>
     <header class="bas">
       <div class="ust">
         <button type="button" class="dil" data-dil aria-haspopup="dialog">${esc(K.ad)}${ikon("asagi")}</button>
         ${dn && !sr ? "" : `<button type="button" data-ben aria-label="Seri ${sr} gün">${ikon("alev")}${sr}</button>`}
-        <button type="button" data-ben aria-label="Bugün ${g.x} puan, hedef ${h}">${halka(g.x, h)}${g.x}</button>
+        <button type="button" data-ben aria-label="Bugün ${g} dakika, hedef ${h}">${halka(g, h)}${g} dk</button>
       </div>
       ${dn ? donusNe(sir) : bastaNe(sir, vad, sm)}
     </header>
@@ -134,7 +134,7 @@ function atla(u) {
   $("[data-git]", w.el).onclick = async () => { await w.kapat(); git("ders", { tur: "sinav", id: u.id + "-s", no: u.no }); };
 }
 function yanHTML(u, g, h) {
-  return `<section><h2>Bugün</h2><p class="soluk">${g.x} puan, hedefin ${h}. ${g.s >= 60 ? `${Math.round(g.s / 60)} dakika çalıştın.` : ""}</p></section>`
+  return `<section><h2>Bugün</h2><p class="soluk">${g} dakika çalıştın, hedefin ${h}.</p></section>`
     + (u ? `<section><h2>Bu ünite</h2><p class="soluk">${esc(u.ad)}</p>${u.nk ? `<p class="soluk">${u.nk} yeni kelime, ${u.nc} cümle</p>` : ""}</section>` : "")
     + (u && u.bilgi ? `<section><h2>${esc(u.durak)}</h2><p class="soluk">${esc(u.bilgi)}</p></section>` : "");
 }

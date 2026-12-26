@@ -1,8 +1,8 @@
 // İlerleme ve ayarlar.
-import { $, $$, esc, ikon, pencere, bildir, tarihYaz, titresimAyarla } from "../yardim.js";
+import { $, $$, esc, ikon, pencere, bildir, tarihYaz, titresimAyarla, roma } from "../yardim.js";
 import { G, okumaBasari } from "../durum.js";
 import { P, D, ayar, ayarla, bugun, kaydet, yedek, yedekAl, sifirla } from "../depo.js";
-import { gunToplam, calisti, sinavda, seri } from "../cekirdek/puan.js";
+import { gunToplam, gunDakika, calisti, sinavda, seri } from "../cekirdek/puan.js";
 import { guc, gunTarih, gunNo } from "../cekirdek/tekrar.js";
 import { sesVar, kendiliginden } from "../ses.js";
 import { SY, esitle, gistKur, gistBirak, gistBilgi } from "../senkron.js";
@@ -13,19 +13,19 @@ import { kurCiz } from "../kur.js";
 
 const GUC = ["Yeni", "Taze", "Oturuyor", "Sağlam", "Kalıcı"];
 export function benEkrani(kap) {
-  const K = G.K, b = bugun(), og = D().og, n = seri(P, b), h = ayar("hedef"), g = gunToplam(P, b);
+  const K = G.K, b = bugun(), og = D().og, n = seri(P, b), h = ayar("dakika"), g = gunDakika(P, b);
   const pzt = b - (gunTarih(b).getUTCDay() + 6) % 7, W = K.sozluk.filter(w => !w.oz), bil = W.filter(w => og["w:" + w.id]);
   const sira = [...W].sort((x, y) => guc(og["w:" + y.id]) - guc(og["w:" + x.id]) || x.u - y.u), t = W.length > 900 ? 9 : W.length > 350 ? 13 : W.length > 120 ? 18 : 26;
   const haftalik = Array.from({ length: 7 }, (_, i) => gunToplam(P, pzt + i)).reduce((a, x) => ({ x: a.x + x.x, s: a.s + x.s }), { x: 0, s: 0 });
   const zayif = K.nokta.filter(x => og["g:" + x.id]).map(x => [x, og["g:" + x.id]]).filter(([, k]) => k.l > 0 || k.s < 2).sort((a, z) => z[1].l - a[1].l || a[1].s - z[1].s).slice(0, 4);
-  kap.innerHTML = `<div class="sayfa"><div style="display:flex;align-items:flex-start"><h1 style="flex:1;font-size:30px">${n ? `${n} günlük seri` : "Seri bugün başlayabilir"}</h1><button type="button" class="kd" data-ayar aria-label="Ayarlar">${ikon("ayar")}</button></div>
-    <p class="soluk">${g.x >= h ? `Bugünkü hedefini doldurdun: ${g.x} puan.` : `Bugün ${g.x} puan, hedefin ${h}.`} Haftada bir gün ara seriyi bozmaz.</p>
+  kap.innerHTML = `<div class="sayfa"><div style="display:flex;align-items:flex-start"><h1 style="flex:1;font-size:30px">İlerleme</h1><button type="button" class="kd" data-ayar aria-label="Ayarlar">${ikon("ayar")}</button></div>
+    ${okumaHTML(K)}
+    <h2>Bu hafta</h2><p class="soluk">${g >= h ? `Bugünkü hedefini doldurdun: ${g} dakika.` : `Bugün ${g} dakika, hedefin ${h}.`}${haftalik.s >= 60 ? ` Hafta boyunca ${Math.round(haftalik.s / 60)} dakika, ${haftalik.x} puan.` : ""}</p>
     <div class="hafta">${Array.from({ length: 7 }, (_, i) => { const d = pzt + i, v = calisti(P, d); return `<div class="${v ? "v" : ""}${d === b ? " b" : ""}${sinavda(P, d) ? " s" : ""}"><i>${v ? ikon("onay") : ""}</i>${gunTarih(d).toLocaleDateString("tr", { weekday: "short" })}</div>`; }).join("")}</div>
-    ${haftalik.s >= 60 ? `<p class="soluk" style="margin-top:12px">Bu hafta ${haftalik.x} puan, ${Math.round(haftalik.s / 60)} dakika.</p>` : ""}
+    <p class="soluk" style="margin-top:12px">${n ? `${n} günlük seri. Haftada bir gün ara seriyi bozmaz.` : "Serin bugün başlayabilir."}</p>
     <h2>Kelimelerin</h2><p class="soluk">${bil.length ? `${W.length} kelimeden ${bil.length} tanesini gördün. Her taş bir kelime; hatırlaman güçlendikçe rengi koyulaşır.` : `Her taş bir kelime. Öğrendikçe renklenir, hatırlaman güçlendikçe koyulaşır.`}</p>
     <div class="mozaik" style="--t:${t}px">${sira.map(w => { const x = guc(og["w:" + w.id]); return `<button type="button" data-w="${w.id}"${x ? ` class="g${x}"` : ""} aria-label="${esc(w.l)}: ${GUC[x]}" title="${esc(w.l)}"></button>`; }).join("")}</div>
     <div class="lej">${GUC.map((x, i) => `<span><i${i ? ` class="g${i}"` : ""}></i>${x}</span>`).join("")}</div>
-    ${okumaHTML(K)}
     ${zayif.length ? `<h2>Üstünde durulacak yerler</h2><ul class="liste">${zayif.map(([x, k]) => `<li><button type="button" data-n="${x.u}"><span class="g"><b>${esc(x.ad)}</b><small>${k.l ? `${k.l} kez unutuldu` : "henüz oturmadı"}. Notuna bak</small></span>${ikon("ileri")}</button></li>`).join("")}</ul>` : ""}</div>`;
   $("[data-ayar]", kap).onclick = () => git("ayarlar");
   $$("[data-w]", kap).forEach(x => x.onclick = () => kelimeAc(x.dataset.w));
@@ -35,9 +35,9 @@ export function benEkrani(kap) {
 
 /** Okuma başarısı: ilk kez görülen, yardımsız okunan metinlerin sorularından. */
 function okumaHTML(K) {
-  const { L, oran } = okumaBasari(); if (!K.acik.some(u => u.hikaye)) return "";
+  const { L, oran } = okumaBasari(), ilk = K.acik.find(u => u.hikaye), son = L.slice(-5).reverse(); if (!ilk) return "";
   return `<h2>Okuduğunu anlama</h2>${L.length ? `<p class="soluk">İlk kez gördüğün ${L.length} metni yardımsız okudun, soruların yüzde ${oran} kadarını doğru bildin.</p>
-    <ul class="okb">${L.map(({ m, u, i }) => `<li><button type="button" data-m="${m.id}" data-no="${u.no}"><span class="yb" lang="${K.kod}">${esc(m.ad)}</span><small>${m.sinav ? "okuma sınavı" : `${u.no}. ünite`}</small><i aria-hidden="true"><b style="width:${i}%"></b></i><span class="y">%${i}</span></button></li>`).join("")}</ul>` : `<p class="soluk">İlk hikâyeyi yardımsız okuyup sorularını çözünce burada görünür.</p>`}`;
+    <ul class="okb">${son.map(({ m, u, i }) => `<li><button type="button" data-m="${m.id}" data-no="${u.no}"><span class="yb" lang="${K.kod}">${esc(m.ad)}</span><small>${m.sinav ? "okuma sınavı" : `${u.no}. ünite`}</small><i aria-hidden="true"><b style="width:${i}%"></b></i><span class="y">%${i}</span></button></li>`).join("")}</ul>` : `<p class="soluk">İlk hikâye ${roma(ilk.no)}. ünitede: <span class="yb" lang="${K.kod}">${esc(ilk.hikaye.ad)}</span>. Yardımsız okuyup sorularını çözünce sonucun burada görünür.</p>`}`;
 }
 
 const zaman = t => new Date(t).toLocaleTimeString("tr", { hour: "2-digit", minute: "2-digit" });
@@ -46,7 +46,7 @@ export function ayarlarEkrani(kap) {
   const anah = (k, ad, alt) => `<li><label class="sec"><span class="g"><b>${ad}</b><small>${alt}</small></span><input type="checkbox" class="anah" id="ayar-${k}" data-a="${k}"${ayar(k) ? " checked" : ""}></label></li>`;
   kap.innerHTML = `<div class="bar"><button type="button" class="kd" data-geri aria-label="Geri">${ikon("geri")}</button><h1>Ayarlar</h1></div><div class="sayfa" style="padding-top:4px"><div data-kurulum></div>
     <h2>Çalışma</h2><ul class="liste">
-      <li><div class="oge" style="flex-wrap:wrap"><span class="g"><b>Günlük hedef</b><small>Bir ders 10–15 puan</small></span><div class="sekm" style="margin:0" role="group" aria-label="Günlük hedef">${[15, 30, 50].map(x => `<button type="button" data-h="${x}" aria-pressed="${ayar("hedef") === x}" style="padding:0 16px">${x}</button>`).join("")}</div></div></li>
+      <li><div class="oge" style="flex-wrap:wrap"><span class="g"><b>Günlük hedef</b><small>Dakika; okumalar da sayılır</small></span><div class="sekm" style="margin:0" role="group" aria-label="Günlük hedef">${[10, 20, 30, 45].map(x => `<button type="button" data-h="${x}" aria-pressed="${ayar("dakika") === x}" style="padding:0 16px">${x}</button>`).join("")}</div></div></li>
       ${anah("klavye", "Dizmek yerine yaz", "Hedef dile çevirileri klavyeyle yaparsın; daha zor, daha kalıcı")}
       ${anah("sesli", "Ses", kendiliginden(G.K.kod) ? "Kelimeleri kendiliğinden okur" : sesVar(G.K.kod) ? "Hoparlöre dokununca okur" : "Bu tarayıcıda okuyacak ses bulunamadı. Telefonda Google Konuşma Hizmetleri'nden İtalyanca sesi indirince açılır")}
       ${anah("titresim", "Titreşim", "Cevap verince kısa titreşim")}
@@ -60,7 +60,7 @@ export function ayarlarEkrani(kap) {
   const yine = () => ayarlarEkrani(kap);
   $("[data-geri]", kap).onclick = geri;
   $$("[data-a]", kap).forEach(x => x.onchange = () => { ayarla(x.dataset.a, x.checked); if (x.dataset.a === "titresim") titresimAyarla(x.checked); });
-  $$("[data-h]", kap).forEach(x => x.onclick = () => { ayarla("hedef", +x.dataset.h); $$("[data-h]", kap).forEach(z => z.setAttribute("aria-pressed", z === x)); });
+  $$("[data-h]", kap).forEach(x => x.onclick = () => { ayarla("dakika", +x.dataset.h); $$("[data-h]", kap).forEach(z => z.setAttribute("aria-pressed", z === x)); });
   $("[data-sinav]", kap).onclick = () => {
     const v = $("#sinav-son", kap).value; if (!v) return bildir("Önce son günü seç");
     const [y, a, g] = v.split("-").map(Number), son = gunNo(new Date(y, a - 1, g, 12)); if (son < b) return bildir("Bugünden sonra bir gün seç");

@@ -11,7 +11,7 @@ import { dersKur, tekrarKur, serbestKur, konuKur, kendiKur, sinavKur } from "../
 import { bicim, duz, gorunen, noktaBul, isaretMi, CINS } from "../cekirdek/alistirma.js";
 import { DILLER, KISI, halAd } from "../cekirdek/diller.js";
 import { denetleHedef, denetleTurkce, denetleBicim, sade, kelimeler } from "../cekirdek/metin.js";
-import { oturumPuan, gunToplam, SERI_ESIK } from "../cekirdek/puan.js";
+import { oturumPuan, gunDakika, SERI_ESIK } from "../cekirdek/puan.js";
 import { rasgele } from "../cekirdek/rasgele.js";
 import { bicimAcik, uyumAcik, yerindeAcik, kelimeAcik, cumleY, nedenler, vurguAcik, okunusSatir, ipucu } from "../aciklama.js";
 import { sesVar, kendiliginden, soyle, sus } from "../ses.js";
@@ -92,8 +92,8 @@ export async function dersEkrani(kap, v) {
   const birles = (a = {}, b) => { const o = { ...a }; for (const k in b) o[k] = o[k] ? Math.min(o[k], b[k]) : b[k]; return o; };
 
   function bitir() {
-    O.bitti = true; kapanis(); if (sakli || (YARIM && YARIM.id === v.id)) yarimKoy(null);
-    const oran = O.toplam ? Math.round(100 * O.dogru / O.toplam) : 0, once = gunToplam(P, bugun()).x, gecti = !sinav || oran >= 80;
+    O.bitti = true; const once = gunDakika(P, bugun()); kapanis(); if (sakli || (YARIM && YARIM.id === v.id)) yarimKoy(null);
+    const oran = O.toplam ? Math.round(100 * O.dogru / O.toplam) : 0, gecti = !sinav || oran >= 80;
     let puan = oturumPuan(v.tur, O.dogru, O.toplam); if (!gecti) puan = 5; if (v.kisa) puan = Math.max(puan, SERI_ESIK);      // kısa tekrar da günü sayar
     if (sinav && O.notlar) ogeIsle(O.notlar);
     if (sinav && gecti) atlananlar(K, v.no);
@@ -297,12 +297,12 @@ function hedefSonuc(C, c, m, yazili) {
 
 // ---------- sonuç ----------
 function sonucEkrani(kap, { v, K, O, oran, puan, gecti, once }) {
-  const sinav = v.tur === "sinav", a = v.id && adimBul(v.id), son = a && gecti ? sonraki(v.id) : v.kisa ? siradaki() : null, h = ayar("hedef"), dk = Math.max(1, Math.round(O.sure / 60));
+  const sinav = v.tur === "sinav", a = v.id && adimBul(v.id), son = a && gecti ? sonraki(v.id) : v.kisa ? siradaki() : null, h = ayar("dakika"), dk = Math.max(1, Math.round(O.sure / 60));
   const yeni = v.tur === "ders" && O.kuyruk.filter(q => q.s.t === "tanit").map(q => K.k[q.s.k]);
   const okunan = v.tur === "metin" && K.m[v.id];
   const u = a && a.u, vardi = sinav && gecti && u && u.durak;
   const b = sinav ? (gecti ? (vardi ? `${u.durak}, ${u.mil}. mil` : "Ünite bitti") : "Bu sefer olmadı") : v.tur === "ders" ? "Ders bitti" : v.tur === "metin" ? (okunan && okunan.sinav ? "Okuma sınavı bitti" : "Okuma bitti") : v.tur === "serbest" ? "Alıştırma bitti" : "Tekrar bitti";
-  const p = v.kisa ? "Bu kadarı bugüne yeter. Vaktin varsa yol kaldığın yerden sürüyor." : sinav ? (gecti ? (vardi && u.bilgi ? u.bilgi : "Yolun devamı açıldı.") : `Yüzde 80 gerekiyordu. Aşağıdakilere bakıp yeniden girebilirsin.`) : once < h && once + puan >= h ? "Bugünkü hedefini doldurdun." : oran === 100 ? "Hiç yanlışın yok." : O.yanlis.length ? "Yanlışların tekrar listene girdi." : "";
+  const p = v.kisa ? "Bu kadarı bugüne yeter. Vaktin varsa yol kaldığın yerden sürüyor." : sinav ? (gecti ? (vardi && u.bilgi ? u.bilgi : "Yolun devamı açıldı.") : `Yüzde 80 gerekiyordu. Aşağıdakilere bakıp yeniden girebilirsin.`) : once < h && gunDakika(P, bugun()) >= h ? `Bugünkü ${h} dakikanı doldurdun.` : oran === 100 ? "Hiç yanlışın yok." : O.yanlis.length ? "Yanlışların tekrar listene girdi." : "";
   kap.innerHTML = `<div class="sonuc"><h1>${esc(b)}</h1>${v.son || p ? `<p>${v.son || esc(p)}</p>` : ""}${v.ilk ? `<p class="soluk">Bu metni yardımsız okudun: soruların yüzde ${oran} kadarı doğru. Kelimeler ve Türkçesi artık açık.</p>` : ""}
     <div class="sayilar"><div><b>${O.dogru}/${O.toplam}</b><span>${sinav ? "doğru" : "ilk denemede doğru"}</span></div><div><b>+${puan}</b><span>puan</span></div><div><b>${dk}</b><span>dakika</span></div></div>
     ${yeni && yeni.length ? `<h2 style="font-size:18px;margin-bottom:10px">Yeni kelimelerin</h2><div class="dizi">${yeni.map(w => `<span class="tk yb" lang="${K.kod}">${esc(w.l)}</span>`).join("")}</div>` : ""}

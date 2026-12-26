@@ -1,7 +1,7 @@
 // Okuma: kısa metinler. Her kelimeye dokununca karşılığı ve biçimi çıkar.
 import { $, $$, esc, ikon, yb, pencere, bildir, roma } from "../yardim.js";
 import { G, bitti, uniteBitti, siradaki } from "../durum.js";
-import { D, ogeIsle, yerKoy, gunEkle, kendiler, kelKoy } from "../depo.js";
+import { D, ogeIsle, yerKoy, gunEkle, sureTut, kendiler, kelKoy } from "../depo.js";
 import { uniteyeKadar, uniteYukle, uzunYukle, metinler } from "../kurs.js";
 import { sade } from "../cekirdek/metin.js";
 import { hazirSoru } from "../cekirdek/alistirma.js";
@@ -12,10 +12,12 @@ import { git, geri, degistir } from "../yon.js";
 import { kelimeAc } from "./sozluk.js";
 
 export function okumaEkrani(kap) {
-  const K = G.K, L = K.acik.flatMap(u => metinler(u).map(m => [u, m])), s = siradaki(), simdi = s ? s.u.no : 99;
+  const K = G.K, L = K.acik.flatMap(u => metinler(u).map(m => [u, m])), s = siradaki(), simdi = s ? s.u.no : 99, simdiki = L.filter(([u]) => u.no <= simdi), sonraki = L.filter(([u]) => u.no > simdi);
+  const liste = L => `<ul class="liste" style="margin-top:14px">${L.map(([u, m]) => `<li><button type="button" data-m="${m.id}" data-no="${u.no}"><span class="g"><span class="yb" lang="${K.kod}" style="font-size:25px;font-weight:650;line-height:1.2;display:block">${esc(m.ad)}</span><small>${m.sinav ? "Okuma sınavı: hiç görmediğin bir metin" : esc(m.alt) + (m.kapali ? ", yardımsız" : "")}.${bitti(m.id) ? " Okudun." : ""}</small><small>${m.nk} kelime. ${roma(u.no)}. ünite, ${esc(u.ad.toLocaleLowerCase("tr"))}</small></span>${ikon(bitti(m.id) ? "onay" : "ileri")}</button></li>`).join("")}</ul>`;
   kap.innerHTML = `<div class="sayfa"><h1>Okuma</h1><p class="soluk">Öğrendiğin kelimelerle yazılmış kısa metinler. Hikâyelerde kelimeler ve Türkçesi, sen soruları çözünce açılır.</p>
-    <ul class="liste" style="margin-top:18px">${L.map(([u, m]) => `<li><button type="button" data-m="${m.id}" data-no="${u.no}"><span class="g"><span class="yb" style="font-size:25px;font-weight:650;line-height:1.2;display:block">${esc(m.ad)}</span><small>${m.sinav ? "Okuma sınavı: hiç görmediğin bir metin" : esc(m.alt) + (m.kapali ? ", yardımsız" : "")}. ${u.no > simdi ? `${u.no}. ünitenin kelimeleriyle; sırası gelmedi ama açabilirsin.` : bitti(m.id) ? "Okudun." : "Hazır."}</small></span>${ikon(bitti(m.id) ? "onay" : "ileri")}</button></li>`).join("")}</ul>
-    ${K.oku.length ? `<h2>Antik metinler</h2><p class="soluk">Romalıların kendi yazdıkları; bilmediğin kelime ve kural çok olacak. Kelimeye dokun, takılınca çeviriyi aç. Yerin saklanır.</p><ul class="liste" style="margin-top:4px">${K.oku.map(m => { const y = D().oku[m.id], n = m.b.length, bit = y && y.m >= n; return `<li><button type="button" data-u="${m.id}"><span class="g"><span class="yb" lang="${K.kod}" style="font-size:25px;font-weight:650;line-height:1.2;display:block">${esc(m.ad)}</span><small>${esc(m.yazar)}, ${esc(m.tr)}. ${bit ? "Okudun." : y ? `${n > 1 ? `${roma(y.b)}. bölüm, ` : ""}${y.c}. cümlede kaldın.` : `${esc(m.alt)}.`}</small></span>${ikon(bit ? "onay" : "ileri")}</button></li>`; }).join("")}</ul>` : ""}
+    ${simdiki.length ? liste(simdiki) : ""}
+    ${sonraki.length ? `<h2>Sırası gelmeyenler</h2><p class="soluk">İstersen şimdi de açabilirsin, bilmediğin kelimeler çıkar.</p>${liste(sonraki)}` : ""}
+    ${K.oku.length ? `<h2>Antik metinler</h2><p class="soluk">Romalıların kendi yazdıkları; bilmediğin kelime ve kural çok olacak. Kelimeye dokun, takılınca çeviriyi aç. Yerin saklanır.</p><ul class="liste" style="margin-top:4px">${K.oku.map(m => { const y = D().oku[m.id], n = m.b.length, bit = y && y.m >= n; return `<li><button type="button" data-u="${m.id}"><span class="g"><span class="yb" lang="${K.kod}" style="font-size:25px;font-weight:650;line-height:1.2;display:block">${esc(m.ad)}</span><small>${esc(m.yazar)}, ${esc(m.tr)}. ${bit ? "Okudun." : y ? `${n > 1 ? `${roma(y.b)}. bölüm, ` : ""}${y.c}. cümlede kaldın.` : `${esc(m.alt)}, ${m.nk} kelime.`}</small></span>${ikon(bit ? "onay" : "ileri")}</button></li>`; }).join("")}</ul>` : ""}
     <p class="soluk" style="margin-top:22px">Yeni ünitelerle yeni metinler gelir. Hedef, Horatius'un bu yolu anlattığı şiiri kendin okuyabilmen.</p></div>`;
   $$("[data-m]", kap).forEach(b => b.onclick = () => git("metin", { id: b.dataset.m, no: +b.dataset.no }));
   $$("[data-u]", kap).forEach(b => b.onclick = () => git("uzun", { id: b.dataset.u }));
@@ -46,7 +48,8 @@ export async function metinEkrani(kap, v) {
     const og = D().og, n = {}; for (const a of bakilan) if (og[a]) n[a] = 2; if (Object.keys(n).length) ogeIsle(n);
     const r = rasgele(v.id + Date.now()); degistir("ders", { tur: "metin", id: v.id, no: v.no, ilk: kapali, sorular: m.soru.map(s => hazirSoru(s, r)), son: m.son });
   };
-  return sus;
+  const sure = sureTut();
+  return () => { sure(); sus(); };
 }
 
 /** Uzun metin: bölüm bölüm okunur, her kelimenin karşılığı ve biçimi metnin kendi sözlüğünden gelir, kalınan cümle saklanır. */
@@ -54,7 +57,7 @@ export async function uzunEkrani(kap, v) {
   const K = G.K;
   let m; try { [m] = await Promise.all([uzunYukle(K, v.id), ...K.acik.map(u => uniteYukle(K, u.no).catch(() => {}))]); } catch (e) { kap.innerHTML = `<div class="sayfa"><p class="bosluk">Metin inmedi. İnternet gelince yeniden dene.</p></div>`; return; }
   if (!kap.isConnected) return;
-  const ses = sesVar(K.kod), kay = kap.parentElement, bakilan = new Set(), ac0 = Date.now(), son = m.bolum.length;
+  const ses = sesVar(K.kod), kay = kap.parentElement, bakilan = new Set(), son = m.bolum.length;
   const y0 = D().oku[m.id], bas = v.b || (y0 && y0.m >= son ? 1 : y0 ? y0.b : 1), kal = !v.b && y0 && y0.b === bas && !(y0.m >= son) ? y0.c : 1;
   const B = m.bolum.find(b => b.no === bas) || m.bolum[0], cok = son > 1;
   kap.innerHTML = `<div class="bar"><button type="button" class="kd" data-geri aria-label="Geri">${ikon("geri")}</button><h1>${esc(m.tr)}</h1>${cok ? `<button type="button" class="d kucuk" data-bol aria-haspopup="dialog">${roma(B.no)} / ${roma(son)}</button>` : ""}</div>
@@ -91,9 +94,10 @@ export async function uzunEkrani(kap, v) {
   };
   $("[data-son]", kap).onclick = () => {
     const ilk = B.no > ((D().oku[m.id] || {}).m || 0); clearTimeout(zam);
-    if (ilk) gunEkle({ x: 5, o: 1, s: Math.min(900, Math.round((Date.now() - ac0) / 1000)) });
+    if (ilk) gunEkle({ x: 5, o: 1 });
     if (B.no < son) { yerKoy(m.id, B.no + 1, 1, B.no); return degistir("uzun", { id: m.id, b: B.no + 1 }); }
     yer = S.length; yerKoy(m.id, B.no, yer, B.no); bildir(ilk ? "Metin bitti, +5 puan" : "Metin bitti"); geri();
   };
-  return () => { kay.removeEventListener("scroll", izle); kay.removeEventListener("pointerdown", dk); if (zam) { clearTimeout(zam); if (((D().oku[m.id] || {}).b || B.no) === B.no) koy(); } const og = D().og, n = {}; for (const a of bakilan) if (og[a]) n[a] = 2; if (Object.keys(n).length) ogeIsle(n); sus(); };
+  const sure = sureTut();
+  return () => { sure(); kay.removeEventListener("scroll", izle); kay.removeEventListener("pointerdown", dk); if (zam) { clearTimeout(zam); if (((D().oku[m.id] || {}).b || B.no) === B.no) koy(); } const og = D().og, n = {}; for (const a of bakilan) if (og[a]) n[a] = 2; if (Object.keys(n).length) ogeIsle(n); sus(); };
 }

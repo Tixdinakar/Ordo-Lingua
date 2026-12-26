@@ -202,6 +202,23 @@ const SENARYO = {
       await gitEkran(p, "not", { no: 15 }); await p.waitForTimeout(200); await olc(p, "not 15"); if (FOTO) await p.screenshot({ path: join(FOTO, e + "not.png"), fullPage: true }); await c.close();
     }
   },
+  async "ilk açılış ve dakika"() {
+    const { c, p, ac } = await cihaz(); await ac();
+    const ileriAl = sn => p.evaluate(sn => { const n = Date.now.bind(Date); Date.now = () => n() + sn * 1000; }, sn);
+    await p.click('#sekme [data-s="ben"]'); await p.waitForTimeout(120); await foto(p, "45-ilerleme-bos"); bekle(/Camilla|Cassandra/.test(await metin(p)), "ilk hikâyenin yeri yazmıyor"); await olc(p, "boş ilerleme");
+    await p.click('#sekme [data-s="okuma"]'); await p.waitForTimeout(120); await foto(p, "46-okuma-bos"); const o = await metin(p); bekle(/63 kelime\. V\. ünite, birinci çekim isimler/.test(o) && /Sırası gelmeyenler/.test(o), "metnin uzunluğu ve konusu yok"); await olc(p, "okuma listesi");
+    await p.click('#sekme [data-s="tekrar"]'); await p.waitForTimeout(120); await foto(p, "47-tekrar-bos"); bekle(/Bugün tekrarın yok/.test(await metin(p)), "boş tekrar ne olduğunu söylemiyor"); await olc(p, "boş tekrar");
+    await p.click("[data-yol]"); await p.waitForSelector(".nots"); await p.waitForTimeout(150);
+    await ileriAl(80); await p.mouse.wheel(0, 200); await p.waitForTimeout(100); await ileriAl(3600); await p.mouse.wheel(0, 200); await p.waitForTimeout(100);   // 80 sn okudu, sonra bir saat dokunmadı: 90'ı sayılır
+    await p.goBack(); await p.waitForTimeout(250);
+    const s = Object.values(Object.values((await profil(p)).gun)[0])[0]; bekle(s.s >= 165 && s.s <= 185 && !s.x, "notta geçen süre: " + JSON.stringify(s));
+    await p.click('#sekme [data-s="yol"]'); await p.waitForTimeout(120); bekle(/2 dk/.test(await p.innerText(".bas .ust")), "dakika yolun başında yok");
+    await gitEkran(p, "ayarlar"); await p.waitForTimeout(100); await p.click('[data-h="10"]'); await p.goBack(); await p.click('#sekme [data-s="ben"]'); await p.waitForTimeout(120); bekle(/Bugün 2 dakika, hedefin 10/.test(await metin(p)), "hedef dakikası değişmedi");
+    await doldur(p, 60, 0); await p.click('#sekme [data-s="ben"]'); await p.waitForTimeout(200); await foto(p, "48-ilerleme"); bekle(/günlük seri/.test(await metin(p)), "seri görünmüyor");
+    await p.click('#sekme [data-s="tekrar"]'); await p.waitForTimeout(150); await foto(p, "49-tekrar-yok"); bekle(await p.$("[data-yol]") && await p.$(".cub"), "tekrar yokken sıradaki ders ve günler yok");
+    await p.click('#sekme [data-s="sozluk"]'); await p.click('[data-w="canto"]'); await p.waitForTimeout(350); await foto(p, "50-kelime"); bekle(/Hafızanda (taze|oturuyor)/.test(await p.innerText(".pen")), "kelime kartında güç yazmıyor");
+    await c.close();
+  },
   async "tekrar"() {
     const { c, p, ac } = await cihaz(); await ac(); await doldur(p, 25, 6);
     const n = await p.evaluate(async () => (await import("./js/depo.js")).vadesiGelen()); bekle(n > 20, "vadesi gelen yok: " + n);

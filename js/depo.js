@@ -76,7 +76,7 @@ export let YARIM = null;
 export const yarimKoy = y => { YARIM = y; return yaz("yarim", y); };
 
 // ---------- alanlar ----------
-const VARSAYILAN = { dil: "la", hedef: 30, sesli: true, titresim: true, klavye: false, sinavlar: [] };
+const VARSAYILAN = { dil: "la", dakika: 30, sesli: true, titresim: true, klavye: false, sinavlar: [] };
 export const ayar = k => P.ayar[k] ? P.ayar[k].v : VARSAYILAN[k];
 export function ayarla(k, v) { P.ayar[k] = { v, at: Date.now() }; kaydet(); }
 export const D = kod => dilBolumu(P, kod || ayar("dil"));
@@ -97,6 +97,14 @@ export function donus() {
 }
 /** Sayı bu kadar birikince yazılmaz: iş bir günde bitmez, sayı yalnız ürkütür. */
 export const YIGIN = 45;
+/** Soru sorulmayan ekranda (not, okuma) geçen süre günün dakikasına yazılır: dokunma ya da kaydırma arası en çok 90 sn. Dönen işlev sayacı kapatır. */
+export function sureTut() {
+  let son = Date.now(), s = 0;
+  const vur = () => { const n = Date.now(); s += Math.min(90, (n - son) / 1000); son = n; }, yazS = () => { vur(); if (s >= 5) { gunEkle({ s: Math.round(s) }); s = 0; } };
+  const gor = () => { if (document.hidden) yazS(); else son = Date.now(); }, O = { capture: true, passive: true }, olay = ["pointerdown", "scroll", "keydown"];
+  olay.forEach(o => document.addEventListener(o, vur, O)); document.addEventListener("visibilitychange", gor);
+  return () => { olay.forEach(o => document.removeEventListener(o, vur, O)); document.removeEventListener("visibilitychange", gor); if (!document.hidden) yazS(); };
+}
 export function gunEkle(s) { const g = ((P.gun[bugun()] ||= {})[CIHAZ] ||= { x: 0, s: 0, d: 0, y: 0, o: 0 }); for (const k in s) g[k] = Math.round(((g[k] || 0) + s[k]) * 10) / 10; kaydet(); }
 export function raporla(r) { const id = Date.now().toString(36) + CIHAZ; P.rap[id] = { ...r, at: Date.now() }; kaydet(); return id; }
 export function sifirla(kod) { const d = D(kod); d.sifir = Date.now(); d.og = {}; d.ders = {}; d.oku = {}; for (const [id] of kendiler(kod)) d.og["w:" + id] = yeniKel(d.sifir + 1); kaydet(true); }

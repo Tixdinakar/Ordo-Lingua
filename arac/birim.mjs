@@ -49,7 +49,7 @@ const rp = t => {
   for (let i = 0; i < 12; i++) if (r() < .7) { let k = null; for (let j = 0; j < 1 + r.tam(3); j++) k = T.isle(k, 100 + j * 3 + r.tam(2), 1 + r.tam(3), 1000 + r.tam(50)); D.og["w:" + i] = k; }
   for (let i = 0; i < 5; i++) if (r() < .6) D.ders["d" + i] = { n: 1 + r.tam(4), b: r.tam(100), ...(r() < .5 ? { i: r.tam(100), ia: 900 + r.tam(20) } : {}), at: 1000 + r.tam(50) };
   for (let i = 0; i < 6; i++) if (r() < .7) p.gun[100 + i] = { ["c" + r.tam(2)]: { x: r.tam(60), s: r.tam(900) } };
-  if (r() < .5) p.ayar.hedef = { v: r.tam(5) * 10, at: 1000 + r.tam(50) };
+  if (r() < .5) p.ayar.dakika = { v: r.tam(5) * 10, at: 1000 + r.tam(50) };
   if (r() < .3) D.sifir = 1000 + r.tam(30);
   for (let i = 0; i < 4; i++) if (r() < .6) { const at = 1000 + r.tam(50), sil = r() < .3; D.kel["kendi-" + i] = sil ? { sil: 1, at, ilk: 5 } : { l: "l" + r.tam(9), a: "a", n: "", ilk: 5, at }; if (!sil) D.og["w:kendi-" + i] = T.isle(null, 100, 2, 1040 + r.tam(20)); }
   for (let i = 0; i < 2; i++) if (r() < .6) D.oku["o" + i] = { b: 1 + r.tam(3), c: 1 + r.tam(4), ...(r() < .5 ? { m: 1 + r.tam(3) } : {}), at: 1031 + r.tam(8) };       // sıfırlamadan sonraki kayıtlar: öncekinin m'si sıfırlamayı bilmeyen üçüncü bir kopyada kalabilir, zararsız

@@ -741,7 +741,7 @@ def kurs(kod):
                 x["ders"] = [{"id": e["id"], "ad": e["ad"], "alt": e["alt"]} for e in d["ders"]]
                 for tur, _ in METIN:
                     if tur in d:
-                        x[tur] = {a: d[tur][a] for a in ("id", "ad", "alt", "kapali", "sinav") if a in d[tur]} | {"ns": len(d[tur]["soru"])}
+                        x[tur] = {a: d[tur][a] for a in ("id", "ad", "alt", "kapali", "sinav") if a in d[tur]} | {"ns": len(d[tur]["soru"]), "nk": sum(len(c["p"]) for c in d[tur]["cumle"])}
                 x["nk"], x["nc"] = sum(1 for w in d["kelime"] if not w.get("oz")), len(d["cumle"])
                 j = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
                 dosyalar[f"{kod}/{d['id']}.json"] = j
@@ -760,7 +760,7 @@ def kurs(kod):
             continue
         m, j = o["m"], json.dumps(o["m"], ensure_ascii=False, separators=(",", ":"))
         dosyalar[f"{kod}/o-{m['id']}.json"] = j
-        out["oku"].append({**{a: m[a] for a in ("id", "ad", "tr", "yazar", "yer", "alt")}, "sira": o["sira"], "h": ozet(j), "b": [[b["no"], b["ad"], len(b["c"])] for b in m["bolum"]]})
+        out["oku"].append({**{a: m[a] for a in ("id", "ad", "tr", "yazar", "yer", "alt")}, "sira": o["sira"], "h": ozet(j), "nk": sum(len(c["p"]) for b in m["bolum"] for c in b["c"]), "b": [[b["no"], b["ad"], len(b["c"])] for b in m["bolum"]]})
     out["oku"].sort(key=lambda x: x["sira"])
     eksik = set(unite_d) - {u["no"] for b in k["bolumler"] for u in b["uniteler"]}
     if eksik:

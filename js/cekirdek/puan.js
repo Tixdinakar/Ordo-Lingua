@@ -1,8 +1,10 @@
-// Gün, seri ve hedef. Gün numarası tekrar.js › gunNo (gece 04.00'e kadar önceki gün).
+// Gün, seri ve hedef (hedef dakikayla, seri puanla). Gün numarası tekrar.js › gunNo (gece 04.00'e kadar önceki gün).
 export const SERI_ESIK = 10;                       // bir günün sayılması için puan (bir ders ya da bir tekrar)
 const top = g => Object.values(g || {}).reduce((t, c) => { for (const k in c) t[k] = (t[k] || 0) + c[k]; return t; }, {});
 /** x puan, s saniye, d doğru, y yanlış, o oturum */
 export const gunToplam = (P, n) => ({ x: 0, s: 0, d: 0, y: 0, o: 0, ...top(P.gun[n]) });
+/** Bugün çalışılan tam dakika: günlük hedefin ölçüsü. */
+export const gunDakika = (P, n) => Math.floor(gunToplam(P, n).s / 60);
 export const calisti = (P, n) => gunToplam(P, n).x >= SERI_ESIK;
 const hafta = n => Math.floor((n + 3) / 7);          // 1 Ocak 1970 Perşembe: Pazartesi başlayan hafta
 /** Sınav modu açıkken geçen günler ne sayılır ne bozar. aralik: [ilk gün, son gün] listesi */
