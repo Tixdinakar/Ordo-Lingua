@@ -1,0 +1,58 @@
+no: 9
+paket: 1
+ad: "Seferde"
+kelimeler:
+  - {k: "imperō, imperāre, imperāvī, imperātum", a: [emretmek], iz: "emperyal; imperātor (komutan)", not: "emredilen kişi dativus alır"}
+  - {k: "tribūnus, tribūnī", c: m, a: [tribün], iz: "tribün (yüksek oturma yeri) aynı kökten", not: "lejyondaki subay; plēbs'in temsilcisine de tribün denir"}
+  - {k: "stīpendium, stīpendiī", c: n, a: [ücret], iz: "İng. stipend (burs)", not: "askerin maaşı"}
+  - {k: "appropinquō, appropinquāre, appropinquāvī, appropinquātum", a: [yaklaşmak], iz: "prope (yakınında) ile aynı kökten", not: "dativus alır: oppidō appropinquat, şehre yaklaşıyor"}
+  - {k: "explōrō, explōrāre, explōrāvī, explōrātum", a: [araştırmak], iz: "tıpta eksplorasyon; İng. explore"}
+  - {k: "vāstō, vāstāre, vāstāvī, vāstātum", a: ["yakıp yıkmak"], iz: "İng. devastate, waste"}
+  - {k: "victōria, victōriae", c: f, a: [zafer], iz: "İng. victory"}
+  - {k: "praesidium, praesidiī", c: n, a: [koruma, garnizon], iz: "İng. preside", not: "hem koruyan birlik hem koruma işi"}
+  - {k: "collocō, collocāre, collocāvī, collocātum", a: [yerleştirmek], iz: "lokal; İng. collocation", not: "in + ablativus ile: in campō collocat, ovaya yerleştiriyor"}
+  - {k: "perturbō, perturbāre, perturbāvī, perturbātum", a: [telaşlandırmak], iz: "İng. disturb"}
+dersler:
+  - id: 1
+    ad: "Tribünün emri"
+    alt: "imperō, tribūnus, appropinquō"
+    yeni: [impero, tribunus, stipendium, appropinquo, exploro]
+    cumleler:
+      - "Tribūnus nautīs imperat. = Tribün denizcilere emrediyor. {nautīs=dat.p}"
+      - "Oppidō appropinquāmus. = Şehre yaklaşıyoruz. | Kasabaya yaklaşıyoruz. {oppidō=dat.s}"
+      - "Silvam explōrābant. = Ormanı araştırıyorlardı."
+      - "Tribūnus vōs exspectat. = Tribün sizi bekliyor. {vōs=acc.p}"
+      - "Nautae stīpendium postulant. = Denizciler ücret talep ediyor. | Denizciler ücret talep ediyorlar. | Denizciler ücreti talep ediyor. {nautae=nom.p; stīpendium=acc.s}"
+      - "Lupus puerō appropinquat. = Kurt çocuğa yaklaşıyor. | Bir kurt çocuğa yaklaşıyor. {puerō=dat.s}"
+      - "Vōbīs nōn imperō. = Size emretmiyorum. {vōbīs=dat.p}"
+      - "Cum tribūnō campum explōrābimus. = Tribünle ovayı araştıracağız."
+      - "Sine stīpendiō labōrāvimus. = Ücretsiz çalıştık. | Ücret olmadan çalıştık."
+  - id: 2
+    ad: "Zafer haberi"
+    alt: "vāstō, victōria, praesidium, collocō"
+    yeni: [vasto, victoria, praesidium, colloco, perturbo]
+    cumleler:
+      - "Inimīcī agrōs vāstant. = Hasımlar tarlaları yakıp yıkıyor. | Hasımlar tarlaları yakıp yıkıyorlar. {inimīcī=nom.p}"
+      - "Victōriam nōbīs nūntiāvērunt. = Zaferi bize bildirdiler. | Zaferi bize haber verdiler. | Bize zaferi bildirdiler. {nōbīs=dat.p}"
+      - "Praesidium in oppidō collocāmus. = Şehre bir garnizon yerleştiriyoruz. | Şehre garnizon yerleştiriyoruz. | Kasabaya bir garnizon yerleştiriyoruz. {praesidium=acc.s}"
+      - "Perīculum mē nōn perturbat. = Tehlike beni telaşlandırmıyor. {perīculum=nom.s; mē=acc.s}"
+      - "Sine praesidiō nāvigant. = Korumasız gemiyle gidiyorlar. | Koruma olmadan gemiyle gidiyorlar."
+      - "Epistula familiam perturbāvit. = Mektup aileyi telaşlandırdı. | Bir mektup aileyi telaşlandırdı."
+      - "Tribūnus virōs in campō collocat. = Tribün adamları ovaya yerleştiriyor."
+      - "Virī īnsulam vāstāvērunt, sed templum servāvērunt. = Adamlar adayı yakıp yıktı ama tapınağı korudu. | Adamlar adayı yakıp yıktılar ama tapınağı korudular. {virī=nom.p; templum=acc.s}"
+      - "Victōriam adhūc spērāmus. = Hâlâ zafer umut ediyoruz. | Hâlâ zaferi umut ediyoruz."
+hikaye:
+  ad: Tribūnus et lupus
+  alt: "Tarladaki hasım"
+  giris: "Tribün, ormandaki birliğiyle kampı bekliyor. Telaşlı bir çiftçi geliyor."
+  cumleler:
+    - "Tribūnus cum praesidiō in silvā est. = Tribün korumayla ormanda."
+    - "Agricola appropinquat et clāmat: Inimīcī agrōs vāstant! = Bir çiftçi yaklaşıyor ve bağırıyor: “Hasımlar tarlaları yakıp yıkıyor!” {inimīcī=nom.p}"
+    - "Tribūnus virīs imperat: Vōs hīc manēbitis, ego campum explōrābō. = Tribün adamlara emrediyor: “Siz burada kalacaksınız, ben ovayı araştıracağım.” {virīs=dat.p; vōs=nom.p}"
+    - "Sine praesidiō cum agricolā ad campum ambulat. = Korumasız, çiftçiyle ovaya yürüyor."
+    - "Ibi inimīcōs nōn videt, sed lupum videt. = Orada hasımları görmüyor ama bir kurt görüyor."
+    - "Tribūnus rīdet: Lupus tē perturbāvit! = Tribün gülüyor: “Kurt seni telaşlandırdı!” {tē=acc.s}"
+  sorular:
+    - {s: "Çiftçi ne haber veriyor?", d: "Hasımların tarlaları yaktığını", y: ["Kurtların çocuklara saldırdığını", "Şehrin zapt edildiğini", "Ücretlerin ödenmediğini", "Irmağın tarlaları bastığını"]}
+    - {s: "Tribün ovaya nasıl gidiyor?", d: "Yalnız çiftçiyle", y: ["Bütün birliğiyle", "Tek başına", "Atlı bir birlikle", "Çiftçinin oğluyla"]}
+    - {s: "Ovada aslında ne var?", d: "Bir kurt", y: ["Hasımlar", "Yanan tarlalar", "Kaçan köleler", "Boş bir kamp"]}

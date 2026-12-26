@@ -1,0 +1,56 @@
+no: 8
+paket: 1
+ad: "Meydan ve öğrenciler"
+kelimeler:
+  - {k: "forum, forī", c: n, a: [meydan], iz: "forum", not: "pazar, mahkeme ve toplantı yeri"}
+  - {k: "discipulus, discipulī", c: m, a: [öğrenci], iz: "disiplin; İng. disciple"}
+  - {k: "amīcitia, amīcitiae", c: f, a: [dostluk], iz: "amīcus'tan; İt. amicizia"}
+  - {k: prope, t: e, a: ["-in yakınında"], y: acc, iz: "İng. approach (yaklaşmak)", not: "accusativus ile"}
+  - {k: circum, t: e, a: ["-in çevresinde"], y: acc, iz: "sirk, sirkülasyon; tıpta circumcisio", not: "accusativus ile"}
+  - {k: "initium, initiī", c: n, a: [başlangıç], iz: "İng. initial"}
+  - {k: "inopia, inopiae", c: f, a: [yokluk, kıtlık]}
+  - {k: "dīligentia, dīligentiae", c: f, a: [özen], iz: "İng. diligence"}
+  - {k: "iūstitia, iūstitiae", c: f, a: [adalet], iz: "İng. justice"}
+  - {k: "studium, studiī", c: n, a: [heves, gayret], iz: "stüdyo; İng. study"}
+dersler:
+  - id: 1
+    ad: "Meydanda"
+    alt: "forum, discipulus, prope, circum"
+    yeni: [forum, discipulus, amicitia, prope, circum]
+    cumleler:
+      - "Discipulī in forō sunt. = Öğrenciler meydanda. | Öğrenciler meydandalar. {discipulī=nom.p}"
+      - "Templum prope forum est. = Tapınak meydanın yakınında. {templum=nom.s}"
+      - "Magister circum templum ambulat. = Öğretmen tapınağın çevresinde yürüyor."
+      - "Amīcitiam discipulōrum laudō. = Öğrencilerin dostluğunu övüyorum."
+      - "Poēta discipulus magistrī erat. = Şair öğretmenin öğrencisiydi. | Şair öğretmenin bir öğrencisiydi. {magistrī=gen.s}"
+      - "Prope rīpam sedēbāmus. = Kıyının yakınında oturuyorduk."
+      - "Circum īnsulam nāvigant. = Adanın çevresinde gemiyle gidiyorlar."
+      - "Amīcitia dōnum est. = Dostluk hediyedir. | Dostluk bir hediyedir. {dōnum=nom.s}"
+  - id: 2
+    ad: "Heves ve özen"
+    alt: "studium, dīligentia, inopia"
+    yeni: [initium, inopia, diligentia, iustitia, studium]
+    cumleler:
+      - "Initium fābulae amō. = Hikâyenin başlangıcını seviyorum. {initium=acc.s; fābulae=gen.s}"
+      - "Inopiam aquae timēmus. = Suyun yokluğundan korkuyoruz. | Suyun kıtlığından korkuyoruz. {aquae=gen.s}"
+      - "Dīligentiam discipulī probō. = Öğrencinin özenini onaylıyorum. {discipulī=gen.s}"
+      - "In prōvinciā iūstitia nōn erat. = Eyalette adalet yoktu."
+      - "Magister studium discipulōrum auget. = Öğretmen öğrencilerin hevesini artırıyor. | Öğretmen öğrencilerin gayretini artırıyor. {studium=acc.s}"
+      - "Cum studiō labōrant. = Hevesle çalışıyorlar. | Gayretle çalışıyorlar."
+      - "Rēgīna iūstitiam amat. = Kraliçe adaleti seviyor."
+      - "Hortum cum dīligentiā cūrātis. = Bahçeye özenle bakıyorsunuz."
+      - "Initium pugnae vīdimus. = Çarpışmanın başlangıcını gördük. {initium=acc.s; pugnae=gen.s}"
+      - "Inopia vīnī nautās nōn dēlectat. = Şarabın yokluğu denizcileri eğlendirmiyor. | Şarabın kıtlığı denizcileri eğlendirmiyor."
+hikaye:
+  ad: Discipulus in forō
+  alt: "Okula gelmeyen öğrenci"
+  giris: "Bir öğrenci derslere hiç gelmiyor. Öğretmeni onu meydanda buluyor."
+  cumleler:
+    - "Discipulus prope forum habitat et semper in forō sedet. = Öğrenci meydanın yakınında yaşıyor ve her zaman meydanda oturuyor."
+    - "Magister rogat: Ubi est dīligentia? Ubi est studium? = Öğretmen soruyor: “Özen nerede? Gayret nerede?” {studium=nom.s}"
+    - "Discipulus respondet: Hīc quoque magistrōs habeō: poēta fābulās nārrat, nauta stēllās mōnstrat, agricola hortum cūrat. = Öğrenci cevap veriyor: “Burada da öğretmenlerim var: şair hikâyeler anlatıyor, denizci yıldızları gösteriyor, çiftçi bahçeye bakıyor.”"
+    - "Magister rīdet et cum discipulō sedet; tum poētam appellat: Discipulī sumus! = Öğretmen gülüyor ve öğrenciyle oturuyor; sonra şaire sesleniyor: “Öğrenciyiz!” {discipulī=nom.p}"
+  sorular:
+    - {s: "Öğrenci vaktini nerede geçiriyor?", d: "Meydanda", y: ["Tapınakta", "Bahçede", "Kıyıda", "Tarlada"]}
+    - {s: "Öğrenciye göre meydanda kim yıldızları gösteriyor?", d: "Denizci", y: ["Şair", "Çiftçi", "Öğretmen", "Doktor"]}
+    - {s: "Öğretmen sonunda ne yapıyor?", d: "O da dinlemek için oturuyor", y: ["Öğrenciyi okula götürüyor", "Meydandakileri kovuyor", "Öğrenciye ceza veriyor", "Kızıp evine dönüyor"]}

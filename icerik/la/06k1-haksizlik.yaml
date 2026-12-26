@@ -1,0 +1,57 @@
+no: 6
+paket: 1
+ad: "Suç ve ceza"
+kelimeler:
+  - {k: "iniūria, iniūriae", c: f, a: [haksızlık], iz: "İng. injury; iūs (hak) sözünün tersi"}
+  - {k: "poena, poenae", c: f, a: [ceza], iz: "İng. penalty, pain"}
+  - {k: "accūsō, accūsāre, accūsāvī, accūsātum", a: [suçlamak], iz: "İng. accuse; -i hâlinin adı accūsātīvus"}
+  - {k: "pāreō, pārēre, pāruī, pāritum", a: ["itaat etmek"], not: "dativus alır: rēgīnae pāret, kraliçeye itaat ediyor"}
+  - {k: "noceō, nocēre, nocuī, nocitum", a: ["zarar vermek"], iz: "tıpta nosiseptör (zararı duyan sinir ucu), nocebo", not: "dativus alır. Hekimlikte prīmum nōn nocēre: önce zarar verme"}
+  - {k: "pugna, pugnae", c: f, a: [çarpışma], iz: "pugnō'dan"}
+  - {k: "audācia, audāciae", c: f, a: [cüret], iz: "İng. audacity"}
+  - {k: "fleō, flēre, flēvī, flētum", a: [ağlamak]}
+  - {k: "iaceō, iacēre, iacuī", a: [yatmak], iz: "İng. adjacent (yanında yatan)", not: "iaciō (atmak) ile karıştırma"}
+  - {k: "excitō, excitāre, excitāvī, excitātum", a: [uyandırmak], iz: "tıpta eksitasyon (uyarılma)"}
+dersler:
+  - id: 1
+    ad: "Kraliçeye itaat"
+    alt: "iniūria, poena, pāreō, noceō"
+    yeni: [iniuria, poena, accuso, pareo, noceo]
+    cumleler:
+      - "Rēgīna nautam accūsat. = Kraliçe denizciyi suçluyor. | Kraliçe bir denizciyi suçluyor."
+      - "Iniūriam nōn timeō. = Haksızlıktan korkmuyorum. | Haksızlıktan korkmam."
+      - "Nautae rēgīnae pārent. = Denizciler kraliçeye itaat ediyor. | Denizciler kraliçeye itaat ediyorlar. {nautae=nom.p; rēgīnae=dat.s}"
+      - "Aqua epistulae nocet. = Su mektuba zarar veriyor. | Su mektuba zarar verir. {epistulae=dat.s}"
+      - "Poenam timēbāmus. = Cezadan korkuyorduk."
+      - "Agricolae iniūriam nārrāvērunt. = Çiftçiler haksızlığı anlattı. | Çiftçiler haksızlığı anlattılar. {agricolae=nom.p}"
+      - "Agricolās nōn accūsātis. = Çiftçileri suçlamıyorsunuz."
+      - "Nauta poenam nōn timet: rēgīnae nōn pārēbit. = Denizci cezadan korkmuyor: kraliçeye itaat etmeyecek. {rēgīnae=dat.s}"
+      - "Puellīs nōn nocuī. = Kızlara zarar vermedim. {puellīs=dat.p}"
+  - id: 2
+    ad: "Çarpışmadan sonra"
+    alt: "pugna, fleō, iaceō, excitō"
+    yeni: [pugna, audacia, fleo, iaceo, excito]
+    cumleler:
+      - "Puella flet. = Kız ağlıyor. | Bir kız ağlıyor."
+      - "Nauta in rīpā iacet. = Denizci kıyıda yatıyor."
+      - "Pugnam timēmus. = Çarpışmadan korkuyoruz."
+      - "Puellam nōn excitō. = Kızı uyandırmıyorum."
+      - "Rēgīna audāciam nautārum laudat. = Kraliçe denizcilerin cüretini övüyor."
+      - "Fēmina clāmat et familiam excitat. = Kadın bağırıyor ve aileyi uyandırıyor. | Kadın bağırıyor ve ailesini uyandırıyor."
+      - "Hastae in viā iacēbant. = Mızraklar yolda yatıyordu. | Mızraklar yolda yatıyorlardı. {hastae=nom.p}"
+      - "Pugnam nārrat et flet. = Çarpışmayı anlatıyor ve ağlıyor."
+      - "Audācia puellae familiam excitāvit. = Kızın cüreti aileyi uyandırdı. {puellae=gen.s}"
+hikaye:
+  ad: Audācia nautae
+  alt: "Kraliçeden korkmayan denizci"
+  giris: "Kraliçe kıyıda yürürken herkes ayağa kalkmalıdır. Bir denizci kalkmaz."
+  cumleler:
+    - "Nauta in rīpā iacet et aquam spectat. = Denizci kıyıda yatıyor ve suyu seyrediyor."
+    - "Rēgīna clāmat: Rēgīnae nōn pārēs! = Kraliçe bağırıyor: “Kraliçeye itaat etmiyorsun!” {rēgīnae=dat.s}"
+    - "Nauta respondet: Rēgīna, poenam nōn timeō. = Denizci cevap veriyor: “Kraliçe, cezadan korkmuyorum.”"
+    - "Nauta nārrat: Aqua vīllae nocēbat; agricolās excitāvī et cum agricolīs labōrāvī. = Denizci anlatıyor: “Su villaya zarar veriyordu; çiftçileri uyandırdım ve çiftçilerle çalıştım.” {vīllae=dat.s}"
+    - "Rēgīna nautam nōn iam accūsat. = Kraliçe artık denizciyi suçlamıyor."
+    - "Audāciam nautae laudat et cum nautā in rīpā sedet. = Denizcinin cüretini övüyor ve denizciyle kıyıda oturuyor. {nautae=gen.s}"
+  sorular:
+    - {s: "Kraliçe denizciye neden kızıyor?", d: "Karşısında kalkmadığı için", y: ["Suya girdiği için", "Çiftçileri dövdüğü için", "Mektubunu okumadığı için", "Villada uyuduğu için"]}
+    - {s: "Denizci daha önce ne yapmış?", d: "Çiftçilerle birlikte sudan villayı korumuş", y: ["Kraliçenin villasında şarkı söylemiş", "Çiftçilerle bir çarpışmaya girmiş", "Kıyıda kraliçeye hikâyeler anlatmış", "Çiftçilerin mektubunu kraliçeye taşımış"]}

@@ -2,9 +2,11 @@
 import * as A from "./alistirma.js";
 import { guc, hatirlama } from "./tekrar.js";
 
+/** Derse kadarki dersler. Kelime paketleri atlanabildiği için ünitenin dersi onları sayma: hiç görülmemiş kelime sorulmasın. */
+const oncekiler = (K, id) => K.sira.slice(0, K.sira.indexOf(id) + 1).filter(x => K.paket.has(id) || !K.paket.has(x));
 /** Derse kadar (dahil) öğretilen kelimeler ve cümleler. */
 export function kapsam(K, id) {
-  const i = K.sira.indexOf(id), D = K.sira.slice(0, i + 1).map(x => K.d[x]);
+  const D = oncekiler(K, id).map(x => K.d[x]);
   return { kelime: D.flatMap(d => d.yeni).map(x => K.k[x]), cumle: D.flatMap(d => d.c).map(x => K.c[x]) };
 }
 const ogrenilen = (K, biten) => {
@@ -16,7 +18,7 @@ const zamanKur = (K, dersler) => {
   K.zaman = new Set(dersler.flatMap(d => K.d[d].n).map(n => K.n[n]).filter(n => n && n.zaman).map(n => `${n.sinif}.${n.zaman}`));
   K.ogretilen = new Set(dersler.flatMap(d => K.d[d].yeni));
 };
-const uniteKelime = (K, no) => Object.values(K.k).filter(w => w.u <= no && !w.oz);
+const uniteKelime = (K, no) => Object.values(K.k).filter(w => w.u <= no && !w.oz && (Number.isInteger(w.u) || !Number.isInteger(no)));
 
 const kelYaz = (K, w, r, havuz) => w.tn ? A.kelimeSec(K, w, "yt", r, havuz) : A.kelimeYaz(K, w);
 /** Verilen cümlelerden bir çözümleme sorusu; noktalar verilirse önce onları ölçen. Zamir ve sıfat, özne–nesneden önce gelir. */
@@ -59,7 +61,7 @@ export function dersKur(K, id, o) {
     if (!V.length) return S;
     return [...S.splice(0, 1), ...V.slice(0, 4), ...S.splice(0, 1), ...V.slice(4, 8), ...S, ...V.slice(8)];
   }
-  zamanKur(K, K.sira.slice(0, K.sira.indexOf(id) + 1));
+  zamanKur(K, oncekiler(K, id));
   const { kelime, cumle } = kapsam(K, id), yeni = d.yeni.map(x => K.k[x]);
   const havuz = uniteKelime(K, d.u), ilk = !o.no, S = d.c.map(x => K.c[x]);
   if (ilk) for (let i = 0; i < yeni.length; i += 2) {
@@ -71,12 +73,24 @@ export function dersKur(K, id, o) {
   const nk = r.karistir(d.n), nok = i => nk.length ? nk[i % nk.length] : null, G = (i, tur) => { const n = nok(i); const s = n && noktaSoru(K, n, kelime, r, tur, d.sahis); if (s) q.push(s); };
   const sec = ilk ? S.slice(0, 7) : r.al(S, 6), T = ilk ? ["yt", "bosluk", "ty", "yt", "bosluk", "yt", "yaz"] : ["yt", "bosluk", "yaz", "yt", "ty", "yt"];
   const HS = r.karistir(d.soru || []);
+  if (K.paket.has(id)) return paketDers(K, d, { q, S, yeni, havuz, cumle, ilk, r, o });
   G(0, "tablo");
   sec.forEach((c, i) => {
     q.push(cumleSoru(K, c, T[i], r, cumle, o, d.n));
     if (i === 2 || i === 4) { const b = bulSoru(K, S.filter(x => x !== c), r, d.n); if (b && !q.some(s => s.t === "bul" && s.c === b.c && s.f === b.f)) q.push(b); }
     if (i === 1) G(1, "yt"); if (i === 3) G(2, "ty"); if (i === sec.length - 1) G(3, "yaz");
     if (d.soru && (i === 1 || i === 4)) q.push(A.hazirSoru(HS[i === 1 ? 0 : 1 % HS.length], r));      // cümleli derste hazır soru: suus mu eius mu
+  });
+  return q;
+}
+
+/** Kelime paketi: gramer sorusu yok. Yeni kelime önce tanınır, cümlede görülür, sonra Türkçesinden bulunur, en sonda yazılır. */
+function paketDers(K, d, { q, S, yeni, havuz, cumle, ilk, r, o }) {
+  const sec = ilk ? S.slice(0, 7) : r.al(S, 6), T = ["yt", "yt", "bosluk", "ty", "yt", "bosluk", "yaz"], A1 = r.karistir(yeni), A2 = r.karistir(yeni);
+  sec.forEach((c, i) => {
+    q.push(cumleSoru(K, c, T[i], r, cumle, o));
+    if (i % 2 && A1.length) q.push(A.kelimeSec(K, A1.pop(), "ty", r, havuz));
+    if (i > 2 && A2.length > 1) q.push(kelYaz(K, A2.pop(), r, havuz));
   });
   return q;
 }
@@ -166,9 +180,14 @@ export function sinavKur(K, no, o) {
   const u = K.u[no], r = o.r, D = u.ders.map(d => K.d[d.id]), S = D.flatMap(d => d.soru || []), V = D.flatMap(d => d.vurgu || []);
   if (S.length && !D.some(d => d.c.length)) return r.karistir([...r.al(S, 10).map(s => A.hazirSoru(s, r)), ...r.al(V, 5).map(A.vurguSor)]);
   const son = u.ders[u.ders.length - 1].id;
-  zamanKur(K, K.sira.slice(0, K.sira.indexOf(son) + 1));
+  zamanKur(K, oncekiler(K, son));
   const { kelime, cumle } = kapsam(K, son), yeni = D.flatMap(d => d.yeni).map(x => K.k[x]), havuz = uniteKelime(K, no);
   const kendi = D.flatMap(d => d.c).map(x => K.c[x]), N = u.nokta.filter(n => n.tur).map(n => n.id), q = [];
+  if (K.paket.has(son)) {                                       // paketin sınavı: on kelimenin hepsi ve beş cümle
+    r.karistir(yeni).forEach((w, i) => q.push(i % 3 === 2 ? kelYaz(K, w, r, havuz) : A.kelimeSec(K, w, i % 3 ? "ty" : "yt", r, havuz)));
+    r.al(kendi, 5).forEach((c, i) => q.push(cumleSoru(K, c, ["yt", "bosluk", "ty", "yt", "bosluk"][i], r, cumle, { ...o, ses: false })));
+    return r.karistir(q.filter(Boolean));
+  }
   r.al(yeni, 4).forEach((w, i) => q.push(A.kelimeSec(K, w, i % 2 ? "ty" : "yt", r, havuz)));
   for (let i = 0; i < 6; i++) q.push(noktaSoru(K, N[i % N.length], kelime, r, ["yt", "ty", "yaz"][i % 3]));
   const C = r.al(kendi, 8);

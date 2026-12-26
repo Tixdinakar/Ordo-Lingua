@@ -206,6 +206,15 @@ dene("bütün dersler, sınavlar ve tekrarlar kurulur; her soru çözülebilir",
     for (const tur of ["zayif", "cekim", "dinle", "kelime"]) O.serbestKur(K, og, biten, tur, { r }).forEach(s => bak(s, tur));
   }
 });
+dene("kelime paketleri: ünite dersi ve sınavı paket kelimesi sormaz; paket yalnız öğrettiklerini sınar", () => {
+  const pk = w => !Number.isInteger(K.k[w].u), bak = (q, yer) => { for (const s of q) { if (s.k) assert.ok(!pk(s.k), `${yer}: ${s.k}`); if (s.c) assert.ok(!K.c[s.c].p.some(p => pk(p[1])), `${yer}: ${K.c[s.c].y}`); } };
+  for (let t = 0; t < 8; t++) for (const u of K.acik.filter(u => !u.pk)) { for (const d of u.ders) bak(O.dersKur(K, d.id, { no: t % 2, r: rasgele(d.id + t) }), d.id); bak(O.sinavKur(K, u.no, { r: rasgele("s" + t) }), u.id + "-s"); }
+  for (const u of K.acik.filter(u => u.pk)) {
+    assert.equal(u.nk, 10, u.id); const q = O.sinavKur(K, u.no, { r: rasgele(u.id) }), W = new Set(u.ders.flatMap(d => K.d[d.id].yeni)); assert.equal(q.length, 15, u.id);
+    for (const w of W) assert.ok(q.some(s => !s.c && s.k === w), `${u.id}: ${w} sınavda yok`);
+    for (const d of u.ders) for (const w of K.d[d.id].yeni) assert.ok(O.dersKur(K, d.id, { no: 0, r: rasgele(w) }).some(s => s.t === "tanit" && s.k === w), w);
+  }
+});
 dene("şıklı sorularda ikinci bir doğru cevap yok", () => {
   for (const [s, yer] of sorular) {
     if (s.t !== "sec" || s.tur === "hazir") continue;

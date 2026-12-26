@@ -1,0 +1,58 @@
+no: 8
+paket: 2
+ad: "Ne zaman, ne kadar"
+kelimeler:
+  - {k: ōlim, t: z, a: ["bir zamanlar"]}
+  - {k: deinde, t: z, a: ["ondan sonra"]}
+  - {k: procul, t: z, y: yer, a: [uzakta]}
+  - {k: paene, t: z, a: [neredeyse], iz: "İng. peninsula (neredeyse ada: yarımada)"}
+  - {k: satis, t: z, a: [yeterince], iz: "İng. satisfy"}
+  - {k: interim, t: z, a: ["bu arada"], iz: "İng. interim"}
+  - {k: simul, t: z, a: ["aynı anda"], iz: "simultane çeviri"}
+  - {k: vix, t: z, a: [güçlükle]}
+  - {k: fortasse, t: z, a: [belki]}
+  - {k: adhūc, t: z, a: [hâlâ]}
+dersler:
+  - id: 1
+    ad: "Bir zamanlar, uzakta"
+    alt: "ōlim, deinde, procul, paene, satis"
+    yeni: [olim, deinde, procul, paene, satis]
+    cumleler:
+      - "Ōlim in īnsulā habitābam. = Bir zamanlar bir adada yaşıyordum. | Bir zamanlar adada yaşıyordum."
+      - "Oppidum procul est. = Şehir uzakta. | Kasaba uzakta. {oppidum=nom.s}"
+      - "Satis labōrāvistī. = Yeterince çalıştın."
+      - "Cēnam parāmus, deinde poētam vocāmus. = Yemeği hazırlıyoruz, ondan sonra şairi çağırıyoruz. | Yemek hazırlıyoruz, ondan sonra şairi çağırıyoruz."
+      - "Hortum aquā paene complēvimus. = Bahçeyi suyla neredeyse doldurduk. | Bahçeyi neredeyse suyla doldurduk."
+      - "Procul equōs videō. = Uzakta atlar görüyorum. | Uzakta atları görüyorum."
+      - "Ōlim dominus erās, nunc servus es. = Bir zamanlar efendiydin, şimdi kölesin."
+      - "Templum spectāvit, deinde ad forum ambulāvit. = Tapınağı seyretti, ondan sonra meydana yürüdü. {templum=acc.s}"
+      - "Nauta paene in patriā est. = Denizci neredeyse vatanda. | Denizci neredeyse memlekette."
+      - "Lupōs nōn satis timēs. = Kurtlardan yeterince korkmuyorsun."
+  - id: 2
+    ad: "Hâlâ bekliyoruz"
+    alt: "interim, simul, vix, fortasse, adhūc"
+    yeni: [interim, simul, vix, fortasse, adhuc]
+    cumleler:
+      - "Adhūc in forō sedet. = Hâlâ meydanda oturuyor."
+      - "Fortasse hīc habitat. = Belki burada yaşıyor."
+      - "Vix respondet. = Güçlükle cevap veriyor."
+      - "Simul rīdēmus et flēmus. = Aynı anda gülüyor ve ağlıyoruz. | Aynı anda gülüyoruz ve ağlıyoruz."
+      - "Magister docet, interim discipulī rīdent. = Öğretmen ders veriyor, bu arada öğrenciler gülüyor. | Öğretmen ders veriyor, bu arada öğrenciler gülüyorlar. {discipulī=nom.p}"
+      - "Fortasse crās respondēbunt. = Belki yarın cevap verecekler."
+      - "Templum vix videō. = Tapınağı güçlükle görüyorum. {templum=acc.s}"
+      - "Puerī simul clāmant. = Çocuklar aynı anda bağırıyor. | Çocuklar aynı anda bağırıyorlar. {puerī=nom.p}"
+      - "Nautae labōrābant, interim poēta cantābat. = Denizciler çalışıyordu, bu arada şair şarkı söylüyordu. | Denizciler çalışıyorlardı, bu arada şair şarkı söylüyordu. {nautae=nom.p}"
+      - "Adhūc spērāmus. = Hâlâ umut ediyoruz."
+hikaye:
+  ad: Fīlia nautae
+  alt: "Kıyıda bekleyen kız"
+  giris: "Bir denizci yıllardır uzak bir adada. Kızı her gün kıyıya iniyor."
+  cumleler:
+    - "Ōlim nauta in patriā habitābat, nunc in īnsulā est. = Bir zamanlar denizci vatanda yaşıyordu, şimdi bir adada."
+    - "Patria procul est; nauta aquam spectat et paene flet. = Vatan uzakta; denizci suyu seyrediyor ve neredeyse ağlıyor."
+    - "Interim in patriā fīlia prope aquam sedet. = Bu arada vatanda kızı suyun yakınında oturuyor."
+    - "Adhūc spērat et caelum spectat. = Hâlâ umut ediyor ve göğü seyrediyor. {caelum=acc.s}"
+    - "Deinde ventum laudat et clāmat: Crās fortasse nauta hīc erit! = Ondan sonra rüzgârı övüyor ve bağırıyor: “Yarın belki denizci burada olacak!”"
+  sorular:
+    - {s: "Denizci şimdi nerede?", d: "Vatanından uzak bir adada", y: ["Vatanına giden bir gemide", "Kızının yaşadığı şehirde", "Kıyıya yakın bir köyde", "Uzak bir ormanda"]}
+    - {s: "Kızı sonunda neden seviniyor?", d: "Rüzgâr çıktığı için", y: ["Babasını gördüğü için", "Mektup aldığı için", "Yıldızlar göründüğü için", "Gemiler geldiği için"]}

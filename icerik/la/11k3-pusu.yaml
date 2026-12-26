@@ -1,0 +1,59 @@
+no: 11
+paket: 3
+ad: "Pusu"
+kelimeler:
+  - {k: "īnstruō, īnstruere, īnstrūxī, īnstrūctum", a: [dizmek], iz: "İng. instruct, structure", not: "askeri savaş düzenine sokmak"}
+  - {k: "resistō, resistere, restitī", a: ["karşı koymak"], iz: "tıpta antibiyotik rezistansı", not: "dativus alır"}
+  - {k: "tollō, tollere, sustulī, sublātum", a: [kaldırmak], iz: "tıpta sublatio (kaldırma)"}
+  - {k: "īnsidiae, īnsidiārum", c: f, a: [pusu], tek: true, iz: "İng. insidious (sinsi)", not: "yalnız çoğulu vardır, Türkçesi tekil"}
+  - {k: "contemnō, contemnere, contempsī, contemptum", a: [küçümsemek], iz: "İng. contempt"}
+  - {k: "dīmittō, dīmittere, dīmīsī, dīmissum", a: [salıvermek], iz: "İng. dismiss"}
+  - {k: "cōgō, cōgere, coēgī, coāctum", a: [zorlamak], iz: "tıpta koagülasyon (bir araya toplanma)", not: "bir araya toplamak da demektir"}
+  - {k: "fallō, fallere, fefellī, falsum", a: [aldatmak], iz: "falsus; İng. fail"}
+  - {k: "iungō, iungere, iūnxī, iūnctum", a: [bağlamak, birleştirmek], iz: "tıpta junctio, konjunktiva; İng. join"}
+  - {k: "iugum, iugī", c: n, a: [boyunduruk], iz: "iungō'dan; Yunancası zygon, tıpta zigomatik kemik"}
+dersler:
+  - id: 1
+    ad: "Karşı koymak"
+    alt: "īnstruō, resistō, tollō, īnsidiae"
+    yeni: [instruo, resisto, tollo, insidiae, contemno]
+    cumleler:
+      - "Tribūnus virōs īnstruit. = Tribün adamları diziyor."
+      - "Inimīcīs resistunt. = Hasımlara karşı koyuyorlar. {inimīcīs=dat.p}"
+      - "Arma tollunt et clāmant. = Silahları kaldırıyorlar ve bağırıyorlar. | Silahları kaldırıyor ve bağırıyorlar. {arma=acc.p}"
+      - "Poenī īnsidiās parāvērunt. = Kartacalılar pusu hazırladı. | Kartacalılar pusu hazırladılar. | Kartacalılar bir pusu hazırladı. {poenī=nom.p}"
+      - "Perīculum contemnis. = Tehlikeyi küçümsüyorsun. {perīculum=acc.s}"
+      - "Rōmānī castra dēfendent et Poenīs resistent. = Romalılar kampı savunacak ve Kartacalılara karşı koyacak. | Romalılar kampı savunacaklar ve Kartacalılara karşı koyacaklar. {rōmānī=nom.p; castra=acc.p; poenīs=dat.p}"
+      - "Īnsidiās in silvā timēmus. = Ormanda pusudan korkuyoruz."
+      - "Magnum saxum sustulistī. = Büyük bir kayayı kaldırdın. | Büyük kayayı kaldırdın. | Büyük bir kaya kaldırdın. {saxum=acc.s; magnum=acc.sn}"
+      - "Superbus dominus servōs contempsit. = Kibirli efendi köleleri küçümsedi."
+      - "Virōs prope castra īnstruēbant. = Adamları kampın yakınında diziyorlardı."
+  - id: 2
+    ad: "Aldatmak ve salıvermek"
+    alt: "dīmittō, cōgō, fallō, iungō, iugum"
+    yeni: [dimitto, cogo, fallo, iungo, iugum]
+    cumleler:
+      - "Captīvōs dīmittunt. = Esirleri salıveriyorlar."
+      - "Oculī mē nōn fallunt. = Gözler beni aldatmıyor. | Gözler beni aldatmaz. {oculī=nom.p; mē=acc.s}"
+      - "Equōs ad carrum iungunt. = Atları arabaya bağlıyorlar."
+      - "Ad bellum nōs cōgitis. = Bizi savaşa zorluyorsunuz. {nōs=acc.p}"
+      - "Equī iugum timent. = Atlar boyunduruktan korkuyor. | Atlar boyunduruktan korkuyorlar. {equī=nom.p; iugum=acc.s}"
+      - "Fābula falsa amīcum fefellit. = Sahte bir hikâye arkadaşı aldattı. | Sahte hikâye arkadaşı aldattı. | Yanlış hikâye arkadaşı aldattı."
+      - "Nūntium sine respōnsō dīmīsistis. = Haberciyi cevapsız salıverdiniz. | Haberciyi cevap olmadan salıverdiniz."
+      - "Perīculum nōs ad pugnam coēgit. = Tehlike bizi çarpışmaya zorladı. {perīculum=nom.s; nōs=acc.p}"
+      - "Iugō equōs iungam. = Atları boyundurukla bağlayacağım. | Atları boyundurukla birleştireceğim. {iugō=abl.s}"
+hikaye:
+  ad: Īnsidiae Poenōrum
+  alt: "Salıverilen esir"
+  giris: "Kartacalılar bir Romalı esiri kampına geri gönderiyor. Neden?"
+  cumleler:
+    - "Poenī in silvā īnsidiās parant et captīvum dīmittunt. = Kartacalılar ormanda pusu hazırlıyor ve bir esiri salıveriyor. {poenī=nom.p}"
+    - "Captīvus Rōmānīs dīcit: Via tūta est. = Esir Romalılara diyor: “Yol güvenli.” {rōmānīs=dat.p}"
+    - "Tribūnus verba nōn contemnit, sed rogat: Cūr Poenī tē dīmīsērunt? = Tribün sözleri küçümsemiyor ama soruyor: “Kartacalılar seni neden salıverdi?” {verba=acc.p; poenī=nom.p; tē=acc.s}"
+    - "Captīvus tacet: respōnsum nōn habet. = Esir susuyor: cevabı yok. {respōnsum=acc.s}"
+    - "Tribūnus castra nōn relinquit; virōs prope portam īnstruit. = Tribün kampı terk etmiyor; adamları kapının yakınında diziyor. {castra=acc.p}"
+    - "Poenī adhūc in silvā exspectant; Rōmānōs nōn fefellērunt. = Kartacalılar hâlâ ormanda bekliyor; Romalıları aldatmadılar. {poenī=nom.p}"
+  sorular:
+    - {s: "Kartacalılar esiri neden bırakıyor?", d: "Romalıları ormana çekmek için", y: ["Barış yapmak için", "Kendi esirlerini almak için", "Yiyecekleri bittiği için", "Esir hastalandığı için"]}
+    - {s: "Tribünü kuşkulandıran ne?", d: "Esirin serbest bırakılması", y: ["Esirin yaralı olması", "Ormandan gelen sesler", "Yolun çok uzun olması", "Kapının açık kalması"]}
+    - {s: "Tribün ne yapıyor?", d: "Kampta kalıyor", y: ["Ormana giriyor", "Esiri öldürüyor", "Başka yoldan gidiyor", "Kartacalılara haberci yolluyor"]}

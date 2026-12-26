@@ -1,0 +1,59 @@
+no: 7
+paket: 1
+ad: "Köy ve ova"
+kelimeler:
+  - {k: "vīcus, vīcī", c: m, a: [köy], iz: "İng. vicinity (yakın çevre)"}
+  - {k: "campus, campī", c: m, a: [ova], iz: "kampüs, kamp; İng. campaign"}
+  - {k: "ventus, ventī", c: m, a: [rüzgâr], iz: "ventilasyon; İng. wind"}
+  - {k: "caelum, caelī", c: n, a: [gök], iz: "İt. cielo; İng. celestial"}
+  - {k: "saxum, saxī", c: n, a: [kaya], iz: "taşkıran çiçeği Saxifraga"}
+  - {k: "aedificium, aedificiī", c: n, a: [bina], iz: "İng. edifice"}
+  - {k: "inimīcus, inimīcī", c: m, a: [hasım], iz: "in- + amīcus: dost olmayan; İng. enemy", not: "kişisel düşman; savaştaki düşman hostis'tir"}
+  - {k: "numerus, numerī", c: m, a: [sayı], iz: "numara; İng. number"}
+  - {k: "compleō, complēre, complēvī, complētum", a: [doldurmak], iz: "komple; İng. complete"}
+  - {k: "servō, servāre, servāvī, servātum", a: [kurtarmak, korumak], iz: "konservatif; İng. preserve", not: "tehlikeden sağ salim çıkarmak; līberō zincirden, esaretten kurtarmaktır"}
+dersler:
+  - id: 1
+    ad: "Rüzgârlı ova"
+    alt: "vīcus, campus, ventus, caelum"
+    yeni: [vicus, campus, ventus, caelum, saxum]
+    cumleler:
+      - "In vīcō habitāmus. = Köyde yaşıyoruz. | Bir köyde yaşıyoruz."
+      - "Equōs in campō videō. = Ovada atlar görüyorum. | Ovada atları görüyorum."
+      - "Ventum nōn timētis. = Rüzgârdan korkmuyorsunuz."
+      - "Puer caelum et stēllās spectat. = Çocuk göğü ve yıldızları seyrediyor. {caelum=acc.s}"
+      - "Lupus in saxō sedet. = Kurt kayada oturuyor. | Bir kurt kayada oturuyor."
+      - "Dominus servōs ad vīcum vocāvit. = Efendi köleleri köye çağırdı."
+      - "In campō saxa portābāmus. = Ovada kayalar taşıyorduk. | Ovada kayaları taşıyorduk. {saxa=acc.p}"
+      - "Ventus aquam ad rīpam portat. = Rüzgâr suyu kıyıya taşıyor."
+      - "Caelum spectō et ventum timeō. = Göğü seyrediyorum ve rüzgârdan korkuyorum. {caelum=acc.s}"
+  - id: 2
+    ad: "Binalar ve hasımlar"
+    alt: "aedificium, inimīcus, compleō"
+    yeni: [aedificium, inimicus, numerus, compleo, servo]
+    cumleler:
+      - "Inimīcōs nōn habeō. = Hasımlarım yok."
+      - "Servī aedificia dominī ōrnant. = Köleler efendinin binalarını süslüyor. | Köleler efendinin binalarını süslüyorlar. {servī=nom.p; aedificia=acc.p; dominī=gen.s}"
+      - "Puerī hortum dōnīs complent. = Çocuklar bahçeyi hediyelerle dolduruyor. | Çocuklar bahçeyi hediyelerle dolduruyorlar. {puerī=nom.p; dōnīs=abl.p}"
+      - "Numerum equōrum ignōrāmus. = Atların sayısını bilmiyoruz."
+      - "Amīcī vīcum servāvērunt. = Arkadaşlar köyü kurtardı. | Arkadaşlar köyü kurtardılar. | Arkadaşlar köyü korudu. {amīcī=nom.p}"
+      - "Inimīcum in aedificiō vīdimus. = Binada hasmı gördük. | Binada bir hasım gördük."
+      - "Aqua hortum complēvit. = Su bahçeyi doldurdu."
+      - "Dominus servum servāvit. = Efendi köleyi kurtardı. | Efendi bir köleyi kurtardı."
+      - "Magister numerum puerōrum nūntiat. = Öğretmen çocukların sayısını bildiriyor. | Öğretmen çocukların sayısını haber veriyor."
+hikaye:
+  ad: Ventus et vīcus
+  alt: "Kimsenin inanmadığı çocuk"
+  giris: "Irmağın yanındaki bir köyde bir çocuk, adamların göremediğini görüyor."
+  cumleler:
+    - "Virī vīcī in campō labōrant. = Köyün adamları ovada çalışıyor. {virī=nom.p; vīcī=gen.s}"
+    - "Puer caelum spectat et clāmat: Perīculum videō! = Bir çocuk göğü seyrediyor ve bağırıyor: “Bir tehlike görüyorum!” {caelum=acc.s; perīculum=acc.s}"
+    - "Virī rīdent: Perīculum nōn vidēmus. = Adamlar gülüyor: “Tehlike görmüyoruz.” {virī=nom.p; perīculum=acc.s}"
+    - "Sed puer campum mōnstrat: ventus aquam ad vīcum portat. = Ama çocuk ovayı gösteriyor: rüzgâr suyu köye taşıyor."
+    - "Virī equōs et puerōs vocant. = Adamlar atları ve çocukları çağırıyor. {virī=nom.p}"
+    - "Mox aqua campum complet, sed virī cum puerīs in saxīs sedent. = Az sonra su ovayı dolduruyor ama adamlar çocuklarla kayalarda oturuyor. {virī=nom.p}"
+    - "Puer virōs servāvit. = Çocuk adamları kurtardı."
+  sorular:
+    - {s: "Çocuk “tehlike” deyince adamlar ne yapıyor?", d: "Gülüyorlar", y: ["Susuyorlar", "Kaçıyorlar", "Ağlıyorlar", "Dua ediyorlar"]}
+    - {s: "Tehlike nedir?", d: "Rüzgârın köye taşıdığı su", y: ["Ormandan gelen kurtlar", "Köye yürüyen hasımlar", "Tepeden düşen kayalar", "Tarladan kaçan atlar"]}
+    - {s: "Sonunda adamlar nerede?", d: "Kayalarda", y: ["Tarlada", "Tapınakta", "Ormanda", "Irmakta"]}

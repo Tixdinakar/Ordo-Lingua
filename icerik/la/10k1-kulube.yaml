@@ -1,0 +1,56 @@
+no: 10
+paket: 1
+ad: "Yüksek, geniş, boş"
+kelimeler:
+  - {k: "altus, alta, altum", t: s, a: [yüksek, derin], ile: [saxum, templum, aqua, casa], iz: "İng. altitude; İt. alto", not: "yukarı doğru yüksek, aşağı doğru derin"}
+  - {k: "lātus, lāta, lātum", t: s, a: [geniş], ile: [via, campus, fossa], iz: "İng. latitude"}
+  - {k: "casa, casae", c: f, a: [kulübe], iz: "İt. casa (ev)"}
+  - {k: "tēctum, tēctī", c: n, a: [çatı], iz: "tegō'dan: örten; tıpta tectum mesencephali"}
+  - {k: "tūtus, tūta, tūtum", t: s, a: [güvenli, güvende], ile: [via, casa, oppidum], iz: "İng. tutor (koruyan)"}
+  - {k: "plēnus, plēna, plēnum", t: s, a: [dolu], ile: [casa, forum, hortus], iz: "İt. pieno; İng. plenty"}
+  - {k: "vacuus, vacua, vacuum", t: s, a: [boş], ile: [casa, templum, vicus], iz: "vakum; tıpta vakuol"}
+  - {k: "albus, alba, album", t: s, a: [beyaz], ile: [equus, casa, saxum], iz: "albüm, albino; tıpta linea alba"}
+  - {k: "niger, nigra, nigrum", t: s, a: [siyah, kara], ile: [equus, silva, saxum], iz: "tıpta substantia nigra"}
+  - {k: "pūblicus, pūblica, pūblicum", t: s, a: [kamusal], ile: [aedificium, via, hortus], iz: "İng. public; rēs pūblica (devlet)", not: "halka ait"}
+dersler:
+  - id: 1
+    ad: "Kulübenin çatısı"
+    alt: "altus, lātus, tūtus, casa, tēctum"
+    yeni: [altus, latus, casa, tectum, tutus]
+    cumleler:
+      - "Templum altum est. = Tapınak yüksek. {templum=nom.s}"
+      - "Casa nostra tūta est. = Kulübemiz güvenli. | Bizim kulübemiz güvenli."
+      - "Viae lātae sunt. = Yollar geniş. | Yollar genişler. {viae=nom.p}"
+      - "Puer in altō tēctō sedet. = Çocuk yüksek çatıda oturuyor. | Çocuk yüksek bir çatıda oturuyor."
+      - "Lātum campum vidēmus. = Geniş bir ova görüyoruz. | Geniş ovayı görüyoruz."
+      - "In castellō tūtī sumus. = Kalede güvendeyiz."
+      - "Tēctum casae novum est. = Kulübenin çatısı yeni. {tēctum=nom.s; casae=gen.s}"
+      - "Aqua alta est. = Su derin. | Su yüksek."
+  - id: 2
+    ad: "Dolu ve boş"
+    alt: "plēnus, vacuus, albus, niger"
+    yeni: [plenus, vacuus, albus, niger, publicus]
+    cumleler:
+      - "Forum plēnum est. = Meydan dolu. {forum=nom.s}"
+      - "Casa vacua erat. = Kulübe boştu."
+      - "Equum album habeō. = Beyaz bir atım var. | Beyaz atım var."
+      - "Lupus niger appropinquat. = Siyah kurt yaklaşıyor. | Siyah bir kurt yaklaşıyor. | Kara kurt yaklaşıyor. | Kara bir kurt yaklaşıyor."
+      - "Aedificia pūblica in forō sunt. = Kamusal binalar meydanda. {aedificia=nom.p}"
+      - "Saxa nigra et alba portāmus. = Siyah ve beyaz kayalar taşıyoruz. | Kara ve beyaz kayalar taşıyoruz. | Siyah ve beyaz kayaları taşıyoruz. {saxa=acc.p; nigra=acc.pn; alba=acc.pn}"
+      - "Fossa plēna est, sed castellum vacuum est. = Hendek dolu ama kale boş. {castellum=nom.s; vacuum=nom.sn}"
+      - "Hortum pūblicum amāmus. = Kamusal bahçeyi seviyoruz."
+hikaye:
+  ad: Casa in silvā
+  alt: "Kapısı açık kulübe"
+  giris: "Yolunu kaybetmiş bir çocuk, akşam olurken ormanda bir ışık görüyor."
+  cumleler:
+    - "Casa parva et antīqua in silvā nigrā est. = Kara ormanda küçük ve eski bir kulübe var."
+    - "Puer fessus appropinquat; tēctum videt et laetus est. = Yorgun bir çocuk yaklaşıyor; çatıyı görüyor ve mutlu. {tēctum=acc.s}"
+    - "Casa vacua est, sed mēnsa plēna est. = Kulübe boş ama masa dolu."
+    - "Puer sedet et cōgitat: Hīc tūtus sum. = Çocuk oturuyor ve düşünüyor: “Burada güvendeyim.”"
+    - "Tum lupum album videt et clāmat. = Sonra beyaz bir kurt görüyor ve bağırıyor."
+    - "Mox fēmina appropinquat: Lupus meus bonus est; nōs tē exspectābāmus. = Az sonra bir kadın yaklaşıyor: “Kurdum iyi; biz seni bekliyorduk.” {nōs=nom.p; tē=acc.s}"
+  sorular:
+    - {s: "Çocuk içeri girince ne buluyor?", d: "Hazır bir sofra", y: ["Uyuyan bir kadın", "Boş bir masa", "Eski mektuplar", "Bir yığın odun"]}
+    - {s: "Çocuk neden bağırıyor?", d: "Bir kurt gördüğü için", y: ["Çatı uçtuğu için", "Kadından korktuğu için", "Yolunu bulduğu için", "Çok acıktığı için"]}
+    - {s: "Kadın ne diyor?", d: "Kurdun kendisinin olduğunu", y: ["Çocuğun hemen gitmesi gerektiğini", "Kulübenin kurda ait olduğunu", "Çocuğu hiç beklemediğini", "Ormanın güvenli olmadığını"]}

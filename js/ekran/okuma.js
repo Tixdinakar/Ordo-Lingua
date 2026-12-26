@@ -1,6 +1,6 @@
 // Okuma: kısa metinler. Her kelimeye dokununca karşılığı ve biçimi çıkar.
 import { $, $$, esc, ikon, yb, pencere, bildir, roma } from "../yardim.js";
-import { G, bitti, uniteBitti, siradaki } from "../durum.js";
+import { G, bitti, uniteBitti, siradaki, uniteYer } from "../durum.js";
 import { D, ogeIsle, yerKoy, gunEkle, sureTut, kendiler, kelKoy } from "../depo.js";
 import { uniteyeKadar, uniteYukle, uzunYukle, metinler } from "../kurs.js";
 import { sade } from "../cekirdek/metin.js";
@@ -13,7 +13,7 @@ import { kelimeAc } from "./sozluk.js";
 
 export function okumaEkrani(kap) {
   const K = G.K, L = K.acik.flatMap(u => metinler(u).map(m => [u, m])), s = siradaki(), simdi = s ? s.u.no : 99, simdiki = L.filter(([u]) => u.no <= simdi), sonraki = L.filter(([u]) => u.no > simdi);
-  const liste = L => `<ul class="liste" style="margin-top:14px">${L.map(([u, m]) => `<li><button type="button" data-m="${m.id}" data-no="${u.no}"><span class="g"><span class="yb" lang="${K.kod}" style="font-size:25px;font-weight:650;line-height:1.2;display:block">${esc(m.ad)}</span><small>${m.sinav ? "Okuma sınavı: hiç görmediğin bir metin" : esc(m.alt) + (m.kapali ? ", yardımsız" : "")}.${bitti(m.id) ? " Okudun." : ""}</small><small>${m.nk} kelime. ${roma(u.no)}. ünite, ${esc(u.ad.toLocaleLowerCase("tr"))}</small></span>${ikon(bitti(m.id) ? "onay" : "ileri")}</button></li>`).join("")}</ul>`;
+  const liste = L => `<ul class="liste" style="margin-top:14px">${L.map(([u, m]) => `<li><button type="button" data-m="${m.id}" data-no="${u.no}"><span class="g"><span class="yb" lang="${K.kod}" style="font-size:25px;font-weight:650;line-height:1.2;display:block">${esc(m.ad)}</span><small>${m.sinav ? "Okuma sınavı: hiç görmediğin bir metin" : esc(m.alt) + (m.kapali ? ", yardımsız" : "")}.${bitti(m.id) ? " Okudun." : ""}</small><small>${m.nk} kelime. ${esc(uniteYer(u.no))}, ${esc(u.ad.toLocaleLowerCase("tr"))}</small></span>${ikon(bitti(m.id) ? "onay" : "ileri")}</button></li>`).join("")}</ul>`;
   kap.innerHTML = `<div class="sayfa"><h1>Okuma</h1><p class="soluk">Öğrendiğin kelimelerle yazılmış kısa metinler. Hikâyelerde kelimeler ve Türkçesi, sen soruları çözünce açılır.</p>
     ${simdiki.length ? liste(simdiki) : ""}
     ${sonraki.length ? `<h2>Sırası gelmeyenler</h2><p class="soluk">İstersen şimdi de açabilirsin, bilmediğin kelimeler çıkar.</p>${liste(sonraki)}` : ""}

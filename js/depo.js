@@ -76,7 +76,7 @@ export let YARIM = null;
 export const yarimKoy = y => { YARIM = y; return yaz("yarim", y); };
 
 // ---------- alanlar ----------
-const VARSAYILAN = { dil: "la", dakika: 30, sesli: true, titresim: true, klavye: false, sinavlar: [] };
+const VARSAYILAN = { dil: "la", dakika: 30, sesli: true, titresim: true, klavye: false, sinavlar: [], birak: [] };
 export const ayar = k => P.ayar[k] ? P.ayar[k].v : VARSAYILAN[k];
 export function ayarla(k, v) { P.ayar[k] = { v, at: Date.now() }; kaydet(); }
 export const D = kod => dilBolumu(P, kod || ayar("dil"));

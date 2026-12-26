@@ -340,6 +340,8 @@ def coz(yer, la, ipucu, dizin, bilinen):
         b = p[0]
         ad = [(w, e) for x in dict.fromkeys([b, b[0].lower() + b[1:]]) for w, e in dizin.get(x, [])]
         ad = [a for a in ad if a[0] in bilinen]
+        if i and b[0].isupper() and not re.search(r"[.:?!]", par[i - 1][3]):      # cümle içindeki Poenīs Kartacalılardır, poenīs cezalar
+            ad = [a for a in ad if a in dizin.get(b, [])] or ad
         if not ad:
             uz = {x for x in dizin if L.kisalt(x).lower() == L.kisalt(b).lower()}
             gec = {w for x in uz for w, _ in dizin[x]}
@@ -498,6 +500,12 @@ def yerinde(par, c, tr, tek=()):
             continue
         f = next((W[q[1]] for j, q in enumerate(par) if c[j] == c[i] and j > i and W[q[1]]["t"] == "f"), None) \
             or next((W[q[1]] for j, q in reversed(list(enumerate(par))) if c[j] == c[i] and W[q[1]]["t"] == "f"), None)
+        if w["id"] in T.SAATI and a == "abl" and not edat(par, i):      # prīmā hōrā: ilk saatte
+            p.append(T.yer_bicim(w["tr"][b], "loc"))
+            continue
+        if w["t"] == "i" and a == "abl" and f and f["id"] in T.YERLES and edat(par, i) == "in" and re.search(r"\b" + re.escape(x := T.yer_bicim(w["tr"][b], "dat")) + r"\b", tr[0]):
+            p.append(x)
+            continue
         if w["t"] == "i" and a == "acc" and f and f.get("yh") and not edat(par, i):
             p.append(w["tr"][b][L.HAL.index(f["yh"])].split(" / ")[-1])
         elif w["t"] == "i" and i and (e := T.edat_hal(edat(par, i), a, edg))[0] not in ("", "loc", "ile"):      # ad oppidum: şehre, sine tē: sensiz, in silvam: ormanın içine
@@ -664,6 +672,8 @@ def tablo(yer, komut):
 
 def not_html(yer, s):
     o = []
+    if not s.strip():
+        return ""
     for b in re.split(r"\n\s*\n", s.strip()):
         st = [x.strip() for x in b.split("\n")]
         if st[0].startswith("## "):
@@ -722,6 +732,10 @@ def kurs(kod):
     for p in sorted(kl.glob("[0-9]*.yaml")):
         u = oku(p)
         u["_ad"] = p.name
+        if u.get("paket"):                                   # kelime paketi: no'su bağlı olduğu ünite; sırada ondan sonra gelir (5.01, 5.02 …)
+            u["uno"], u["no"] = u["no"], round(u["no"] + u["paket"] / 100, 2)
+            if u.get("noktalar") or u.get("not") or u.get("edilgen"):
+                hata(p.name, "kelime paketi gramer öğretmez (noktalar, not, edilgen olmaz)")
         dosya[u["no"]] = u
     EDILGEN.clear()
     for u in dosya.values():
@@ -749,11 +763,13 @@ def kurs(kod):
         for x in w.get("il", []):
             if x not in W or W[x]["t"] != "i":
                 hata("sıfat", f"{w['l']}: ile listesindeki isim yok: {x}")
-    bilinen, unite_d, gorulen, kul = {i for i, w in W.items() if w.get("oz")}, {}, {}, {}
+    uniteli, unite_d, gorulen, kul = {i for i, w in W.items() if w.get("oz")}, {}, {}, {}
+    paketli = set(uniteli)                                   # paketler geçilebilir: ünitelerin cümlelerinde paket kelimesi olmaz, tersi olur
     for no, u in sorted(dosya.items()):
-        yer = u["_ad"]
+        yer, pk = u["_ad"], u.get("paket")
+        bilinen = paketli if pk else uniteli
         kendi = [i for i, w in W.items() if w["u"] == no]
-        o = {"id": f"{kod}{no:02d}", "no": no, "not": not_html(yer, u["not"]), "kaynak": u.get("kaynak", {}),
+        o = {"id": f"{kod}{u['uno']:02d}k{pk}" if pk else f"{kod}{no:02d}", "no": no, "not": not_html(yer, u.get("not") or ""), "kaynak": u.get("kaynak", {}),
              "nokta": u.get("noktalar", []), "kelime": [W[i] for i in kendi], "cumle": [], "ders": []}
         ogretilen, kim = [], set()
         for d in u["dersler"]:
@@ -767,6 +783,7 @@ def kurs(kod):
                     continue
                 ogretilen.append(w)
                 bilinen.add(w)
+                paketli.add(w)
             dd = {"id": f"{o['id']}-{d['id']}", "ad": d["ad"], "alt": d.get("alt", ""), "yeni": d.get("yeni", []), "n": d.get("noktalar", []), "c": []}
             for n in dd["n"]:
                 if n not in noktalar:
@@ -806,7 +823,7 @@ def kurs(kod):
                       "soru": [soru(y2, s, noktalar) for s in m.get("sorular", [])]}
             if tur != "metin":                               # kelimeler ve çeviri sorular çözülene kadar kapalı
                 o[tur]["kapali"] = 1
-                nk, (az, cok) = sum(len(c["p"]) for c in o[tur]["cumle"]), (60, 150) if tur == "hikaye" else (85, 160)
+                nk, (az, cok) = sum(len(c["p"]) for c in o[tur]["cumle"]), (30, 80) if pk else (60, 150) if tur == "hikaye" else (85, 160)
                 if not az <= nk <= cok:
                     uyar(y2, f"{nk} kelime; {az}–{cok} arası olmalı")
             if tur == "okuma":                               # görülmemiş metin: önceki hiçbir cümle geçmez
@@ -818,6 +835,19 @@ def kurs(kod):
                 gorulen[c["id"]] = y2
         unite_d[no] = o
         sozluk += [{"id": w["id"], "l": w["l"], "a": w["a"], "u": no, **({"oz": 1} if w.get("oz") else {})} for w in o["kelime"]]
+    def yola(x, d):
+        """Yolda görünen özet: adımlar, metinler, sayılar; ünitenin dosyası ayrıca iner."""
+        x["id"] = d["id"]
+        x["ders"] = [{"id": e["id"], "ad": e["ad"], "alt": e["alt"]} for e in d["ders"]]
+        for tur, _ in METIN:
+            if tur in d:
+                x[tur] = {a: d[tur][a] for a in ("id", "ad", "alt", "kapali", "sinav") if a in d[tur]} | {"ns": len(d[tur]["soru"]), "nk": sum(len(c["p"]) for c in d[tur]["cumle"])}
+        x["nk"], x["nc"] = sum(1 for w in d["kelime"] if not w.get("oz")), len(d["cumle"])
+        j = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+        dosyalar[f"{kod}/{d['id']}.json"] = j
+        x["h"] = ozet(j)
+        return x
+
     out = {"kod": kod, "yol": k["yol"], "birim": k["birim"], "liste": k.get("liste", ""), "nokta": [], "kelime": sozluk, "bolum": []}
     dosyalar = {}
     for b in k["bolumler"]:
@@ -829,19 +859,15 @@ def kurs(kod):
                     x[a] = u[a]
             d = unite_d.get(u["no"])
             if d:
-                x["id"] = d["id"]
-                x["ders"] = [{"id": e["id"], "ad": e["ad"], "alt": e["alt"]} for e in d["ders"]]
-                for tur, _ in METIN:
-                    if tur in d:
-                        x[tur] = {a: d[tur][a] for a in ("id", "ad", "alt", "kapali", "sinav") if a in d[tur]} | {"ns": len(d[tur]["soru"]), "nk": sum(len(c["p"]) for c in d[tur]["cumle"])}
-                x["nk"], x["nc"] = sum(1 for w in d["kelime"] if not w.get("oz")), len(d["cumle"])
-                j = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
-                dosyalar[f"{kod}/{d['id']}.json"] = j
-                x["h"] = ozet(j)
+                yola(x, d)
                 out["nokta"] += [{**n, "u": u["no"]} for n in d["nokta"]]
             elif u.get("cevik"):
                 x["cevik"] = u["cevik"]
             bb["unite"].append(x)
+            for n, p in dosya.items():
+                if p.get("uno") == u["no"]:
+                    bb["unite"].append(yola({"no": n, "pk": 1, "ad": p["ad"]}, unite_d[n]))
+            bb["unite"].sort(key=lambda x: x["no"])
         out["bolum"].append(bb)
     out["oku"] = []                                          # uzun metinler: oku.py denetleyip yazar
     for p in sorted((kl / "oku").glob("*.yaml")):
@@ -854,11 +880,11 @@ def kurs(kod):
         dosyalar[f"{kod}/o-{m['id']}.json"] = j
         out["oku"].append({**{a: m[a] for a in ("id", "ad", "tr", "yazar", "yer", "alt")}, "sira": o["sira"], "h": ozet(j), "nk": sum(len(c["p"]) for b in m["bolum"] for c in b["c"]), "b": [[b["no"], b["ad"], len(b["c"])] for b in m["bolum"]]})
     out["oku"].sort(key=lambda x: x["sira"])
-    eksik = set(unite_d) - {u["no"] for b in k["bolumler"] for u in b["uniteler"]}
+    eksik = {u.get("uno", n) for n, u in dosya.items()} - {u["no"] for b in k["bolumler"] for u in b["uniteler"]}
     if eksik:
         hata("kurs.yaml", f"ünite iskelette yok: {sorted(eksik)}")
     dosyalar[f"{kod}/kurs.json"] = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
-    say = {"unite": len(unite_d), "kelime": sum(1 for w in W.values() if not w.get("oz")), "cumle": len(gorulen),
+    say = {"unite": sum(not u.get("paket") for u in dosya.values()), "paket": sum(bool(u.get("paket")) for u in dosya.values()), "kelime": sum(1 for w in W.values() if not w.get("oz")), "cumle": len(gorulen),
            "soru": sum(len(d.get("soru", [])) for u in unite_d.values() for d in u["ders"]), "metin": sum(t in u for u in unite_d.values() for t, _ in METIN)}
     return dosyalar, say
 

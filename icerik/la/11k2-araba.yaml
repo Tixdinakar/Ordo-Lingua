@@ -1,0 +1,60 @@
+no: 11
+paket: 2
+ad: "Araba ve çapa"
+kelimeler:
+  - {k: "ascendō, ascendere, ascendī, ascēnsum", a: [tırmanmak], yh: dat, iz: "tıpta colon ascendens; asansör", not: "accusativus alır: saxum ascendit, kayaya tırmanıyor"}
+  - {k: "dēscendō, dēscendere, dēscendī, dēscēnsum", a: [inmek], iz: "tıpta colon descendens"}
+  - {k: "cōnsistō, cōnsistere, cōnstitī", a: [durmak], not: "yürürken durup kalmak; stō ayakta durmaktır"}
+  - {k: "carrus, carrī", c: m, a: [araba], iz: "İng. car; Galyalıların iki tekerlekli arabası"}
+  - {k: "vēndō, vēndere, vēndidī, vēnditum", a: [satmak], iz: "İng. vendor"}
+  - {k: "caedō, caedere, cecīdī, caesum", a: [kesmek], iz: "tıpta insizyon, sezaryen"}
+  - {k: "āmittō, āmittere, āmīsī, āmissum", a: [yitirmek], not: "elinden kaçırmak, yitirmek"}
+  - {k: "agō, agere, ēgī, āctum", a: [sürmek, yapmak], iz: "ajan, aktif; tıpta agonist", not: "hayvan sürmek, araba sürmek; iş yapmak"}
+  - {k: "solvō, solvere, solvī, solūtum", a: [çözmek], iz: "solüsyon; İng. solve", not: "ancoram solvere: demir almak"}
+  - {k: "ancora, ancorae", c: f, a: [çapa], iz: "İng. anchor"}
+dersler:
+  - id: 1
+    ad: "Yokuş yukarı"
+    alt: "ascendō, dēscendō, cōnsistō, carrus"
+    yeni: [ascendo, descendo, consisto, carrus, vendo]
+    cumleler:
+      - "Altum saxum ascendō. = Yüksek kayaya tırmanıyorum. | Yüksek bir kayaya tırmanıyorum. {saxum=acc.s; altum=acc.sn}"
+      - "Ex carrō dēscendunt. = Arabadan iniyorlar."
+      - "Carrus in viā cōnsistit. = Araba yolda duruyor. | Bir araba yolda duruyor."
+      - "Agricola equum vēndit. = Çiftçi atı satıyor. | Çiftçi bir at satıyor."
+      - "Cūr hīc cōnsistimus? = Neden burada duruyoruz? | Burada neden duruyoruz? | Niçin burada duruyoruz?"
+      - "Casam nostram nōn vēndēmus. = Kulübemizi satmayacağız. | Bizim kulübemizi satmayacağız."
+      - "Puerī tēctum ascendent, sed nōn dēscendent. = Çocuklar çatıya tırmanacak ama inmeyecek. | Çocuklar çatıya tırmanacaklar ama inmeyecekler. {puerī=nom.p; tēctum=acc.s}"
+      - "Prope templum cōnstitērunt. = Tapınağın yakınında durdular."
+      - "Carrōs vīnō complēbant. = Arabaları şarapla dolduruyorlardı. {vīnō=abl.s}"
+  - id: 2
+    ad: "Denizcinin çapası"
+    alt: "agō, solvō, āmittō, caedō, ancora"
+    yeni: [caedo, amitto, ago, solvo, ancora]
+    cumleler:
+      - "Nautae ancoram solvunt. = Denizciler çapayı çözüyor. | Denizciler çapayı çözüyorlar. {nautae=nom.p}"
+      - "Puer equōs ad aquam agit. = Çocuk atları suya sürüyor."
+      - "Nummōs āmīsī. = Sikkeleri yitirdim."
+      - "Virī silvam caedunt. = Adamlar ormanı kesiyor. | Adamlar ormanı kesiyorlar. {virī=nom.p}"
+      - "Ancoram in aquā āmīsērunt. = Çapayı suda yitirdiler."
+      - "Agricola lupōs ex agrō ēgit. = Çiftçi kurtları tarladan sürdü."
+      - "Captīvōs solvam. = Esirleri çözeceğim."
+      - "Saxum gladiō nōn caeditis. = Kayayı kılıçla kesmiyorsunuz. {saxum=acc.s; gladiō=abl.s}"
+      - "Victōriam nōn āmittēmus. = Zaferi yitirmeyeceğiz."
+hikaye:
+  ad: Carrus agricolae
+  alt: "Çamura saplanan araba"
+  giris: "Çiftçi şehre şarap götürüyor. Yağmurdan sonra yol çamur içinde."
+  cumleler:
+    - "Agricola carrum ad forum agit; ibi vīnum vēndet. = Çiftçi arabayı meydana sürüyor; orada şarap satacak. {vīnum=acc.s}"
+    - "In viā angustā carrus cōnsistit. = Dar yolda araba duruyor."
+    - "Agricola sedet et flet: Cūr amīcī meī mē nōn iuvant? = Çiftçi oturuyor ve ağlıyor: “Neden arkadaşlarım bana yardım etmiyor?” {amīcī=nom.p; meī=nom.pm; mē=acc.s}"
+    - "Tum vir ex altō saxō dēscendit et respondet: Verba tua carrum nōn agent. = Sonra bir adam yüksek bir kayadan iniyor ve cevap veriyor: “Sözlerin arabayı sürmeyecek.” {dēscendit=praes.3s; verba=nom.p; tua=nom.pn}"
+    - "Agricola surgit et carrum bracchiīs agit, sed equī nōn currunt. = Çiftçi kalkıyor ve arabayı kollarıyla sürüyor ama atlar koşmuyor. {bracchiīs=abl.p; equī=nom.p}"
+    - "Vir rīdet: Nunc ego quoque tē iuvābō. = Adam gülüyor: “Şimdi ben de sana yardım edeceğim.” {tē=acc.s}"
+  sorular:
+    - {s: "Çiftçi şehre neden gidiyor?", d: "Şarap satmaya", y: ["Araba almaya", "Arkadaşlarını görmeye", "Atlarını satmaya", "Doktora gitmeye"]}
+    - {s: "Araba durunca çiftçi ilk ne yapıyor?", d: "Oturup ağlıyor", y: ["Arabayı itiyor", "Atları çözüyor", "Şarabı döküyor", "Köye yürüyor"]}
+    - {s: "Adam ne zaman yardım edeceğini söylüyor?", d: "Çiftçi işe girişince", y: ["Çiftçi para verince", "Atlar kaçınca", "Çiftçi susunca", "Başkaları gelince"]}
+  son: >-
+    Aisopos'un masallarından biri. Babrius'un anlattığında (20) çiftçinin arabası çukura düşer, çağırdığı yardımcı da Herkül'dür: önce tekerleğe el at, tanrılara sonra yalvar.

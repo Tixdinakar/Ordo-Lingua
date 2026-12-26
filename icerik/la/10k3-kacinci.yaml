@@ -1,0 +1,57 @@
+no: 10
+paket: 3
+ad: "Kaçıncı?"
+kelimeler:
+  - {k: "prīmus, prīma, prīmum", t: s, a: [ilk, birinci], ile: [hora, epistula, filius], iz: "İng. prime; tıpta digitus primus"}
+  - {k: "secundus, secunda, secundum", t: s, a: [ikinci], ile: [hora, epistula, filius], iz: "sekonder; İng. second"}
+  - {k: "tertius, tertia, tertium", t: s, a: [üçüncü], ile: [hora, epistula, filius], iz: "tersiyer"}
+  - {k: "quārtus, quārta, quārtum", t: s, a: [dördüncü], ile: [hora, epistula, filius], iz: "çeyrek: İng. quarter; tıpta ventriculus quartus"}
+  - {k: "hōra, hōrae", c: f, a: [saat], iz: "İt. ora; İng. hour", not: "Romalı gün doğumundan batımına kadarki zamanı 12 saate bölerdi"}
+  - {k: "certus, certa, certum", t: s, a: [kesin], ile: [responsum, victoria, periculum], iz: "sertifika; İng. certain"}
+  - {k: "vērus, vēra, vērum", t: s, a: [doğru, gerçek], ile: [amicus, verbum, fabula], iz: "İng. very, verify"}
+  - {k: "falsus, falsa, falsum", t: s, a: [yanlış, sahte], ile: [verbum, nummus, fabula], iz: "İng. false"}
+  - {k: "reliquus, reliqua, reliquum", t: s, a: ["geri kalan", kalan], ile: [servus, equus, vinum], iz: "relinquō'dan; İng. relic"}
+  - {k: "proximus, proxima, proximum", t: s, a: ["en yakın"], ile: [vicus, casa, oppidum], iz: "tıpta proksimal; prope'nin en üstü"}
+dersler:
+  - id: 1
+    ad: "Birinci, ikinci, üçüncü"
+    alt: "prīmus, secundus, tertius, quārtus"
+    yeni: [primus, secundus, tertius, quartus, hora]
+    cumleler:
+      - "Secundam epistulam exspectō. = İkinci mektubu bekliyorum."
+      - "Prīmā hōrā labōrāmus. = İlk saatte çalışıyoruz. | Birinci saatte çalışıyoruz."
+      - "Tertius fīlius poēta est. = Üçüncü oğul şair. | Üçüncü oğlu şair."
+      - "Hōra quārta longa est. = Dördüncü saat uzun."
+      - "Prīmum verbum fābulae ignōrō. = Hikâyenin ilk sözünü bilmiyorum. | Hikâyenin ilk kelimesini bilmiyorum. {verbum=acc.s; fābulae=gen.s; prīmum=acc.sn}"
+      - "Fābula secunda iūcunda est. = İkinci hikâye hoş."
+      - "Tertiam et quārtam viam explōrant. = Üçüncü ve dördüncü yolu araştırıyorlar."
+      - "Secundā hōrā ad forum ambulābimus. = İkinci saatte meydana yürüyeceğiz."
+  - id: 2
+    ad: "Doğru mu, sahte mi?"
+    alt: "certus, vērus, falsus, reliquus"
+    yeni: [certus, verus, falsus, reliquus, proximus]
+    cumleler:
+      - "Respōnsum certum habeō. = Kesin bir cevabım var. | Kesin cevabım var. {respōnsum=acc.s; certum=acc.sn}"
+      - "Ad proximum vīcum ambulāmus. = En yakın köye yürüyoruz."
+      - "Verba tua vēra sunt. = Sözlerin doğru. | Senin sözlerin doğru. | Sözlerin gerçek. {verba=nom.p}"
+      - "Nummōs falsōs habēs. = Sahte sikkelerin var."
+      - "Reliquī servī in agrō sunt. = Geri kalan köleler tarlada. | Kalan köleler tarlada. {servī=nom.p}"
+      - "Amīcōs vērōs semper servāmus. = Gerçek arkadaşları her zaman koruyoruz. | Gerçek dostları her zaman koruruz."
+      - "Victōria certa nōn est. = Zafer kesin değil."
+      - "Fābula falsa est. = Hikâye yanlış. | Hikâye sahte."
+      - "Reliquōs equōs exercent. = Kalan atları çalıştırıyorlar. | Geri kalan atları çalıştırıyorlar."
+      - "In proximā casā habitant. = En yakın kulübede yaşıyorlar."
+hikaye:
+  ad: Tertius fīlius
+  alt: "Kulübeyi dolduran"
+  giris: "Yaşlı bir çiftçinin üç oğlu var. Kulübesini, onu doldurabilen oğluna bırakacak."
+  cumleler:
+    - "Agricola fīliōs convocat: Casam meam complēbitis! = Çiftçi oğullarını toplantıya çağırıyor: “Kulübemi dolduracaksınız!”"
+    - "Prīmus fīlius saxa portat, sed casa plēna nōn est. = Birinci oğul kayalar taşıyor ama kulübe dolu değil. {saxa=acc.p}"
+    - "Secundus fīlius aquam portat, sed aqua in casā nōn manet. = İkinci oğul su taşıyor ama su kulübede kalmıyor."
+    - "Tertius fīlius in casā stat et cantat. = Üçüncü oğul kulübede ayakta duruyor ve şarkı söylüyor."
+    - "Verba iūcunda casam complent; agricola laetus est. = Hoş sözler kulübeyi dolduruyor; çiftçi mutlu. {verba=nom.p; iūcunda=nom.pn}"
+    - "Tertium fīlium laudat: Respōnsum tuum bonum est. = Üçüncü oğlunu övüyor: “Cevabın iyi.” {respōnsum=nom.s}"
+  sorular:
+    - {s: "İkinci oğul neden başaramıyor?", d: "Su kulübede durmuyor", y: ["Kayalar yetmiyor", "Su çok uzakta", "Kulübe çok küçük", "Babası onu dinlemiyor"]}
+    - {s: "Üçüncü oğul kulübeyi neyle dolduruyor?", d: "Şarkıyla", y: ["Suyla", "Kayalarla", "Arkadaşlarıyla", "Işıkla"]}

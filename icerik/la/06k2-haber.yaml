@@ -1,0 +1,58 @@
+no: 6
+paket: 2
+ad: "Haber ve görüş"
+kelimeler:
+  - {k: "littera, litterae", c: f, a: [harf], iz: "literatür; İng. letter", not: "çoğulu litterae “mektup” ve “edebiyat” da demektir"}
+  - {k: "prōvincia, prōvinciae", c: f, a: [eyalet], iz: "İng. province; Fransa'daki Provence, Roma'nın eyaletiydi"}
+  - {k: "nūntiō, nūntiāre, nūntiāvī, nūntiātum", a: ["haber vermek", bildirmek], iz: "İng. announce"}
+  - {k: "convocō, convocāre, convocāvī, convocātum", a: ["toplantıya çağırmak"], iz: "con- (birlikte) + vocō"}
+  - {k: "appellō, appellāre, appellāvī, appellātum", a: [seslenmek], yh: dat, iz: "İng. appeal", not: "accusativus alır; “adlandırmak” da demektir"}
+  - {k: "sententia, sententiae", c: f, a: [görüş, karar], iz: "İng. sentence (hem hüküm hem cümle)"}
+  - {k: "memoria, memoriae", c: f, a: [hatıra, hafıza], iz: "İng. memory"}
+  - {k: "dēlectō, dēlectāre, dēlectāvī, dēlectātum", a: [eğlendirmek], iz: "İng. delight"}
+  - {k: "iuvō, iuvāre, iūvī, iūtum", a: ["yardım etmek"], yh: dat, iz: "tıpta adjuvan (yardımcı tedavi)", not: "accusativus alır: puellam iuvat, kıza yardım ediyor"}
+  - {k: "negō, negāre, negāvī, negātum", a: ["inkâr etmek"], iz: "negatif; İng. deny"}
+dersler:
+  - id: 1
+    ad: "Eyaletten haber"
+    alt: "littera, prōvincia, nūntiō"
+    yeni: [littera, provincia, nuntio, convoco, appello]
+    cumleler:
+      - "Puella litterās in aquā videt. = Kız suda harfler görüyor. | Kız suda harfleri görüyor."
+      - "Nautae in prōvinciā habitant. = Denizciler eyalette yaşıyor. | Denizciler eyalette yaşıyorlar. {nautae=nom.p}"
+      - "Nauta fēminīs pugnam nūntiat. = Denizci kadınlara çarpışmayı bildiriyor. | Denizci kadınlara çarpışmayı haber veriyor. {fēminīs=dat.p}"
+      - "Rēgīna agricolās convocat. = Kraliçe çiftçileri toplantıya çağırıyor."
+      - "Puellam in silvā appellāvī. = Ormanda kıza seslendim. | Ormanda bir kıza seslendim."
+      - "Agricolae prōvinciam amant, sed poenam timent. = Çiftçiler eyaleti seviyor ama cezadan korkuyor. | Çiftçiler eyaleti seviyorlar ama cezadan korkuyorlar. {agricolae=nom.p}"
+      - "Litterās epistulae spectābat. = Mektubun harflerini seyrediyordu. {epistulae=gen.s}"
+      - "Mox nautās convocābimus. = Yakında denizcileri toplantıya çağıracağız. | Az sonra denizcileri toplantıya çağıracağız."
+      - "Rēgīnam nōn appellātis. = Kraliçeye seslenmiyorsunuz."
+  - id: 2
+    ad: "Ne düşünüyorsun?"
+    alt: "sententia, memoria, iuvō, negō"
+    yeni: [sententia, memoria, delecto, iuvo, nego]
+    cumleler:
+      - "Fābulae puellās dēlectant. = Hikâyeler kızları eğlendiriyor. | Hikâyeler kızları eğlendirir. {fābulae=nom.p}"
+      - "Agricolam iuvāmus. = Çiftçiye yardım ediyoruz. | Bir çiftçiye yardım ediyoruz."
+      - "Nauta iniūriam negat. = Denizci haksızlığı inkâr ediyor."
+      - "Sententiam rēgīnae nōn laudō. = Kraliçenin görüşünü övmüyorum. | Kraliçenin kararını övmüyorum. {rēgīnae=gen.s}"
+      - "Nautae memoriam pugnae timent. = Denizciler çarpışmanın hatırasından korkuyor. | Denizciler çarpışmanın hatırasından korkuyorlar. {nautae=nom.p; pugnae=gen.s}"
+      - "Puella sententiam fēminae nūntiāvit. = Kız kadının görüşünü bildirdi. | Kız kadının kararını bildirdi. {fēminae=gen.s}"
+      - "Mox nautās iuvābunt. = Yakında denizcilere yardım edecekler. | Az sonra denizcilere yardım edecekler."
+      - "Memoria fābulae fēminam dēlectābat. = Hikâyenin hatırası kadını eğlendiriyordu. {fābulae=gen.s}"
+      - "Causam īrae nōn negābō. = Öfkenin nedenini inkâr etmeyeceğim. {īrae=gen.s}"
+hikaye:
+  ad: Sententia rēgīnae
+  alt: "İnkâr eden denizci"
+  giris: "Kraliçe eyalette yargıçlık da yapıyor. Bugün önüne bir şikâyet geliyor."
+  cumleler:
+    - "Rēgīna agricolās et nautās prōvinciae convocat. = Kraliçe eyaletin çiftçilerini ve denizcilerini toplantıya çağırıyor. {prōvinciae=gen.s}"
+    - "Fēmina iniūriam nūntiat: Nauta agricolam vulnerāvit. = Bir kadın haksızlığı bildiriyor: “Bir denizci bir çiftçiyi yaraladı.”"
+    - "Nauta negat. = Denizci inkâr ediyor."
+    - "Puella rēgīnam appellat et epistulam mōnstrat: In epistulā nauta iniūriam nārrat. = Bir kız kraliçeye sesleniyor ve bir mektup gösteriyor: “Mektupta denizci haksızlığı anlatıyor.”"
+    - "Iam nauta tacet. = Artık denizci susuyor."
+    - "Rēgīna sententiam nūntiat: Nauta agricolam cūrābit et agricolae cēnam parābit. = Kraliçe kararı bildiriyor: “Denizci çiftçiye bakacak ve çiftçiye yemek hazırlayacak.” {agricolae=dat.s}"
+  sorular:
+    - {s: "Denizci neyle suçlanıyor?", d: "Bir çiftçiyi yaralamakla", y: ["Bir mektubu yırtmakla", "Bir kadını korkutmakla", "Kraliçeye itaat etmemekle", "Eyaletten kaçmakla"]}
+    - {s: "Denizciyi susturan ne oluyor?", d: "Kızın gösterdiği mektup", y: ["Kadının anlattıkları", "Kraliçenin öfkesi", "Çiftçinin cevabı", "Ceza korkusu"]}
+    - {s: "Kraliçe neye karar veriyor?", d: "Denizcinin çiftçiye bakmasına", y: ["Denizcinin eyaletten gitmesine", "Çiftçinin denizciyi bağışlamasına", "Kızın çiftçiye bakmasına", "Kadının yemek hazırlamasına"]}

@@ -1,0 +1,60 @@
+no: 9
+paket: 2
+ad: "Yargı ve cevap"
+kelimeler:
+  - {k: "respōnsum, respōnsī", c: n, a: [cevap], iz: "respondeō'dan; İng. response"}
+  - {k: "iūdicium, iūdiciī", c: n, a: [yargı, mahkeme], iz: "İng. judicial"}
+  - {k: "supplicium, suppliciī", c: n, a: [idam], not: "ölüm cezası"}
+  - {k: "pretium, pretiī", c: n, a: [fiyat], iz: "İng. price, precious"}
+  - {k: "sustineō, sustinēre, sustinuī, sustentum", a: [dayanmak], yh: dat, iz: "İng. sustain", not: "accusativus alır: altında durup taşımak, dayanmak"}
+  - {k: "impetrō, impetrāre, impetrāvī, impetrātum", a: ["elde etmek"], not: "isteyerek, rica ederek almak"}
+  - {k: "temptō, temptāre, temptāvī, temptātum", a: [denemek], iz: "İng. attempt, tempt"}
+  - {k: "incitō, incitāre, incitāvī, incitātum", a: [kışkırtmak, "teşvik etmek"], iz: "İng. incite"}
+  - {k: "occultō, occultāre, occultāvī, occultātum", a: [gizlemek], iz: "tıpta okült kanama (gizli kanama)"}
+  - {k: "exerceō, exercēre, exercuī, exercitum", a: [çalıştırmak], iz: "egzersiz; exercitus (ordu: çalıştırılmış)"}
+dersler:
+  - id: 1
+    ad: "Mahkemede"
+    alt: "respōnsum, iūdicium, supplicium"
+    yeni: [responsum, iudicium, supplicium, pretium, sustineo]
+    cumleler:
+      - "Respōnsum exspectō. = Cevabı bekliyorum. | Cevap bekliyorum. | Bir cevap bekliyorum. {respōnsum=acc.s}"
+      - "Iūdicium nōn timēmus. = Yargıdan korkmuyoruz. | Mahkemeden korkmuyoruz. {iūdicium=acc.s}"
+      - "Īram dominī sustineō. = Efendinin öfkesine dayanıyorum. {dominī=gen.s}"
+      - "Pretium vīnī ignōrāmus. = Şarabın fiyatını bilmiyoruz. {pretium=acc.s}"
+      - "Supplicium servī nōs perturbat. = Kölenin idamı bizi telaşlandırıyor. {supplicium=nom.s; servī=gen.s; nōs=acc.p}"
+      - "Respōnsum poētae mē dēlectat. = Şairin cevabı beni eğlendiriyor. {respōnsum=nom.s; poētae=gen.s; mē=acc.s}"
+      - "Iūdicium rēgīnae exspectant. = Kraliçenin yargısını bekliyorlar. {iūdicium=acc.s; rēgīnae=gen.s}"
+      - "Vōbīscum perīcula sustinēbō. = Sizinle tehlikelere dayanacağım. {perīcula=acc.p}"
+      - "Nauta pretium nōn probat. = Denizci fiyatı onaylamıyor. {pretium=acc.s}"
+      - "Supplicium timēbant. = İdamdan korkuyorlardı. {supplicium=acc.s}"
+  - id: 2
+    ad: "Denemek ve elde etmek"
+    alt: "temptō, impetrō, incitō, occultō"
+    yeni: [impetro, tempto, incito, occulto, exerceo]
+    cumleler:
+      - "Arma in hortō occultāmus. = Silahları bahçede gizliyoruz. {arma=acc.p}"
+      - "Stīpendium impetrāvimus. = Ücreti elde ettik. {stīpendium=acc.s}"
+      - "Tribūnus virōs ad pugnam incitat. = Tribün adamları çarpışmaya kışkırtıyor. | Tribün adamları çarpışmaya teşvik ediyor."
+      - "Nautae viam temptāvērunt. = Denizciler yolu denedi. | Denizciler yolu denediler. {nautae=nom.p}"
+      - "Magister discipulōs semper exercet. = Öğretmen öğrencileri her zaman çalıştırıyor. | Öğretmen öğrencileri hep çalıştırıyor."
+      - "Puer sē in silvā occultat. = Çocuk kendini ormanda gizliyor. {sē=acc.s}"
+      - "Beneficium nōn impetrābis. = İyilik elde etmeyeceksin. | Bir iyilik elde etmeyeceksin. {beneficium=acc.s}"
+      - "Equōs in campō exercēbant. = Atları ovada çalıştırıyorlardı."
+      - "Verba poētae nōs incitant. = Şairin sözleri bizi teşvik ediyor. | Şairin sözleri bizi kışkırtıyor. {verba=nom.p; poētae=gen.s; nōs=acc.p}"
+      - "Gladium temptō. = Kılıcı deniyorum. | Bir kılıç deniyorum."
+hikaye:
+  ad: Respōnsum servī
+  alt: "Bahçedeki hediye"
+  giris: "Efendinin değerli bir hediyesi kaybolmuş. Kölesini mahkemeye veriyor; yargıç kraliçe."
+  cumleler:
+    - "Servus dōnum dominī in hortō occultāvit. = Köle efendinin hediyesini bahçede gizledi. {dōnum=acc.s; dominī=gen.s}"
+    - "Dominus servum accūsat et supplicium postulat. = Efendi köleyi suçluyor ve idam talep ediyor. {supplicium=acc.s}"
+    - "Servus īram dominī sustinet et iūdicium exspectat. = Köle efendinin öfkesine dayanıyor ve yargıyı bekliyor. {dominī=gen.s; iūdicium=acc.s}"
+    - "Rēgīna respōnsum postulat. = Kraliçe bir cevap talep ediyor. {respōnsum=acc.s}"
+    - "Servus respondet: Inimīcī circum vīllam erant; dōnum dominī in hortō servāvī. = Köle cevap veriyor: “Hasımlar villanın çevresindeydi; efendinin hediyesini bahçede korudum.” {inimīcī=nom.p; dōnum=acc.s; dominī=gen.s}"
+    - "Rēgīna rīdet et servum līberat. = Kraliçe gülüyor ve köleyi özgür bırakıyor."
+  sorular:
+    - {s: "Efendi ne istiyor?", d: "Kölenin idamını", y: ["Hediyenin fiyatını", "Kölenin satılmasını", "Yeni bir hediye", "Bahçenin aranmasını"]}
+    - {s: "Köle hediyeyi nereye koymuş?", d: "Efendisinin bahçesine", y: ["Kraliçenin villasına", "Kendi yatağına", "Köyün tapınağına", "Ormandaki kulübeye"]}
+    - {s: "Kraliçe ne yapıyor?", d: "Köleyi serbest bırakıyor", y: ["Köleyi cezalandırıyor", "Efendiyi suçluyor", "Hediyeyi kendine alıyor", "Yargıyı erteliyor"]}

@@ -316,8 +316,8 @@ class Metin:
 
 
 # ---------- 3. Türkçe karşılık ----------
-YAKIN = {"cauda", "manus", "crus", "genu", "dextra", "venter", "dens", "os",  "uxor", "cor", "mens",  "sinistra", "caput", "corpus", "pes", "pater", "mater", "frater", "filia", "filius", "amicus", "amica", "puer", "dominus", "servus", "magister"}   # Türkçede kendiliğinden iyelik alır: cum fīliā “kızıyla”
-SERBEST = {"sub+abl", "propter+acc", "in+acc", "per+acc", "contra+acc", "supra+acc", "de+abl", "ab+abl", "post+acc", "ante+acc", "inter+acc", "trans+acc", "apud+acc", "in+abl", "cum+abl", "ad+acc", "ex+abl", "sine+abl"}               # yer, yön, eşlik her fiille olur; fiil başına örnek aranmaz
+YAKIN = {"tergum", "bracchium", "digitus", "familia", "cauda", "manus", "crus", "genu", "dextra", "venter", "dens", "os",  "uxor", "cor", "mens",  "sinistra", "caput", "corpus", "pes", "pater", "mater", "frater", "filia", "filius", "amicus", "amica", "puer", "dominus", "servus", "magister"}   # Türkçede kendiliğinden iyelik alır: cum fīliā “kızıyla”
+SERBEST = {"prope+acc", "circum+acc", "sub+abl", "propter+acc", "in+acc", "per+acc", "contra+acc", "supra+acc", "de+abl", "ab+abl", "post+acc", "ante+acc", "inter+acc", "trans+acc", "apud+acc", "in+abl", "cum+abl", "ad+acc", "ex+abl", "sine+abl"}               # yer, yön, eşlik her fiille olur; fiil başına örnek aranmaz
 ESANLAM = {"semper": ["her zaman", "hep"], "iam": ["çoktan", "artık"], "saepe": ["sık sık", "çoğu zaman"], "mox": ["yakında", "az sonra", "birazdan"],
            "et": ["ve"], "sed": ["ama", "fakat", ","], "nunc": ["şimdi", "artık"], "hodie": ["bugün"], "heri": ["dün"], "cras": ["yarın"], "antea": ["daha önce", "önceden"],
            "non": [], "quoque": ["da", "de", "ta", "te"], "etiam": ["bile", "da", "de", "ta", "te"], "numquam": ["hiç", "asla", "hiçbir zaman"], "tum": ["o zaman", "sonra", "o sırada"], "nam": ["çünkü"]}
@@ -545,6 +545,10 @@ def turkce_bek(K, c, i):
         f = K[P[fi][1]] if fi is not None else None
         yerler = T.EDAT.get(f"{edat}+{h}", [])                            # in + abl: ormanda · in + acc: ormanın içine, ormana
         yer, soz = yerler[0] if yerler else (None, "")
+        if h == "abl" and edat == "in" and f and f["id"] in T.YERLES:
+            yerler = [*yerler, ("dat", "")]
+        if h == "abl" and not edat and wid in T.SAATI:
+            yerler = [("loc", "")]
         if h == "acc" and not edat and f and f.get("yh"):
             yerler = [({"abl": "den", "dat": "dat"}[f["yh"]], "")]
         if w["s"] == "zamir" and il and h == "nom":                         # quem ego vīdī: benim gördüğüm
@@ -871,7 +875,7 @@ def uyum(K, c):
     return o
 
 
-KISI = set("puella regina femina agricola nauta poeta filia dominus servus amicus filius puer vir magister lupus medicus captivus nuntius gallus legatus populus socius romanus poenus scriba sabinus rex miles dux homo hostis "
+KISI = set("ancilla familia discipulus tribunus inimicus puella regina femina agricola nauta poeta filia dominus servus amicus filius puer vir magister lupus medicus captivus nuntius gallus legatus populus socius romanus poenus scriba sabinus rex miles dux homo hostis "
            "exercitus senatus cervus coclitis cocles piscator vulpes vacca bestia hercules cacus senex iuvenis gens uxor graecus troianus lupa pastor sacerdos turba pater mater frater civis legio leo pirata ego tu nos vos se consul imperator mulier canis obses anser senator deus copiae delphinus equus".split())
 
 
@@ -897,9 +901,9 @@ EGIK = re.compile(r"(?<!\*)\*([^*\n]+)\*(?!\*)")
 
 def latince_parcalar(u):
     """Ünite dosyasındaki, cümle ve kelime listesi dışında kalan bütün Latince: (nerede, metin)"""
-    for m in EGIK.finditer(u["not"]):
+    for m in EGIK.finditer(u.get("not") or ""):
         yield "not", m[1]
-    for m in re.finditer(r"^\s*> (.+?) = ", u["not"], re.M):
+    for m in re.finditer(r"^\s*> (.+?) = ", u.get("not") or "", re.M):
         yield "not", m[1]
     for s in [s for d in u["dersler"] for s in d.get("sorular", [])] + [s for t, _ in METIN for s in (u.get(t) or {}).get("sorular", [])]:
         for a in ("s", "a"):
@@ -979,7 +983,7 @@ def ornek_denet(S, K, ek, elle):
             for x in (w.get("k") or w["l"]).split(", ") if w["t"] == "e" else [w["l"]]:
                 dz[x].add((w["id"], ""))
     for p in sorted((KOK / "icerik/la").glob("[0-9]*.yaml")):
-        for m in re.finditer(r"^\s*> (.+?) = (.+?)\s*$", oku(p)["not"], re.M):
+        for m in re.finditer(r"^\s*> (.+?) = (.+?)\s*$", oku(p).get("not") or "", re.M):
             la, ke = m[1], list(KEL.finditer(m[1]))
             if len(ke) < 2 or la in elle:                  # "Caesar = kaysar" okunuştur
                 continue
@@ -1194,7 +1198,7 @@ def main():
     s += so
     sorun += s
     kurs = json.loads((KOK / "veri/la/kurs.json").read_text())
-    sonuc["yazi"] = {a: ozet_yazi(u) for a, b, u in [*((u["id"], f"{u['no']:02d}-", u) for u in U), ("kurs", "kurs.yaml", kurs)] if not any(x.startswith(b) for x in s)}
+    sonuc["yazi"] = {a: ozet_yazi(u) for a, b, u in [*((u["id"], f"{u['id'][2:]}-", u) for u in U), ("kurs", "kurs.yaml", kurs)] if not any(x.startswith(b) for x in s)}
     kp = kopya_denet(HEP)
     sorun += kp or []
     print(f"\n{n['kelime']} kelime, {n['bicim']} biçim: {n['collatinus']} Collatinus, {n['lewis']} Lewis & Short, {n['familia']} Familia Romana; anlamı sözlükte bulunan {n['anlam']}")

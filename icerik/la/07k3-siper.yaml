@@ -1,0 +1,56 @@
+no: 7
+paket: 3
+ad: "Kale ve siper"
+kelimeler:
+  - {k: "vāllum, vāllī", c: n, a: [siper], iz: "İng. wall", not: "Roma kampının çevresindeki toprak set ve kazıklar"}
+  - {k: "castellum, castellī", c: n, a: [kale], iz: "İng. castle; castra'nın küçüğü"}
+  - {k: "fossa, fossae", c: f, a: [hendek], iz: "tıpta fossa (kemikteki çukur)"}
+  - {k: "ferrum, ferrī", c: n, a: [demir], iz: "Fe; ferritin", not: "şiirde ve tarihte kılıç yerine de kullanılır"}
+  - {k: "expugnō, expugnāre, expugnāvī, expugnātum", a: ["zapt etmek"], not: "savaşarak ele geçirmek"}
+  - {k: "pīlum, pīlī", c: n, a: [kargı], not: "Roma askerinin fırlattığı ağır mızrak"}
+  - {k: "tergum, tergī", c: n, a: [sırt], iz: "tıpta tergal (sırt tarafı)"}
+  - {k: "bracchium, bracchiī", c: n, a: [kol], iz: "tıpta brachium, biceps brachii"}
+  - {k: "digitus, digitī", c: m, a: [parmak], iz: "dijital; tıpta digitus I–V"}
+  - {k: "armō, armāre, armāvī, armātum", a: [silahlandırmak], iz: "İng. army"}
+dersler:
+  - id: 1
+    ad: "Kaleyi zapt etmek"
+    alt: "vāllum, castellum, fossa"
+    yeni: [vallum, castellum, fossa, ferrum, expugno]
+    cumleler:
+      - "Vāllum castellī videō. = Kalenin siperini görüyorum. {vāllum=acc.s}"
+      - "Virī in fossā iacent. = Adamlar hendekte yatıyor. | Adamlar hendekte yatıyorlar. {virī=nom.p}"
+      - "Castellum nōn expugnāvērunt. = Kaleyi zapt etmediler. {castellum=acc.s}"
+      - "Servī ferrum ad castellum portant. = Köleler kaleye demir taşıyor. | Köleler kaleye demir taşıyorlar. | Köleler demiri kaleye taşıyor. {servī=nom.p; ferrum=acc.s}"
+      - "Fossam aquā complēvimus. = Hendeği suyla doldurduk."
+      - "Puerī in vāllō sedent et campum spectant. = Çocuklar siperde oturuyor ve ovayı seyrediyor. | Çocuklar siperde oturuyorlar ve ovayı seyrediyorlar. {puerī=nom.p}"
+      - "Cum amīcīs oppidum expugnābimus. = Arkadaşlarla şehri zapt edeceğiz. | Arkadaşlarla kasabayı zapt edeceğiz. {oppidum=acc.s}"
+      - "Dominus ferrum et equōs postulat. = Efendi demir ve atlar talep ediyor. {ferrum=acc.s}"
+  - id: 2
+    ad: "Kol, parmak, sırt"
+    alt: "pīlum, tergum, bracchium, digitus"
+    yeni: [pilum, tergum, bracchium, digitus, armo]
+    cumleler:
+      - "Dominus servōs armat. = Efendi köleleri silahlandırıyor."
+      - "Equus puerum in tergō portat. = At çocuğu sırtında taşıyor. | At bir çocuğu sırtında taşıyor."
+      - "Sagitta bracchium virī vulnerāvit. = Ok adamın kolunu yaraladı. | Bir ok adamın kolunu yaraladı. {bracchium=acc.s; virī=gen.s}"
+      - "Puer digitō viam mōnstrat. = Çocuk parmağıyla yolu gösteriyor. | Çocuk parmakla yolu gösteriyor. {digitō=abl.s}"
+      - "Vir pīlum et gladium portat. = Adam bir kargı ve bir kılıç taşıyor. | Adam kargı ve kılıç taşıyor. {pīlum=acc.s}"
+      - "Agricolās pīlīs armābis. = Çiftçileri kargılarla silahlandıracaksın. {pīlīs=abl.p}"
+      - "Bracchia puerī tenēbāmus. = Çocuğun kollarını tutuyorduk. {bracchia=acc.p; puerī=gen.s}"
+      - "Digitōs puellae teneō. = Kızın parmaklarını tutuyorum. {puellae=gen.s}"
+      - "Lupus tergum equī vulnerāvit. = Kurt atın sırtını yaraladı. {tergum=acc.s; equī=gen.s}"
+hikaye:
+  ad: Castellum et fossa
+  alt: "Suyla dolu hendek"
+  giris: "Küçük bir kaleye hasımlar yaklaşıyor. Kaledekilerin sayısı az."
+  cumleler:
+    - "Inimīcī ad castellum ambulant; dominus servōs armat. = Hasımlar kaleye yürüyor; efendi köleleri silahlandırıyor. {inimīcī=nom.p}"
+    - "Virī in vāllō stant et pīla tenent. = Adamlar siperde ayakta duruyor ve kargılar tutuyor. {virī=nom.p; pīla=acc.p}"
+    - "Inimīcī pīla nōn timent, sed fossam vident: aqua fossam complet. = Hasımlar kargılardan korkmuyor ama hendeği görüyor: su hendeği dolduruyor. {inimīcī=nom.p; pīla=acc.p}"
+    - "Mox puer clāmat et digitō campum mōnstrat: Amīcōs videō! = Az sonra bir çocuk bağırıyor ve parmağıyla ovayı gösteriyor: “Arkadaşları görüyorum!” {digitō=abl.s}"
+    - "Amīcī cum equīs campum complent. = Arkadaşlar atlarla ovayı dolduruyor. {amīcī=nom.p}"
+    - "Inimīcī castellum nōn expugnāvērunt. = Hasımlar kaleyi zapt etmedi. {inimīcī=nom.p; castellum=acc.s}"
+  sorular:
+    - {s: "Hasımları durduran ne oluyor?", d: "Suyla dolu hendek", y: ["Siperdeki kargılar", "Kalenin yüksekliği", "Efendinin sözleri", "Gece ve rüzgâr"]}
+    - {s: "Çocuk ne görüyor?", d: "Yardıma gelen arkadaşları", y: ["Kaçan köleleri", "Suya düşen atları", "Yaralı efendiyi", "Hasımların gemisini"]}

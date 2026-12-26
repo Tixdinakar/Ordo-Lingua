@@ -36,6 +36,13 @@ kelime:
   hicz: "Uzunluk: hic ile hoc'un ünlüsü kısadır, hece sonundaki çift c yüzünden uzundur: Allen & Greenough § 146, not 1: “The vowel in hīc, hōc, was originally short, and perhaps this quantity was always retained”; aynı yerde gen. hûius (uzun hece, kısa ünlü). huic tek hecedir, ui çift sesli. Collatinus ile Lewis & Short heceyi uzun gösterir."
   polycrates: "Az geçen ad. Lewis & Short: “Pŏly^crătes, is, m., a prince of Samos and friend of Amasis”; Cicero, De finibus 5.92: Polycratem. Antik metinlerde 18 yerde adı geçer, biçim biçim az."
   domi: "Ayrı madde değil, domus maddesinin içinde: Lewis & Short, domus: “domi … at home, in the house”; Allen & Greenough § 93, not 1: “The Locative is domī … at home”. Uzunluğu da oradan."
+  iniuria: "Uzunluk: Collatinus injūria yazar, ilk heceyi j (ünsüz i) yüzünden uzun gösterir; ünlünün kendisi kısadır (in- + iūs). Lewis & Short: injūrĭa, ae, f."
+  forum: "Lewis & Short: “fŏrum, i, (archaic form fŏrus, i, m., …), n.”: nötr. Betik parantez içindeki eski eril biçimi okuyor."
+  fortasse: "Uzunluk: Allen & Greenough uzunları işaretler ve fortasse yazar (“Quaerēs fortasse”, “Exspectās fortasse”); Morpheus da fortasse. Lewis & Short ile Collatinus son e'yi uzun gösterir. Anlamı Lewis & Short'ta fortassis ile birlikte: “perhaps”."
+  tutus: "Lewis & Short, tueor maddesinin sonunda: “tūtus, a, um, P. a., … safe, secure, out of danger”. Collatinus tūtus."
+  doctus: "Lewis & Short, doceo maddesinin sonunda: “doctus, a, um, P. a., learned, skilled, versed”. Collatinus doctus."
+  falsus: "Lewis & Short, fallo maddesinin sonunda: “falsus, a, um, P. a., deceptive, pretended, feigned, deceitful, spurious, false”. Collatinus falsus."
+  neglego: "Lewis & Short: “neglĕgo (less correctly neglĭgo and neclĕgo), exi, ectum, 3”; Morpheus neglegō, neglēxī. Collatinus'ta bu maddenin gövdesi bozuk (nēō); perfectum'u tutuyor."
 bicim:
   is gen.sm: "eius: i iki ünlü arasında çift ünsüz okunur (ei-ius), hece uzun ama e kısadır: Allen & Greenough êius (şapka: uzun hece, kısa ünlü). Lewis & Short ve Collatinus heceyi uzun gösterir (ējus)."
   is gen.sf: "gen.sm ile aynı."
@@ -67,7 +74,11 @@ bicim:
   domus gen.p: "Allen & Greenough § 93, not 2: “domōrum is late or poetic”; olağanı domuum. Collatinus domōrum veriyor."
   cocles nom.s: "Allen & Greenough § 85: “-ĕs (gen. -itis)”, mīles, mīlitis gibi yalın hâlin e'si kısadır. Collatinus uzun yazıyor."
   cocles voc.s: "Allen & Greenough § 85: “-ĕs (gen. -itis)”, mīles, mīlitis gibi yalın hâlin e'si kısadır. Collatinus uzun yazıyor."
-cumle: {}
+  vacuus voc.sm: "-us'lu sıfatın eril seslenmesi -e: Allen & Greenough § 110. Collatinus -uus'lularda yalın hâli veriyor."
+  mortuus voc.sm: "vacuus ile aynı."
+cumle:
+  "Puer digitō viam mōnstrat.": "Parmakla göstermek: Lewis & Short, monstro: “digito, Hor. S. 2, 8, 26; Pers. 1, 28”; Horatius, Carm. 4.3.22 “monstror digito praetereuntium”."
+  "Mox puer clāmat et digitō campum mōnstrat: Amīcōs videō!": "Üstteki ile aynı: digitō mōnstrāre."
 not:
   Cocles: "Allen & Greenough § 85: “-ĕs (gen. -itis)”, mīles, mīlitis gibi yalın hâlin e'si kısadır. Collatinus uzun yazıyor."
   quōcum: "Allen & Greenough § 150.d: cum, ilgi zamirinin arkasına yapışır: quōcum, quīcum, quibuscum."

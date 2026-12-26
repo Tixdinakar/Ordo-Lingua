@@ -14,7 +14,8 @@ export async function kursYukle(dil) {
     k: {}, c: {}, d: {}, n: Object.fromEntries(s.nokta.map(n => [n.id, n])), u: {}, m: {}, sira: [], unite: [] };
   for (const b of s.bolum) for (const u of b.unite) K.unite.push(u);
   K.acik = K.unite.filter(u => u.id);
-  K.sira = K.acik.flatMap(u => u.ders.map(d => d.id));
+  K.sira = K.acik.flatMap(u => u.ders.map(d => d.id));       // kelime paketleri (u.pk, no'su 5.01 gibi) bağlı oldukları üniteden sonra
+  K.paket = new Set(K.acik.filter(u => u.pk).flatMap(u => u.ders.map(d => d.id)));
   return K;
 }
 /** İlk açılışta çevrimdışı işçisi henüz yokken inen içerik önbelleğe girmez; işçi gelince aynı adresler bir kez daha istenir. */

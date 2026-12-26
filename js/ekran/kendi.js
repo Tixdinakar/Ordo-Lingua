@@ -1,6 +1,6 @@
 // Kendi kelimelerin: kitapta, videoda rastlananlar. Tekrar listesine karışır. Doğruluğu denetlenmez, kullanıcının yazdığı gibi durur.
-import { $, $$, esc, ikon, pencere, bildir, roma } from "../yardim.js";
-import { G } from "../durum.js";
+import { $, $$, esc, ikon, pencere, bildir } from "../yardim.js";
+import { G, uniteYer } from "../durum.js";
 import { D, kendiler, kelKoy, kelSil } from "../depo.js";
 import { sade } from "../cekirdek/metin.js";
 import { DILLER } from "../cekirdek/diller.js";
@@ -31,7 +31,7 @@ function form(id, yine) {
   // kursta ya da listede zaten varsa söyle; eklemek yine serbest
   const bak = () => {
     const s = ilk(l.value), v = s && K.sozluk.find(x => !x.oz && sade(x.l, K.kod) === s), e = s && kendiler().find(([i, x]) => i !== id && ilk(x.l) === s);
-    vr.hidden = !v && !e; vr.textContent = e ? `Bunu eklemiştin: ${e[1].a}.` : v ? `Bu kelime ${roma(v.u)}. ünitede var: ${v.a.join(", ")}.` : "";
+    vr.hidden = !v && !e; vr.textContent = e ? `Bunu eklemiştin: ${e[1].a}.` : v ? `Bu kelime uygulamada var (${uniteYer(v.u)}): ${v.a.join(", ")}.` : "";
   };
   l.oninput = bak; if (!id) setTimeout(() => l.isConnected && l.focus({ preventScroll: true }), 260);
   $("form", w.el).onsubmit = async e => {

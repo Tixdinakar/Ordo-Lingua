@@ -3,7 +3,7 @@
 Bütün diller Türkçeden öğrenildiği için dilden bağımsızdır; Rusça ve İtalyancada da aynısı kullanılır.
 """
 
-INCE, KALIN = "eiöü", "aıou"
+INCE, KALIN = "eiöü", "aıouâ"
 UNLU = INCE + KALIN
 SERT = "fstkçşhp"
 SAHIS = ["1s", "2s", "3s", "1p", "2p", "3p"]
@@ -12,7 +12,7 @@ ZAMIR = {"1s": "ben", "2s": "sen", "3s": "o", "1p": "biz", "2p": "siz", "3p": "o
 YUMUSAR_FIIL = {"et", "git", "tat", "güt", "dit", "seyret", "affet", "hisset", "kaybet", "reddet", "zannet", "hallet", "emret", "sabret",
                 "keşfet", "bahset", "kastet", "zikret", "küfret", "devret", "terk et", "fethet", "mahvet", "farzet", "hükmet", "kahret", "vadet", "naklet"}
 # İki heceli ama son ünsüzü yumuşamayan ya da hece düşen isimler: {kök: ünlüyle başlayan ekten önceki gövde}
-GOVDE = {"su": "suy", "genç": "genc", "kavim": "kavm", "karın": "karn", "sanat": "sanat", "akıl": "akl", "kâtip": "kâtib", "oğul": "oğl", "şehir": "şehr", "burun": "burn", "ağız": "ağz", "boyun": "boyn", "beyin": "beyn",
+GOVDE = {"su": "suy", "cüret": "cüret", "hasım": "hasm", "ücret": "ücret", "fiyat": "fiyat", "gayret": "gayret", "vakit": "vakt", "tablet": "tablet", "saat": "saat", "genç": "genc", "kavim": "kavm", "karın": "karn", "sanat": "sanat", "akıl": "akl", "kâtip": "kâtib", "oğul": "oğl", "şehir": "şehr", "burun": "burn", "ağız": "ağz", "boyun": "boyn", "beyin": "beyn",
          "nehir": "nehr", "zehir": "zehr", "şiir": "şiir", "zafer": "zafer", "millet": "millet", "işaret": "işaret", "ganimet": "ganimet", "hareket": "hareket", "ticaret": "ticaret", "cesaret": "cesaret", "ziyaret": "ziyaret", "eyalet": "eyalet", "alet": "alet", "devlet": "devlet", "hayat": "hayat",
          "cumhuriyet": "cumhuriyet", "adalet": "adalet", "hak": "hakk", "at": "at", "ok": "ok", "et": "et", "ot": "ot",
          "yurt": "yurd", "dert": "derd", "kurt": "kurd", "gök": "göğ", "çok": "çoğ", "renk": "reng"}
@@ -23,7 +23,11 @@ GOVDE = {"su": "suy", "genç": "genc", "kavim": "kavm", "karın": "karn", "sanat
 EDAT = {"in+abl": [("loc", "")], "in+acc": [("gen", "içine"), ("dat", "")], "cum+abl": [("ile", "")], "ad+acc": [("dat", ""), ("gen", "yanında")],
         "ex+abl": [("den", ""), ("gen", "içinden"), ("den", "dışarı")], "sine+abl": [("siz", "")], "ab+abl": [("den", ""), ("nom", "tarafından"), ("gen", "tarafından")],
         "per+acc": [("gen", "içinden"), ("nom", "boyunca")], "contra+acc": [("dat", "karşı")], "post+acc": [("den", "sonra")], "supra+acc": [("gen", "üstünde")],
-        "ante+acc": [("gen", "önünde"), ("den", "önce")], "inter+acc": [("gen", "arasında")], "trans+acc": [("gen", "ötesinde"), ("gen", "ötesine")], "apud+acc": [("gen", "yanında")], "propter+acc": [("nom", "yüzünden")], "sub+abl": [("gen", "altında")], "de+abl": [("nom", "hakkında"), ("den", "")]}
+        "ante+acc": [("gen", "önünde"), ("den", "önce")], "inter+acc": [("gen", "arasında")], "trans+acc": [("gen", "ötesinde"), ("gen", "ötesine")], "apud+acc": [("gen", "yanında")], "prope+acc": [("gen", "yakınında")], "circum+acc": [("gen", "çevresinde")], "propter+acc": [("nom", "yüzünden")], "sub+abl": [("gen", "altında")], "de+abl": [("nom", "hakkında"), ("den", "")]}
+
+
+YERLES = {"colloco", "scribo"}        # in + ablativus alır ama Türkçede -e: ovaya yerleştiriyor, tablete yazıyor
+SAATI = {"hora"}                      # edatsız ablativus zaman bildirir: prīmā hōrā, ilk saatte
 
 
 def edat_hal(e, h, edilgen_=False):
@@ -40,7 +44,12 @@ def yer_bicim(x, yer, soz=""):
     return b + (" " + soz if soz else "")
 
 
+INCELEN = ("harf", "saat")            # sondaki ünlü kalın ama ek ince gelir: harfler, saati
+
+
 def son_unlu(s):
+    if s.lower().endswith(INCELEN):
+        return "e"
     for c in reversed(s.lower()):
         if c in UNLU:
             return c
@@ -52,7 +61,7 @@ def iki(s, ince="e", kalin="a"):
 
 
 def dort(s):
-    return {"a": "ı", "ı": "ı", "e": "i", "i": "i", "o": "u", "u": "u", "ö": "ü", "ü": "ü"}[son_unlu(s)]
+    return {"a": "ı", "â": "ı", "ı": "ı", "e": "i", "i": "i", "o": "u", "u": "u", "ö": "ü", "ü": "ü"}[son_unlu(s)]
 
 
 def bol(mastar):

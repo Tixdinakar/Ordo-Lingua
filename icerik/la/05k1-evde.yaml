@@ -1,0 +1,53 @@
+no: 5
+paket: 1
+ad: "Evde"
+kelimeler:
+  - {k: "vīlla, vīllae", c: f, a: [villa], iz: "villa; Roma'da çiftliğin ortasındaki ev"}
+  - {k: "culīna, culīnae", c: f, a: [mutfak], iz: "İng. culinary, kiln"}
+  - {k: "mēnsa, mēnsae", c: f, a: [masa], iz: "Türkçedeki masa İtalyancadan gelir; İsp. mesa"}
+  - {k: "cēna, cēnae", c: f, a: ["yemek (akşam)"], iz: "İt. cena", not: "günün asıl yemeği, akşamüstü yenir"}
+  - {k: "ōrnō, ōrnāre, ōrnāvī, ōrnātum", a: [süslemek], iz: "İng. ornament"}
+  - {k: "familia, familiae", c: f, a: [aile], iz: "İng. family", not: "Roma'da evin köleleri de familia'dan sayılır"}
+  - {k: "ancilla, ancillae", c: f, a: [hizmetçi], iz: "İng. ancillary (yardımcı)", not: "kadın köle"}
+  - {k: "cūrō, cūrāre, cūrāvī, cūrātum", a: [bakmak, ilgilenmek], yh: dat, iz: "kür, küratör; İng. cure", not: "accusativus alır: puellam cūrat, kıza bakıyor"}
+  - {k: "stō, stāre, stetī, statum", a: ["ayakta durmak", durmak], iz: "stat, statik; İng. stand"}
+  - {k: "invītō, invītāre, invītāvī, invītātum", a: ["davet etmek"], iz: "İng. invite"}
+dersler:
+  - id: 1
+    ad: "Mutfak ve sofra"
+    alt: "vīlla, culīna, mēnsa, cēna"
+    yeni: [villa, culina, mensa, cena, orno]
+    cumleler:
+      - "Cēnam parō. = Yemeği hazırlıyorum. | Yemek hazırlıyorum."
+      - "Fēmina in culīnā labōrat. = Kadın mutfakta çalışıyor."
+      - "Rēgīna in vīllā habitat. = Kraliçe bir villada yaşıyor. | Kraliçe villada yaşıyor."
+      - "Puellae mēnsam ōrnant. = Kızlar masayı süslüyor. | Kızlar masayı süslüyorlar. {puellae=nom.p}"
+      - "Agricola mēnsam in vīllā parat. = Çiftçi villada masayı hazırlıyor. | Çiftçi villada bir masa hazırlıyor. | Çiftçi masayı villada hazırlıyor."
+      - "In culīnā cantābāmus et cēnam parābāmus. = Mutfakta şarkı söylüyor ve yemek hazırlıyorduk. | Mutfakta şarkı söylüyorduk ve yemek hazırlıyorduk. | Mutfakta şarkı söylüyorduk ve yemeği hazırlıyorduk."
+      - "Crās vīllam rēgīnae ōrnābimus. = Yarın kraliçenin villasını süsleyeceğiz. {rēgīnae=gen.s}"
+  - id: 2
+    ad: "Aile ve hizmetçi"
+    alt: "familia, ancilla, cūrō, stō"
+    yeni: [familia, ancilla, curo, sto, invito]
+    cumleler:
+      - "Ancilla familiam cūrat. = Hizmetçi aileye bakıyor. | Hizmetçi ailesine bakıyor."
+      - "Puella in viā stat. = Kız yolda ayakta duruyor. | Kız yolda duruyor."
+      - "Familia agricolae in vīllā habitat. = Çiftçinin ailesi villada yaşıyor. | Çiftçinin ailesi bir villada yaşıyor. {agricolae=gen.s}"
+      - "Rēgīna agricolās invītāvit. = Kraliçe çiftçileri davet etti."
+      - "Ancillae in culīnā stābant. = Hizmetçiler mutfakta ayakta duruyordu. | Hizmetçiler mutfakta ayakta duruyorlardı. | Hizmetçiler mutfakta duruyordu. {ancillae=nom.p}"
+      - "Fīliam agricolae cūrāmus. = Çiftçinin kızına bakıyoruz. {agricolae=gen.s}"
+      - "Mox familiam rēgīnae invītābō. = Yakında kraliçenin ailesini davet edeceğim. {rēgīnae=gen.s}"
+hikaye:
+  ad: Cēna in viā
+  alt: "Ormandaki davet"
+  giris: "Küçük evinde yaşayan bir çiftçi, yoldan geçen bir yolcuyu sofrasına çağırıyor."
+  cumleler:
+    - "Agricola cum familiā in silvā habitat. = Çiftçi ailesiyle ormanda yaşıyor."
+    - "Fēmina fābulās nārrat, fīlia cēnam parat. = Kadın hikâyeler anlatıyor, kızı yemek hazırlıyor."
+    - "Hodiē rēgīna in viā ambulat. = Bugün kraliçe yolda yürüyor."
+    - "Agricola rēgīnam invītat, puella mēnsam ōrnat. = Çiftçi kraliçeyi davet ediyor, kız masayı süslüyor."
+    - "Rēgīna cēnam laudat et familiam agricolae invītat. = Kraliçe yemeği övüyor ve çiftçinin ailesini davet ediyor. {agricolae=gen.s}"
+    - "Crās familia in vīllā rēgīnae cantābit. = Yarın aile kraliçenin villasında şarkı söyleyecek. {rēgīnae=gen.s}"
+  sorular:
+    - {s: "Kraliçe gelince masayı kim süslüyor?", d: "Çiftçinin kızı", y: ["Çiftçinin karısı", "Çiftçinin kendisi", "Kraliçenin hizmetçisi", "Kraliçenin kızı"]}
+    - {s: "Aile yarın ne yapacak?", d: "Kraliçenin villasında şarkı söyleyecek", y: ["Ormanda kraliçeye yemek hazırlayacak", "Kraliçenin villasında masayı süsleyecek", "Yolda kraliçeye hikâyeler anlatacak", "Kraliçenin mutfağında çalışacak"]}

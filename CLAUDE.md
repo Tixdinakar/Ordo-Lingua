@@ -21,11 +21,13 @@ icerik/            elle yazılan kaynak (YAML)
   la/kurs.yaml       iskelet: bölümler, üniteler, duraklar; dosyası olmayan ünite yolda "Sırada bekleyenler"de görünür
   la/oku/            uzun (antik) metinler: <id>.yaml (Latince + çeviri), sozluk.tsv, elle.yml; <id>.json'u oku.py yazar
   la/NN-ad.yaml      ünite: kaynak, noktalar, not, kelimeler, dersler, metin
+  la/NNkM-ad.yaml    kelime paketi: NN. üniteden sonraki M. paket (aşağıda)
 veri/              derlenmiş JSON (elle düzenlenmez)
 denetim/           doğruluk denetimi: la.json (temiz çıkanlar, betik yazar), la-elle.yaml (gerekçeli istisnalar),
                    anlam.tsv (Türkçe anlam = sözlükteki İngilizcesi), familia-romana.tsv (kitabın dizinindeki yazım ve yer)
 arac/              kur.py (derleyici), latince.py (çekim), turkce.py (Türkçe karşılıkların çekimi),
                    dogrula.py (doğruluk denetimi), kaynak.py (onun kaynaklarını indirir),
+                   etiket.py (belirsiz biçimin etiketini bulur), aday.py (kelime paketleri için sıklık listesi),
                    birim.mjs, dene.mjs (denemeler), simge.py (uygulama simgeleri, logo.png'den)
 js/cekirdek/       saf işlevler (ekran, ağ, kayıt bilmez; node'da denenir): tekrar (FSRS-6), metin (cevap denetimi),
                    latince (hece, vurgu, okunuş), alistirma (soru üreteci), oturum (ders, tekrar, sınav kurucu),
@@ -45,6 +47,8 @@ KAYNAK=/home/claude/kaynak python3 arac/dogrula.py [-v]           # doğruluk de
 KAYNAK=/home/claude/kaynak python3 arac/dogrula.py sina           # denetimi dener: bilerek hata koyup kaçını yakaladığını sayar
 KAYNAK=/home/claude/kaynak python3 arac/oku.py [-v]               # uzun metinlerin denetimi; sonra kur.py ve dogrula.py
 python3 arac/kur.py denetle    # yalnız içerik denetimi
+python3 arac/etiket.py [-y]    # belirsiz biçimlerin etiketini bulur, -y ile dosyaya işler
+KAYNAK=/home/claude/kaynak python3 arac/aday.py [kaç]             # kursta olmayan sık kelimeler, çekimine göre
 python3 arac/kur.py damga      # yalnız js/css/html değiştiyse
 python3 arac/kur.py sayfa <boş klasör>     # claude.ai kopyasının dosyaları (denetlenmemiş içerik varsa hazırlamaz)
 node arac/birim.mjs            # ~15 deneme; npm i ts-fsrs varsa (TSFSRS=<yol>) zamanlayıcıyı onunla karşılaştırır
@@ -121,6 +125,15 @@ Yazarken:
 - Hikâye: önce olay örgüsü, sonra Latincesi. Yeni kelime en çok 2 ve hikâyeden önce gösterilir. Çeviri açılmadan okunacağı için kimin konuştuğu belli olsun; sorular genel kültürle bilinmesin, metinde yazan sorulsun. Okuma sınavı metni önceki hiçbir cümleyi almaz (derleyici tutar), üç aşağı beş yukarı aynı uzunlukta olur.
 - Durak bilgisi (`bilgi`) sınav geçilince okunur: tek cümle, kaynağı belli olsun (Horatius, Sermōnēs 1.5; Cicero, mektuplar). Miller Itinerarium Antonini 107–108.
 
+## Kelime paketleri (26 Ara 2026)
+Buğra: “bir dili öğrenmek için 400 kelime az değil mi”, sonra “uygulamanın içine bölüm bölüm ekle, kalanı sana kalmış”. Haklıydı: ünitelerin 382 kelimesi De bello Gallico'nun %49'una yetiyor. Hedef Caesar'dan önce toplam ~1200 kelime (~%93). Ünite gramer öğretir, paket yalnız kelime.
+- Dosya `icerik/la/05k1-evde.yaml`: `no: 5`, `paket: 1`, `ad`, 10 kelime, iki ders (5 + 5 kelime, 7–10 cümle), 30–80 kelimelik `hikaye` (2–3 soru). `not`, `noktalar`, `edilgen` olmaz. Kimlik `la05k1`, dersleri `la05k1-1`, sınavı `la05k1-s`; uygulamada `u.pk`, sıra numarası 5.01 (bir kelimenin ünitesi tam sayı değilse paketindir).
+- Yolda üniteden hemen sonra gelir. “Sonraya bırak” (`ayar("birak")`) paketi atlar, üniteler bitince yol ona döner. Bu yüzden **ünitelerin cümlelerinde paket kelimesi kullanılmaz** (derleyici tutar), ünite dersi ve sınavı da onları sormaz; paket önceki bütün üniteleri ve paketleri kullanabilir. Paketin cümlesi o üniteye kadarki grameri aşmaz: bunu derleyici tutmaz, yazarken bak.
+- Kelimeyi `aday.py` listesinden seç (çekimi o ana kadar öğretilmiş olsun), arada somut günlük kelime de olsun. Aynı Türkçe karşılığı olan iki kelimeden kaçın.
+- Belirsiz biçimlerin etiketini elle yazma: `python3 arac/etiket.py -y` bütün okunuşları dener, dilbilgisi ve çeviriyle uyuşan tek okunuşu dosyaya işler. “Uyan okunuş yok” derse çoğu zaman çeviri ya da cümle yanlıştır.
+- Yazılan: V 2, VI 2, VII 3, VIII 2, IX 2, X 3, XI 3 paket (17 paket, 170 kelime; toplam 552 kelime, De bello Gallico'nun %55'i). Kör denetim: kesin hata yok, 19 garipten 15'i düzeltildi.
+- Sırada: XIII'ten sonra dördüncü çekim ve -iō'lular, XIV'ten sonra üçüncü çekim isimler (en kalabalık grup: multitūdō, ōrdō, regiō, genus…), XVII'den sonra sıfatlar, XX'den sonra dördüncü çekim isimler ve kalan sık fiiller; ~65 paket. iubeō, dēbeō, coepī, soleō, putō mastar ister, ut, sī, quam, quod bağlaçları gramer: bunlar 3. aşamanın üniteleriyle gelir. Buğra XI'e yaklaşmadan ya da kendisi istemeden de yazılabilir; 3. aşamanın üniteleri için verilen durak paketleri kapsamaz.
+
 ## Doğruluk denetimi
 Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` derlenmiş veriyi okur, temiz çıkanı parmak iziyle `denetim/la.json`a yazar; `kur.py` parmak izi tutmayanı (kelime, cümle, ünitenin not ve soruları, duraklar) "DENETLENMEDİ" diye bildirir ve `sayfa`yı hazırlamaz. Sıra: `kur.py` → `dogrula.py` → denemeler → commit.
 
@@ -141,7 +154,7 @@ Amaç: Latincede hiçbir şey yalnız benim bildiğimle kalmasın. `dogrula.py` 
 | Özgünlük | Familia Romana'da aynı cümle geçmiyor (fr.txt varsa) |
 
 - Tutmayan nokta önce **içerik hatası** sayılır. Denetim yanılıyorsa denetim düzeltilir; kaynaklar birbirini tutmuyorsa `la-elle.yaml`a gerekçe kaynağıyla yazılır. Gerekçesiz istisna yok; gerekçeyi yazmadan kaynağı aç (26 Ara'da Curius'a “Lewis & Short: Cūrĭus” diye yanlış gerekçe yazılmıştı, kör denetim yakaladı: sözlükte Cŭrĭus). Uzunluk farkı ancak gerekçe uzunluktan söz ediyorsa örtülür.
-- `sina`: XX. üniteden sonra bilerek konan 13643 hatadan 13549'u yakalandı (ilgi zamirinin cinsi ya da sayısı 87'de 87); kaçanların çoğu işlev kelimelerinin anlamı (et, in, ad), gerisi iki türlü de okunabilen cümleler. Yeni bir kural ya da kelime türü eklenince yeniden çalıştır.
+- `sina`: ilk 17 kelime paketinden sonra bilerek konan 18298 hatadan 18181'i yakalandı (ilgi zamirinin cinsi ya da sayısı 87'de 87); kaçanların çoğu işlev kelimelerinin anlamı (et, in, ad), gerisi iki türlü de okunabilen cümleler. Yeni bir kural ya da kelime türü eklenince yeniden çalıştır.
 - `-v` üç çözümleyicinin tanımadığı biçimleri ve antik metinlerde yan yana hiç geçmeyen fiil–tümleçleri de yazar; ikisi hata değil, gözle bakılacak yerdir.
 - Kör denetimde sık çıkan (yazarken bak): rīpa ırmak kıyısıdır (deniz: lītus) · kılıçla öldürmek occīdere, necāre değil · gemiyle yalın ablativus (nāvibus) · pōnere in + ablativus ister · konuşanın ve zamirin kim olduğu belli olsun.
 - Ölçemediği: cümlenin doğallığı, kural anlatımı, hikâyelerin olguları. Kuralı gramerden, olguyu antik metinden (kaynak klasöründe `metin.json`), kelimenin kullanımını sözlükten elle doğrula (ör. necāre silahsız öldürmektir, “gladiō necāre” yazma).

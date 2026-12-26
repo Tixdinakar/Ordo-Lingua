@@ -1,0 +1,60 @@
+no: 11
+paket: 1
+ad: "Öğrenmek ve oynamak"
+kelimeler:
+  - {k: "discō, discere, didicī", a: [öğrenmek], iz: "discipulus'un kökü"}
+  - {k: "lūdō, lūdere, lūsī, lūsum", a: [oynamak], iz: "lūdus'tan bildiğin kök; İng. illusion"}
+  - {k: "surgō, surgere, surrēxī, surrēctum", a: [kalkmak], iz: "İng. resurrection, surge"}
+  - {k: "crēscō, crēscere, crēvī, crētum", a: [büyümek], iz: "kreşendo; tıpta crescentic (hilal biçimli)"}
+  - {k: "tabula, tabulae", c: f, a: [tablet], iz: "tablo, tablet; İng. table", not: "yazı yazılan balmumlu tahta"}
+  - {k: "vertō, vertere, vertī, versum", a: [çevirmek], iz: "tıpta vertebra (dönen kemik), vertigo"}
+  - {k: "neglegō, neglegere, neglēxī, neglēctum", a: ["ihmal etmek"], iz: "tıpta neglekt sendromu"}
+  - {k: "ēligō, ēligere, ēlēgī, ēlēctum", a: [seçmek], iz: "tıpta elektif ameliyat; İng. elect"}
+  - {k: "prōmittō, prōmittere, prōmīsī, prōmissum", a: [vadetmek], iz: "mittō'dan; İng. promise"}
+  - {k: "cūra, cūrae", c: f, a: [kaygı], iz: "cūrō'nun ismi; sine cūrā (kaygısız), İng. secure", not: "bakım, özen de demektir"}
+dersler:
+  - id: 1
+    ad: "Yeni sözler"
+    alt: "discō, lūdō, surgō, crēscō"
+    yeni: [disco, ludo, surgo, cresco, tabula]
+    cumleler:
+      - "Puerī verba nova discunt. = Çocuklar yeni sözler öğreniyor. | Çocuklar yeni sözler öğreniyorlar. | Çocuklar yeni kelimeler öğreniyor. {puerī=nom.p; verba=acc.p; nova=acc.pn}"
+      - "Discipulī in hortō lūdunt. = Öğrenciler bahçede oynuyor. | Öğrenciler bahçede oynuyorlar. {discipulī=nom.p}"
+      - "Prīmā hōrā surgimus. = İlk saatte kalkıyoruz. | Birinci saatte kalkıyoruz."
+      - "Perīculum crēscit. = Tehlike büyüyor. {perīculum=nom.s}"
+      - "Puella litterās in tabulā scrībit. = Kız tablete harfler yazıyor. | Kız tablete harfleri yazıyor."
+      - "Cūr hodiē nōn lūditis? = Neden bugün oynamıyorsunuz? | Bugün neden oynamıyorsunuz? | Niçin bugün oynamıyorsunuz?"
+      - "Fābulās antīquās didicimus. = Eski hikâyeler öğrendik. | Eski hikâyeleri öğrendik."
+      - "Discipulus surget et respondēbit. = Öğrenci kalkacak ve cevap verecek."
+      - "Tabulam novam habeō. = Yeni bir tabletim var. | Yeni tabletim var."
+      - "Fīliī tuī crēvērunt. = Oğulların büyüdü. | Oğulların büyüdüler. | Senin oğulların büyüdü. {fīliī=nom.p; tuī=nom.pm}"
+  - id: 2
+    ad: "Seçmek ve vadetmek"
+    alt: "ēligō, prōmittō, neglegō, cūra"
+    yeni: [verto, neglego, eligo, promitto, cura]
+    cumleler:
+      - "Amīcōs bonōs ēligō. = İyi arkadaşlar seçiyorum. | İyi arkadaşları seçiyorum."
+      - "Officium tuum neglegis. = Görevini ihmal ediyorsun. | Senin görevini ihmal ediyorsun. {officium=acc.s; tuum=acc.sn}"
+      - "Equōs ad campum vertunt. = Atları ovaya çeviriyorlar."
+      - "Tribūnus stīpendium prōmittit. = Tribün ücret vadediyor. | Tribün bir ücret vadediyor. {stīpendium=acc.s}"
+      - "Cūrae dominī crēscunt. = Efendinin kaygıları büyüyor. {cūrae=nom.p; dominī=gen.s}"
+      - "Rēgīna virōs doctōs ēlēgit. = Kraliçe bilgili adamlar seçti. | Kraliçe bilgili adamları seçti."
+      - "Dōna vōbīs prōmīsī. = Size hediyeler vadettim. | Size hediyeleri vadettim. {dōna=acc.p; vōbīs=dat.p}"
+      - "Puerī sine cūrā lūdunt. = Çocuklar kaygısız oynuyor. | Çocuklar kaygısız oynuyorlar. {puerī=nom.p}"
+      - "Servus hortum neglēxit. = Köle bahçeyi ihmal etti."
+      - "Oculōs ad caelum vertimus. = Gözleri göğe çeviriyoruz. {vertimus=praes.1p}"
+hikaye:
+  ad: Tabula nova
+  alt: "Hep oynayan çocuk"
+  giris: "Öğretmen, hikâyesini en iyi anlatan öğrenciye yeni bir tablet verecek."
+  cumleler:
+    - "Magister discipulīs tabulam novam prōmittit. = Öğretmen öğrencilere yeni bir tablet vadediyor. {discipulīs=dat.p}"
+    - "Discipulī fābulam in tabulīs scrībunt, sed puer parvus semper lūdit. = Öğrenciler hikâyeyi tabletlere yazıyor ama küçük bir çocuk her zaman oynuyor. {discipulī=nom.p}"
+    - "Magister rogat: Cūr officium tuum neglegis? = Öğretmen soruyor: “Neden görevini ihmal ediyorsun?” {officium=acc.s; tuum=acc.sn}"
+    - "Puer surgit et respondet: Officium nōn neglegō: lūdō et discō. = Çocuk kalkıyor ve cevap veriyor: “Görevi ihmal etmiyorum: oynuyorum ve öğreniyorum.” {officium=acc.s; lūdō=praes.1s}"
+    - "Tum longam fābulam sine tabulā nārrat. = Sonra uzun hikâyeyi tabletsiz anlatıyor."
+    - "Magister puerum ēligit: Tabulam novam habēs! = Öğretmen çocuğu seçiyor: “Yeni bir tabletin var!”"
+  sorular:
+    - {s: "Öteki öğrenciler ne yapıyor?", d: "Hikâyeyi yazıyorlar", y: ["Bahçede oynuyorlar", "Öğretmene gülüyorlar", "Tabletleri taşıyorlar", "Hikâyeyi okuyorlar"]}
+    - {s: "Çocuk hikâyeyi nasıl anlatıyor?", d: "Hiçbir yere bakmadan", y: ["Arkadaşının tabletinden", "Şarkı söyleyerek", "Öğretmenin yardımıyla", "Baştan sona ağlayarak"]}
+    - {s: "Yeni tablet kime gidiyor?", d: "Küçük çocuğa", y: ["En hızlı yazana", "Bütün öğrencilere", "Öğretmenin oğluna", "Kimseye"]}

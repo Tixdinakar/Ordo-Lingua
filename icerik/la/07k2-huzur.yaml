@@ -1,0 +1,55 @@
+no: 7
+paket: 2
+ad: "İyilik ve huzur"
+kelimeler:
+  - {k: "vīnum, vīnī", c: n, a: [şarap], iz: "İt. vino; İng. wine"}
+  - {k: "nummus, nummī", c: m, a: [sikke], iz: "nümismatik (eski para bilgisi)"}
+  - {k: "beneficium, beneficiī", c: n, a: [iyilik], iz: "İng. benefit"}
+  - {k: "officium, officiī", c: n, a: [görev], iz: "ofis; İng. office"}
+  - {k: "postulō, postulāre, postulāvī, postulātum", a: ["talep etmek"], iz: "postüla (kabulü istenen önerme)", not: "hak görerek istemek"}
+  - {k: "gaudium, gaudiī", c: n, a: [sevinç], iz: "İng. joy"}
+  - {k: "silentium, silentiī", c: n, a: [sessizlik], iz: "İng. silence"}
+  - {k: "ōtium, ōtiī", c: n, a: [huzur, "boş vakit"], not: "işten uzak, sakin zaman; tersi negōtium (iş)"}
+  - {k: "augeō, augēre, auxī, auctum", a: [artırmak], iz: "tıpta ogmentasyon; Augustus adı"}
+  - {k: "probō, probāre, probāvī, probātum", a: [onaylamak], iz: "prova; İng. approve"}
+dersler:
+  - id: 1
+    ad: "Efendinin görevleri"
+    alt: "vīnum, nummus, officium"
+    yeni: [vinum, nummus, beneficium, officium, postulo]
+    cumleler:
+      - "Vīnum in mēnsā videō. = Masada şarap görüyorum. | Masada şarabı görüyorum. {vīnum=acc.s}"
+      - "Dominus nummōs postulat. = Efendi sikkeler talep ediyor. | Efendi sikkeleri talep ediyor."
+      - "Beneficia amīcōrum laudāmus. = Arkadaşların iyiliklerini övüyoruz. {beneficia=acc.p}"
+      - "Magister puerīs officia mōnstrat. = Öğretmen çocuklara görevleri gösteriyor. {puerīs=dat.p; officia=acc.p}"
+      - "Agricola nummōs nōn habet, sed vīnum habet. = Çiftçinin sikkeleri yok ama şarabı var. {vīnum=acc.s}"
+      - "Servus officium vītat et in hortō iacet. = Köle görevden kaçınıyor ve bahçede yatıyor. | Köle görevden uzak duruyor ve bahçede yatıyor. {officium=acc.s}"
+      - "Amīcus beneficium postulāvit. = Arkadaş bir iyilik talep etti. | Bir arkadaş iyilik talep etti. {beneficium=acc.s}"
+  - id: 2
+    ad: "Sessiz bahçe"
+    alt: "silentium, ōtium, augeō"
+    yeni: [gaudium, silentium, otium, augeo, probo]
+    cumleler:
+      - "Silentium amō. = Sessizliği seviyorum. | Sessizliği severim. {silentium=acc.s}"
+      - "Dominus ōtium amat, servus labōrat. = Efendi huzuru seviyor, köle çalışıyor. | Efendi boş vakti seviyor, köle çalışıyor. {ōtium=acc.s}"
+      - "Verba magistrī gaudium puerōrum augent. = Öğretmenin sözleri çocukların sevincini artırıyor. | Öğretmenin sözleri çocukların sevincini artırır. {verba=nom.p; magistrī=gen.s; gaudium=acc.s}"
+      - "Sententiam amīcī probō. = Arkadaşın görüşünü onaylıyorum. | Arkadaşın kararını onaylıyorum. {amīcī=gen.s}"
+      - "Puer silentium timet. = Çocuk sessizlikten korkuyor. {silentium=acc.s}"
+      - "Dominus numerum servōrum auxit. = Efendi kölelerin sayısını artırdı."
+      - "Virī ōtium et silentium probant. = Adamlar huzuru ve sessizliği onaylıyor. | Adamlar huzuru ve sessizliği onaylıyorlar. {virī=nom.p; ōtium=acc.s; silentium=acc.s}"
+      - "Gaudium amīcōrum vidēmus. = Arkadaşların sevincini görüyoruz. {gaudium=acc.s}"
+hikaye:
+  ad: Beneficium servī
+  alt: "Kurdu öldüren köle"
+  giris: "Zengin bir efendi bahçesinde dinleniyor. Kölesi ona bir şey söylemek istiyor."
+  cumleler:
+    - "Dominus in hortō vīnum et silentium amat. = Efendi bahçede şarabı ve sessizliği seviyor. {vīnum=acc.s; silentium=acc.s}"
+    - "Servus ad hortum ambulat et nummōs postulat. = Köle bahçeye yürüyor ve sikkeler talep ediyor."
+    - "Dominus rīdet: Servus officia habet, nummōs nōn habet. = Efendi gülüyor: “Kölenin görevleri var, sikkeleri yok.” {officia=acc.p}"
+    - "Servus respondet: Lupum in hortō vīdī et necāvī; fīlium dominī servāvī. = Köle cevap veriyor: “Bahçede bir kurt gördüm ve öldürdüm; efendinin oğlunu kurtardım.” {dominī=gen.s}"
+    - "Dominus tacet. = Efendi susuyor."
+    - "Mox beneficium servī laudat et equum mōnstrat: Dōnum habēs! = Az sonra kölenin iyiliğini övüyor ve bir at gösteriyor: “Bir hediyen var!” {beneficium=acc.s; servī=gen.s; dōnum=acc.s}"
+  sorular:
+    - {s: "Köle önce ne istiyor?", d: "Para", y: ["Şarap", "Özgürlük", "Bir at", "Boş vakit"]}
+    - {s: "Köle ne yapmış?", d: "Kurdu öldürüp efendinin oğlunu kurtarmış", y: ["Kurdu görünce efendinin oğlunu çağırmış", "Efendinin atını bahçede kurttan kurtarmış", "Bahçede kurdu yaralayıp köye haber vermiş", "Efendinin oğluyla birlikte ormana gitmiş"]}
+    - {s: "Efendi sonunda ne veriyor?", d: "Bir at", y: ["Para", "Bir kılıç", "Şarap", "Bir bahçe"]}

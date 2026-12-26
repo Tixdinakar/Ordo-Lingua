@@ -1,6 +1,6 @@
 // İlerleme ve ayarlar.
 import { $, $$, esc, ikon, pencere, bildir, tarihYaz, titresimAyarla, roma } from "../yardim.js";
-import { G, okumaBasari, siradaki, adimBul } from "../durum.js";
+import { G, okumaBasari, siradaki, adimBul, uniteYer } from "../durum.js";
 import { P, D, ayar, ayarla, bugun, kaydet, yedek, yedekAl, sifirla } from "../depo.js";
 import { gunToplam, gunDakika, calisti, sinavda, seri } from "../cekirdek/puan.js";
 import { guc, gunTarih, gunNo } from "../cekirdek/tekrar.js";
@@ -38,7 +38,7 @@ export function benEkrani(kap) {
 function okumaHTML(K) {
   const { L, oran } = okumaBasari(), ilk = K.acik.find(u => u.hikaye), son = L.slice(-5).reverse(); if (!ilk) return "";
   return `<h2>Okuduğunu anlama</h2>${L.length ? `<p class="soluk">İlk kez gördüğün ${L.length} metni yardımsız okudun, soruların yüzde ${oran} kadarını doğru bildin.</p>
-    <ul class="okb">${son.map(({ m, u, i }) => `<li><button type="button" data-m="${m.id}" data-no="${u.no}"><span class="yb" lang="${K.kod}">${esc(m.ad)}</span><small>${m.sinav ? "okuma sınavı" : `${u.no}. ünite`}</small><i aria-hidden="true"><b style="width:${i}%"></b></i><span class="y">%${i}</span></button></li>`).join("")}</ul>` : `<p class="soluk">İlk hikâye ${roma(ilk.no)}. ünitede: <span class="yb" lang="${K.kod}">${esc(ilk.hikaye.ad)}</span>. Yardımsız okuyup sorularını çözünce sonucun burada görünür.</p>`}`;
+    <ul class="okb">${son.map(({ m, u, i }) => `<li><button type="button" data-m="${m.id}" data-no="${u.no}"><span class="yb" lang="${K.kod}">${esc(m.ad)}</span><small>${m.sinav ? "okuma sınavı" : uniteYer(u.no)}</small><i aria-hidden="true"><b style="width:${i}%"></b></i><span class="y">%${i}</span></button></li>`).join("")}</ul>` : `<p class="soluk">İlk hikâye ${roma(ilk.no)}. ünitede: <span class="yb" lang="${K.kod}">${esc(ilk.hikaye.ad)}</span>. Yardımsız okuyup sorularını çözünce sonucun burada görünür.</p>`}`;
 }
 
 const zaman = t => new Date(t).toLocaleTimeString("tr", { hour: "2-digit", minute: "2-digit" });
@@ -73,7 +73,7 @@ export function ayarlarEkrani(kap) {
   $("[data-den]", kap).onclick = () => denetimAnlat(G.K);
   const kopyala = async (m, ad) => { try { await navigator.clipboard.writeText(m); bildir("Kopyalandı, Claude'a yapıştırabilirsin"); } catch (e) { pencere(`<h2>${ad}</h2><textarea class="giris" rows="10" readonly aria-label="${ad}" style="font-size:14px">${esc(m)}</textarea>`, { ad }); } };
   const kp = $("[data-kopya]", kap); if (kp) kp.onclick = () => kopyala(raporMetni(rap), "Bildirimler");
-  $("[data-durum]", kap).onclick = () => { const s = siradaki(); kopyala(durumMetni(G.K, P, bugun(), s ? `${s.u.no}. ünite, ${s.u.ad}: ${s.ad}` : "") + (rap.length ? "\n\n" + raporMetni(rap) : ""), "Durumun"); };
+  $("[data-durum]", kap).onclick = () => { const s = siradaki(); kopyala(durumMetni(G.K, P, bugun(), s ? `${uniteYer(s.u.no)}, ${s.u.ad}: ${s.ad}` : "") + (rap.length ? "\n\n" + raporMetni(rap) : ""), "Durumun"); };
   const rt = $("[data-raptemiz]", kap); if (rt) rt.onclick = () => { for (const [k, r] of rap) P.rap[k] = { sil: 1, at: Date.now(), k: r.k }; kaydet(); yine(); };
   $("[data-yedek]", kap).onclick = async () => {
     const ad = `dil-yedek-${new Date().toLocaleDateString("sv")}.json`, m = yedek();
@@ -101,7 +101,7 @@ async function senkronCiz(kap) {
 function raporMetni(R) {
   const K = G.K;
   return `Dil uygulaması bildirimleri (${R.length})\n` + R.map(([id, r], i) => {
-    if (r.k === "yorum") { const a = adimBul(r.d); return `${i + 1}) Yorum · ${r.dil} · ${a ? `${a.u.no}. ünite, ${a.ad}` : r.d} · sonuç %${r.sc} · ${r.z} · ${tarihYaz(new Date(r.at))}`; }
+    if (r.k === "yorum") { const a = adimBul(r.d); return `${i + 1}) Yorum · ${r.dil} · ${a ? `${uniteYer(a.u.no)}, ${a.ad}` : r.d} · sonuç %${r.sc} · ${r.z} · ${tarihYaz(new Date(r.at))}`; }
     const c = r.c && K.c[r.c], ne = c ? `${c.y} = ${c.tr[0]} [${r.c}]` : r.w ? `${r.w}${r.e ? " " + r.e : ""}` : r.s || "";
     return `${i + 1}) ${r.k === "ceviri" ? "Benim çevirim de doğru" : r.neden} · ${r.dil} · ${ne}${r.m ? ` · cevabım: ${r.m}` : ""} · ${tarihYaz(new Date(r.at))}`;
   }).join("\n");

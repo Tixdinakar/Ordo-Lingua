@@ -1,6 +1,6 @@
 // Yol: Roma yolu gibi döşenen ders sırası. Her biten adım kendi taşlarını yerine oturtur; ünite sınavı bir mil taşıdır.
 import { $, $$, esc, ikon, pencere, roma, azHareket, tarihYaz, den, ye } from "../yardim.js";
-import { G, adimlar, siradaki, bitti, uniteBitti, adimBul, oncekiDurak } from "../durum.js";
+import { G, adimlar, siradaki, bitti, uniteBitti, gecildi, birakildi, adimBul, oncekiDurak, uniteAd } from "../durum.js";
 import { P, D, YARIM, ayar, ayarla, bugun, vadesiGelen, donus, YIGIN } from "../depo.js";
 import { gunDakika, seri, sinavda } from "../cekirdek/puan.js";
 import { gunTarih } from "../cekirdek/tekrar.js";
@@ -42,6 +42,7 @@ export function yolEkrani(kap) {
   const yeniden = () => { const y = e.scrollTop; izle.disconnect(); kap.replaceChildren(); kapat = yolEkrani(kap); e.scrollTop = y; };
   $$("[data-kat]", kap).forEach(b => b.onclick = () => { acikUnite = acikUnite === +b.dataset.kat ? 0 : +b.dataset.kat; yeniden(); });
   $$("[data-gecmis]", kap).forEach(b => b.onclick = () => { gecmisAcik = !gecmisAcik; if (!gecmisAcik) acikUnite = 0; yeniden(); });
+  $$("[data-birak]", kap).forEach(b => b.onclick = () => { const L = ayar("birak"), id = b.dataset.birak; ayarla("birak", L.includes(id) ? L.filter(x => x !== id) : [...L, id]); acikUnite = 0; yeniden(); });
   $$("[data-atla]", kap).forEach(b => b.onclick = () => atla(K.acik.find(u => u.no === +b.dataset.atla)));
   const ciz = () => doseCiz($(".yolkap", kap));
   ciz();
@@ -72,7 +73,8 @@ function bastaNe(sir, vad, sm) {
   }
   const tek = (sinif, yazi) => `<button type="button" class="d ${sinif}" data-tekrar>${yazi}${vad > YIGIN ? "" : ` <span class="say">${vad}</span>`}</button>`;
   if (!sir) return `<h1>Hazır üniteler bitti</h1><p>Yeni ünite gelene kadar tekrarlarını sürdür.</p>${vad ? tek("sari", "Tekrar et") : ""}`;
-  return `<h1>${esc(sir.tur === "not" || sir.tur === "sinav" ? sir.u.ad : sir.ad)}</h1><p>${esc(sir.tur === "not" ? `${roma(sir.u.no)}. ünite, önce kısa not` : sir.tur === "sinav" ? `${roma(sir.u.no)}. ünitenin sınavı` : `${roma(sir.u.no)}. ünite, ${sir.u.ad.toLocaleLowerCase("tr")}`)}</p>
+  const pk = sir.u.pk;
+  return `<h1>${esc(pk && sir.tur === "sinav" ? uniteAd(sir.u) : sir.tur === "not" || sir.tur === "sinav" ? sir.u.ad : sir.ad)}</h1><p>${esc(pk ? (sir.tur === "sinav" ? "Kelime sınavı" : `${uniteAd(sir.u)}, ${sir.u.nk} yeni kelime`) : sir.tur === "not" ? `${roma(sir.u.no)}. ünite, önce kısa not` : sir.tur === "sinav" ? `${roma(sir.u.no)}. ünitenin sınavı` : `${roma(sir.u.no)}. ünite, ${sir.u.ad.toLocaleLowerCase("tr")}`)}</p>
     <div class="sira"><button type="button" class="d sari" data-basla>${yarim(sir) ? `Devam et, ${YARIM.kalan} soru kaldı` : esc(sir.cta)}</button>${vad ? tek("ikinci", "Tekrar et") : ""}</div>`;
 }
 
@@ -80,8 +82,8 @@ function bolumHTML(b, i, sir) {
   const acik = b.unite.filter(u => u.id), taslak = b.unite.filter(u => !u.id);
   if (!acik.length) return i ? `<div class="sat taslak" data-d="0"><h2>${esc(b.ad)}</h2><p>${esc(b.ac)}</p><ul>${b.unite.map(u => `<li>${roma(u.no)}. ${esc(u.ad)}</li>`).join("")}</ul></div>` : "";
   // baştan beri geçilen üniteler tek satırda toplanır: sıradaki ünite hep üstte görünsün
-  let n = 0; while (n < acik.length && uniteBitti(acik[n])) n++;
-  const son = n && acik[n - 1], hedef = b.unite.at(-1), topla = sir && n > 1 && !gecmisAcik;
+  let n = 0; while (n < acik.length && gecildi(acik[n]) && !(sir && sir.u === acik[n])) n++;
+  const son = n && acik.slice(0, n).findLast(u => !u.pk), hedef = b.unite.findLast(u => !u.pk), topla = sir && n > 1 && !gecmisAcik;
   const ac = son && son.mil && hedef.mil > son.mil ? `${son.mil} mil geride, ${ye(hedef.durak)} ${hedef.mil - son.mil} mil var.` : b.ac;
   return `<div class="sat bolum" data-d="${i ? 0 : 1}"><h2>${esc(b.ad)}</h2><p>${esc(ac)}</p>${sir && n > 1 && gecmisAcik ? `<button type="button" class="ln" data-gecmis>Geçtiklerini topla</button>` : ""}</div>`
     + (topla ? `<section class="unite"><button type="button" class="sat kat" data-gecmis data-d="1" aria-expanded="false"><span class="yer"></span><span class="met"><span class="g"><b class="ub">${roma(acik[0].no)}–${roma(son.no)}. üniteler</b><small>${son.durak ? `${esc(den(b.bas))} ${esc(ye(son.durak))}` : "Geçtin"}</small></span>${ikon("asagi")}</span></button></section>` : "")
@@ -90,16 +92,17 @@ function bolumHTML(b, i, sir) {
 }
 function uniteHTML(u, sir) {
   const bit = uniteBitti(u), simdi = sir && sir.u === u, acik = simdi || acikUnite === u.no;
-  const once = G.K.acik.filter(x => x.no < u.no).every(uniteBitti);
-  if (!acik) return `<section class="unite"><button type="button" class="sat kat" data-kat="${u.no}" data-d="${bit ? 1 : 0}" aria-expanded="false"><span class="yer"></span><span class="met"><span class="g"><b class="ub">${roma(u.no)}. ${esc(u.ad)}</b><small>${esc(u.durak || "")}${u.mil ? `, ${u.mil}. mil` : ""}</small></span>${ikon("asagi")}</span></button></section>`;
+  const once = G.K.acik.filter(x => x.no < u.no).every(gecildi);
+  if (!acik) return `<section class="unite"><button type="button" class="sat kat" data-kat="${u.no}" data-d="${bit ? 1 : 0}" aria-expanded="false"><span class="yer"></span><span class="met"><span class="g"><b class="ub">${esc(uniteAd(u))}</b><small>${u.pk ? `${u.nk} kelime${birakildi(u) ? ", sonraya bıraktın" : ""}` : `${esc(u.durak || "")}${u.mil ? `, ${u.mil}. mil` : ""}`}</small></span>${ikon("asagi")}</span></button></section>`;
   const ekle = !simdi ? `<button type="button" class="ln" data-kat="${u.no}">Kapat</button>` : "", gec = !bit && !(simdi && adimlar(u).some(a => bitti(a.id))) ? `<button type="button" class="ln" data-atla="${u.no}">Biliyorsan sınavla geç</button>` : "";
+  const birak = u.pk && !bit ? `<button type="button" class="ln" data-birak="${u.id}">${birakildi(u) ? "Yola geri al" : "Sonraya bırak"}</button>` : "";
   return `<section class="unite">
-    <div class="sat ubas" data-d="${once ? 1 : 0}"><span class="yer"></span><div class="met"><h2>${roma(u.no)}. ${esc(u.ad)}</h2><p>${u.durak ? `${esc(den(oncekiDurak(u)))} ${esc(ye(u.durak))}` : ""}. ${[gec, ekle].filter(Boolean).join(" ")}</p></div></div>
+    <div class="sat ubas" data-d="${once ? 1 : 0}"><span class="yer"></span><div class="met"><h2>${esc(uniteAd(u))}</h2><p>${u.pk ? `${u.nk} yeni kelime` : u.durak ? `${esc(den(oncekiDurak(u)))} ${esc(ye(u.durak))}` : ""}. ${[birak, gec, ekle].filter(Boolean).join(" ")}</p></div></div>
     ${adimlar(u).map((a, i) => {
-      const d = bitti(a.id) || bit, s = sir && sir.id === a.id, sinif = (d ? " bitti" : s ? " simdi" : "") + (a.tur === "sinav" ? " mil" : "");
+      const d = bitti(a.id) || bit, s = sir && sir.id === a.id, sinif = (d ? " bitti" : s ? " simdi" : "") + (a.tur === "sinav" && !u.pk ? " mil" : "");
       const alt = a.tur === "sinav" && u.durak ? (d ? `${u.durak}, ${u.mil}. mil. ${u.bilgi || ""}` : `${u.durak} mil taşı. ${a.alt}.`) : a.alt;
-      return `<button type="button" class="sat${sinif}" data-adim="${a.id}" data-d="${d ? 1 : 0}" data-t="${a.tur === "sinav" ? "" : i % 2 ? 13 : -13}"${s ? ' data-s="1" aria-current="step"' : ""} style="--kay:${i % 2 ? 5 : -21}px">
-        <span class="yer">${a.tur === "sinav" ? milTasi(u.mil || u.no) : ikon(d && a.tur === "ders" ? "onay" : a.simge)}</span>
+      return `<button type="button" class="sat${sinif}" data-adim="${a.id}" data-d="${d ? 1 : 0}" data-t="${a.tur === "sinav" && !u.pk ? "" : i % 2 ? 13 : -13}"${s ? ' data-s="1" aria-current="step"' : ""} style="--kay:${i % 2 ? 5 : -21}px">
+        <span class="yer">${a.tur === "sinav" && !u.pk ? milTasi(u.mil || u.no) : ikon(d && (a.tur === "ders" || a.tur === "sinav") ? "onay" : a.simge)}</span>
         <span class="met"><b>${esc(a.ad)}</b><small>${esc(alt)}</small></span></button>`;
     }).join("")}</section>`;
 }
@@ -126,15 +129,15 @@ async function adimSec(a, sir) {
   if (!a) return;
   if ((sir && a.id === sir.id) || a.tur === "not" || (a.tur === "metin" && bitti(a.id))) return adimaGit(a);
   const d = D().ders[a.id], bit = bitti(a.id);
-  const w = pencere(`<h2>${esc(a.ad)}</h2><p>${bit ? `En iyi sonucun yüzde ${d.b}. ${d.n > 1 ? `${d.n} kez bitirdin.` : ""}` : a.tur === "sinav" ? "Dersleri bitirmeden de girebilirsin; geçersen ünite tamamlanır." : `Sırada “${esc(sir ? sir.ad : "")}” var. Bunu yine de açabilirsin.`}</p><button type="button" class="d ana genis" data-git>${yarim(a) ? "Kaldığın yerden devam et" : bit ? (a.tur === "sinav" ? "Yeniden gir" : "Yeniden çöz") : esc(a.cta)}</button>`, { ad: a.ad });
+  const w = pencere(`<h2>${esc(a.ad)}</h2><p>${bit ? `En iyi sonucun yüzde ${d.b}. ${d.n > 1 ? `${d.n} kez bitirdin.` : ""}` : a.tur === "sinav" ? "Dersleri bitirmeden de girebilirsin; geçersen tamamlanır." : `Sırada “${esc(sir ? sir.ad : "")}” var. Bunu yine de açabilirsin.`}</p><button type="button" class="d ana genis" data-git>${yarim(a) ? "Kaldığın yerden devam et" : bit ? (a.tur === "sinav" ? "Yeniden gir" : "Yeniden çöz") : esc(a.cta)}</button>`, { ad: a.ad });
   $("[data-git]", w.el).onclick = async () => { await w.kapat(); adimaGit(a); };
 }
 function atla(u) {
-  const w = pencere(`<h2>${roma(u.no)}. ünite sınavı</h2><p>${esc(u.ad)}. Yüzde 80 alırsan ünite bitmiş sayılır, kelimeleri de tekrar listene girer. Geçemezsen bir şey kaybetmezsin.</p><button type="button" class="d ana genis" data-git>Sınava gir</button>`, { ad: "Sınavla geç" });
+  const w = pencere(`<h2>${u.pk ? "Kelime sınavı" : `${roma(u.no)}. ünite sınavı`}</h2><p>${esc(u.ad)}. Yüzde 80 alırsan ${u.pk ? "paket" : "ünite"} bitmiş sayılır, kelimeleri de tekrar listene girer. Geçemezsen bir şey kaybetmezsin.</p><button type="button" class="d ana genis" data-git>Sınava gir</button>`, { ad: "Sınavla geç" });
   $("[data-git]", w.el).onclick = async () => { await w.kapat(); git("ders", { tur: "sinav", id: u.id + "-s", no: u.no }); };
 }
 function yanHTML(u, g, h) {
   return `<section><h2>Bugün</h2><p class="soluk">${g} dakika çalıştın, hedefin ${h}.</p></section>`
-    + (u ? `<section><h2>Bu ünite</h2><p class="soluk">${esc(u.ad)}</p>${u.nk ? `<p class="soluk">${u.nk} yeni kelime, ${u.nc} cümle</p>` : ""}</section>` : "")
+    + (u ? `<section><h2>${u.pk ? "Bu kelimeler" : "Bu ünite"}</h2><p class="soluk">${esc(u.ad)}</p>${u.nk ? `<p class="soluk">${u.nk} yeni kelime, ${u.nc} cümle</p>` : ""}</section>` : "")
     + (u && u.bilgi ? `<section><h2>${esc(u.durak)}</h2><p class="soluk">${esc(u.bilgi)}</p></section>` : "");
 }

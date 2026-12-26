@@ -1,0 +1,56 @@
+no: 5
+paket: 2
+ad: "Gece ve düşünceler"
+kelimeler:
+  - {k: "lūna, lūnae", c: f, a: [ay], iz: "tıpta os lunatum (el bileğindeki yarımay kemik)"}
+  - {k: "stēlla, stēllae", c: f, a: [yıldız], iz: "tıpta ganglion stellatum (yıldız biçimli sinir düğümü)"}
+  - {k: "umbra, umbrae", c: f, a: [gölge], iz: "İng. umbrella (küçük gölge)"}
+  - {k: "causa, causae", c: f, a: [neden], iz: "İng. cause, because"}
+  - {k: "cōgitō, cōgitāre, cōgitāvī, cōgitātum", a: [düşünmek], iz: "Descartes: cōgitō, ergō sum (düşünüyorum, öyleyse varım)"}
+  - {k: "statua, statuae", c: f, a: [heykel], iz: "İng. statue; stō'dan: ayakta duran"}
+  - {k: "īra, īrae", c: f, a: [öfke], iz: "İng. ire, irate"}
+  - {k: "spērō, spērāre, spērāvī, spērātum", a: ["umut etmek", ummak], iz: "İt. sperare; İng. despair (umudu kesmek)"}
+  - {k: "ignōrō, ignōrāre, ignōrāvī, ignōrātum", a: [bilmemek], iz: "İng. ignorant", not: "görmezden gelmek değil, bilmemek"}
+  - {k: "vītō, vītāre, vītāvī, vītātum", a: ["uzak durmak", kaçınmak], yh: abl, iz: "İng. inevitable (kaçınılmaz)", not: "accusativus alır: viam vītat, yoldan uzak duruyor"}
+dersler:
+  - id: 1
+    ad: "Gökteki ay"
+    alt: "lūna, stēlla, umbra"
+    yeni: [luna, stella, umbra, causa, cogito]
+    cumleler:
+      - "Lūnam et stēllās spectō. = Ayı ve yıldızları seyrediyorum."
+      - "Puella in umbrā cantat. = Kız gölgede şarkı söylüyor."
+      - "Fēmina stēllās amat. = Kadın yıldızları seviyor."
+      - "Saepe cōgitō, sed nunc labōrō. = Sık sık düşünüyorum ama şimdi çalışıyorum. | Sık sık düşünürüm ama şimdi çalışıyorum."
+      - "Causam nōn nārrāvistī. = Nedeni anlatmadın."
+      - "Umbrās in silvā spectābāmus. = Ormanda gölgeleri seyrediyorduk."
+      - "Rēgīna cōgitābat et lūnam spectābat. = Kraliçe düşünüyor ve ayı seyrediyordu. | Kraliçe düşünüyordu ve ayı seyrediyordu."
+      - "Mox causam nārrābō. = Yakında nedeni anlatacağım. | Az sonra nedeni anlatacağım."
+  - id: 2
+    ad: "Kraliçenin öfkesi"
+    alt: "īra, spērō, ignōrō, vītō"
+    yeni: [statua, ira, spero, ignoro, vito]
+    cumleler:
+      - "Īram rēgīnae vītāmus. = Kraliçenin öfkesinden uzak duruyoruz. | Kraliçenin öfkesinden kaçınıyoruz. {rēgīnae=gen.s}"
+      - "Causam īrae ignōrō. = Öfkenin nedenini bilmiyorum. {īrae=gen.s}"
+      - "Semper spērās. = Her zaman umut ediyorsun. | Hep umut ediyorsun. | Her zaman umut edersin."
+      - "Statuam rēgīnae in viā spectāvī. = Yolda kraliçenin heykelini seyrettim. {rēgīnae=gen.s}"
+      - "Puellae silvam vītābant. = Kızlar ormandan uzak duruyordu. | Kızlar ormandan uzak duruyorlardı. | Kızlar ormandan kaçınıyordu. {puellae=nom.p}"
+      - "Viam ignōrāmus, sed spērāmus. = Yolu bilmiyoruz ama umut ediyoruz."
+      - "Puellae statuam Diānae ōrnābunt. = Kızlar Diana'nın heykelini süsleyecek. | Kızlar Diana'nın heykelini süsleyecekler. {puellae=nom.p; diānae=gen.s}"
+hikaye:
+  ad: Statua Diānae
+  alt: "Ormanda kaybolan kız"
+  giris: "Diana ormanların ve avın tanrıçasıdır; heykelleri orman yollarının kenarında dururdu."
+  cumleler:
+    - "Puella in silvā ambulat; viam ignōrat. = Kız ormanda yürüyor; yolu bilmiyor."
+    - "Umbrās spectat et cōgitat. = Gölgeleri seyrediyor ve düşünüyor."
+    - "Nunc in viā statuam Diānae spectat. = Şimdi yolda Diana'nın heykelini seyrediyor. {diānae=gen.s}"
+    - "Statuam ōrnat et Diānam vocat. = Heykeli süslüyor ve Diana'yı çağırıyor."
+    - "Familia puellae in vīllā stēllās spectat et spērat. = Kızın ailesi villada yıldızları seyrediyor ve umut ediyor. {puellae=gen.s}"
+    - "Mox agricola in viā stat et puellam vocat. = Az sonra bir çiftçi yolda ayakta duruyor ve kızı çağırıyor."
+    - "Cum agricolā puella ambulat et cantat. = Kız çiftçiyle yürüyor ve şarkı söylüyor."
+  sorular:
+    - {s: "Kız ormanda neden düşünceli?", d: "Yolu bilmediği için", y: ["Ailesi ona kızdığı için", "Heykel kırıldığı için", "Çiftçiden kaçtığı için", "Şarkıyı unuttuğu için"]}
+    - {s: "Kız heykelin yanında ne yapıyor?", d: "Heykeli süslüyor", y: ["Heykeli taşıyor", "Yıldızları seyrediyor", "Dans ediyor", "Mektup hazırlıyor"]}
+    - {s: "Kız ormandan kiminle çıkıyor?", d: "Bir çiftçiyle", y: ["Ailesiyle", "Kraliçeyle", "Hizmetçiyle", "Tek başına"]}

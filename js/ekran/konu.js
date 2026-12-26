@@ -1,6 +1,6 @@
 // Konu seçerek alıştırma: hangi üniteler, hepsi mi yalnız yanlışlar mı, kaç soru.
-import { $, $$, esc, pencere, roma } from "../yardim.js";
-import { G, bitenDersler } from "../durum.js";
+import { $, $$, esc, pencere } from "../yardim.js";
+import { G, bitenDersler, uniteAd } from "../durum.js";
 import { git } from "../yon.js";
 
 const S = { kod: "", u: null, yanlis: false, n: 20 };        // son seçim, uygulama kapanana kadar
@@ -9,7 +9,7 @@ export function konuSec() {
   if (S.kod !== G.K.kod) Object.assign(S, { kod: G.K.kod, u: null });
   const sec = new Set(S.u ? U.filter(u => S.u.includes(u.no)).map(u => u.no) : []);
   const w = pencere(`<h2>Ne çalışacaksın?</h2><p>Yalnız çözdüğün derslerden sorulur.</p>
-    <ul class="liste konu">${U.map(u => `<li><label class="sec"><span class="g"><b>${roma(u.no)}. ${esc(u.ad)}</b></span><input type="checkbox" class="kut" data-u="${u.no}"${sec.has(u.no) ? " checked" : ""}></label></li>`).join("")}</ul>
+    <ul class="liste konu">${U.map(u => `<li><label class="sec"><span class="g"><b>${esc(uniteAd(u))}</b></span><input type="checkbox" class="kut" data-u="${u.no}"${sec.has(u.no) ? " checked" : ""}></label></li>`).join("")}</ul>
     <button type="button" class="ln" data-hepsi></button>
     <div class="sekm" role="group" aria-label="Hangi sorular">${[["", "Karışık"], ["1", "Yalnız yanlışların"]].map(([a, y]) => `<button type="button" data-y="${a}">${y}</button>`).join("")}</div>
     <div class="sekm" role="group" aria-label="Soru sayısı">${[10, 20, 40].map(n => `<button type="button" data-n="${n}">${n} soru</button>`).join("")}</div>

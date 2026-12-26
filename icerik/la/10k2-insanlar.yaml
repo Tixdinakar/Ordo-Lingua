@@ -1,0 +1,60 @@
+no: 10
+paket: 2
+ad: "Nasıl biri?"
+kelimeler:
+  - {k: "iūstus, iūsta, iūstum", t: s, a: [adil], ile: [dominus, regina, iudicium], iz: "İng. just"}
+  - {k: "doctus, docta, doctum", t: s, a: [bilgili], ile: [vir, femina, discipulus], iz: "doceō'dan: öğretilmiş"}
+  - {k: "stultus, stulta, stultum", t: s, a: [aptal], ile: [servus, verbum, vir]}
+  - {k: "superbus, superba, superbum", t: s, a: [kibirli], ile: [dominus, regina, vir], iz: "İng. superb; son Roma kralı Tarquinius Superbus"}
+  - {k: "sevērus, sevēra, sevērum", t: s, a: [sert], ile: [magister, verbum, poena], iz: "İng. severe"}
+  - {k: "cārus, cāra, cārum", t: s, a: [sevgili, değerli], ile: [filia, amicus, patria], iz: "İt. caro"}
+  - {k: "vīvus, vīva, vīvum", t: s, a: [canlı], ile: [lupus, equus, vir], iz: "tıpta in vivo (canlıda)"}
+  - {k: "mortuus, mortua, mortuum", t: s, a: [ölü], ile: [lupus, vir, equus], iz: "İng. mortal"}
+  - {k: "barbarus, barbara, barbarum", t: s, a: [yabancı], ile: [vir, verbum, femina], iz: "barbar", not: "Romalı ve Yunan olmayan"}
+  - {k: "iūcundus, iūcunda, iūcundum", t: s, a: [hoş], ile: [fabula, hortus, otium]}
+dersler:
+  - id: 1
+    ad: "Adil ve kibirli"
+    alt: "iūstus, doctus, stultus, superbus"
+    yeni: [iustus, doctus, stultus, superbus, severus]
+    cumleler:
+      - "Rēgīna iūsta est. = Kraliçe adil. | Kraliçe adildir."
+      - "Magister sevērus discipulōs exercet. = Sert öğretmen öğrencileri çalıştırıyor. | Sert bir öğretmen öğrencileri çalıştırıyor."
+      - "Verba stulta nōn probō. = Aptal sözleri onaylamıyorum. {verba=acc.p; stulta=acc.pn}"
+      - "Superbōs dominōs nōn laudāmus. = Kibirli efendileri övmüyoruz."
+      - "Fēmina docta sum. = Bilgili bir kadınım."
+      - "Iūstum iūdicium postulant. = Adil bir yargı talep ediyorlar. | Adil yargı talep ediyorlar. | Adil bir mahkeme talep ediyorlar. {iūdicium=acc.s; iūstum=acc.sn}"
+      - "Sevērus es, sed iūstus es. = Sertsin ama adilsin."
+      - "Virī doctī in templō sedent. = Bilgili adamlar tapınakta oturuyor. | Bilgili adamlar tapınakta oturuyorlar. {virī=nom.p; doctī=nom.pm}"
+      - "Superbus erās et stultus erās. = Kibirliydin ve aptaldın."
+  - id: 2
+    ad: "Sevgili arkadaşım"
+    alt: "cārus, vīvus, mortuus, barbarus"
+    yeni: [carus, vivus, mortuus, barbarus, iucundus]
+    cumleler:
+      - "Fīliam cāram exspectat. = Sevgili kızını bekliyor."
+      - "Fābulam iūcundam nārrābō. = Hoş bir hikâye anlatacağım. | Hoş hikâyeyi anlatacağım."
+      - "Lupus mortuus in viā iacet. = Ölü kurt yolda yatıyor. | Yolda ölü bir kurt yatıyor. | Ölü bir kurt yolda yatıyor."
+      - "Equus vīvus est, sed fessus est. = At canlı ama yorgun."
+      - "Virī barbarī castellum expugnant. = Yabancı adamlar kaleyi zapt ediyor. | Yabancı adamlar kaleyi zapt ediyorlar. {virī=nom.p; castellum=acc.s; barbarī=nom.pm}"
+      - "Ōtium iūcundum est. = Huzur hoş. | Boş vakit hoş. | Huzur hoştur. {ōtium=nom.s}"
+      - "Verba barbara mē perturbant. = Yabancı sözler beni telaşlandırıyor. {verba=nom.p; mē=acc.s; barbara=nom.pn}"
+      - "Amīcī cārī mēcum sunt. = Sevgili arkadaşlar benimle. {amīcī=nom.p}"
+      - "Statuās virōrum mortuōrum ōrnant. = Ölü adamların heykellerini süslüyorlar."
+      - "Lupum vīvum ad vīcum portāvērunt. = Köye canlı bir kurt taşıdılar. | Canlı bir kurdu köye taşıdılar. | Canlı kurdu köye taşıdılar."
+hikaye:
+  ad: Vir doctus et nauta
+  alt: "Irmağın ortasında"
+  giris: "Çok kitap okumuş bir adam, bir denizcinin küçük kayığıyla geniş bir ırmağı geçiyor."
+  cumleler:
+    - "Vir doctus et superbus cum nautā nāvigat. = Bilgili ve kibirli bir adam bir denizciyle gemiyle gidiyor."
+    - "Nautam rogat: Poētās antīquōs amās? = Denizciye soruyor: “Eski şairleri seviyor musun?”"
+    - "Nauta respondet: Poētās antīquōs ignōrō. = Denizci cevap veriyor: “Eski şairleri bilmiyorum.”"
+    - "Vir rīdet: Stultus es! = Adam gülüyor: “Aptalsın!”"
+    - "Mox ventus magnus est; tum vir in aquā altā clāmat. = Az sonra rüzgâr büyük; sonra adam derin suda bağırıyor."
+    - "Nauta respondet: Verba poētārum tē nōn servābunt. = Denizci cevap veriyor: “Şairlerin sözleri seni kurtarmayacak.” {verba=nom.p; tē=acc.s}"
+    - "Sed virum miserum bracchiō tenet et ad rīpam portat. = Ama zavallı adamı koluyla tutuyor ve kıyıya taşıyor. {bracchiō=abl.s}"
+  sorular:
+    - {s: "Adam denizciye neden “aptal” diyor?", d: "Eski şairleri bilmediği için", y: ["Rüzgârı fark etmediği için", "Yolu şaşırdığı için", "Kayığı yavaş götürdüğü için", "Sorusunu anlamadığı için"]}
+    - {s: "Rüzgâr çıkınca ne oluyor?", d: "Adam suya düşüyor", y: ["Denizci kaçıyor", "Kayık kıyıya varıyor", "İkisi de suya düşüyor", "Denizci yaralanıyor"]}
+    - {s: "Denizci sonunda ne yapıyor?", d: "Adamı kıyıya çıkarıyor", y: ["Adamı suda bırakıyor", "Adamdan para istiyor", "Adama şiir okuyor", "Yardım çağırıyor"]}
